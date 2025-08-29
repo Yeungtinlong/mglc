@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="540,320">
+  <controller name="button" pages="0,single,1,double" selected="0"/>
+  <displayList>
+    <graph id="n0_inw2" name="n0" xy="0,0" size="540,320" type="rect" lineSize="0" corner="10">
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <text id="n1_inw2" name="titleLb" xy="234,30" size="72,46" fontSize="34" color="#5a5a5a" text="提示">
+      <relation target="" sidePair="center-center"/>
+    </text>
+    <richtext id="n2_inw2" name="contentLb" xy="34,113" size="471,70" fontSize="26" color="#aaaaaa" align="center" ubb="true" autoSize="height" text="根据我国相关法律法规，为您提供网络游戏服务，需要您提供真实身份信息"/>
+    <component id="n15_inw2" name="confirmBtn" src="inw22" fileName="itemRealNameBtn.xml" xy="169,218" size="200,75">
+      <gearDisplay controller="button" pages="0,1"/>
+      <gearXY controller="button" pages="0,1" values="169,218|292,218"/>
+      <relation target="n2_inw2" sidePair="top-bottom"/>
+      <Button title="退出游戏"/>
+    </component>
+    <component id="n19_jroa" name="cancelBtn" src="inw23" fileName="itemExitGameBtn.xml" xy="299,221" size="200,75">
+      <gearDisplay controller="button" pages="1"/>
+      <gearXY controller="button" pages="0,1" values="299,221|32,218"/>
+      <relation target="n2_inw2" sidePair="bottom-bottom"/>
+    </component>
+  </displayList>
+  <relation target="n2_inw2" sidePair="bottomext-bottom"/>
+</component>

@@ -1,0 +1,244 @@
+
+角色拆分_法师.png
+size: 856,269
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Armor_L
+  rotate: false
+  xy: 809, 53
+  size: 34, 28
+  orig: 34, 28
+  offset: 0, 0
+  index: -1
+Armor_R
+  rotate: true
+  xy: 809, 105
+  size: 62, 36
+  orig: 62, 36
+  offset: 0, 0
+  index: -1
+Buttocks
+  rotate: false
+  xy: 162, 2
+  size: 71, 86
+  orig: 71, 86
+  offset: 0, 0
+  index: -1
+Forearm_L
+  rotate: true
+  xy: 134, 5
+  size: 46, 26
+  orig: 46, 26
+  offset: 0, 0
+  index: -1
+Forearm_R
+  rotate: true
+  xy: 106, 4
+  size: 47, 26
+  orig: 47, 26
+  offset: 0, 0
+  index: -1
+Hair1
+  rotate: true
+  xy: 2, 4
+  size: 47, 102
+  orig: 47, 102
+  offset: 0, 0
+  index: -1
+Hair2
+  rotate: false
+  xy: 145, 90
+  size: 152, 177
+  orig: 168, 177
+  offset: 0, 0
+  index: -1
+Hair3
+  rotate: false
+  xy: 299, 110
+  size: 131, 157
+  orig: 131, 157
+  offset: 0, 0
+  index: -1
+Hair4
+  rotate: false
+  xy: 317, 4
+  size: 74, 104
+  orig: 74, 104
+  offset: 0, 0
+  index: -1
+Hair5
+  rotate: false
+  xy: 2, 53
+  size: 141, 214
+  orig: 141, 214
+  offset: 0, 0
+  index: -1
+Hair6
+  rotate: false
+  xy: 393, 8
+  size: 42, 100
+  orig: 42, 100
+  offset: 0, 0
+  index: -1
+Hand_L
+  rotate: true
+  xy: 788, 28
+  size: 23, 29
+  orig: 23, 29
+  offset: 0, 0
+  index: -1
+Hand_R
+  rotate: false
+  xy: 777, 164
+  size: 30, 36
+  orig: 30, 36
+  offset: 0, 0
+  index: -1
+arms
+  rotate: true
+  xy: 432, 122
+  size: 145, 283
+  orig: 145, 283
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 235, 7
+  size: 80, 81
+  orig: 80, 81
+  offset: 0, 0
+  index: -1
+breast_L
+  rotate: true
+  xy: 777, 128
+  size: 34, 30
+  orig: 34, 30
+  offset: 0, 0
+  index: -1
+breast_R
+  rotate: false
+  xy: 809, 169
+  size: 39, 31
+  orig: 39, 31
+  offset: 0, 0
+  index: -1
+clothes
+  rotate: false
+  xy: 689, 26
+  size: 30, 94
+  orig: 30, 94
+  offset: 0, 0
+  index: -1
+crown
+  rotate: true
+  xy: 534, 7
+  size: 113, 63
+  orig: 113, 63
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: true
+  xy: 755, 33
+  size: 70, 31
+  orig: 70, 31
+  offset: 0, 0
+  index: -1
+eye2
+  rotate: true
+  xy: 721, 32
+  size: 71, 32
+  orig: 71, 34
+  offset: 0, 2
+  index: -1
+eyebrow_L
+  rotate: false
+  xy: 687, 8
+  size: 25, 13
+  orig: 25, 13
+  offset: 0, 0
+  index: -1
+eyebrow_R
+  rotate: false
+  xy: 654, 5
+  size: 31, 16
+  orig: 31, 16
+  offset: 0, 0
+  index: -1
+head
+  rotate: true
+  xy: 437, 3
+  size: 117, 95
+  orig: 117, 95
+  offset: 0, 0
+  index: -1
+leg
+  rotate: false
+  xy: 717, 202
+  size: 137, 65
+  orig: 137, 65
+  offset: 0, 0
+  index: -1
+mouth1
+  rotate: false
+  xy: 299, 97
+  size: 16, 11
+  orig: 16, 11
+  offset: 0, 0
+  index: -1
+mouth2
+  rotate: false
+  xy: 145, 65
+  size: 15, 7
+  orig: 15, 7
+  offset: 0, 0
+  index: -1
+nose
+  rotate: true
+  xy: 145, 74
+  size: 14, 15
+  orig: 14, 16
+  offset: 0, 0
+  index: -1
+sleeve1_L
+  rotate: true
+  xy: 788, 83
+  size: 20, 55
+  orig: 20, 55
+  offset: 0, 0
+  index: -1
+sleeve1_R
+  rotate: false
+  xy: 717, 124
+  size: 36, 76
+  orig: 36, 76
+  offset: 0, 0
+  index: -1
+sleeve2_L
+  rotate: false
+  xy: 654, 23
+  size: 33, 97
+  orig: 33, 97
+  offset: 0, 0
+  index: -1
+sleeve2_R
+  rotate: false
+  xy: 599, 11
+  size: 53, 109
+  orig: 53, 109
+  offset: 0, 0
+  index: -1
+sleeve3_L
+  rotate: false
+  xy: 755, 113
+  size: 20, 87
+  orig: 20, 87
+  offset: 0, 0
+  index: -1
+sleeve3_R
+  rotate: true
+  xy: 714, 2
+  size: 22, 93
+  orig: 22, 93
+  offset: 0, 0
+  index: -1

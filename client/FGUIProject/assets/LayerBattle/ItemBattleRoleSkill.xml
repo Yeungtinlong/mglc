@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="100,100" pivot="0.5,0.5">
+  <controller name="bgControl" pages="0,hide,1,show" selected="1"/>
+  <displayList>
+    <image id="n15_ru7o" name="n15" src="ru7o10" fileName="textures/鸟.png" xy="50,27" pivot="0.5,0.5" anchor="true">
+      <gearDisplay controller="bgControl" pages="1"/>
+    </image>
+    <component id="n14_d7g9" name="itemEffect" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="50,50" pivot="0.5,0.5" anchor="true"/>
+    <loader id="n13_d7g9" name="skillLoader" xy="50,50" pivot="0.5,0.5" anchor="true" size="97,97" aspect="true" url="ui://qqeb7ivjmuykeaaa6g" fill="scaleFree" clearOnPublish="true"/>
+    <text id="n16_ru7o" name="skillNameLb" xy="50,-25" pivot="0.5,0.5" anchor="true" size="116,39" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" align="right" vAlign="middle" strokeColor="#fffdde" singleLine="true" text="烈焰焚天">
+      <gearDisplay controller="bgControl" pages="1"/>
+    </text>
+  </displayList>
+  <transition name="showAni" frameRate="60">
+    <item time="0" type="Scale" target="n13_d7g9" tween="true" startValue="0,0" endValue="1,1" duration="12"/>
+    <item time="0" type="Scale" target="n14_d7g9" tween="true" startValue="0,0" endValue="1,1" duration="12"/>
+    <item time="0" type="Scale" target="n15_ru7o" tween="true" startValue="0,0" endValue="1,1" duration="12"/>
+    <item time="0" type="Scale" target="n16_ru7o" value="1,1"/>
+    <item time="0" type="Scale" target="n16_ru7o" tween="true" startValue="0,0" endValue="1,1" duration="12"/>
+    <item time="12" type="Scale" target="n16_ru7o" value="1,1"/>
+    <item time="42" type="Scale" target="n13_d7g9" tween="true" startValue="1,1" endValue="0,0" duration="6"/>
+    <item time="42" type="Scale" target="n14_d7g9" value="1,1"/>
+    <item time="42" type="Scale" target="n15_ru7o" tween="true" startValue="1,1" endValue="0,0" duration="6"/>
+    <item time="42" type="Scale" target="n16_ru7o" tween="true" startValue="1,1" endValue="0,0" duration="6"/>
+    <item time="43" type="Scale" target="n14_d7g9" value="0,0"/>
+  </transition>
+</component>

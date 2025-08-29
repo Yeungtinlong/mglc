@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,560" designImage="ui://rv6koeyumtpfa" designImageOffsetY="-626">
+  <controller name="typeControl" exported="true" pages="0,none,1,reward" selected="1"/>
+  <displayList>
+    <image id="n21_f2pg" name="n21" src="f2pg7" fileName="textures/bg_战斗失败底板.png" xy="0,0" size="750,563"/>
+    <image id="n23_f2pg" name="n23" src="mtpfoy1ome" fileName="textures/ic_线.png" pkg="qqeb7ivj" xy="52,128" color="#b5b5b5">
+      <gearDisplay controller="typeControl" pages="1"/>
+    </image>
+    <image id="n24_mtpf" name="n24" src="mtpfoy1ome" fileName="textures/ic_线.png" pkg="qqeb7ivj" xy="52,364" scale="1.1,1"/>
+    <text id="n18_f2pg" name="proLb" xy="0,38" size="750,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" align="center" autoSize="none" text="通过波次（$1/$2）"/>
+    <text id="n19_f2pg" name="n19" xy="306,79" size="140,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" color="#ffffff" strokeColor="#000000" strokeSize="1.5" text="恭喜获得">
+      <gearDisplay controller="typeControl" pages="1"/>
+    </text>
+    <text id="n20_f2pg" name="n20" xy="306,319" size="140,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" color="#ffffff" strokeColor="#000000" strokeSize="1.5" text="我方阵容"/>
+  </displayList>
+</component>

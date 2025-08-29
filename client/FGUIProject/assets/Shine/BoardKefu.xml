@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="423,191" showSound="ui://qqeb7ivjukx3eaaa30" hideSound="ui://qqeb7ivjee11eaaa32">
+  <displayList>
+    <loader id="n2_hxw1" name="infoLoader" xy="0,0" size="423,191" autoSize="true" clearOnPublish="true"/>
+    <component id="n3_hxw1" name="closeBtn" src="q25nd" fileName="itemServiceCloseBtn.xml" xy="357,8">
+      <relation target="n2_hxw1" sidePair="right-right,top-top"/>
+    </component>
+  </displayList>
+  <relation target="n2_hxw1" sidePair="width-width,height-height"/>
+</component>

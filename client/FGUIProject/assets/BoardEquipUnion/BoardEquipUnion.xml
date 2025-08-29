@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="634,1011" designImage="ui://nlt2mg75g1gy4" designImageOffsetX="-58" designImageOffsetY="-329" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <displayList>
+    <image id="n0_snu1" name="n0" src="snu12" fileName="textures/bg_法宝共鸣.png" pkg="qqeb7ivj" xy="0,0"/>
+    <image id="n2_snu1" name="n2" src="ctjceaaa3m" fileName="textures/bg_标题底板白50透明.png" pkg="qqeb7ivj" xy="192,41" size="247,58" alpha="0.6" color="#000000"/>
+    <text id="n3_snu1" name="title" xy="232,44" pivot="0.5,0.5" size="164,54" font="ui://qqeb7ivjupf1eaaa37" fontSize="40" color="#ffffff" strokeColor="#000000" strokeSize="2" text="法宝共鸣"/>
+    <list id="n4_ihrl" name="unionList" xy="34,136" size="571,503" overflow="scroll" lineGap="6" defaultItem="ui://nlt2mg75ihrl3" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <image id="n5_ihrl" name="n5" src="fs12n" fileName="textures/bg_资源数值消耗底板.png" pkg="qqeb7ivj" xy="12,646" size="602,46" color="#838383"/>
+    <component id="n6_ihrl" name="resComp" src="fs12o" fileName="ItemResText.xml" pkg="qqeb7ivj" xy="166,642" pivot="0.5,0.5" size="300,45"/>
+    <component id="n7_ihrl" name="activeBtn" src="fs12eaaa3g" fileName="ItemButton.xml" pkg="qqeb7ivj" xy="145,694" size="344,114">
+      <Button title="激活" titleFontSize="44"/>
+    </component>
+    <text id="n8_eaue" name="fullLevelLb" xy="239,645" pivot="0.5,0.5" size="154,42" visible="false" fontSize="30" color="#ffffff" text="已全部激活"/>
+    <component id="n9_eaue" name="closeBtn" src="py2m3" fileName="ItemBackButton@circle.xml" pkg="qqeb7ivj" xy="270,904"/>
+    <component id="n10_gdsz" name="redPoint" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="442,692" visible="false"/>
+  </displayList>
+</component>

@@ -1,0 +1,4 @@
+    // LG_GPSDK Start，此行注释不能删除，用于自动化标记使用
+    // 安全sdk需要的依赖
+    implementation "android.arch.lifecycle:extensions:1.1.1"
+    // LG_GPSDK End，此行注释不能删除，用于自动化标记使用

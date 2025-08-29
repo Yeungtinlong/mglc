@@ -1,0 +1,13 @@
+version: "3"
+services:
+  battle:
+    hostname: battle
+    container_name: battle
+    image: mcr.microsoft.com/dotnet/sdk:7.0
+    ports:
+      - "6052:6052"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+       - "../../:/var/boxhero2"
+    command: bash -c "dotnet run --project /var/boxhero2/boxher2battleserver/xgame_main/xgame_main.csproj --configuration Debug --urls=http://0.0.0.0:6052"

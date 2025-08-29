@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1450" opaque="false" designImage="ui://7qs1qymqqioooy1ol3">
+  <controller name="equipDetailController" pages="0,normal,1,upward" selected="0"/>
+  <displayList>
+    <component id="n0_dgpp" name="equipView" src="fjv6c" fileName="ItemHeroInfoEquipView.xml" xy="0,347"/>
+    <component id="n9_dgpp" name="powerComp" src="fs12eaaa3k" fileName="ItemPower.xml" pkg="qqeb7ivj" xy="323,766" scale="1.25,1.25"/>
+    <graph id="n8_dgpp" name="mask" xy="0,0" size="750,900" visible="false" alpha="0.4" type="rect" lineSize="0" fillColor="#ff000000"/>
+    <component id="n6_dgpp" name="detailComp1" src="dgpp1l" fileName="ItemHeroInfoEquipDetail.xml" xy="10,512" visible="false">
+      <gearXY controller="equipDetailController" pages="1" values="10,136" default="10,512"/>
+    </component>
+    <component id="n7_dgpp" name="detailComp2" src="dgpp1l" fileName="ItemHeroInfoEquipDetail.xml" xy="10,136" visible="false">
+      <gearXY controller="equipDetailController" pages="1" values="10,512" default="10,136"/>
+    </component>
+    <image id="n1_dgpp" name="n1" src="dgpp1a" fileName="textures/bg_英雄板.png" xy="0,876" size="750,451"/>
+    <graph id="n2_dgpp" name="n2" xy="16,961" size="720,51" type="rect" lineSize="0" fillColor="#fff1f1f1"/>
+    <list id="n3_dgpp" name="equipList" xy="23,900" size="720,387" layout="flow_hz" overflow="scroll" lineGap="2" colGap="9" defaultItem="ui://7qs1qymqdgpp1i" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <component id="n4_dgpp" name="putOnAllBtn" src="fs12eaaa3g" fileName="ItemButton.xml" pkg="qqeb7ivj" xy="84,1344" size="276,86">
+      <Button title="一键穿戴" titleFontSize="36" icon="ui://qqeb7ivjdgppoy1ojo" sound="ui://qqeb7ivj7c4weaaa9i"/>
+    </component>
+    <component id="n5_dgpp" name="takeOffAllBtn" src="fs12eaaa3g" fileName="ItemButton.xml" pkg="qqeb7ivj" xy="389,1344" size="276,86">
+      <Button title="一键取下" titleFontSize="36" icon="ui://qqeb7ivjdgppoy1ojo" sound="ui://qqeb7ivj7c4weaaa9i"/>
+    </component>
+  </displayList>
+</component>

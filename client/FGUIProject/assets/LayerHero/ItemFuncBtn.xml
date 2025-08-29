@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="101,121" pivot="0.5,0.5" extention="Button" designImage="ui://9647a42ktiugeaaa6g" designImageOffsetX="-628" designImageOffsetY="-1083">
+  <displayList>
+    <loader id="n64_hogy" name="fireLoader" xy="-5,-44" size="105,132" visible="false" url="ui://9647a42khogyeaaa69" fill="scale"/>
+    <loader id="n61_fawb" name="icon" xy="11,10" size="80,80" url="ui://9647a42kfawbeaaa5d" autoSize="true"/>
+    <text id="n62_fawb" name="title" xy="10,62" size="80,52" font="ui://qqeb7ivjupf1eaaa37" fontSize="38" color="#fffce5" strokeColor="#000000" strokeSize="3" text="背包"/>
+    <component id="n63_12uxm" name="redPoint" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="72,8" visible="false"/>
+    <component id="n65_w75l" name="effectObj" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="48,54"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+  <transition name="fire" options="6" autoPlay="true" autoPlayRepeat="-1">
+    <item time="2" type="Icon" target="n64_hogy" value="ui://9647a42khogyeaaa67"/>
+    <item time="5" type="Icon" target="n64_hogy" value="ui://9647a42khogyeaaa68"/>
+    <item time="8" type="Icon" target="n64_hogy" value="ui://9647a42khogyeaaa69"/>
+  </transition>
+</component>

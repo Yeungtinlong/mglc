@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="427,334" designImage="ui://c33t67kipdli1" designImageOffsetX="-169" designImageOffsetY="-476" designImageAlpha="100" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <displayList>
+    <image id="n1_pdli" name="n1" src="pdlioy1ok7" fileName="textures/bg_板子11.png" pkg="qqeb7ivj" xy="0,0"/>
+    <loader id="n2_pdli" name="quaLoader" xy="33,26" size="138,142" fill="scaleFree"/>
+    <loader id="n3_pdli" name="resLoader" xy="33,28" size="139,138" url="ui://qqeb7ivj9f2eeaaa40" fill="scale"/>
+    <text id="n4_pdli" name="nameLb" xy="188,51" size="118,52" fontSize="38" text="冰雪霜"/>
+    <text id="n5_pdli" name="desLb" xy="30,213" size="363,92" fontSize="32" letterSpacing="-1" autoSize="shrink" text="增加主角120点生命增加命增加主角120点生命"/>
+    <text id="n6_pdli" name="n6" xy="185,123" size="118,52" fontSize="38" text="数量："/>
+    <text id="n7_pdli" name="numLb" xy="294,123" size="61,52" fontSize="38" text="999"/>
+  </displayList>
+</component>

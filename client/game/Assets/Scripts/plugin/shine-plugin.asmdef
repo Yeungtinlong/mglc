@@ -1,0 +1,30 @@
+{
+    "name": "shine-plugin",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b00ff13dc222748939f0864389f10ccb",
+        "GUID:9d42ed4da185c4027be626fbde72c552",
+        "GUID:eee7bdbc0958a4f0189d021d7f5a1137",
+        "GUID:c58be539095cc4f3fb495109aef6e9ce",
+        "GUID:28dc7278e3e9344d895b3d0074d3b7b6",
+        "GUID:2a37df438292d4903b4e5159c5de3bf9",
+        "GUID:799dbe18b15844b78be3a207e3311a37",
+        "GUID:6f6f47bd52d574c5ca893946764a7e79",
+        "GUID:5efd170ecd8084500bed5692932fe14e",
+        "GUID:04f083b8e09404d13b244ebe3e12cfea",
+        "GUID:ff4bf6c59d1ac413a8f34ced5be76ecd",
+        "GUID:0a958a7eb80a248e1b8bc4553787c209",
+        "GUID:1e8ccb870274c4d3dbd4e7aa724ad45e",
+        "GUID:66748495d5cb848d1997bf26f91556a0",
+        "GUID:d2f71145be52e1e41b1db67fad14cfb0"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

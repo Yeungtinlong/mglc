@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="540,528" designImageAlpha="0">
+  <displayList>
+    <graph id="n0_inw2" name="n0" xy="0,0" size="540,526" type="rect" lineSize="0" corner="10"/>
+    <text id="n1_inw2" name="n1" xy="134,40" size="276,46" fontSize="34" color="#5a5a5a" text="请输入用户名密码"/>
+    <text id="n3_inw2" name="inputName" xy="42,186" size="461,37" group="n7_inw2" fontSize="26" color="#aaaaaa" autoSize="none" autoClearText="true" text="请输入用户名" input="true" prompt="请输入账号"/>
+    <graph id="n5_inw2" name="n5" xy="43,230" size="460,2" group="n7_inw2" type="rect" lineSize="0" fillColor="#ffaaaaaa"/>
+    <group id="n7_inw2" name="n7" xy="42,186" size="461,46"/>
+    <text id="n8_inw2" name="inputValue" xy="42,287" size="461,37" group="n10_inw2" fontSize="26" color="#aaaaaa" autoSize="none" autoClearText="true" text="请输入密码" input="true" prompt="请输入密码" password="true"/>
+    <graph id="n9_inw2" name="n9" xy="43,331" size="460,2" group="n10_inw2" type="rect" lineSize="0" fillColor="#ffaaaaaa"/>
+    <group id="n10_inw2" name="n10" xy="42,287" size="461,46"/>
+    <component id="n14_inw2" name="exitBtn" src="inw23" fileName="itemExitGameBtn.xml" xy="44,395" group="n16_inw2"/>
+    <component id="n18_9qkx" name="loginBtn" src="9qkx8" fileName="itemLoginGameBtn.xml" xy="271,395" group="n16_inw2"/>
+    <group id="n16_inw2" name="n16" xy="44,395" size="442,80"/>
+    <component id="n17_inw2" name="tips" src="inw24" fileName="itemRealNameTIps.xml" xy="-48,360" alpha="0"/>
+  </displayList>
+</component>

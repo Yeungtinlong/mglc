@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,435" designImage="ui://7qs1qymqh6l3oy1okx" designImageOffsetY="-876" designImageAlpha="100">
+  <displayList>
+    <image id="n0_fs12" name="n0" src="dgpp1a" fileName="textures/bg_英雄板.png" xy="0,0"/>
+    <image id="n2_fs12" name="n2" src="fs12j" fileName="textures/jdt_英雄经验条0.png" xy="201,50"/>
+    <image id="n3_fs12" name="progressBar" src="fs12k" fileName="textures/jdt_英雄经验条1.png" xy="201,50" fillMethod="hz"/>
+    <text id="n4_fs12" name="expLb" xy="291,42" pivot="0.5,0.5" size="321,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" color="#fefbe4" text="9999999/99999999999"/>
+    <text id="n1_fs12" name="n3" xy="28,47" size="72,42" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" text="等级:"/>
+    <image id="n11_dgpp" name="n11" src="dgpp1b" fileName="textures/bg_进度等级.png" xy="102,39"/>
+    <text id="n12_dgpp" name="levelLb" xy="128,26" pivot="0.5,0.5" size="53,66" font="ui://qqeb7ivjupf1eaaa37" fontSize="50" color="#ffffff" ubb="true" text="$1"/>
+    <list id="n5_fs12" name="attrList" xy="23,123" size="659,92" layout="flow_hz" overflow="scroll" scrollBarFlags="128" lineGap="-10" colGap="162" defaultItem="ui://7qs1qymqfs12l">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <list id="n6_fs12" name="skillList" xy="33,222" size="108,122" scale="1.25,1.25" layout="row" overflow="hidden" scroll="horizontal" colGap="22" defaultItem="ui://qqeb7ivjfs12m">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <component id="n10_r5ac" name="detailBtn" src="h9ofeaaa3o" fileName="ItemButton1.xml" pkg="qqeb7ivj" xy="680,115" size="38,36">
+      <Button icon="ui://qqeb7ivjr5acoy1ojl"/>
+    </component>
+    <image id="n7_awh6" name="n7" src="fs12n" fileName="textures/bg_资源数值消耗底板.png" pkg="qqeb7ivj" xy="-2,387" size="754,60" group="n9_awh6" color="#838383"/>
+    <list id="n8_awh6" name="resList" xy="56,388" size="616,54" group="n9_awh6" layout="row" overflow="scroll" colGap="126" defaultItem="ui://qqeb7ivjw200oy1omk" align="center" autoClearItems="true">
+      <item/>
+    </list>
+    <group id="n9_awh6" name="resGroup" xy="-2,387" size="754,60" advanced="true"/>
+    <component id="n11_p1id" name="effectObj" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="380,460"/>
+  </displayList>
+</component>

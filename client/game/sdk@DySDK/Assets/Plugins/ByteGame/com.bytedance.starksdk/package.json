@@ -1,0 +1,26 @@
+{
+    "displayName": "Stark SDK",
+    "name": "com.bytedance.starksdk",
+    "version": "5.50.3",
+    "scripts": {
+        "postinstall": "",
+        "preuninstall": ""
+    },
+    "versions": [],
+    "state": "normal",
+    "description": "StarkSDK Plugin",
+    "keywords": [],
+    "category": "Libraries",
+    "links": [
+        {
+            "label": "View Document",
+            "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/game-engine/rd-to-SCgame/unity-game-access/sc_stark_sdk"
+        },
+        {
+            "label": "View Changelog",
+            "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/game-engine/rd-to-SCgame/unity-game-access/sc_changelog"
+        }
+    ],
+        "unitySinceBuild": "*",
+    "unityUntilBuild": "*"
+}

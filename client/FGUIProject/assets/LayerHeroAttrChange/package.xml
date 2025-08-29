@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="nqd3by4m">
+  <resources>
+    <component id="mdhm0" name="LayerHeroAttrChange.xml" path="/" exported="true"/>
+    <image id="mdhm1" name="拔萝卜玩法_123.png" path="/textures/"/>
+    <component id="mdhm2" name="ItemHeroAttrChange.xml" path="/"/>
+    <image id="fptv3" name="英雄详情_2角色提升0.png" path="/textures/"/>
+  </resources>
+  <publish name="" genCode="true"/>
+</packageDescription>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="634,737" designImage="ui://xjyj6wr710g6nm" designImageOffsetX="-58" designImageOffsetY="-485" designImageLayer="1" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <controller name="navController" pages="0,reset,1,replace" selected="1"/>
+  <displayList>
+    <image id="n2_eaue" name="n2" src="10g6nn" fileName="textures/bg_英魂板子.png" xy="0,0"/>
+    <component id="n3_eaue" name="n3" src="eaueoy1okc" fileName="ItemTitle@short.xml" pkg="qqeb7ivj" xy="192,46">
+      <gearText controller="navController" pages="1" values="英魂替换" default="重生预览"/>
+      <Label title="英魂替换"/>
+    </component>
+    <component id="n7_eaue" name="resetComp" src="eaue4" fileName="ItemHeroReset.xml" xy="44,160">
+      <gearDisplay controller="navController" pages="0"/>
+    </component>
+    <component id="n8_eaue" name="replaceComp" src="eaue5" fileName="ItemHeroReplace.xml" xy="44,160">
+      <gearDisplay controller="navController" pages="1"/>
+    </component>
+    <list id="n9_j35i" name="navList" xy="10,553" size="616,136" layout="row" overflow="scroll" colGap="-60" defaultItem="ui://xjyj6wr7j35ig" selectionController="navController">
+      <item title="重生" controllers="typeController,0">
+        <property target="selectedTitle" propertyId="0" value="重生"/>
+      </item>
+      <item title="替换" controllers="typeController,1">
+        <property target="selectedTitle" propertyId="0" value="替换"/>
+      </item>
+    </list>
+    <component id="n6_eaue" name="closeBtn" src="py2m3" fileName="ItemBackButton@circle.xml" pkg="qqeb7ivj" xy="269,639"/>
+  </displayList>
+</component>

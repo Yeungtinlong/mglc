@@ -1,0 +1,19 @@
+{
+    "name": "shine-data",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b00ff13dc222748939f0864389f10ccb",
+        "GUID:9069ac25d95ca17448a247f3bb1c769f",
+        "GUID:65d38e8d62d1d424785bd1bd9e8dcde6",
+        "GUID:0f92008a670a742018fda71066884445"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

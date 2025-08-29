@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="540,54" designImage="ui://5b2c5njhh9of1" designImageOffsetX="-26" designImageOffsetY="-559">
+  <controller name="stateController" exported="true" pages="0,main,1,minor" selected="0"/>
+  <controller name="nextController" pages="0,hide,1,show" selected="0"/>
+  <controller name="gradeController" pages="0,c,1,b,2,a,3,s,4,ss" selected="0"/>
+  <displayList>
+    <text id="n0_h9of" name="textLb" xy="1,0" size="263,52" font="ui://qqeb7ivjupf1eaaa37" fontSize="38" color="#f1f1f1" letterSpacing="-1" text="攻击：+9999999">
+      <gearFontSize controller="stateController" pages="0" values="38" default="34"/>
+      <relation target="" sidePair="middle-middle"/>
+    </text>
+    <image id="n1_h9of" name="addIcon" src="h9ofeaaa3q" fileName="textures/jt_属性增加箭头.png" pkg="qqeb7ivj" xy="315,10" color="#e5e5e5">
+      <gearDisplay controller="stateController" pages="0"/>
+      <gearDisplay2 controller="nextController" pages="1" condition="0"/>
+    </image>
+    <text id="n2_h9of" name="addVal" xy="477,0" size="84,54" font="ui://qqeb7ivjupf1eaaa37" fontSize="40" color="#9feb5d" letterSpacing="-1" text="+102">
+      <gearDisplay controller="stateController" pages="0"/>
+      <gearDisplay2 controller="nextController" pages="1" condition="0"/>
+    </text>
+    <loader id="n6_r7gn" name="gradeLoader" xy="477,8" size="61,38" fill="scaleFree" autoSize="true">
+      <gearDisplay controller="stateController" pages="1"/>
+      <gearIcon controller="gradeController" pages="0,1,2,3,4" values="|ui://qqeb7ivjk2wmoy1ok0|ui://qqeb7ivjk2wmoy1ojz|ui://qqeb7ivjk2wmoy1ok2|ui://qqeb7ivjk2wmoy1ok1"/>
+    </loader>
+    <image id="n3_r9ov" name="n3" src="r9ovg" fileName="textures/bg_装备属性数字底板.png" xy="503,12" group="n5_r9ov" color="#9d896a"/>
+    <text id="n4_r9ov" name="numLb" xy="508,9" pivot="0.5,0.5" size="16,34" group="n5_r9ov" font="ui://qqeb7ivjupf1eaaa37" fontSize="24" letterSpacing="-3" text="1"/>
+    <group id="n5_r9ov" name="levelGroup" xy="503,9" size="31,34" visible="false" advanced="true"/>
+  </displayList>
+</component>

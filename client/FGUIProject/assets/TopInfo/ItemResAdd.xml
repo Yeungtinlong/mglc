@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="178,63" pivot="0.5,0.5" extention="Button" designImage="ui://4ec25sbrg1gyeaaa5v" designImageOffsetX="-116" designImageOffsetY="-147" designImageAlpha="0">
+  <controller name="stateController" pages="0,normal,1,big" selected="0"/>
+  <displayList>
+    <image id="n74_fawb" name="n74" src="fawbeaaa5s" fileName="textures/ui_bg_itemNum.png" pkg="qqeb7ivj" xy="18,8" size="160,39" alpha="0.6" color="#000000"/>
+    <image id="n75_fawb" name="n75" src="fawbeaaa5b" fileName="textures/bt_+.png" xy="144,12"/>
+    <text id="n76_fawb" name="valueLb" xy="46,7" pivot="0.5,0.5" size="92,42" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" color="#fffce5" align="center" vAlign="middle" autoSize="shrink" bold="true" text="999999">
+      <gearSize controller="stateController" pages="0,1" values="92,42,1,1|108,49,1,1"/>
+      <gearFontSize controller="stateController" pages="0,1" values="30|36"/>
+    </text>
+    <loader id="n77_fawb" name="icon" xy="0,0" size="53,63" url="ui://qqeb7ivj9f2eeaaa40" fill="scale"/>
+    <graph id="n78_ruae" name="pos" xy="30,30" size="1,1" type="rect"/>
+    <component id="n79_ihrl" name="effectObj" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="45,26"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

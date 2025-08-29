@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="449,39" extention="Slider">
+  <displayList>
+    <image id="n0_i2up" name="n0" src="i2up4" fileName="textures/ic_条1.png" xy="0,0" size="449,39">
+      <relation target="" sidePair="width-width,height-height"/>
+    </image>
+    <image id="n1_i2up" name="bar" src="i2up5" fileName="textures/ic_条2.png" xy="0,0" size="449,39" visible="false"/>
+    <image id="n4_i2up" name="bar1" src="i2up5" fileName="textures/ic_条2.png" xy="0,0" size="449,39" fillMethod="hz"/>
+    <component id="n2_i2up" name="grip" src="i2upb" fileName="ItemMusicSlider_grip.xml" xy="413,-19">
+      <relation target="n1_i2up" sidePair="right-right"/>
+    </component>
+    <image id="n3_i2up" name="grayTip" src="i2up7" fileName="textures/ic_音乐2.png" xy="413,-20" visible="false">
+      <relation target="n2_i2up" sidePair="left-left"/>
+    </image>
+  </displayList>
+  <Slider/>
+</component>

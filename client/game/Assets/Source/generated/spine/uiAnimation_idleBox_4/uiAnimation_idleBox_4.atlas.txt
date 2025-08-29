@@ -1,0 +1,16 @@
+uiAnimation_idleBox_4.png
+size:1024,256
+filter:Linear,Linear
+pma:true
+scale:0.7
+E_Tex_Glow_62
+bounds:284,75,179,179
+box_line02_
+bounds:2,44,210,280
+rotate:90
+di
+bounds:284,2,182,71
+gai
+bounds:465,162,144,92
+wupin
+bounds:611,166,122,88

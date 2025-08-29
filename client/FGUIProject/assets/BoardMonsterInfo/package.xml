@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="egk9g74a">
+  <resources>
+    <component id="pymf0" name="BoardMonsterInfo.xml" path="/" exported="true"/>
+    <image id="pymf1" name="怪物详情_.png" path="/textures/"/>
+    <image id="pymf3" name="英雄详情_1.png" path="/textures/"/>
+    <image id="pymf6" name="ic_锁技能.png" path="/textures/"/>
+    <image id="pymf7" name="zz_被动技能遮罩.png" path="/textures/"/>
+    <image id="pymf8" name="zz_主动技能遮罩.png" path="/textures/"/>
+    <image id="pymf9" name="英雄详情_1技能详情.png" path="/textures/"/>
+    <image id="o6tya" name="人物.png" path="/textures/"/>
+    <image id="g1gyb" name="怪物详情_教皇.png" path="/textures/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

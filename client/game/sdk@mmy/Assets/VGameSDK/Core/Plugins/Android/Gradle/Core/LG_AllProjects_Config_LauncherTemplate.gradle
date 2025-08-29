@@ -1,0 +1,11 @@
+// LG_AllProjects Start,此行注释不能删除，用于自动化标记使用
+allprojects {
+    repositories {
+        google()
+        jcenter()      
+        flatDir {
+            dirs 'libs'
+        }
+    }
+}
+// LG_AllProjects End,此行注释不能删除，用于自动化标记使用

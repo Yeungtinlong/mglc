@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="94,98" pivot="0.5,0.5" extention="Button" designImage="ui://7du4ub9hc56017" designImageOffsetX="-609" designImageOffsetY="-1492">
+  <controller name="stateController" exported="true" pages="0,normal,1,select" selected="0">
+    <remark page="0" value="未选中"/>
+    <remark page="1" value="选中"/>
+  </controller>
+  <controller name="typeContrller" exported="true" pages="0,speed,1,auto" selected="1">
+    <remark page="0" value="加速"/>
+    <remark page="1" value="自动"/>
+  </controller>
+  <displayList>
+    <image id="n0_c560" name="n0" src="fs12eaaa3a" fileName="textures/btn/bt_底部切页按钮0.png" pkg="qqeb7ivj" xy="0,0">
+      <gearDisplay controller="stateController" pages="0"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </image>
+    <image id="n2_c560" name="n2" src="c560oy1okc" fileName="textures/btn/bt_底部切页按钮2.png" pkg="qqeb7ivj" xy="0,0">
+      <gearDisplay controller="stateController" pages="1"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </image>
+    <text id="n1_c560" name="n1" xy="-2,27" pivot="0.5,0.5" size="94,44" group="n7_hee6" fontSize="32" align="center" vAlign="middle" autoSize="none" text="自动">
+      <gearDisplay controller="stateController" pages="0"/>
+    </text>
+    <text id="n3_hee6" name="n3" xy="-2,27" pivot="0.5,0.5" size="94,44" group="n7_hee6" fontSize="32" color="#ffffff" align="center" autoSize="none" strokeColor="#000000" strokeSize="2" text="自动">
+      <gearDisplay controller="stateController" pages="1"/>
+    </text>
+    <group id="n7_hee6" name="gAuto" xy="-2,27" size="94,44" advanced="true">
+      <gearDisplay controller="typeContrller" pages="1"/>
+    </group>
+    <text id="n8_hee6" name="n8" xy="0,17" pivot="0.5,0.5" size="94,59" group="n10_hee6" fontSize="44" align="center" vAlign="middle" autoSize="none" text="x2">
+      <gearDisplay controller="stateController" pages="0"/>
+    </text>
+    <text id="n9_hee6" name="n9" xy="0,17" pivot="0.5,0.5" size="94,59" group="n10_hee6" fontSize="44" color="#ffffff" align="center" autoSize="none" strokeColor="#000000" strokeSize="2" text="x2">
+      <gearDisplay controller="stateController" pages="1"/>
+    </text>
+    <group id="n10_hee6" name="gSpeed" xy="0,17" size="94,59" advanced="true">
+      <gearDisplay controller="typeContrller" pages="0"/>
+    </group>
+    <component id="n6_hee6" name="effectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="47,50"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,750">
+  <displayList>
+    <text id="n16_q3ke" name="titleLb" xy="218,-133" size="348,128" visible="false" font="ui://qqeb7ivjta6eeaaa33" fontSize="49" color="#00ff33" align="center" vAlign="middle" autoSize="none" text="战斗单位容器"/>
+  </displayList>
+</component>

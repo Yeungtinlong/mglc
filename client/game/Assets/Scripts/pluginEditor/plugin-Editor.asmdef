@@ -1,0 +1,21 @@
+{
+    "name": "plugin-Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:40b888be7b15b4a6a884efb4683c4bcf",
+        "GUID:b00ff13dc222748939f0864389f10ccb",
+        "GUID:249147b0c6c164cb7991f505a98762c2",
+        "GUID:eb6ae48726f0b434e9d6ea7d36a67545"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

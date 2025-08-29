@@ -1,0 +1,51 @@
+
+platform :ios, '9.0'
+
+workspace 'Unity-iPhone.xcworkspace'
+
+target 'UnityFramework' do
+  # Pods for Unity-iPhone
+  # 版本支持请以接入文档说明为准，请不要更换GroMoreSDK不支持的三方sdk版本
+  # 在Unity中选用了哪些adapter, 请相应地引入这些adapter对应的adn的广告SDK
+  # -- 穿山甲 --
+  pod 'Ads-CN', '4.2.5.3'
+  # -- UnityAds -- 备注：在unity2019+版本如果聚合SDK使用到了unityAds,则需在Unity工程中配置unityAds，而不是靠cocopods引入，详见文档
+#   pod 'UnityAds', '4.0.0'
+  # -- Admob/GoogleAd --
+#   pod 'Google-Mobile-Ads-SDK', '8.13.0'
+  # -- 百度SDK --
+#   pod 'BaiduMobAdSDK', '4.843'
+  # -- 广点通/优量汇 --
+  pod 'GDTMobSDK' ,'4.13.40'
+  # -- SigmobAd --
+#   pod 'SigmobAd-iOS', '3.5.0'
+  # -- 快手 --
+#   pod 'KSAdSDK', '3.3.20'
+  # -- 游可赢 --
+#   pod 'KlevinAdSDK', '2.5.0.230'
+  # -- MintegralAdSDK -- 使用时请务必使用cocoapod源
+#   pod 'MintegralAdSDK', '7.0.6', :subspecs => [
+#   'SplashAd',
+#   'InterstitialAd',
+#   'InterstitialVideoAd',
+#   'BidInterstitialVideoAd',
+#   'RewardVideoAd',
+#   'BidRewardVideoAd',
+#   'NativeAd',
+#   'BidNativeAd',
+#   'NativeAdvancedAd',
+#   'BannerAd',
+#   'BidBannerAd'
+#   ]
+  
+end
+# ！！！务必修改为开发者对应工程名
+target 'Unity-iPhone' do
+end
+
+use_frameworks! :linkage => :static
+
+
+
+
+

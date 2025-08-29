@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="670,81" designImage="ui://7qs1qymqpyqkoy1okw" designImageOffsetX="-43" designImageOffsetY="-703">
+  <controller name="stateController" pages="0,lock,1,unlock" selected="1"/>
+  <displayList>
+    <text id="n0_fs12" name="desc" xy="3,0" size="667,39" group="n2_fs12" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" color="#ffcb73" leading="0" letterSpacing="-4" ubb="true" autoSize="height" text="lv.$1  $2">
+      <gearColor controller="stateController" pages="0" values="#9d9d9d,#000000" default="#ffcb73,#000000"/>
+    </text>
+    <text id="n1_fs12" name="unlockLb" xy="656,42" pivot="1,0" size="10,39" group="n2_fs12" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" color="#ffcb73" letterSpacing="-4" text="">
+      <gearColor controller="stateController" pages="1" values="#ffcb73,#000000" default="#9d9d9d,#000000"/>
+    </text>
+    <group id="n2_fs12" name="n2" xy="3,0" size="667,81" advanced="true" layout="vt" lineGap="3"/>
+    <component id="n3_pyqk" name="starGroup" src="pyqkoy1ome" fileName="ItemStarGroup.xml" xy="454,46" size="478,87" scale="0.33,0.33" visible="false">
+      <relation target="n2_fs12" sidePair="bottom-bottom"/>
+    </component>
+  </displayList>
+  <relation target="n2_fs12" sidePair="height-height"/>
+</component>

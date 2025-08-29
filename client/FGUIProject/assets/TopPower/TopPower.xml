@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,57" designImage="ui://3hdzh680uc3j1" designImageOffsetY="-806" designImageAlpha="100">
+  <controller name="stateController" pages="0,add,1,sub" selected="1"/>
+  <displayList>
+    <component id="n9_uc3j" name="itemEffect" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="375,-366"/>
+    <text id="n3_f8v1" name="powerLb" xy="198,-408" pivot="0.5,0.5" size="274,79" group="n4_f8v1" fontSize="60" color="#fffce3" align="center" vAlign="middle" strokeColor="#000000" strokeSize="2" text="999999999"/>
+    <image id="n5_f8v1" name="n5" src="hbmqb" fileName="textures/jt_up箭头.png" pkg="qqeb7ivj" xy="489,-389" size="44,44" group="n8_f8v1" aspect="true">
+      <gearDisplay controller="stateController" pages="0"/>
+    </image>
+    <text id="n6_f8v1" name="changeLb" xy="530,-400" size="112,69" group="n8_f8v1" fontSize="52" color="#ff6565" strokeColor="#000000" strokeSize="2" text="+999">
+      <gearColor controller="stateController" pages="1" values="#ff6565,#000000" default="#abff62,#000000"/>
+    </text>
+    <image id="n7_f8v1" name="n7" src="hbmqc" fileName="textures/jt_lo箭头.png" pkg="qqeb7ivj" xy="489,-393" size="49,49" group="n8_f8v1" aspect="true">
+      <gearDisplay controller="stateController" pages="1"/>
+    </image>
+    <group id="n8_f8v1" name="gChange" xy="489,-400" size="153,69" group="n4_f8v1" advanced="true">
+      <relation target="n3_f8v1" sidePair="left-right"/>
+    </group>
+    <group id="n4_f8v1" name="gInfo" xy="198,-408" size="444,79" advanced="true"/>
+  </displayList>
+</component>

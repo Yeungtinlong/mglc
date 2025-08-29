@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="727,355" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <displayList>
+    <component id="n71_w79k" name="equipDetailComp" src="dgpp1l" fileName="ItemHeroInfoEquipDetail.xml" pkg="7qs1qymq" xy="0,0" controller="stateController,1"/>
+  </displayList>
+</component>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="rq5k5d65">
+  <resources>
+    <component id="py2m0" name="BoardGetSelectCard.xml" path="/" exported="true"/>
+    <image id="py2m1" name="卡牌三选一_加成卡牌.png" path="/textures/"/>
+    <component id="py2m4" name="ItemSelectCard.xml" path="/" exported="true"/>
+    <component id="bb9e5" name="ItemSelectCardFly.xml" path="/" exported="true"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

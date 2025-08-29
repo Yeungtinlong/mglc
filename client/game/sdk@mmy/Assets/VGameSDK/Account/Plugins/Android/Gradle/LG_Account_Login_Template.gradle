@@ -1,0 +1,9 @@
+    // LG_Account_Login Start，此行注释不能删除，用于自动化标记使用
+    //以下三个库是对抖音授权登录 需要的库
+    implementation 'com.facebook.stetho:stetho:1.5.0'
+    implementation "com.android.support:recyclerview-v7:26.1.0"
+    //appclound平台 手机号+验证码登录
+    implementation 'com.android.support:cardview-v7:28.0.0'
+    // 用于展示登录后logo动画
+    implementation "pl.droidsonroids.gif:android-gif-drawable:1.2.18"
+    // LG_Account_Login End，此行注释不能删除，用于自动化标记使用

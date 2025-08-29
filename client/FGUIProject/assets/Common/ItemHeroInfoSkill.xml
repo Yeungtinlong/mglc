@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="92,120" pivot="0.5,0.5" extention="Button" designImage="ui://qqeb7ivjg1gyoy1omq" designImageOffsetX="-35" designImageOffsetY="-1122">
+  <controller name="stateController" pages="0,normal,1,mian,2,minor" selected="0"/>
+  <displayList>
+    <loader id="n3_fs12" name="skillLoader" xy="0,0" size="92,92" aspect="true" url="ui://qqeb7ivjmuykeaaa6g" fill="scaleFree"/>
+    <text id="n0_fs12" name="levelLb" xy="3,0" size="56,34" font="ui://qqeb7ivjupf1eaaa37" fontSize="24" color="#f1f1f1" strokeColor="#000000" text="Lv.99"/>
+    <text id="n1_fs12" name="nameLb" xy="6,91" pivot="0.5,0.5" size="84,29" font="ui://qqeb7ivjupf1eaaa37" fontSize="20" text="技能名称"/>
+    <image id="n4_zext" name="n4" src="zext10" fileName="textures/ic_锁技能.png" xy="28,38">
+      <gearDisplay controller="stateController" pages="1,2"/>
+    </image>
+    <image id="n6_zext" name="n6" src="zext11" fileName="textures/zz_被动技能遮罩.png" xy="-2,0" size="96,96" alpha="0.4" color="#000000">
+      <gearDisplay controller="stateController" pages="2"/>
+    </image>
+    <image id="n5_zext" name="n5" src="zext12" fileName="textures/zz_主动技能遮罩.png" xy="-2,0" size="96,96" aspect="true" alpha="0.4" color="#000000">
+      <gearDisplay controller="stateController" pages="1"/>
+    </image>
+  </displayList>
+  <Button sound="ui://qqeb7ivjr9oveaaa9l" downEffect="scale" downEffectValue=".9"/>
+</component>

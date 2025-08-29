@@ -1,0 +1,17 @@
+getHurt_2.png
+size:1024,512
+filter:Linear,Linear
+pma:true
+scale:0.7
+images/Glow_001
+bounds:2,143,358,358
+images/shouji
+bounds:690,336,233,165
+images/shouji2
+bounds:690,169,233,165
+images/shouji2_2
+bounds:362,53,233,165
+images/shouji3
+bounds:597,2,233,165
+images/shouji4
+bounds:362,220,326,281

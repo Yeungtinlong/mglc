@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="164,69" pivot="0.5,0.5" extention="Button">
+  <controller name="stateController" pages="0,normal,1,select" selected="1"/>
+  <displayList>
+    <loader id="n15_u93t" name="icon" xy="0,0" size="343,113" aspect="true" scale="0.47,0.6" url="ui://qqeb7ivjfs12eaaa39" fill="scaleFree">
+      <gearIcon controller="stateController" pages="1" values="ui://qqeb7ivjfs12eaaa39" default="ui://qqeb7ivjdgppoy1ojo"/>
+    </loader>
+    <text id="n16_u93t" name="placeLb" xy="20,10" pivot="0.5,0.5" size="115,44" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" text="关卡1-1"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

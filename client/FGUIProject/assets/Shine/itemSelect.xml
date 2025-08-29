@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="60,60" extention="Button">
+  <controller name="button" pages="0,up,1,down" selected="1"/>
+  <displayList>
+    <graph id="n0_inw2" name="n0" xy="18,18" size="24,24" group="n3_inw2" touchable="false" type="eclipse" lineSize="2" lineColor="#ffcccccc">
+      <gearDisplay controller="button" pages="0,1,2,3"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <graph id="n1_inw2" name="n1" xy="22,22" size="16,16" group="n3_inw2" touchable="false" type="eclipse" lineSize="0" lineColor="#ff36cbde" fillColor="#ff36cbde">
+      <gearDisplay controller="button" pages="1"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <group id="n3_inw2" name="n3" xy="18,18" size="24,24"/>
+  </displayList>
+  <Button mode="Check"/>
+</component>

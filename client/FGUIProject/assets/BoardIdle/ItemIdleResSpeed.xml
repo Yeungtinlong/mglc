@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="156,55">
+  <displayList>
+    <image id="n21_u93t" name="n21" src="fawbeaaa5s" fileName="textures/ui_bg_itemNum.png" pkg="qqeb7ivj" xy="11,9" size="145,34" alpha="0.6" color="#000000"/>
+    <component id="n26_bb9e" name="resComp" src="bb9eoy1oks" fileName="ItemResBtn.xml" pkg="qqeb7ivj" xy="0,0" size="46,46" aspect="true"/>
+    <text id="n23_u93t" name="speedLb" xy="38,6" pivot="0.5,0.5" size="92,36" font="ui://qqeb7ivjupf1eaaa37" fontSize="26" color="#fffce5" text="+999/时"/>
+  </displayList>
+</component>

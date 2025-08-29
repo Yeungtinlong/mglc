@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="652,60">
+  <displayList>
+    <graph id="n17_inw2" name="n17" xy="0,0" size="652,60" group="n19_inw2" alpha="0.5" type="rect" lineSize="0" fillColor="#ff000000" corner="10"/>
+    <text id="n18_inw2" name="tipsLb" xy="321,13" pivot="0.5,0.5" size="10,34" group="n19_inw2" fontSize="24" color="#aaaaaa" text=""/>
+    <group id="n19_inw2" name="tips" xy="0,0" size="652,60" advanced="true"/>
+  </displayList>
+</component>

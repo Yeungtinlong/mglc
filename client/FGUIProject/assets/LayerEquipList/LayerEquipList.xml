@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" designImage="ui://5gkfwwzph9of0" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <displayList>
+    <image id="n0_h9of" name="n0" src="ctjc5" fileName="textures/bg_全屏底板.png" pkg="qqeb7ivj" xy="0,0"/>
+    <component id="n1_h9of" name="n1" src="ctjceaaa3n" fileName="ItemTitle.xml" pkg="qqeb7ivj" xy="185,89">
+      <Label title="法宝"/>
+    </component>
+    <component id="n2_h9of" name="backBtn" src="fs12eaaa3h" fileName="ItemBackButton.xml" pkg="qqeb7ivj" xy="-4,1484"/>
+    <list id="n3_h9of" name="equipList" xy="27,301" size="708,1096" layout="flow_hz" overflow="scroll" lineGap="16" colGap="11" defaultItem="ui://5gkfwwzph9of3" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="acuve215">
+  <resources>
+    <component id="hee60" name="BoardChapterReward.xml" path="/" exported="true"/>
+    <image id="hee61" name="战斗地图关卡_-章节奖励.png" path="/textures/"/>
+    <component id="hee62" name="ItemChapterRewardRes.xml" path="/"/>
+    <component id="hee63" name="ItemChapterRewardList.xml" path="/"/>
+    <component id="hee64" name="ItemChapterReward.xml" path="/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

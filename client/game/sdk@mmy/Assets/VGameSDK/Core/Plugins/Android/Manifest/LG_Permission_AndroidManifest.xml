@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+          package="com.xxx.xxx">
+
+    <!--LG_Uses_Permission_Start-->
+    <uses-permission
+            android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+            tools:remove="android:maxSdkVersion" />
+
+    <uses-permission
+            android:name="android.permission.READ_EXTERNAL_STORAGE"
+            tools:remove="android:maxSdkVersion" />
+    <!--LG_Uses_Permission_End-->
+    
+</manifest>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,165" designImage="ui://1z9us2b5h3fx1" designImageOffsetY="-498" designImageAlpha="0">
+  <displayList>
+    <component id="n0_h3fx" name="continueBtn" src="h3fx5" fileName="ItemBattlePauseNavBtn.xml" xy="536,1">
+      <Button sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+    <component id="n1_h3fx" name="restartBtn" src="h3fx5" fileName="ItemBattlePauseNavBtn.xml" xy="310,0">
+      <Button title="重新挑战" titleFontSize="44" icon="ui://1z9us2b5h3fx3" sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+    <component id="n2_h3fx" name="exitBtn" src="h3fx5" fileName="ItemBattlePauseNavBtn.xml" xy="78,0">
+      <Button title="退出战斗" titleFontSize="44" icon="ui://1z9us2b5h3fx4" sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+  </displayList>
+</component>

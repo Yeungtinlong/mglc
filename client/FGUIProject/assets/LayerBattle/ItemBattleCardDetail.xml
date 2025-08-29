@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="218,361" pivot="0.5,0" anchor="true" designImage="ui://7du4ub9hmath12" designImageOffsetX="-455" designImageOffsetY="-446">
+  <displayList>
+    <image id="n0_math" name="n0" src="py2meaaa9a" fileName="textures/bg_卡牌底板.png" pkg="qqeb7ivj" xy="0,27" size="175,269" aspect="true" scale="1.25,1.25"/>
+    <image id="n1_math" name="n1" src="s66zoy1okb" fileName="textures/ic_尖角.png" pkg="qqeb7ivj" xy="86,0"/>
+    <text id="n2_math" name="nameLb" xy="76,50" pivot="0.5,0.5" size="65,44" fontSize="32" align="center" vAlign="middle" letterSpacing="-3" text="散射"/>
+    <text id="n5_math" name="levelLb" xy="147,50" pivot="1,0" size="52,39" visible="false" fontSize="28" align="center" vAlign="middle" letterSpacing="-3" text="Lv.99"/>
+    <loader id="n4_math" name="iconLoader" xy="61,135" size="78,79" scale="1.25,1.25" url="ui://qqeb7ivjmuykeaaa6a" align="center" vAlign="middle" fill="scale" playing="false" clearOnPublish="true"/>
+    <list id="n6_bb9e" name="starList" xy="74,217" size="153,44" scale="0.5,0.5" layout="row" colGap="-11" defaultItem="ui://qqeb7ivjhee6oy1oki" align="center" vAlign="middle" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <text id="n3_math" name="desLb" xy="14,251" size="193,92" fontSize="24" leading="0" letterSpacing="-2" autoSize="shrink" text="主动1技能弹道数量+1，伤害-30%主动技能弹道数"/>
+  </displayList>
+</component>

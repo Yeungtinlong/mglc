@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="634,1000" designImage="ui://gwo2od3ho6ty2" designImageOffsetX="-59" designImageOffsetY="-286" designImageLayer="1">
+  <displayList>
+    <image id="n0_srnf" name="n0" src="r5acoy1ojm" fileName="textures/bg_三级弹窗(1).png" xy="0,0"/>
+    <image id="n1_srnf" name="n1" src="ctjceaaa3m" fileName="textures/bg_标题底板白50透明.png" xy="194,30" size="245,60" alpha="0.5" color="#000000"/>
+    <text id="n2_srnf" name="infoLb" xy="203,32" pivot="0.5,0.5" size="228,55" fontSize="41" color="#ffffff" align="center" vAlign="middle" strokeColor="#000000" strokeSize="2" text="关卡：10-17"/>
+    <component id="n9_g5dc" name="backBtn" src="py2m3" fileName="ItemBackButton@circle.xml" xy="270,902"/>
+  </displayList>
+  <customProperty target="infoLb" propertyId="0"/>
+</component>

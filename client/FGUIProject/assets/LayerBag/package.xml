@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="mvewrdwz">
+  <resources>
+    <component id="ctjc1" name="LayerBag.xml" path="/" exported="true"/>
+    <image id="ctjc4" name="bg_全屏底板.png" path="/textures/"/>
+    <component id="h9of5" name="ItemBagResDetail.xml" path="/"/>
+    <component id="h9of7" name="ItemBagResDetailBtn.xml" path="/"/>
+    <component id="rlxt8" name="BoardBagResDetail.xml" path="/" exported="true"/>
+    <image id="r5ac9" name="法器详情_字号.png" path="/textures/"/>
+    <image id="r5aca" name="bg_法器详情板.png" path="/textures/"/>
+    <image id="r5acb" name="bg_法器详情板_前往.png" path="/textures/"/>
+    <image id="z4xlc" name="物品详情及获得途径_获得.png" path="/textures/"/>
+    <image id="z4xld" name="bg_物品详情板.png" path="/textures/"/>
+    <image id="z4xlf" name="bg_物品详情板2.png" path="/textures/"/>
+    <image id="z4xlg" name="ic_ 战斗.png" path="/textures/" exported="true"/>
+    <image id="z4xlh" name="ic_祈愿.png" path="/textures/" exported="true"/>
+    <component id="z4xli" name="ItemBagResDetailFrom.xml" path="/"/>
+    <component id="l7suj" name="pageRes.xml" path="/"/>
+    <component id="l7suk" name="pagePiece.xml" path="/"/>
+    <image id="l7sum" name="碎片.png" path="/textures/"/>
+    <image id="g1gyn" name="背包_字号.png" path="/textures/"/>
+    <component id="mtw0o" name="BoardBagResUpDetail.xml" path="/" exported="true"/>
+    <image id="mtw0p" name="物品详情_提升途径.png" path="/textures/"/>
+    <image id="mtw0q" name="ic_拔萝卜.png" path="/textures/"/>
+    <image id="mtw0r" name="ic_挂机奖励.png" path="/textures/"/>
+    <image id="mtw0s" name="ic_章节奖励.png" path="/textures/"/>
+    <image id="l6z0t" name="物品详情_提升途径(1).png" path="/textures/"/>
+    <image id="o5q6u" name="bg_广告条.png" path="/textures/"/>
+    <image id="o5q6v" name="物品详情及获得途径_广告.png" path="/textures/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

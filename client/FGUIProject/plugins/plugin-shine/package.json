@@ -1,0 +1,11 @@
+{
+  "name": "plugin-shine",
+  "displayName": "pluginShine",
+  "description": "shine工程代码发布",
+  "version": "1.1",
+  "author": {
+    "name": "wangjl"
+  },
+  "icon": "",
+  "main": "main.js"
+}

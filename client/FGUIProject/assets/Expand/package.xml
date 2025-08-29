@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="7xc6i7dl">
+  <resources>
+    <component id="lhtb0" name="DebugPanel.xml" path="/" exported="true"/>
+    <component id="lhtb1" name="debugBtn.xml" path="/" exported="true"/>
+    <component id="k4fx2" name="debugLine.xml" path="/" exported="true"/>
+    <component id="k4fx3" name="itemDebugCtrlGroup.xml" path="/" exported="true"/>
+  </resources>
+  <publish name="" genCode="true"/>
+</packageDescription>

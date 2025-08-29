@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="72,34" designImage="ui://7qs1qymqupf10" designImageOffsetX="-150" designImageOffsetY="-631">
+  <displayList>
+    <text id="n2_twkv" name="text" xy="0,0" size="72,34" font="ui://qqeb7ivjupf1eaaa37" fontSize="24" color="#ba5050" align="center" ubb="true" text="【$1】"/>
+  </displayList>
+  <relation target="n2_twkv" sidePair="width-width,height-height"/>
+</component>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="145,186" pivot="0.5,0.5" extention="Button" designImage="ui://mvewrdwzl7sum" designImageOffsetX="-36" designImageOffsetY="-319">
+  <controller name="nameController" exported="true" pages="0,show,1,hide" selected="0"/>
+  <displayList>
+    <loader id="n0_l7su" name="qualityLoader" xy="0,8" size="141,143" url="ui://qqeb7ivjmuykeaaa5y" fill="scaleFree" clearOnPublish="true"/>
+    <loader id="n1_l7su" name="iconLoader" xy="14,26" size="110,110" aspect="true" url="ui://qqeb7ivj9f2eeaaa3y" fill="scaleFree"/>
+    <image id="n6_l7su" name="newIcon" src="ctjc3" fileName="textures/txt_xi.png" xy="104,8" visible="false"/>
+    <text id="n3_l7su" name="numLb" xy="60,112" pivot="1,0" size="76,44" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" color="#f1f1f1" letterSpacing="-2" strokeColor="#000000" strokeSize="2" text="99999"/>
+    <text id="n4_l7su" name="nameLb" xy="1,146" pivot="0.5,0.5" size="139,49" font="ui://qqeb7ivjupf1eaaa37" fontSize="36" letterSpacing="-3" text="英雄名字"/>
+    <component id="n5_l7su" name="redPoint" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="125,3" visible="false"/>
+    <text id="n7_h6l3" name="levelLb" xy="8,8" size="52,36" visible="false" font="ui://qqeb7ivjupf1eaaa37" fontSize="26" color="#f1f1f1" letterSpacing="-2" ubb="true" strokeColor="#000000" strokeSize="2" text="Lv.$1"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

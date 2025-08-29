@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="113,64">
+  <controller name="button" homePageType="specific" homePage="5" pages="4,显示,5,隐藏" selected="1"/>
+  <displayList>
+    <component id="n6_k4fx" name="showBtn" src="lhtb1" fileName="debugBtn.xml" xy="0,0" size="113,64" alpha="0.3">
+      <gearDisplay controller="button" pages="5"/>
+      <Button title="显示" controller="button" page="4"/>
+    </component>
+    <component id="n7_k4fx" name="hideBtn" src="lhtb1" fileName="debugBtn.xml" xy="0,0" size="113,64" alpha="0.3">
+      <gearDisplay controller="button" pages="4"/>
+      <Button title="隐藏" controller="button" page="5"/>
+    </component>
+  </displayList>
+</component>

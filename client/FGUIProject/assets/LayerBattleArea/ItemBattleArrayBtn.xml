@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="71,84" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n11_qegm" name="n11" src="qsdh9" fileName="textures/bt_阵容.png" xy="0,0"/>
+    <text id="n12_qegm" name="n12" xy="0,40" size="68,44" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" color="#ffffff" strokeColor="#000000" strokeSize="2" text="阵容"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

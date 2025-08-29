@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="149,184" pivot="0.5,0.5" extention="Button" designImage="ui://7qs1qymqhrojoy1okb" designImageOffsetX="-302" designImageOffsetY="-548" designImageAlpha="100">
+  <controller name="stateController" pages="0,unlock,1,mainLock,2,minorLock,3,notHas" selected="1"/>
+  <displayList>
+    <loader id="n0_hroj" name="skillLoader" xy="0,0" size="149,149" aspect="true" url="ui://qqeb7ivjmuykeaaa6g" fill="scaleFree">
+      <gearDisplay controller="stateController" pages="0,1,2"/>
+    </loader>
+    <text id="n1_hroj" name="levelLb" xy="6,1" size="73,44" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" color="#fffce5" strokeColor="#000000" strokeSize="2" text="Lv.99">
+      <gearDisplay controller="stateController" pages="0,1,2"/>
+    </text>
+    <image id="n10_hroj" name="n10" src="hrojoy1okl" fileName="textures/ic_大招底板.png" xy="19,109"/>
+    <text id="n2_hroj" name="nameLb" xy="22,145" pivot="0.5,0.5" size="110,39" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" letterSpacing="-2" text="三连突刺">
+      <gearDisplay controller="stateController" pages="0,1,2"/>
+    </text>
+    <text id="n6_hroj" name="tagLb" xy="39,107" pivot="0.5,0.5" size="68,44" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" color="#fffce5" strokeColor="#000000" strokeSize="2" text="大招">
+      <gearDisplay controller="stateController" pages="0,1,2"/>
+    </text>
+    <image id="n3_hroj" name="n3" src="hrojoy1okf" fileName="textures/ic_锁技能.png" xy="54,62" size="40,27" aspect="true">
+      <gearDisplay controller="stateController" pages="1,2"/>
+    </image>
+    <image id="n4_hroj" name="n4" src="hrojoy1okg" fileName="textures/zz_被动技能遮罩.png" xy="0,0" size="149,149" aspect="true" alpha="0.4" color="#000000">
+      <gearDisplay controller="stateController" pages="2"/>
+    </image>
+    <image id="n5_hroj" name="n5" src="hrojoy1okh" fileName="textures/zz_主动技能遮罩.png" xy="0,0" size="149,149" aspect="true" alpha="0.4" color="#000000">
+      <gearDisplay controller="stateController" pages="1"/>
+    </image>
+    <image id="n7_hroj" name="n7" src="hrojoy1oki" fileName="textures/ic_封锁技能板.png" xy="0,0">
+      <gearDisplay controller="stateController" pages="3"/>
+    </image>
+    <image id="n8_hroj" name="n8" src="hrojoy1okj" fileName="textures/ic_封锁.png" xy="5,4">
+      <gearDisplay controller="stateController" pages="3"/>
+    </image>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

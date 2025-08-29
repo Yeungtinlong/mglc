@@ -1,0 +1,279 @@
+using MemoryPack;
+using ShineEngine;
+
+/// <summary>
+/// 枚举工具类
+/// </summary>
+public partial class EnumUtils
+{
+}
+
+
+
+public class AttributeItemData
+{
+    public int tag;
+    public float srcValue;
+}
+
+public class EquipAttributeItemData
+{
+    public AttributeItemData attributeItemData;
+
+    public float rate;
+}
+
+/// <summary>
+/// 属性计算方式 TODO:修改到配置表
+/// </summary>
+public class EnumAttrbuteMergeCalcType
+{
+    public const string mulValue = "mulValue"; //乘改变当前值
+    public const string addValue = "addValue"; //加改变当前值
+    public const string subValue = "subValue"; //减改变当前值
+    public const string mulMax = "mulMax"; //乘法最大值
+    public const string addMax = "addMax"; //加法最大值
+}
+
+/// <summary>
+/// 关联属性关联类型 TODO:修改到配置表
+/// </summary>
+public class EnumAttributeLinkType
+{
+    public const string own = "own";
+    public const string other = "other";
+}
+
+
+/// <summary>
+/// 战斗模式
+/// </summary>
+public class EnumBattleMode
+{
+    // 未选择
+    public const int none = 0;
+
+    // 普通
+    public const int normal = 1;
+  
+}
+
+/// <summary>
+/// 战斗状态
+/// </summary>
+public static class EnumBattleState
+{
+    public const int none = 0;
+    public const int ready = 1;
+    public const int load = 2;
+    public const int init = 3;
+    public const int move = 4;
+    public const int beginBattle = 5;
+    public const int battleIn = 6;
+    public const int endBattle = 7;
+    public const int end = 8;
+    public const int inEvent = 9;
+}
+
+#if UNITY_EDITOR
+public class EnumBattleStateStr
+{
+    public static SMap<int, string> desDict = new SMap<int, string>()
+    {
+        {EnumBattleState.ready, "就绪"},
+        {EnumBattleState.load, "加载"},
+        {EnumBattleState.init, "初始化"},
+        {EnumBattleState.move, "移动"},
+        {EnumBattleState.battleIn, "节点中"},
+        {EnumBattleState.beginBattle, "节点开始"},
+        {EnumBattleState.end, "结算"},
+    };
+}
+#endif
+
+
+/// 角色类型
+/// </summary>
+public class NPCType
+{
+    public const int none = 0;
+
+    /// <summary>
+    /// 英雄
+    /// </summary>
+    public const int hero = 1;
+
+    /// <summary>
+    /// 怪物
+    /// </summary>
+    public const int monster = 2;
+
+    /// <summary>
+    /// 增益陷阱
+    /// </summary>
+    public const int addbuff = 3;
+
+    /// <summary>
+    /// 减益陷阱
+    /// </summary>
+    public const int defbuff = 4;
+
+    /// <summary>
+    /// 宠物
+    /// </summary>
+    public const int pet = 5;
+}
+
+/// <summary>
+/// 配置类型
+/// </summary>
+public class EnumConfigType
+{
+    // 英雄
+    public const int hero = 1;
+
+    // 怪物
+    public const int monster = 2;
+}
+
+
+/// <summary>
+/// 战斗退出类型
+/// </summary>
+public class EnumBattleExitType
+{
+    // 手动退出
+    public const int exit = 1;
+
+    // 时间结束
+    public const int timeOver = 2;
+}
+
+/// <summary>
+/// 战斗结果状态
+/// </summary>
+public class EnumBattleResultState
+{
+    public const int none = 0;
+
+    // 战斗中
+    public const int battleing = 1;
+
+    // 战斗失败
+    public const int fail = 2;
+
+    // 胜利
+    public const int victory = 3;
+
+    // 中途退出
+    public const int exit = 4;
+
+    // 时间结束
+    public const int timeOver = 5;
+}
+
+/// <summary>
+/// 客户端平台类型
+/// </summary>
+public class EnumPlatformType
+{
+    // 安卓
+    public const int android = 1;
+
+    // iOS
+    public const int ios = 2;
+
+    // 其他
+    public const int other = 3;
+}
+
+/// <summary>
+/// 冒险地点状态
+/// </summary>
+public class EnumAdvPlaceState
+{
+    public const int none = 0;
+    public const int doing = 1;
+    public const int finish = 2;
+}
+
+/// <summary>
+/// 冒险地点类型
+/// </summary>
+public class EnumAdvPlaceType
+{
+    public const int small = 0;
+    public const int big = 1;
+}
+
+/// <summary>
+/// 战斗特效类型
+/// </summary>
+public class EnumBattleEffectType
+{
+    public const int target = 1;
+    public const int scene = 2;
+}
+
+/// <summary>
+/// 奖励类型
+/// </summary>
+public class EnumRewardType
+{
+    // 资源
+    public const int res = 1;
+    
+    // 装备
+    public const int equip = 2;
+}
+
+/// <summary>
+/// 功能解锁类型
+/// </summary>
+public class EnumFuncionUnlockType
+{
+    public const int hero = 1;
+    public const int battle = 2;
+    public const int equip = 3;
+    public const int bag = 4;
+}
+
+
+/// <summary>
+/// 发放奖励错误类型
+/// </summary>
+public class EnumRewardErrType
+{
+    // 发放成功
+    public const int normal = 0;
+
+    // 背包空间不足
+    public const int bagSpaceNotEnough = 1;
+
+    // 没有奖励可发放
+    public const int error = 2;
+}
+
+/// <summary>
+/// 资源类型
+/// </summary>
+public class EnumResType
+{
+    // 资源
+    public const int res = 1;
+
+    // 碎片
+    public const int piece = 2;
+}
+
+/// <summary>
+/// 装备类型
+/// </summary>
+public class EnumEquipType
+{
+    // 攻击
+    public const int physics = 1;
+    // 生命
+    public const int hp = 2;
+}
+

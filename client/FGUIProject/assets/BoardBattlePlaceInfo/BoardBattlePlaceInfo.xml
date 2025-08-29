@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="634,1000" opaque="false" designImage="ui://gwo2od3hg1gy3" designImageOffsetX="-59" designImageOffsetY="-286" designImageAlpha="100" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <displayList>
+    <component id="n0_srnf" name="boardComp" src="pymf2" fileName="ItemBoardComp.xml" pkg="qqeb7ivj" xy="-4,75"/>
+    <image id="n3_srnf" name="n3" src="py2meaaa99" fileName="textures/bg_阵容标题背景.png" pkg="qqeb7ivj" xy="31,294" size="178,28"/>
+    <text id="n4_srnf" name="n4" xy="27,281" size="160,44" grayed="true" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" color="#fefefe" leading="7" letterSpacing="-1" strokeColor="#000000" strokeSize="2" text="敌方阵容："/>
+    <image id="n5_srnf" name="n5" src="py2meaaa99" fileName="textures/bg_阵容标题背景.png" pkg="qqeb7ivj" xy="29,575" size="178,28"/>
+    <text id="n6_srnf" name="n6" xy="27,564" size="160,44" grayed="true" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" color="#fefefe" leading="7" letterSpacing="-1" strokeColor="#000000" strokeSize="2" text="过关奖励："/>
+    <list id="n7_srnf" name="rewardList" xy="24,625" size="831,419" scale="0.7,0.7" layout="flow_hz" overflow="scroll" scrollBarFlags="128" colGap="8" defaultItem="ui://qqeb7ivjctjc2" autoClearItems="true" scrollItemToViewOnClick="false">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <list id="n8_srnf" name="heroList" xy="28,346" size="886,273" scale="0.65,0.65" layout="row" overflow="scroll" scroll="horizontal" scrollBarFlags="128" colGap="5" defaultItem="ui://qqeb7ivjqegmeaaa96" autoItemSize="false" autoClearItems="true" scrollItemToViewOnClick="false">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

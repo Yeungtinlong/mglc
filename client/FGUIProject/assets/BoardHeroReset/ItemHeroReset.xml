@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="549,385" designImage="ui://xjyj6wr710g6nm" designImageOffsetX="-103" designImageOffsetY="-645">
+  <displayList>
+    <text id="n0_eaue" name="n0" xy="-8,0" size="565,39" fontSize="28" text="重生后将100%返还升级、法宝共鸣消耗的材料"/>
+    <list id="n1_eaue" name="resList" xy="-3,90" size="785,224" scale="0.7,0.7" layout="row" overflow="scroll" scroll="horizontal" colGap="43" defaultItem="ui://qqeb7ivjctjc2" align="center" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <component id="n2_eaue" name="confirmBtn" src="fs12eaaa3g" fileName="ItemButton.xml" pkg="qqeb7ivj" xy="135,292" size="272,92">
+      <Button title="确定" titleFontSize="36"/>
+    </component>
+  </displayList>
+</component>

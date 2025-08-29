@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: AppInfo_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: bc6d5836b117e48f5be5ef28d56b4c82, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 15362678784
+    m_Localized: boxhero2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195352846336
+    m_Localized: Please allow calendar access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 457782059008
+    m_Localized: Please allow camera access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513285283840
+    m_Localized: Please allow location access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 557954621440
+    m_Localized: Please allow microphone access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 636451020800
+    m_Localized: Please allow photo library access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 679182589952
+    m_Localized: Please allow photo library access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720433569792
+    m_Localized: We will use the IDFA to provide you a better ads experience. We
+      will not use IDFA to track you across other apps and websites.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

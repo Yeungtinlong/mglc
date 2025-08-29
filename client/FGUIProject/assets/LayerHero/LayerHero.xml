@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" designImage="ui://9647a42ktiugeaaa6g" designImageAlpha="100" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <displayList>
+    <graph id="n86_g9rx" name="bgEffect" xy="378,835" size="1,1" type="rect"/>
+    <graph id="n89_vmgm" name="wordEffect" xy="395,1245" size="1,1" type="rect"/>
+    <component id="n80_fawb" name="topInfo" src="fawbeaaa5u" fileName="TopInfo.xml" pkg="4ec25sbr" xy="1,66"/>
+    <loader id="n91_f4hj" name="iconLoader" xy="293,707" size="280,280" fill="scale"/>
+    <image id="n119_bo8x" name="n119" src="fawbeaaa5s" fileName="textures/ui_bg_itemNum.png" pkg="qqeb7ivj" xy="292,1338" size="172,38" alpha="0.7" color="#000000"/>
+    <component id="n145_yeox" name="runeBtn" src="bb9eoy1oks" fileName="ItemResBtn.xml" pkg="qqeb7ivj" xy="280,1321" size="58,58" aspect="true" scale="1.2,1.2">
+      <Button icon="ui://qqeb7ivjp8utoy1okt"/>
+    </component>
+    <text id="n120_bo8x" name="numLb" xy="347,1331" pivot="0.5,0.5" size="99,52" font="ui://qqeb7ivjupf1eaaa37" fontSize="38" color="#fffce5" strokeColor="#000000" strokeSize="3" text="99999"/>
+    <component id="n134_s4qz" name="radishAnim" src="aiquoy1ojk" fileName="ItemSpineAnim.xml" pkg="qqeb7ivj" xy="392,1231"/>
+    <component id="n136_ivtm" name="heroBtn" src="fawbeaaa5m" fileName="ItemFuncBtn.xml" xy="673,856" pivot="0.5,0.5" anchor="true" group="n140_ivtm">
+      <Button title="英魂" icon="ui://9647a42kfawbeaaa5k"/>
+    </component>
+    <component id="n138_ivtm" name="equipBtn" src="fawbeaaa5m" fileName="ItemFuncBtn.xml" xy="673,1000" pivot="0.5,0.5" anchor="true" group="n140_ivtm">
+      <Button title="法宝" icon="ui://9647a42kfawbeaaa5f"/>
+    </component>
+    <component id="n139_ivtm" name="bagBtn" src="fawbeaaa5m" fileName="ItemFuncBtn.xml" xy="673,1139" pivot="0.5,0.5" anchor="true" group="n140_ivtm">
+      <Button title="背包" icon="ui://9647a42kfawbeaaa5d"/>
+    </component>
+    <component id="n147_950q" name="battleAnim" src="950qeaaa6h" fileName="ItemBattleEntry.xml" xy="595,1230" size="150,120" group="n140_ivtm"/>
+    <group id="n140_ivtm" name="n140" xy="595,795" size="150,554"/>
+    <component id="n96_bo8x" name="heroInfo" src="bo8xeaaa61" fileName="ItemHeroInfo.xml" xy="0,1394"/>
+    <graph id="n143_mo6a" name="mask" xy="375,834" pivot="0.5,0.5" anchor="true" size="750,1667" visible="false" alpha="0.6" touchable="false" type="rect" lineSize="0" fillColor="#ff000000">
+      <relation target="" sidePair="center-center,middle-middle"/>
+    </graph>
+    <component id="n142_mo6a" name="guideAnim" src="aiquoy1ojk" fileName="ItemSpineAnim.xml" pkg="qqeb7ivj" xy="380,1167" visible="false" touchable="false"/>
+    <component id="n146_v6qe" name="idleAnim" src="aiquoy1ojk" fileName="ItemSpineAnim.xml" pkg="qqeb7ivj" xy="595,1094" visible="false" touchable="false"/>
+    <graph id="n144_eu47" name="clickRange" xy="0,647" size="616,735" alpha="0" type="polygon" lineSize="3" points="0,0,664,0,662,577.2501,592.5001,577.2501,592,735,330.5003,734.2502,332.2503,671.5001,283.7502,671.7502,283.5002,733.5002,145.6878,732.5629,146.25,583.8126,2.250001,584.0629,0,0"/>
+    <component id="n148_fwoa" name="fingerAniComp" src="aiquoy1ojk" fileName="ItemSpineAnim.xml" pkg="qqeb7ivj" xy="670,1287" scale="1.5,1.5" rotation="180"/>
+  </displayList>
+</component>

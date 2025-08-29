@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667">
+  <displayList>
+    <image id="n0_qsdh" name="n0" src="aiqun" fileName="textures/bg_战斗关卡地图2_火山背景.png" xy="0,0"/>
+    <component id="n3_qsdh" name="node1" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="612,902" customData="1"/>
+    <component id="n5_qsdh" name="node2" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="432,878" customData="2"/>
+    <component id="n6_qsdh" name="node3" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="162,901" customData="3"/>
+    <component id="n7_qsdh" name="node4" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="332,728" customData="4"/>
+    <component id="n8_qsdh" name="node5" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="589,677" customData="5"/>
+    <component id="n9_aiqu" name="node6" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="458,514" customData="6"/>
+    <component id="n10_aiqu" name="node7" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="336,643" customData="7"/>
+    <component id="n11_aiqu" name="node8" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="90,685" customData="8"/>
+    <component id="n12_aiqu" name="node9" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="66,483" customData="9"/>
+    <component id="n13_aiqu" name="node10" src="qsdhh" fileName="ItemBattleAreaNode.xml" xy="190,358" customData="10"/>
+    <image id="n2_qsdh" name="tree1" src="aiqum" fileName="textures/bg_战斗关卡地图2_火山2.png" xy="0,1082"/>
+    <image id="n15_qnao" name="tree2" src="aiqum" fileName="textures/bg_战斗关卡地图2_火山2.png" xy="1500,1082"/>
+    <image id="n1_qsdh" name="bg1" src="aiqul" fileName="textures/bg_战斗关卡地图2_火山1.png" xy="0,1279"/>
+    <image id="n14_qnao" name="bg2" src="aiqul" fileName="textures/bg_战斗关卡地图2_火山1.png" xy="1500,1279"/>
+    <list id="n22_qnao" name="heroList" xy="-256,1354" pivot="0.5,0.5" size="1260,109" scale="-0.8,0.8" layout="row" lineGap="7" colGap="150" defaultItem="ui://qqeb7ivjaiquoy1ojk" align="center" vAlign="middle" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

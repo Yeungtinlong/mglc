@@ -1,0 +1,13 @@
+<linker>
+<!--    <assembly fullname="shine-framework" preserve="all"/>-->
+<!--    <assembly fullname="shine-plugin"  preserve="all" />-->
+<!--    <assembly fullname="shine-main"  preserve="all" />-->
+<!--    <assembly fullname="shine-system"  preserve="all" />-->
+<!--    <assembly fullname="shine-game"  preserve="all" />-->
+<!--    <assembly fullname="shine-battle"  preserve="all" />-->
+    <assembly fullname="shine-data"  preserve="all" />
+    <assembly fullname="UnityEngine">
+        <type fullname="UnityEngine.SpriteMask" preserve="all"/>
+    </assembly>
+    
+</linker>

@@ -1,0 +1,4779 @@
+.package {
+	type 0 : integer     # 消息ID(不发该值,表示是一个回复包,必须发session以表示对哪个请求的回复)
+	session 1 : integer  # rpc会话ID,无需对方回复时可以发0,否则,保证唯一
+}
+
+# [1000,1200)
+
+C2GS_Debug 1000 {
+	request {
+		roleid   0   		: integer
+		funcName 1 			: string		# 执行函数
+		param 2     		: *integer		# 具体参数
+	}
+	response {
+		code 0 				: integer	                 #http状态码
+		msg 1 				: string	                 #返回码
+		equipData 2 		: EquipData					 # 装备数据
+		resList 3 			: *ResDataItem				 # 资源列表
+		stoneList 4 		: *ResDataItem				 # 宝石列表
+		heroPowerList 5 	: *HeroPower				 # 宝石列表
+		curTime 6           : integer					 # 当前时间
+		heroItemData 7      : *HeroItemData              # 英雄数据
+		gridList 8          : *HeroGridData              # 格子列表
+		battleGridDataList 9 : *BattleGridData           # 战斗栏位数据
+		stoneItemDataList 10 : *StoneItemData            # 符石数据
+		battleDataList 	11	: *BattleData                # 战斗数据
+		runeRedPointDataList 12     	: *StoneItemData                # 符石红点数据
+		tarotData 13     	: TarotData                  # 塔罗牌数据
+	}
+}
+
+# C2GS
+# token认证(createrole/entergame前发送,检查是否通过账号登陆)
+C2GS_CheckToken 1002 {
+	request {
+		token 0 : string	#账号中心登录后返回的认证token
+		account 1 : string		#帐号
+		version 2 : string  #版本:如:1.0.0
+		forward 3 : string	#透传参数,CreateRole--创建角色,EnterGame--进入游戏
+		roleid 4 : integer     #玩家角色id
+	}
+
+	response {
+    		status 0 : integer	#http状态码
+    		code 1 : integer	#返回码
+    		message 2 : string	#返回码描述
+    		forward 3 : string	#透传参数
+    	}
+}
+
+C2GS_CreateRole 1003 {
+	request {
+		roleid 0 : integer	# 仅在调试登录时有用(正常创建角色不发,服务端控制角色ID生成)
+		account 1 : string	# 账号
+		name 2 : string		# 姓名
+		job 3 : string		# 职业
+		sex 4 : integer		# 0--男,1--女
+		shapeid 5 : string	# 造型id
+	}
+}
+
+C2GS_EnterGame 1004 {
+	request {
+		roleid 0 : integer
+		account 1 : string	# 账号
+		name 2 : string		# 姓名
+		avatar 3 : string	# 头像
+		serverson 4 : integer	#子服务器id
+		openid 5 : string	# 用户openid
+		clienversion 6 : string # 客户端版本号
+		bronServersonid 7 : integer # 初始服id
+	}
+	response {
+        		status 0 : integer	#http状态码
+        		code 1 : integer	#返回码
+        		message 2 : string	#返回码描述
+        		account 3 : string  # 账号
+        		linkid 4  : integer  # 连接ID
+        		isNewPlayer 5 : boolean  
+        		createtime 6  : integer  # 注册时间
+        	}
+}
+
+C2GS_ExitGame 1005 {
+}
+
+#ping+pong
+C2GS_Ping 1006 {
+	request {
+	    roleid   0   		: integer
+		str 1 : string
+	}
+}
+
+C2GS_PingTest 1007 {
+	request {
+		str 0 : string
+		roleid   1   		: integer
+	}
+	response {
+        error_code 0 : integer
+        msg 1 : string
+      }
+}
+
+
+.ListInt {
+	val 0                     : *integer                                   
+}
+
+.Attr {
+	lv 0 : integer			        # 等级
+	name 1 : string				    # 名字
+	job 2 : string				    # 职业
+	sex 3 : integer				    # 0--男,1--女
+	gold 4 : integer			    # 金币
+	serversonid 5 : integer			    # 服务器id
+	offlinetime 6 : integer			    # 离线时间
+	logintime 7   : integer			    # 登录时间
+	renameCount 8   : integer           # 修改昵称次数
+	decorateSkin 9  : *integer           # 装饰皮肤
+	decorateSkinRedPoint 10  : *integer           # 装饰皮肤红点
+	activateDecorateSkin 11  : *integer           # 装饰皮肤红点
+	
+	goldSkin 12  : *integer                     # 灵铠
+	goldSkinRedPoint 13  : *integer             # 
+	
+}
+
+.TodayData {
+	abyssCount 0 : integer                      # 深渊次数
+	abyssMaxFloor 1 : integer                   # 深渊当天最大层
+	guildHuntCount 2 : integer                  # 工会boss剩余次数
+	towerRefreshCount 3 : integer               #
+	liveness 4 : integer      #今日活跃
+	huntMonsterBlood 5 : integer                 # 狩猎怪物血量
+	crossProfessionArenaPSelect 6 : integer      # 跨职业竞技场当前选择的职业
+	crossProfessionArenaReel 7 : integer         # 跨职业竞技场当天挑战卷
+	crossProfessionArenaRefreshCount 8 : integer         # 跨职业竞技场刷新次数
+	kzyA_freeBattleCount 9 : integer         # 免费挑战次数
+	kzyA_RefreshCount 10 : integer         # 钻石刷新次数
+}
+
+.DataKV {                       #键值类型数据
+	key 0 : string			    # 键
+	valStr 1 : *string			# 字符串值
+	valInt 2 : *integer			# int 值
+	type   3 : integer         # 值类型 0--字符串，1--int
+}
+
+#装备属性
+.EquipAttributeItemData {
+	tag 0 : integer			    # 
+	rate 1 : string				# 
+}
+
+#一件装备
+.EquipData {
+	serialId 0              : integer			                    # 装备唯一标识
+	configId 1              : integer			                    # 装备Id
+	level 2                 : integer			                    # 装备等级
+	coreAttr 3              : EquipAttributeItemData				# 核心属性
+	mainAttr 4              : *EquipAttributeItemData				# 主属性
+	strengthLevel 5         : integer                               # 强化等级
+	equipLock 6         	: integer                               # 锁定状态
+}
+
+# 背包格子状态
+.EquipItemField {
+	state 0                 : integer			                    # 背包格子状态
+	equipSerialId 1         : integer			                    # 装备唯一标识
+}
+
+# 背包
+.Bag {
+	equipItemFields 0       : *EquipItemField                        # 背包格子数据
+	equipDict 1             : *EquipData						     # 装备数据
+}
+
+# 免费宝箱
+.FreeBoxData {
+	id 0         			: integer			                     # 免费宝箱Id
+	time 1         			: integer			                     # 倒计时时间
+	leftTime 2         		: integer			                     # 剩余时间
+	equipId 3         		: integer			                     # 装备Id
+}
+
+# 金币宝箱
+.GoldBoxData {
+	part 0         			: integer			                     # 部位
+	quality 1         		: integer			                     # 品质
+	equipId 2         		: integer			                     # 装备Id
+	sortNum 3               : integer                                # 排序字段
+}
+
+# 宝箱
+.Box {
+	freebox 0       		: *FreeBoxData                           # 免费宝箱
+	goldbox 1               : *GoldBoxData						     # 金币宝箱
+	level 2         		: integer			                     # 等级
+	refresh 3         		: integer			                     # 是否刷新宝箱
+	lastRefreshTime 4       : integer			                     # 上次刷新时间
+	exp 5	         		: integer			                     # 宝箱经验值
+	boxNum 6	         	: integer			                     # 已开宝箱数
+	guideBoxNum 7	        : integer			                     # 引导宝箱数
+	boxType 8	        	: integer			                     # 宝箱类型
+	jarServersonList 9	    : *integer			                     # 罐子子服列表
+}
+
+# 仓库页面数据
+.DepotPage {
+	page 0                  : integer                            # 第几页
+	pageEquipItemFields 1   : *EquipItemField			         # 当前页格子数据
+}
+
+# 仓库
+.Depot {
+	curPage 0       		: integer                            # 当前页
+	unlockPage 1            : integer						     # 最大解锁页
+	pageEquipItemFields 2   : *EquipItemField			         # 当前页格子数据
+	equipDict 3         	: *EquipData			             # 当前页装备数据
+	pageDataList 4         	: *DepotPage			             # 页面数据
+}
+
+# 装备图鉴item
+.AtlasEquipItem {
+	configId 0              : integer                           # 装备配置表ID
+	level 1                 : integer						    # 等级
+	coreAttr 2              : EquipAttributeItemData			# 核心属性
+    mainAttr 3              : *EquipAttributeItemData			# 主属性
+	
+	diamondNum 4            : integer						    # 奖励钻石数
+	receive 5               : boolean			                # 奖励是否领取
+}
+
+
+
+# 装备图鉴
+.AtlasEquip {
+	AtlasEquipList_key 0    : *integer                             # 装备id
+	AtlasEquipList_value 1  : *AtlasEquipItem                      # 装备图鉴item
+}
+
+# 黑市
+.LimitedTimeDealProduct {
+	serialId 0    			: integer                               # 商品唯一标识
+	id 1    				: integer                               # 商品id
+	count 2  				: integer                               # 数量 
+	isBuy 3  				: integer                               # 是否购买
+	price 4  				: integer                               # 价格
+	equipData 5  			: EquipData                      		# 装备
+	stoneID 6  				: integer                               # 宝石Id
+}
+
+# 黑市
+.LimitedTimeDeal {
+	refreshTime 0       : integer                                   # 刷新时间
+	refreshCount 1      : integer                                   # 刷新次数
+	productDataList 2   : *LimitedTimeDealProduct                   # 商品列表
+}
+
+# 显示交易刷新
+.LimitedTimeDealRefreshData {
+	refreshTime 0       : integer                                   # 刷新时间
+	refreshCount 1      : integer                                   # 刷新次数
+}
+
+# 英雄格子
+.HeroGridData {
+	state 0        : integer                                   # 格子状态
+	heroId 1       : integer                                   # 英雄Id
+}
+
+# 天赋数据
+.TalentData {
+	talentId 0        : integer                                   # 天赋Id
+	level 1           : integer                                   # 等级
+	skillid 2         : integer                                   # 变异id
+}
+
+# 训练数据
+.TrainData {
+    type 0            : integer                                   # 训练类型
+    level 1           : integer                                   # 等级等级
+    trainEquipList 2  : *TrainEquipData                           # 训练装备
+    trainHint 3  	  : boolean                           		  # 训练提示
+}
+
+# 训练装备数据
+.TrainEquipData {
+    partId 0          : integer                                   # 部位id                                
+    quality 1         : integer                                   # 品质
+    equipData 2       : EquipData                                 # 装备
+}
+
+# 宝石数据
+.StoneData {
+	stoneIdList 0           : *integer                                  # 宝石Id
+	resonanceDataList 1     : *StoneResonanceData                       # 共鸣数据
+	part 2                  : integer                                   # 部位
+}
+
+# 宝石共鸣
+.StoneResonanceData {
+	configId 0          : integer                                   # 共鸣Id
+	buffId 1         	: integer                                   # buffId
+	quality 2         	: integer                                   # 品质
+	isLock 3         	: integer                                   # 是否锁定
+}
+
+# 英雄体力
+.HeroPower {
+	powerCount 0                : integer                                   # 体力值
+	powerLastRecoverTime 1      : integer                                   # 上次进入自动恢复时间点
+	heroId 2      				: integer                                   # 英雄Id
+}
+
+# 英雄部位铭刻符石
+.HeroStoneIdData {
+	part 0                    	: integer                                   # 部位
+	stoneId 1                   : integer                                   # 符石Id
+}
+
+# 英雄数据
+.HeroItemData {
+	heroId 0                    : integer                                   # 英雄Id
+	exp 1                       : integer                                   # 经验值
+	powerLastRecoverTime 2      : integer                                   # 上次进入自动恢复时间点
+	powerCount 3                : integer                                   # 体力值
+	state 4                     : integer                                   # 角色状态
+	equipDict 5                 : *EquipData                                # 穿戴装备
+	talentDataList 6            : *TalentData                               # 天赋
+	talentUseNum 7              : integer                                   # 天赋可用点数
+	talentGetNum 8              : integer                                   # 天赋获取点数
+	trainDataList 9             : *TrainData                                # 训练
+	stoneDataList 10            : *StoneData                                # 宝石
+	skinDataList 11             : *HeroSkinData                             # 皮肤
+	heroStoneIdList 12          : *HeroStoneIdData                          # 部位铭刻符石
+	heroStoneResonanceList 13   : *StoneResonanceData                       # 英雄共鸣
+	employTime 14             	: integer                                   # 招募时间
+	skinOpenNew 15             	: integer                                   # 皮肤新解锁
+	heroTmpStoneResonanceList 16 : *StoneResonanceData                      # 英雄共鸣临时数据
+	haloId 17             		: integer                                   # 光环Id
+	newHeroStoneIdList 18       : *HeroStoneIdData                          # 部位铭刻符石（新版）
+	stoneViewMaxEffectId 19 	: integer                                   # 是否查看了最大等级Id
+	partStrengthList 20    		: *integer       			   				# 部位强化等级列表
+	magicHeroId 21             	: integer                                   # 幻化皮肤Id
+	wingId 22             		: integer                                   # 翅膀Id
+	goldSkinId 23             	: integer                                   # 灵铠皮肤Id
+	equipClearData 24           : EquipClearData 							# 洗练数据	
+}
+
+# 符石条目数据
+.StoneItemData {
+	stoneId 0                   : integer                                   # 符石Id
+	exp 1                       : integer                                   # 经验值
+	level 2                     : integer                                   # 等级
+	id 3                     	: integer                                   # 符石唯一标识
+	view 4                     	: integer                                   # 是否查看过
+}
+
+# 符石组合数据
+.StoneComboData {
+	groupId 0                   : integer                                   # 组Id
+	level 1                     : integer                                   # 等级
+	state 2                     : integer                                   # 状态 是否可升级 0否 1是 
+	active 3                    : integer                                   # 是否已激活 0否 1是
+}
+
+# 羁绊数据
+.TrammelData {
+	activeIdData 0    					: *integer       			   # 羁绊激活Id
+}
+
+# 英雄
+.Hero {
+	heroItemData 0              : *HeroItemData                                  # 英雄数据（选中）
+	selectedGridID 1            : integer                                        # 选中格子Id
+	gridList 2                  : *HeroGridData                                  # 格子列表
+	inlayHeroId 3            	: integer                                        # 镶嵌选中英雄Id
+	replaceHeroId 4             : integer                                        # 洗炼选中英雄Id
+	stoneItemDataList 5         : *StoneItemData                                 # 符石数据
+	stoneSortType 6             : integer                                        # 符石排序类型
+	wishStoneList 7             : *integer                                       # 符石许愿
+	haloData 8		            : HaloData                                       # 光环数据
+	newStoneData 9             	: *StoneItemData                				 # 符石数据
+	comboData 10             	: *StoneComboData               				 # 组合数据
+	trammelData 11             	: TrammelData               					 # 羁绊数据
+	runeRedPointDataList 12     : *StoneItemData                                 # 符石红点数据
+}
+
+# 普通冒险数据
+.NormalAdventureData {
+	advType 0						  : integer                                   # 普通冒险类型
+	maxUnlockPlaceId 1                : integer                                   # 最大解锁地点(这个值会超过配置表的最大值, 比如 最大冒险地点是1024， 值有可能是1025说明已经通过了1024这个地点了)
+}
+
+# 塔冒险数据
+.TowerAdventureData {
+	floor 0                       : integer                                    # 最大解锁地点(这个值会超过配置表的最大值, 比如 最大冒险地点是1024， 值有可能是1025说明已经通过了1024这个地点了)
+	effectIdList 1                : *integer                                   # 爬塔效果Id
+	placeId 2                 	  : integer                                    # 塔模式冒险地点Id
+}
+
+# 工会数据
+.GuildAdventureData {
+	lastAdvTime 0                       : integer                                    # 上次冒险时间
+	count 1                       		: integer                                    # 挑战次数
+}
+
+# 深渊数据
+.AbyssAdventureData {
+    usecount 0                          : integer                               # 今日挑战次数
+    startFloor 1                       	: integer                               # 初始开始层数
+    curFloor 2                          : integer                               # 当前挑战层数
+	maxFloor 3                          : integer                               # 今日最高层数
+	effectIdList 4                      : *integer                              # 效果id
+	monsterIdList 5                     : *integer                              # 今日挑战怪物
+	placeIdList 6                       : *integer                              # 今日挑战怪物地点
+	historyMaxFloor 7                   : integer                               # 历史最高层数
+}
+
+# 战斗栏位数据
+.BattleGridData {
+	gridIndex 0                     : integer                                   # 战斗栏位索引
+	heroId 1                     	: integer                                   # 英雄Id
+	mode 2                     		: integer                                   # 战斗模式
+	gridState 3                     : integer                                   # 栏位状态
+	battleResult 4                  : integer                                   # 战斗结果
+	normalData 5                    : BattleNormalModeGridData                  # 普通模式数据
+	towerData 6                     : BattleTowerModeGridData                   # 塔模式数据
+	battleStartTime 7               : integer                                   # 战斗开始时间
+	battleLastUpdateTime 8          : integer                                   # 最后更新时间
+	battleRewardData 9              : BattleRewardData                          # 战斗掉落
+	speedUpLeftTime 10              : integer                                   # 加速剩余时间
+	heroIdList 11                   : *integer                                  # 英雄Id
+	rewardList 12                   : *RewardData                               # 奖励列表
+}
+
+# 竞技场结算数据
+.PlayerArenaUpData {
+	score 0 						: integer                       # 我的分数 (在世界boss战斗，这个数据是奖励配表开始索引)
+	upScore 1 						: integer                       # 分数变化 (在世界boss战斗，这个数据是奖励配表结束索引)
+	rank 2 							: integer                       # 排行榜
+	upRank 3 						: integer                       # 排名变化
+	battleType 4 					: integer                       # 排名变化
+	recordId 5 						: integer                       # 记录id
+	diamondNum 6 					: integer                       # 奖励钻石数
+	arenaId 7 						: integer                       # 竞技场配置Id
+}
+
+# 跨服竞技场结算数据
+.KFPlayerArenaUpData {
+	
+	challengePid 0 					: integer                       # 排行榜
+	upRank 1 						: integer                       # 排名变化
+	challengeRank 2 				: integer                       # 排名变化
+	myRank 3 						: integer                       # 记录id
+	kfFirstPassRewardList 4			: *RewardData                # 跨服竞技场首通奖励
+	battleResult 5 					: integer                       # 战斗结果 1 成功
+	
+	
+}
+
+# 战斗数据
+.BattleData {
+	serialId 0                      : integer                                   # 战斗唯一标识
+	mode 1                     		: integer                                   # 模式
+	heroId 2              			: integer                                   # 英雄Id
+	heroIdList 3                    : *integer                                  # 英雄Id列表
+	placeId 4              			: integer                                   # 冒险地点
+	progress 5              		: integer                                   # 进度
+	rewardList 6                    : *RewardData                               # 奖励列表
+	startTime 7 					: integer                                   # 战斗开始时间（英雄战斗起始时间，客户端根据这个时间进行排序）
+	arenaUpData 8					: PlayerArenaUpData							# 竞技场结算数据
+	isbattleResult 9				: integer							        # 是否已结算
+	kfArenaResultData 10			: KFPlayerArenaUpData						# 跨服竞技场结算数据
+	lastBattleState 11				: integer							        # 上一场战斗状态
+
+	heroIdListSlot 12               : *integer                                  # 英雄Id列表 对应的槽位
+}
+
+# 冒险数据
+.AdventureData {
+	normalDataList 	0				: *NormalAdventureData                      # 普通冒险
+	towerData 	1					: TowerAdventureData                        # 爬塔
+	battleGridDataList 2			: *BattleGridData                           # 战斗栏位数据
+	unlockEquipIdList 3				: *integer                                  # 冒险解锁装备
+	guildData 4						: GuildAdventureData                        # 工会
+	abyssData 5						: AbyssAdventureData                        # 深渊
+	battleDataList 	6				: *BattleData                               # 战斗数据
+	speedUpRate 	7				: string                                    # 战斗加速比例
+}
+
+# 战斗奖励
+.BattleRewardData {
+	gold 0                     : integer                                   # 金币
+	exp 1                      : integer                                   # 经验
+	spirit 2                   : integer                                   # 精魄
+	recast 3                   : integer                                   # 重铸石
+	enhance 4                  : integer                                   # 强化石
+	refresh 5                  : integer                                   # 洗练符
+	advExp 6                   : integer                                   # 冒险经验
+}
+
+# 普通模式冒险栏位数据
+.BattleNormalModeGridData {
+	normalAdvType 0                : integer                                   # 普通模式下 冒险类型 普通/困难/挑战
+	placeId 1                      : integer                                   # 当前冒险地点Id
+	curLevel 2                     : integer                                   # 当前关卡
+}
+
+# 塔模式冒险栏位数据
+.BattleTowerModeGridData {
+	curLevel 0                     : integer                                   # 当前关卡
+}
+
+# 签到数据
+.SignData {
+	days 0                          : integer                               # 签到天数
+	continuousDays 1                : integer                               # 连续签到的天数
+	signTime 2                      : integer                               # 签到时间
+	val3 3                          : integer                               # 3天额外奖励是否领取
+	val5 4                          : integer                               # 5天额外奖励是否领取
+	val7 5                          : integer                               # 7天额外奖励是否领取
+}
+
+# 图鉴数据
+.AtlasData {
+	serialId 0              : integer			                    # 装备唯一标识
+	configId 1              : integer			                    # 装备Id
+	level 2                 : integer			                    # 装备等级
+	coreAttr 3              : EquipAttributeItemData				# 核心属性
+	mainAttr 4              : *EquipAttributeItemData				# 主属性
+	diamondNum 5         	: integer                               # 奖励钻石
+	receive 6         		: integer                               # 奖励是否领取
+}
+
+# 设置数据
+.SettingData {
+	autoSplitNormal 0              : integer			                    # 自动分解
+	autoSplitGreen 1               : integer			                    # 自动分解
+	autoSplitBlue 2                 : integer			                    # 自动分解
+	autoSplitPurple 3              : integer			                    # 自动分解
+	autoSplitSuit 4                : integer			                    # 自动分解
+}
+
+# 时间数据
+.TimeData {
+	registerTime 0               : integer			                    # 注册时间
+	curServerTime 1              : integer			                    # 当前时间
+}
+
+# 用户数据
+.NewUserData{
+	signData 0                      : SignData                               # 签到数据
+	atlasDataList 1                 : *AtlasData                             # 图鉴数据
+	limitedTimeDealData	2			: LimitedTimeDeal						 # 限时交易
+	settingData	3					: SettingData						 	 # 设置
+	packDataList 4					: *string						 	     # 已领取的兑换码
+	recommendGameList 5				: *string						 	     # 推荐游戏
+	timeData 6						: TimeData						 	     # 时间数据
+	scienceData 7					: ScienceData						 	 # 科技数据 (废弃)
+	unionShopData 8                 : UnionShopData                          # 工会商店数据
+	advExp 9                        : integer                                # 冒险经验
+	playerName 10                   : string                            	 # 玩家名称
+	playerAvatar 11                 : string                            	 # 玩家头像
+	tokenData 12                    : TokenData                            	 # 战令数据
+	messageData 13                  : *MessageData                           # 消息数据
+	fundData 14                     : *FundData                              # 基金数据
+	sideBarRewardState 15           : integer                            	 # 侧边栏奖励状态
+	dailyTaskData 16           		: DailyTaskData                          # 每日任务
+}
+
+
+
+
+
+# 商店超值礼包数据
+.ShopSuperBagData {
+	purchasedSuperBagMap 0                     	: *DataKV                             		# 已购买过的超值礼包列表
+	currentType 1                   			: integer                                   # 当前类型
+	expireTime 2                  				: integer                                   # 过期时间
+	refreshedSuperBagList 3                  	: *integer                                  # 已刷新的超值礼包列表
+}
+
+
+# 每日商店数据item
+.ItemShopDailyData {
+	configId 0                     				: integer                                   # 商店表id
+	num 1                   					: integer                                   # 数量
+	discount 2                  				: string                                    # 折扣
+	totalPrice 3                  				: integer                                   # 总价
+	purchased 4                  				: boolean                                   # 购买状态
+	equipData 5									: EquipData									# 装备
+	serialId 6									: integer									# 唯一id
+    id 7									    : integer									# 商品id
+    type 8									    : integer									# 商品类型
+}
+
+# 每日商店数据
+.ShopDailyData {
+	refreshedCount 0                     		: integer                                   # 已刷新次数
+	nextDailyTime 1                   			: integer                                   # 下一日零点时间戳
+	expireTime 2                  				: integer                                   # 过期时间
+	itemShopDailyDataList 3                  	: *ItemShopDailyData                        # 当前商品列表
+	freeState 4                  				: integer                                   # 免费奖励领取状态
+	freeSerialId 5                              : integer                                   # 免费奖励SerialId
+	buyPowerCount 6                             : integer                                   # 购买体力次数
+	freePowerState 7                            : integer                                   # 免费奖励领取状态
+}
+
+# 宝石补给数据
+.ShopStoneData {
+	useCount 0                     				: integer                                   # 已抽奖次数
+	nextDailyTime 1                   			: integer                                   # 下一日零点时间戳
+	stoneLeveMap 2                  			: *DataKV                        			# 宝石等级
+}
+
+# 月卡数据
+.MonthCardData {
+	type 0                     				: integer                                   # 月卡类型
+	expireTime 1                   			: integer                                   # 过期时间
+	receiveTime 2                  			: integer                     				# 领取奖励时间
+}
+# 打开的道具数据
+.OpenItemData {
+	id 0                     			: integer                                  # 配置表id
+	resId 1                     		: integer                                  # 资源id
+	type 2                     			: integer                                  # 资源类型
+}
+
+# 特惠礼包数据
+.GiftCheapData {
+	type 0                     				: integer                                   # 礼包类型
+	expireTime 1                   			: integer                                   # 过期时间
+	purchasedList 2                  		: *OpenItemData                     		# 已购买的礼包列表
+	openItemList 3							: *OpenItemData                     		# 打开的道具数据
+}
+
+# 限时礼包数据
+.GiftLimitData {
+	id 0									: integer                                   # 配置表id
+	type 1                     				: integer                                   # 礼包类型
+	expireTime 2                   			: integer                                   # 过期时间
+	status 3                  				: integer                     				# 购买状态
+	showCount 4								: integer                     				# 限时次数
+	purchasedList 5							: *OpenItemData								# 已购买的礼包列表
+}
+
+# 新手礼包数据
+.GiftNewPlayerData {
+	id 0									: integer                                   # 配置表id
+	equipData 1                     		: EquipData                                 # 装备
+	purchasedList 2                     	: *integer                                  # 已购买的礼包数据
+}
+
+# 商店皮肤数据
+.ShopSkinData {
+	batch 0									: integer                                   # 批次
+	expireTime 1                     		: integer                                   # 过期时间
+	skinList 2                   			: *integer                                   # 购买的皮肤列表
+	heroId 3                   				: integer                                   # 英雄id
+	skinDataList 4         					: *HeroSkinData                 			# 皮肤数据
+	discountCount 5                   		: integer                                   # 折扣次数
+	discountEndTime 6                   	: integer                                   # 折扣结束时间
+}
+
+# 每日礼包数据
+.GiftDayData {
+	expireTime 1                     		: integer                                   # 过期时间
+    purchasedList 2                     	: *ItemGiftDayData                          # 已购买的礼包数据
+    freeAdExpireTime 3						: integer                                   # 免广告过期时间
+}
+
+# 每日礼包数据
+.ItemGiftDayData {
+	id 1                     				: integer                                   # 礼包id
+    buyCount 2                     			: integer                                   # 已购买的礼包数据
+	badgeId 3								: integer                                   # 选择的徽章id
+}
+
+# 超值礼包数据
+.GiftSuperData {
+	id 1                     				: integer                                   # 礼包id
+	status 2                     			: integer                                   # 购买状态
+	expireTime 3                     		: integer                                   # 过期时间
+}
+
+# 跳转礼包数据
+.JumpGiftData {
+	status 0                     			: integer                                   # 购买状态
+	redeemCode 1                     		: string                                   	# 兑换码
+}
+
+# 商店数据
+.ShopData {
+	shopDiamondData 0                     		: *integer                                  # 商店钻石数据,获取首充赠送钻石数量的ID
+	shopChapterBagData 1                   		: *integer                                  # 章节礼包数据
+	shopSuperBagData 2                  		: ShopSuperBagData                        	# 超值礼包数据
+	shopDailyData 3                  			: ShopDailyData                        		# 每日商品数据
+	shopStoneData 4                  			: ShopStoneData                        		# 宝石补给数据
+	monthCardList 5                  			: *MonthCardData                        	# 月卡数据
+	giftCheapList 6                  			: *GiftCheapData                        	# 特惠礼包数据
+	giftLimitList 7                  			: *GiftLimitData                        	# 限时礼包数据
+	shopSkinData 8                  			: ShopSkinData                        	    # 商店皮肤数据
+	giftNewPlayerData 9                  		: GiftNewPlayerData                        	# 新手礼包数据
+	giftDayData 10                  		    : GiftDayData                        	    # 每日礼包数据
+	giftSuperList 11                  		    : *GiftSuperData                        	# 超值礼包数据
+	fishCardExpireTime 12						: integer									# 钓鱼特权卡过期时间
+	fishGiftData 13								: FishGiftData								# 钓鱼礼包数据
+	lifeCardData 14								: LifeCardData								# 终身卡
+	voucherData 15								: VoucherData								# 代金券
+}
+
+# 资源条目
+.ResDataItem{
+	resId 0                     		: integer                                  # 资源Id
+	count 1                     		: integer                                  # 数量
+}
+
+# 资源
+.ResData {
+	resList 0                     		: *ResDataItem                                  # 资源列表
+	stoneList 1                    		: *ResDataItem                                  # 宝石列表
+}
+
+# 成就条目数据
+.AchievementItemData {
+	type 0                     		: integer                                  # 成就类型
+	progress 1                     	: integer                                  # 进度
+}
+
+# 成就数据
+.AchievementData {
+	achievementTypeDict 0           : *AchievementItemData     					# 成就列表
+	achievementReceiveList 1        : *integer                                  # 成就奖励领取列表
+	exp 2        					: integer                                   # 经验
+	level 3        					: integer                                   # 等级
+	achievementFinishList 4         : *integer                                  # 成就完成列表
+	achievementBoxLevelList 5       : *integer                                  # 成就等级升级时对应的宝箱等级列表
+	taskData 6                      : TaskData                                  # 任务数据 
+}
+
+# 奖励数据
+.RewardData {
+	rewardType 0                     	: integer                                  # 奖励资源类型
+	resId 1                     		: integer                                  # 资源Id
+	count 2                     		: integer                                  # 数量
+	equipData 3                     	: EquipData                                # 装备
+	petData 4 		      		        : PetData          				           # 宠物数据
+}
+
+# 引导组
+.GuideGroupData {
+	groupId 0                     		: integer                                  # 组Id
+	progress 1                     		: integer                                  # 进度
+}
+
+# 引导数据
+.GuideData {
+	guideGroupList 0                    : *GuideGroupData                          # 引导组列表
+}
+
+.PlayerInfo {
+	roleid 0 							: integer									# 角色ID
+	name 1 								: string									# 名字
+	avatar 2 							: string									# 头像
+	advExp 3 							: integer									# 冒险经验
+	server 4 							: string									# 当前所在服
+	heroList 5							: *HeroInfo									# 招聘英雄
+	placeId 6 							: integer									# 最大地点id
+	towerFloor 7 						: integer									# 塔层数
+	achievementLv 8 					: integer									# 成就等级
+	unionName 9 					    : string									# 工会名称
+	titleid 10 					        : integer									# 称号
+}
+
+.HeroInfo {
+	heroId 0                    		: integer                                   # 英雄Id
+	level 1                       		: integer                                   # 等级
+	magicHeroId 2                       : integer                                   # 英雄幻化Id
+}
+
+# 订单数据
+.OrderItem{
+	uid 0                     			: integer                                  # 角色id
+	outTradeNo 1                     	: string                                   # 订单id
+	amount 2                     		: integer                                  # 订单金额
+	body 3                     			: string                                   # 商品描述
+	attach 4                            : string                                   # 透传数据
+	gameCode 5                          : string                                   # 游戏编号
+	source 6                            : integer                                  # 订单来源
+	offerId 7                           : string                                   # 米大师应用id
+	payUrl 8                            : string                                   # 支付地址
+	gameOrderId 9                       : string                                   # 游戏服订单id
+}
+
+# 星座数据
+.StarData {
+	star 0                  : integer								 # 星座层数
+	starRightList 1         : *integer								 # 星座右属性
+	rewardList 2            : *RewardData                            # 奖励列表
+	time 3                  : integer								 # 离线时间
+}
+
+# 跨服竞技场日志记录信息
+.KfArenaRecordInfo {
+	profession 0					: integer 						# 职业
+	isNew 1							: integer 						# 是否有新的日志记录
+}
+
+C2GS_PlayerData 1008 {
+	request {
+		roleid 0 									: integer
+		accountCreateTime 1							: integer 						# 账户创建时间
+	}
+	response {
+        code 0                  : integer
+        msg 1                   : string
+        attr 2                  : Attr                               #基本属性
+        data 3                  : *DataKV                            #键值对数据
+		bag 5                   : Bag                                #背包装备
+		box 6                   : Box                                #宝箱
+		depot 7                 : Depot                              #仓库
+		adData 8                : AdData                             #广告
+		atlasEquip 9            : AtlasEquip                         #装备图鉴
+		limitedTimeDeal 10      : LimitedTimeDeal                    #黑市
+		hero 11                 : Hero                               #英雄数据
+		achievement 12          : AchievementData                    #成就
+		adventure 13            : AdventureData                      #冒险
+		shop 14            		: ShopData                      	 #商店
+		res 15            		: ResData                      	     #资源
+		newUserData 16          : NewUserData                      	 #用户数据
+		guide 17            	: GuideData                      	 #引导数据
+		offlineData 18        	: RewardData                      	 #离线奖励
+		exploreData 19          : *ExploreData                       #探索数据
+		fishData 20             : FishData                      	 #钓鱼数据
+		arenaData 21            : ArenaData                      	 #竞技场数据
+		sevenDayData 22         : SevenDayData                       #七日活动数据
+		featureSwitch 23        : *DataKV                            #功能开关
+		starData 24				: StarData							 #星座数据
+		nationalDayData 25      : NationalDayData                    #庆典活动数据
+		rouletteData 26         : RouletteData                       #转盘活动数据
+		kfRewardData 27         : *KfArenaReward				     # 奖励
+        ptBoxEquipData 28       : *ProfessionTowerBoxEquipData		 # 职业爬塔宝箱装备数据
+        ptBoxWishData 29        : *ProfessionTowerBoxWishData	     # 职业爬塔宝箱许愿数据
+		kfArenaCanGuide 30      : integer						     # 跨服竞技场是否可引导
+		jumpGiftData 31      	: JumpGiftData						 # 跳转礼包数据
+		towerRankRewardList 32  : *integer 							 # 排名奖励已领取id
+		kfArenaRecordData 33    : *KfArenaRecordInfo				 # 跨服竞技场日志记录信息
+		crossId 34      		: integer						     # 跨服Id
+		totalRechargeData 35    : TotalRechargeData        			 # 累计充值数据
+		flashSaleData 36    	: FlashSaleData        			 	 # 限时特卖
+		dayRechargeData 37      : DayRechargeData        			 # 每日充值数据
+		daySpecialData 38		: DaySpecialData                     # 每日特卖数据
+		guildExpeditionData 39	: GuildExpeditionData			 	 # 工会远征数据
+		serversonList 40         : *string							 # 跨服列表
+		newYearRechargeData 41   : TotalRechargeData        		 # 春节累充数据
+		monopolyData 42   		 : MonopolyData        		 		 # 大富翁数据
+		newPlayerFundData 43   	 : NewPlayerFundData        		 # 新手补给数据
+		legendArenaTime 44   	 : integer        		 			 # 传奇竞技场更改解锁条件时间
+		petSevenDayData 45       : PetSevenDayData        		     # 神宠七天数据
+		breakMonsterData 46  	 : BreakMonsterData         		 # 魔王讨伐
+		inviteData 47       	 : InviteData        		     	 # 邀请数据
+		serverson 48      		 : integer						     # 子服
+		wingUnclok25Time 49      : integer						     # 调整翅膀解锁35等级
+		rouletteUnclok30Time 50  : integer						 	 # 调整转盘解锁30等级时间
+		runeRedPoint 51   		 : integer						 	 # 符石条目是否显示红点
+		tarotData 52       	 	 : TarotData        		     	 # 塔罗牌数据
+		createTime 53   		 : integer						 	 # 玩家创建时间
+		createTimeVersion1 54    : integer						 	 # 创建时间版本1
+		unionLevelDesc 55    	 : integer						 	 # 修改工会宣言等级
+		hideServerson 56    	 : integer						 	 # 选服列表是否隐藏子服
+		strengthServerson 57     : integer						 	 # 强化子服
+		equipClearOpenTime 58    : integer						 	 # 洗练开启时间
+		gameHubData 59    		 : GameHubData						 # 游戏圈数据
+		scuffleData 60           : ScuffleData 						 # 地下城乱斗数据 
+      }
+}
+
+# 探索数据
+.ExploreData {
+    placeId 0                     		: integer                                  # 地点id
+    count   1                     	    : integer                                  # 探索次数
+}
+
+.EquipDataTest {
+	containerId 0           : *integer			                    # 容器id	                    # 容器位置索引
+	mainAttr 1              : *EquipAttributeItemData				# 主属性
+	
+}
+
+C2GS_PlayerDataTest 1009 {
+	request {
+		roleid 0 : integer
+	}
+	response {
+        code 0                  : integer
+        msg 1                   : string
+        data 2                  : *EquipDataTest                               #基本属性
+                        
+      }
+}
+
+C2GS_AddEquip 1010 {
+	request {
+		roleid 0 : integer
+		pos 1 : integer
+	}
+	response {
+        code 0                  : integer
+        msg 1                   : string                        
+      }
+}
+
+# 宝箱品质权重
+.BoxQualityData {
+	quality 0 				: integer     						     # 品质
+	weight 1 				: integer     						     # 权重
+}
+
+# 宝箱升级
+C2GS_BoxUpgrade 1011 {
+	request {
+		type 0 					: integer     						     # 类型 1信息 2升级
+		quality 1 				: integer     						     # 品质
+		roleid   2   		: integer
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		level 2                 : integer								 # 宝箱等级
+		beforeList 3            : *integer								 # 升级前权重
+		afterList 4             : *integer								 # 升级后权重
+		boxList 5	            : *BoxQualityData						 # 宝箱权重
+		exp 6                   : integer								 # 宝箱经验值                     
+    }
+}
+
+
+# 招募英雄
+C2GS_HeroEmploy 1012 {
+	request {
+		roleid 0 : integer  # 返回状态码
+		gridId 1 : integer  # 格子id
+		cfgID 2  : integer  # 职业id
+		battleSerialId 3: integer  # 战斗唯一标识
+		inviter 4: integer  # 邀请人
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述 
+		gridList 2          	: *HeroGridData              			 # 格子列表  
+		heroItemData 3      	: HeroItemData              		     # 英雄数据   
+		battleData 4      		: BattleData              		     	 # 战斗数据       
+    }
+}
+
+# 宝箱刷新
+C2GS_BoxRefresh 1013 {
+	request {
+		roleid 0 : integer
+		playType 1 : integer
+		boxType 2: integer                                               # 宝箱类型 
+		part 3 : integer												 # 部位
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+		goldbox 2               : *GoldBoxData						     # 金币宝箱     
+		refresh 3         		: integer			                     # 是否刷新宝箱
+		lastRefreshTime 4       : integer			                     # 上次刷新时间   
+		newGoldBox 5           : GoldBoxData						     # 新的金币宝箱       
+    }
+}
+
+# 宝箱打开--免费
+C2GS_BoxFreeOpen 1014 {
+	request {
+		roleid 0 : integer
+		id 1 : integer
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+		freebox 2               : FreeBoxData						     # 免费宝箱      
+		equipData 3             : EquipData						         # 装备数据
+		bag 4                   : Bag									 # 背包数据
+		split 5					: integer								 # 是否分解 0否 1是
+		splitResList 6			: *ResDataItem							 # 分解资源列表
+    }
+}
+
+# 宝箱打开--金币
+C2GS_BoxGoldOpen 1015 {
+	request {
+		roleid 0 : integer
+		part 1 : integer
+		partList 2 : *integer
+		boxType 3 : integer # 箱子类型 1普通箱子 2罐子
+		multiBox 4 : integer # 几倍开箱
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+		goldbox 2               : *GoldBoxData						     # 金币宝箱     
+		equipData 3             : EquipData						         # 装备数据
+		split 4					: integer								 # 是否分解 0否 1是
+		splitResList 5			: *ResDataItem							 # 分解资源列表
+		resList 6				: *ResDataItem							 # 资源列表
+		bag 7                   : Bag									 # 背包数据
+		refresh 8				: integer								 # 是否可刷新 0否 1是
+		wear 9					: integer								 # 是否可立即穿戴 0否 1是
+		level 10				: integer								 # 宝箱等级
+		exp 11					: integer								 # 宝箱经验
+		boxNum 12				: integer								 # 已开宝箱数
+		newGoldBox 13           : GoldBoxData						     # 新的金币宝箱
+		rewardList 14           : *RewardData						     # 奖励列表
+    }
+}
+
+# 装备拖拽
+C2GS_EquipDrag 1016 {
+	request {
+		roleid 0 				: integer								 # 玩家标识
+		sourceType 1 			: integer								 # 源类型
+		targetType 2 			: integer								 # 目标类型
+		equipSerialId 3 		: integer							     # equipSerialId
+		pos 4 					: integer								 # 位置
+		heroId 5 				: integer								 # 英雄Id
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+    }
+}
+
+# 仓库解锁
+C2GS_DepotUnlock 1017 {
+	request {
+		roleid 0 				: integer								 # 玩家标识
+		playType 1 				: integer								 # 广告类型
+		num 2 					: integer								 # 解锁格子数
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+    }
+}
+
+# 仓库修改当前页
+C2GS_DepotPage 1018 {
+	request {
+		roleid 0 				: integer								 # 玩家标识
+		page 1 				    : integer								 # 仓库页面
+		data 2					: integer                                # 是否取回当前页数据
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		pageEquipItemFields 2   : *EquipItemField			             # 当前页格子数据
+		equipDict 3         	: *EquipData			                 # 当前页装备数据
+    }
+}
+
+# 仓库整理
+C2GS_DepotFormat 1019 {
+	request {
+		roleid 0 				: integer								 # 玩家标识
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		page 2                  : integer								 # 返回状态码
+		pageDepotData 3         : Bag                                	 # 指定页面仓库装备
+    }
+}
+
+# 背包整理
+C2GS_BagFormat 1020 {
+	request {
+		roleid 0 				: integer								 # 玩家标识
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		bag 2                   : Bag                                	 # 背包装备
+	}
+}
+
+
+# 装备放入/取出
+C2GS_BagDepotChange 1022 {
+	request {
+		roleid 0 : integer
+		up 1 : integer
+		equipSerialId 2 : integer 										# 装备唯一标识 0表示批量放入/取出 
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+    }
+}
+
+# 装备分解
+C2GS_EquipSplit 1023 {
+	request {
+		roleid 0 : integer
+		equipSerialId 2 : *integer 										# 装备唯一标识 0表示批量放入/取出 
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		bag 2                   : Bag									 # 背包数据
+    }
+}
+
+
+
+
+# 同步广告
+C2GS_SysaData 1024 {
+	request {
+		roleid 0 : integer
+		data 1 : AdData
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+    }
+}
+
+
+
+# 同步黑市
+C2GS_SysLimitedTimeDealData 1025 {
+	request {
+		roleid 0 : integer
+		data 1 : LimitedTimeDeal
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+    }
+}
+
+
+# 同步图鉴
+C2GS_SysAtlasEquipData 1026 {
+	request {
+		roleid 0 : integer
+		data 1 : AtlasEquip
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+    }
+}
+
+# 同步成就
+C2GS_AchievementData 1027 {
+	request {
+		roleid 0 : integer
+		type 1   : integer
+		param 2  : *integer
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+    }
+}
+
+# 冒险英雄选择
+C2GS_HeroSelect 1028 {
+	request {
+		serialId 0 : integer
+		heroId 1 : integer
+		heroIndex 2 : integer
+		roleid   3   		: integer
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+		updateBattleData 2     	: BattleData							 # 要更新战斗数据
+		battleData 3     		: BattleData							 # 战斗数据
+    }
+}
+
+# 冒险地点选择
+C2GS_PlaceSelect 1029 {
+	request {
+		roleid 0 						: integer 						# 返回状态码
+		gridIndex 1 					: integer                       # 战斗栏位索引
+		mode 2 							: integer 						# 战斗模式
+		normalAdvType 3 				: integer 						# 普通冒险类型
+		placeId 4 						: integer 						# 冒险地点		
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+		placeId 2               : integer								 # 爬塔地点Id
+		effectIdList 3          : *integer								 # 爬塔效果Id
+		monsterIdList 4         : *integer								 # 深渊怪物
+    }
+}
+
+# 同步商店
+C2GS_SysShopData 1030 {
+	request {
+		roleid 0 : integer
+		data 1 : ShopData
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+    }
+}
+
+# 战斗开始
+C2GS_BattleStart 1031 {
+	request {
+		serialId 0 						: integer 						# 战斗唯一标识
+		mode 1 							: integer                       # 战斗模式	
+		heroId 2 						: integer                       # 英雄Id
+		placeId 3 						: integer                       # 地点Id
+		startFloor 4 					: integer                       # 深渊开始层
+		arenaEnemyScore 5				: integer                       # 竞技场敌方分数
+		challengePid 6					: integer                       # 竞技场敌方pid
+		battleType 7     		    	: integer       				# 战斗类型 1挑战 2日志复仇
+		recordId 8     		    		: integer       				# 日志Id
+		roleid   9   		            : integer
+		doubleMode   10   		        : integer                       # 消耗双倍体力模式
+		myRank   11   		            : integer                       # 跨服竞技场自己排名
+		challengeRank   12   		    : integer                       # 跨服竞技场敌方排名
+		monsterIndex   13   		    : integer                       # 怪物索引
+		challenge   14   		        : integer                       # 是否激励
+		challengeIndex   15   		    : integer                       # 挑战索引
+		hard   16   		        	: integer                       # 难度系数
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述 
+		power 2  				: HeroPower								 # 英雄体力 
+		guild 3  				: GuildAdventureData					 # 工会挑战数据
+		monsterBlood 4  		: integer					      	     # 怪物血量
+		abyss 5					: AbyssAdventureData                     # 深渊
+		placeId 6		  		: integer					      	     # 战斗地点
+		serialId 7		  		: integer					      	     # 战斗唯一标识
+		heroId 8		  		: integer					      	     # 英雄
+		heroIdList 9		  	: *integer					      	     # 多个英雄
+		progress 10		  		: integer					      	     # 进度
+		delBattleSerialId 11	: integer					      	     # 要删除的战斗数据
+		battleData 12			: BattleData					      	 # 战斗数据
+		replaceBattleData 13	: BattleData					      	 # 要替换的战斗数据
+		resultListEncode 14     : string  								 # 战斗服返回 
+		
+		
+		rewardList 15			: *RewardData                 			 # 奖励信息
+		gridList 16          	: *HeroGridData              			 # 格子列表
+        tower 17    				: integer           			 		 # 塔层
+        normalDataList 	18		: *NormalAdventureData                   # 普通冒险
+        
+        effectIdList 19          : *integer								 # 爬塔效果Id
+        
+        battleEncodeCount 20	 : integer					      	     # 战斗事件列表分包数量
+                
+        
+    }
+}
+
+# 进入战斗 (废弃)
+C2GS_EnterLevel 1032 {
+	request {
+		serialId 0 						: integer 						# 战斗唯一标识
+		curProgress 1                   : integer 						# 当前进度
+		eventId 2                       : integer 						# 事件ID
+		roleid   3   		: integer
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+		power 2  				: HeroPower								 # 英雄体力·
+		abyss 3					: AbyssAdventureData                     # 深渊
+        gridIndex 4 		    : integer                                # 战斗栏位索引
+        curlevel 5              : integer                                # 当前关卡
+	
+    }
+}
+
+# 战斗结果
+C2GS_BattleResult 1033 {
+	request {
+		serialId 0 						: integer                       # 战斗栏位索引	
+		progress 1                      : integer                       # 当前关卡
+		battleResult 2                  : integer                       # 战斗结果
+		monster 3                  		: integer                       # 怪物 2boss 1普通怪 0事件
+		monsterLevel 4                  : integer                       # 怪物等级
+		eventId 5                  		: integer                       # 事件Id
+		roleid   6   		: integer
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述  
+		placeId 2               : integer								 # 爬塔地点Id
+		effectIdList 3          : *integer								 # 爬塔效果Id
+		rewardList 4			: *RewardData                 			 # 奖励信息
+		battleReward 5			: BattleRewardData                 		 # 关卡战斗奖励
+		progress 6              : integer                                # 当前进度
+		gridList 7          	: *HeroGridData              			 # 格子列表
+		tower 8    				: integer           			 		 # 塔层
+		normalDataList 	9		: *NormalAdventureData                   # 普通冒险
+		arenaUpData 	10		: PlayerArenaUpData                   	 # 竞技场结算数据
+		firstPassPlaceId 11     : integer                                # 首次通过地点Id
+		abyss 12				: AbyssAdventureData                     # 深渊数据
+		huntMonsterBlood 13		: integer                     			 # 狩猎怪物当前血量
+		huntMaxMonsterBlood 14	: integer                     			 # 狩猎怪物最大血量
+		goOn    15              : integer                     			 # 是否继续,魔物之地
+		lastBattleState 16		: integer							    # 上一场战斗状态
+    }
+}
+
+# 战斗奖励
+C2GS_BattleReward 1034 {
+ 	request {
+		serialId 0      				: integer                       # 战斗唯一标识
+		roleid   1   		: integer
+		progress 2                      : integer                       # 当前关卡
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述
+        gridIndex 2      		: integer                       		# 战斗栏位索引
+		rewardList 3			: *RewardData                 			# 奖励信息
+		lastBattleState 4		: integer							    # 上一场战斗状态
+    }
+}
+
+# 战斗退出
+C2GS_BattleExit 1035 {
+ 	request {
+		serialId 0       					: integer       				# 战斗唯一标识
+		roleid   1   		: integer
+		progress 2                      : integer                       # 当前关卡
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述  
+		guild 2					: GuildAdventureData                    # 挑战次数
+	    abyss 3					: AbyssAdventureData                    # 深渊
+	    gridIndex 4      		: integer                               # 战斗栏位索引
+	    rewardList 5			: *RewardData                 			# 奖励信息
+
+    }
+}
+
+# 英雄选中切换
+C2GS_HeroChange 1036 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		gridId 1      				: integer                       	# 英雄栏位Id
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述  
+    }
+}
+
+# 天赋升级
+C2GS_TalentUpgrade 1037 {
+ 	request {
+ 	    type 0                          : integer       				# 类型
+		roleid 1       					: integer       				# 返回状态码
+		talentId 2      				: integer                       # 天赋Id
+		leftAddNum 3                    : integer                       # 左侧天赋加点数量
+		skillid 4                       : integer                       # 变异id
+		
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述
+		talentUseNum 2          : integer           					# 天赋可用点数  
+		talentData 3          	: TalentData           					# 天赋数据
+		talentDataList 4        : *TalentData           				# 当前英雄所有天赋
+    }
+}
+
+# 天赋重置
+C2GS_TalentReset 1038 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		playType 1                      : integer                       # 类型 1 看广告 2 钻石 3 免广告
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述  
+    }
+}
+
+# 塔效果刷新
+C2GS_TowerRefresh 1039 {
+ 	request {
+ 	    roleid   0   		: integer
+ 	    playType 1          : integer
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述
+		effectIdList 2          : *integer           					# 爬塔效果Id
+		placeId 3               : integer                               # 地点
+    }
+}
+
+# 训练装备选择
+C2GS_TrainEquipSelect 1040 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		trainType 1      				: integer                       # 训练类型
+		action 2      				    : integer                       # 1-放入，2-取下
+		equipSerialId 3                 : integer			            # 装备唯一标识
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述  
+        equipData 2             : EquipData						        # 装备数据
+    }
+}
+
+# 训练提升
+C2GS_TrainUpgrade 1041 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		trainType 1      				: integer                       # 训练类型
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述  
+	    trainData 2             : TrainData                             # 训练数据
+    }
+}
+
+# 英雄身上穿戴的符石
+.StoneHeroData {
+	heroId 0                  		: integer         					# 英雄Id
+	heroStoneIdList 1   	        : *HeroStoneIdData              	# 部位铭刻符石	
+	stoneViewMaxEffectId 2 			: integer                      		# 是否查看了最大特效Id
+}
+
+# 符石
+C2GS_Stone 1042 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		type 1      					: integer                       # 1铭刻 2取下 3洗练--锁定 4洗炼 5洗炼--确定 6符石一键取下 7符石一键放入 8洗炼--取消 9-排序 10-许愿 11-组合升级 12-组合信息 13-符石信息 14-一键合成 15-新版镶嵌 16-新版取下 17符石一键取下(新版) 18符石一键镶嵌(新版) 19符石命脉信息(新版) 20符石信息查看更新红点
+		heroId 2      					: integer                       # 英雄Id
+		part 3							: integer                       # 部位
+		stoneId 4						: integer                       # 符石Id
+		resonanceId 5					: integer                       # 共鸣Id
+		stoneSortType 6					: integer                       # 符石排序类型
+		wish 7							: integer                       # 0取消许愿 1许愿
+		groupId 8						: integer                       # 组Id
+		stoneSerialId 9					: integer                       # 符石唯一Id
+	}
+ 	response {
+        code 0                  		: integer         				# 返回状态码
+        msg 1                   		: string           				# 返回信息描述
+		heroStoneIdList 2           	: *HeroStoneIdData              # 部位铭刻符石
+		isLock 3                  		: integer         				# 是否锁定
+		resonanceDataList 4     		: *StoneResonanceData           # 共鸣数据
+		resList 5               		: *ResDataItem					# 资源数据
+		wishStoneList 6             	: *integer                      # 符石许愿
+		newStoneData 7             		: *StoneItemData                # 符石数据
+		comboData 8             		: *StoneComboData               # 组合数据
+		heroStoneList 9 		        : *StoneHeroData                # 英雄身上穿戴的符石
+		stoneViewMaxEffectId 10 		: integer                       # 是否查看了最大特效Id
+		runeRedPointDataList 11     	: *StoneItemData                # 符石红点数据
+    }
+}
+
+
+# 宝石英雄选择
+C2GS_StoneHeroSelect 1047 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		type 1                          : integer       			   # 类型
+		heroId 2                        : integer       			   # 英雄Id
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述
+    }
+}
+
+# 装备合成
+C2GS_EquipCompose 1048 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		leftEquipSerialId 1             : integer       			   # 左装备唯一标识
+		rightEquipSerialId 2            : integer       			   # 右装备唯一标识
+		equipId 3             			: integer       			   # 装备Id
+		level 4            				: integer       			   # 装备等级
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述
+		equipData 2             : EquipData						         # 装备数据
+    }
+}
+
+# 装备重铸
+C2GS_EquipRecast 1049 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		equipSerialId 1                 : integer       			   # 装备唯一标识
+		heroId 2                        : integer                      # 英雄Id
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述
+		equipData 2             : EquipData						        # 装备数据
+		resList 3               : *ResDataItem					        # 资源数据
+    }
+}
+
+# 装备强化
+C2GS_EquipStrength 1050 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		equipSerialId 1                 : integer       			   # 装备唯一标识
+		heroId 2                 		: integer       			   # 英雄Id
+	}
+ 	response {
+        code 0                          : integer         				# 返回状态码
+        msg 1                           : string           				# 返回信息描述
+		strengthLevel 2                 : integer						# 强化等级
+		resList 3                 		: *ResDataItem					# 资源数据
+    }
+}
+
+# 英雄体力恢复
+C2GS_HeroPowerRecover 1051 {
+ 	request {
+		roleid 0       					: integer       			            # 返回状态码
+		heroId 1                 		: integer       			            # 英雄Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		powerCount 2                    : integer						        # 体力
+		powerLastRecoverTime 3          : integer						        # 上次进入自动恢复时间点
+    }
+}
+
+# 申请入会玩家信息
+.UnionReqPlayerData {
+	pid 0                     				: integer                                   # 玩家pid
+	name 1                   			    : string                                    # 名字
+	level 2                  			    : integer                        			# 
+}
+
+# 排行榜玩家信息
+.RankPlayerData {
+	pid 0                     				: integer                                   # 玩家pid
+	name 1                   			    : string                                    # 名字
+	avatar 2                  			    : string                        			# 用户头像
+	lv 3                  			        : integer                        			# 塔层数
+	pos 4                  			        : integer                        			# 名次
+	advLevel 5                              : integer                        			# 冒险等级
+	titleid 6                               : integer                        			# 称号
+}
+
+# 工会日志
+.UnionMsg {
+	type 0                     				: integer                                   # 日志类型
+	time 1                  			    : integer                        			# 
+	pid 2                   			    : integer                                    #
+	newPid 3                  			    : integer                        			# 
+	permission 4                            : integer 
+	str 5                                   : string 
+}
+
+# 工会赠送体力
+.UnionEnergyData{
+    canReceiveNum 0                         : integer                                   # 可领取数量
+	receiveNum 1                         : integer                                   	# 已领取数量
+	exit 2									: integer                                   # 是否退出工会
+	donate 3								: integer                                   # 今日是否可赠送体力
+}
+
+# 新版工会体力
+.UnionEnergyDataNew{
+	donateList 0                         	: *integer                                  # 已赠送玩家列表
+	canReceiveList 1                        : *integer                                  # 可领取列表
+	receiveList 2                           : *integer                                  # 已领取列表
+	receiveNum 3                         	: integer                                   # 领取数量
+}
+
+# 工会成员信息
+.UnionPlayerData {
+    unionPid 0                     	        : integer                                   # 工会id
+	pid 1                     				: integer                                   # 玩家pid
+	name 2                   			    : string                                    # 名字
+	level 3                  			    : integer                        			# 
+	liveness 4                     			: integer                                   # 活跃度
+	permission 5                     	    : integer                                   # 权限
+	online 6                     	        : boolean                                   # 是否在线
+	lastOnlineTime 7                     	: integer                                   # 上次上线时间
+	avatar 8                                : string                                    # 头像
+	titleid 9                     	        : integer                                   # 称号
+}
+
+# 工会信息
+.UnionData {
+	unionPid 0                     			: integer                                   # 工会id
+	des 1                   			    : string                                    # 宣言
+	level 2                  		        : integer                        			# 等级
+	liveness 3                     			: integer                                   # 活跃度
+	playerList 4                     		: *UnionPlayerData                          # 成员列表
+	onlineNum 5                     		: integer                                   # 在线人数
+	playerNum 6                     		: integer                                   # 成员人数
+	msgList 7                     		    : *UnionMsg                                 # 日志列表
+	name 8                                  : string                                    # 名称
+	requestType 9                           : integer                        			# 加入条件类型
+    requestValue 10                         : integer                        			# 最低加入等级
+	hunt 11                         		: HuntData                        			# 狩猎数据
+	todayLiveness 12                     	: integer                                   # 今日活跃度
+	playerListId 13                         : *integer                                  # 成员id列表
+	requestList 14                          : *UnionPlayerData                          # 申请列表
+}
+
+# 狩猎数据
+.HuntData {
+	placeId 0                     			: integer                                   # 地点Id
+	placeRefreshTime 1                      : integer                                   # 地点刷新时间
+	monsterId 2                             : integer                                   # 怪物Id
+	monsterKey 3                            : integer                                   # 怪物Key
+	monsterRefreshTime 4                    : integer                                   # 怪物刷新时间
+	monsterBlood 5                    		: integer                                   # 怪物血量
+	maxMonsterBlood 6                    	: integer                                   # 最大怪物血量
+	playersAward 7                    	    : *integer                                  # 可领取奖励的玩家列表
+}
+
+# 狩猎--额外奖励
+.HuntExtraReward {
+	name 0                                  : string                                    # 名称
+	avatar 1                                : string                                    # 头像
+	val 2                                   : integer                                   # 伤害值
+	rewardList 3                            : *RewardData                               # 奖励列表
+	maxPid 4                                : integer                                   # 伤害最高玩家Id
+}
+
+.HuntRecordDamage {
+
+	heroid 0                                  : integer                                   # 
+	battleStatsJsonStr 1                    : string                                   # 
+}
+
+# 狩猎--挑战记录
+.HuntRecord {
+	pid 0                                   : integer                                   # 玩家Id
+	val 1                                   : integer                                   # 伤害值
+	time 2                                  : integer                                   # 挑战时间
+	damageList 3                            : *HuntRecordDamage                                   # 伤害详情
+}
+
+# 伤害统计参数
+.DamageParam {
+	param 0                                   : integer                                   # 可以是技能id,装备Id等
+	val 1                                     : integer                                   # 伤害值
+}
+
+# 英雄伤害数据
+.HeroDamageData {
+	heroId 0                                   : integer                                   # 英雄Id
+
+	damageVal 1                                : integer                                   # 技能伤害
+	skillDamageList 2                          : *DamageParam                              # 技能伤害
+	equipDamageList 3                          : *DamageParam                              # 装备特效伤害
+	stoneDamageList 4                          : *DamageParam                              # 符石伤害
+	otherDamageVal 5                           : integer                                   # 伤害值
+
+	beDamageVal 6                              : integer                                   # 承受伤害
+	beSkillDamageList 7                        : *DamageParam                              # 承受技能伤害
+	beEquipDamageList 8                        : *DamageParam                              # 承受装备伤害
+	beOtherDamageVal 9                         : integer                                   # 承受其他伤害
+
+	healVal 10                                  : integer                                   # 治疗
+	skillHealList 11                            : *DamageParam                              # 技能治疗
+	equipHealList 12                            : *DamageParam                              # 装备治疗
+	stoneHealList 13                            : *DamageParam                              # 符石治疗
+	otherHealVal 14                             : integer                                   # 其他治疗
+	battleStatsJsonStr 15                       : string                                   # 伤害详情
+}
+
+# 科技节点
+.ScienceNode {
+	id 0                                   : integer                                   # 节点Id
+	level 1                                : integer                                   # 等级
+}
+
+# 科技数据
+.ScienceData{
+	nodeList 0 							   : *ScienceNode                              # 节点数据
+	level 1                                : integer                                   # 等级
+	point 2                                : integer                                   # 科技点
+}
+
+
+# 工会商店商品数据
+.UnionProductData {
+	resType 0									: integer									# 唯一id
+	configId 1                     				: integer                                   # 商店表id
+	count 2                   					: integer                                   # 数量
+	totalPrice 3                  				: integer                                   # 总价
+	inventory 4                  				: integer                                   # 库存
+	stoneId 5									: integer									# 宝石id
+
+}
+
+# 工会商店数据
+.UnionShopData {
+	refreshedCount 0                     		: integer                                   # 已刷新次数
+	nextDailyTime 1                   			: integer                                   # 下一日零点时间戳
+	expireTime 2                  				: integer                                   # 过期时间
+	productDataList 3                  	        : *UnionProductData                         # 商品列表
+}
+
+# 任务数据
+.TaskData {
+	id              0                     		: integer                                   # 任务Id
+	progress        1                   		: integer                                   # 任务进度
+}
+
+# 工会
+C2GS_UnionRequest 1052 {
+ 	request {
+		type 0       					: integer       			   # 消息类型 1 自己工会信息(如果 unionPid 有值，就查找目标工会信息) 2 创建工会 3 工会列表 4 加入工会 5 退出工会  6 请求列表  7 处理工会请求 8 修改成员权限  
+		                                                               #9 修改宣言  10 修改工会名字 11 转让会长 12 查找工会 13 修改加入范围 13 修改加入范围 14 修改加入等级
+		                                                               #15 请求权限  16 额外奖励 17 挑战记录  18 科技 19 领取boss奖励 20 sc广播boss血量 21 挑战记录详情 22 狩猎数据
+		                                                               #23 赠送体力 24 领取体力 25单个赠送体力 26单个领取体力 27一键赠领
+		                                                               
+		unionName 1                     : string                        # 2 9 10 12
+		unionDes 2                      : string                        #
+		unionFlag 3                     : integer                       #
+		
+		unionPid 4                      : integer                       # 4 12
+		
+		playerPid 5                     : integer                       # 7 8 11 15 21
+		pass 6                     	    : boolean                       # 
+		passAll 7                     	: boolean                       # 
+		permission 8                    : integer                       # 
+		requestType 9                   : integer                       # 13
+		requestValue 10                 : integer                       # 14
+		paramInt 11                     : integer                       # 公共参数 随type变化而变化
+		roleid   12   		: integer
+	}
+ 	response {
+        code 0                          : integer         				# 返回状态码
+        msg 1                           : string           				# 返回信息描述
+		type 2       			        : integer       			    # 消息类型 1 自己工会信息 2 创建工会 3 工会列表 4 加入工会 5 退出工会  6 请求列表  7 处理工会请求 8 修改成员权限  9 修改宣言  10 修改工会名字 11 转让会长 12 查找工会
+		
+		unionData 3                     : UnionData         			# 1
+		
+		unionList 4                     : *UnionData         			# 3 12
+		
+		requestList 5                   : *UnionPlayerData         	# 6
+		
+		permission 6                    : integer                       # 15
+		extraReward 7                   : HuntExtraReward               # 16 额外奖励
+		recordList 8                    : *HuntRecord               	# 17 挑战记录
+		heroDamageList 9                : *HeroDamageData               # 21 挑战记录
+		exitUnionTime 10                : integer                       # 退出工会时间
+		rewardList 11                	: *RewardData                   # 奖励列表
+		hunt 12                         : HuntData                      # 狩猎数据
+		killBossReward 13               : integer                      	# 击杀boss奖励是否领取
+		energyData 14                   : UnionEnergyData               # 体力列表
+		energyDataNew 15                : UnionEnergyDataNew               # 体力列表
+    }
+}
+
+# 冒险首次通过奖励
+C2GS_FirstPass 1053 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		rewardList 2					: *RewardData                 			# 奖励信息
+    }
+}
+
+# 商店--购买金币
+C2GS_ShopBuyGold 1054 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		goldId 1						: integer       			   # 金币配置Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+    }
+}
+
+# 商店--购买钻石
+C2GS_ShopBuyDiamond 1055 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		diamondId 1						: integer       			   # 钻石配置Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+    }
+}
+
+# 商店--购买章节礼包
+C2GS_ShopBuyChapterBag 1056 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		chapterId 1						: integer       			   # 章节礼包配置Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		rewardList 2					: *RewardData                 			# 奖励信息
+    }
+}
+
+# 排行榜
+C2GS_RankRequest 1057 {
+ 	request {
+		type 0       				    : integer       			   # 排行榜类型
+		count 1                         : integer       			   # 排行榜条数
+		roleid   2   		: integer
+	}
+ 	response {
+ 	    type 0       				    : integer       			   # 排行榜类型
+        code 1                          : integer         			   # 返回状态码
+        msg 2                           : string           			   # 返回信息描述
+		rankData 3				        : *RankPlayerData			   # 排行榜数据	
+		myRank 4				        : RankPlayerData			   # 自己的排名
+    }
+}
+
+
+# 签到
+C2GS_Sign 1058 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		type 1							: integer       			   # 类型 普通 还是 额外
+		days 2							: integer       			   # 领取额外第几天奖励
+	}
+ 	response {
+        code 0                  : integer         						# 返回状态码
+        msg 1                   : string           						# 返回信息描述
+		signData 2              : SignData								# 签到数据
+		equipData 3             : EquipData                             # 奖励装备
+		rewardList 4			: *RewardData                 			# 奖励信息			
+    }
+}
+
+
+# 创建订单
+C2GS_CreateOrder 1059 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		goodsId 1						: integer       			   # 商品id
+		goodsType 2						: integer       			   # 商品类型
+		source 3						: integer       			   # 订单来源
+		payType 4						: integer       			   # 支付类型
+		goodsAttach 5					: string       			       # 商品附加数据
+		attach 6					    : string       			       # 透传数据
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+        order 2                     	: OrderItem                             # 订单数据
+    }
+}
+
+# 图鉴奖励
+C2GS_AtlasReward 1060 {
+ 	request {
+		roleid 0       					: integer       			            # 返回状态码
+		equipId 1                 		: integer       			            # 装备Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+    }
+}
+
+# 商店--购买宝石宝箱
+C2GS_ShopBuyStoneBox 1061 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		stoneBoxId 1					: integer       			   # 宝石宝箱Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		rewardDataList 2				: *RewardData							# 奖励数据
+		resList 3				        : *ResDataItem							# 更新资源
+		stoneLeveMap 4                  : *DataKV                        		# 已购买的宝石等级
+    }
+}
+
+# 成就奖励
+C2GS_AchievementItemReward 1062 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		achievementId 1					: integer       			   # 成就Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+    }
+}
+
+# 成就等级奖励
+C2GS_AchievementLevelReward 1063 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		equipData 2             		: EquipData                             # 奖励装备
+    }
+}
+
+# 限时交易刷新
+C2GS_LimitedTimeDealRefresh 1064 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		cost 1							: integer       			   # 是否消耗刷新
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		limitedTimeDealData 2           : LimitedTimeDeal                       # 显示交易数据
+		resList 3     				    : *ResDataItem                          # 资源数据
+		refreshData 4					: LimitedTimeDealRefreshData			# 限时交易刷新
+    }
+}
+
+# 限时交易购买
+C2GS_LimitedTimeDealBuy 1065 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		serialId 1						: integer       			   # 商品唯一标识
+	}
+ 	response {
+        code 0                          : integer         			  # 返回状态码
+        msg 1                           : string           			  # 返回信息描述
+		equipData 2           			: EquipData                   # 奖励装备
+		bag 3           				: Bag                  		  # 背包数据
+		resList 4           			: *ResDataItem                # 资源列表
+    }
+}
+
+# 设置
+C2GS_Setting 1066 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		type 1       					: integer       			   # 类型
+		param 2							: *string       			   # 设置参数
+	}
+ 	response {
+        code 0                          : integer         			  # 返回状态码
+        msg 1                           : string           			  # 返回信息描述
+		rewardList 2					: *RewardData                 # 奖励信息
+		autoSplitNormal 3               : integer         			  # 普通自动分解
+		autoSplitGreen 4                : integer         			  # 绿色自动分解
+		autoSplitBlue 5                 : integer         			  # 蓝色自动分解
+		autoSplitPurple 6               : integer         			  # 紫色自动分解
+		autoSplitSuit 7                 : integer         			  # 套装自动分解
+    }
+}
+
+# 刷新每日商店
+C2GS_ShopRefreshDaily 1067 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		isManual 1       				: boolean       			   # 是否是手动刷新
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		data 2							: ShopDailyData							# 商品数据
+    }
+}
+
+# 购买每日商店商品
+C2GS_ShopBuyDaily 1068 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		serialId 1       				: integer       			   # 商品唯一id
+		isPower 2       				: boolean       			   # 是否是体力
+		powerType 3       				: integer       			   # 体力商品类型
+		adType 4                        : integer                      # 广告类型 0 不是看广告 1 看广告 2 花钻石
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+        rewardList 2					: *RewardData                 			# 奖励信息
+    }
+}
+
+# 引导
+C2GS_Guide 1069 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		groupId 1						: integer       			   # 组Id
+		progress 2						: integer       			   # 进度
+	}
+ 	response {
+        code 0                          : integer         			  # 返回状态码
+        msg 1                           : string           			  # 返回信息描述
+	}
+}
+
+# 伤害统计
+C2GS_DamageStat 1070 {
+ 	request {
+		serialId 0       				: integer       			   # 战斗唯一标识
+		sourceType 1                    : integer                      # 攻击者
+		sourceRoleId 2                  : integer                      # 英雄/怪物Id
+		targetType 3                    : integer                      # 被攻击者
+		targetRoleId 4                  : integer                      # 目标英雄/怪物Id
+		origin 5                        : integer                      # 伤害源
+		skillId 6 						: integer                      # 技能
+		equipId 7 						: integer                      # 装备Id
+		stoneId 8 						: integer                      # 符石Id
+		heal 9 							: integer                      # 是否治疗
+		val 10 							: integer                      # 具体值
+		roleid   11   		: integer
+	}
+ 	response {
+        code 0                          : integer         			  # 返回状态码
+        msg 1                           : string           			  # 返回信息描述
+	}
+}
+
+# 刷新超值礼包
+C2GS_ShopRefreshSuperBag 1071 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		data 2							: ShopSuperBagData						# 超值礼包数据
+    }
+}
+
+# 商店--购买粉尘
+C2GS_ShopBuyPowder 1072 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		powderId 1						: integer       			   # 粉尘配置Id
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+    }
+}
+
+# 工会--科技
+C2GS_Science 1073 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		type 1							: integer       			   # 类型 1升级 2重置
+		scienceId 2						: integer       			   # 科技id   1
+		profess 3						: integer       			   # 要重置的职业id   1
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		scienceNode 2                   : ScienceNode           				# 节点数据  1
+		unlockIdList 3                  : *integer           					# 新解锁节点  1
+		resList 4                  		: *ResDataItem           				# 资源 1 2
+		scienceData 5                   : ScienceData           				# 科技数据 2
+		retResList 6                   	: *ResDataItem           				# 重置返还资源 2
+		level 7                         : integer         						# 核心等级 1 2
+		point 8                         : integer         						# 科技点
+    }
+}
+
+# 工会商店
+C2GS_UnionShop 1075 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		type 1							: integer       			   # 类型 1自动刷新 2手动刷新 3购买
+		serialId 2						: integer       			   # 商品唯一id   3
+		num 3							: integer       			   # 购买数量
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		data 2                          : UnionShopData           				# 商品数据  1 2
+		rewardList 3					: *RewardData                 			# 奖励信息
+    }
+}
+
+# 玩家信息
+C2GS_PlayerInfo 1076 {
+ 	request {
+		roleid 0       					: integer       			   # 返回状态码
+		roleidTar 1       				: integer       			   # 要查询的玩家
+	}
+ 	response {
+        code 0                          : integer         						# 返回状态码
+        msg 1                           : string           						# 返回信息描述
+		playerInfo 2                    : PlayerInfo           					# 玩家信息
+    }
+}
+
+# 训练提示
+C2GS_TrainHint 1077 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		trainType 1      				: integer                       # 训练类型
+	}
+ 	response {
+        code 0                  		: integer         				# 返回状态码
+        msg 1                   		: string           				# 返回信息描述  
+    }
+}
+
+# 完成成就
+C2GS_FinishAchievement 1078 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		achievementID 1      			: integer                       # 成就ID
+	}
+ 	response {
+        code 0                  		: integer         				# 返回状态码
+        msg 1                   		: string           				# 返回信息描述  
+    }
+}
+
+# 英雄皮肤数据
+.HeroSkinData {
+	stage 0                     		: integer                                  # 进阶
+	star  1                     		: integer                                  # 星数
+	skinId 2                 			: integer                                  # 皮肤Id
+	isNew 3                 			: integer                                  # 是否新解锁
+	isNew1 4                 			: integer                                  # 是否新解锁
+}
+
+# 英雄皮肤
+C2GS_HeroSkin 1079 {
+ 	request {
+		roleid 0       					: integer       				# 返回状态码
+		heroId 1      			        : integer                       # 英雄ID
+		type 2      			        : integer                       # 类型 1皮肤信息 2升级 3皮肤切换 4皮肤解锁
+		skinId 3      			        : integer                       # 皮肤Id
+	}
+ 	response {
+        code 0                  		: integer         				# 返回状态码
+        msg 1                   		: string           				# 返回信息描述
+		skinDataList 2                  : *HeroSkinData                 # 皮肤数据
+		resList 3     			        : *ResDataItem					# 资源数据
+		skinData 4                  	: HeroSkinData                  # 单个皮肤数据
+		battleDataList 5                : *BattleData                    # 战斗数据
+    }
+}
+
+
+# 冒险格子奖励
+C2GS_AdventureExploreReward 1080 {
+	request {
+	    roleid 0       					: integer       				# 返回状态码
+		id 1							: integer						# 格子ID
+		type 2                          : integer						# 类型 1 领取 2 今日领取次数
+	}
+	response {
+            code 0                  		: integer         				# 返回状态码
+            msg 1                   		: string           				# 返回信息描述
+            rewardList 2				    : *RewardData                 	# 奖励信息 1
+            getCount 3                      : integer						# 已领取次数 2
+    }
+}
+
+
+# 向服务器取某个模块的数据
+C2GS_GetDataByModuleType 1081 {
+	request {
+	    roleid 0       					: integer       				# 
+		moduleName 1					: string						# 模块名字
+	}
+	response {
+            code 0                  	: integer         				# 返回状态码
+            msg 1                   	: string           				# 返回信息描述
+            abyssData 2				    : AbyssAdventureData			# 深渊数据
+    }
+}
+
+# 更新玩家信息
+C2GS_UpdatePlayerInfo 1082 {
+	request {
+	    roleid 0       					: integer       				# 
+		name 1							: string						# 昵称
+		avatar 2						: string						# 头像
+	}
+	response {
+            code 0                  	: integer         				# 返回状态码
+            msg 1                   	: string           				# 返回信息描述
+    }
+}
+
+# 领取任务奖励
+C2GS_GetTaskReward 1083 {
+	request {
+	    roleid 0       					: integer       				# 
+	}
+	response {
+            code 0                  	: integer         				# 返回状态码
+            msg 1                   	: string           				# 返回信息描述
+            rewardList 2				: *RewardData                 	# 奖励信息
+    }
+}
+
+# 领取任务奖励
+C2GS_BattleHeroExit 1084 {
+	request {
+	    serialId 0       					: integer       				# 战斗唯一索引
+	    roleid   1   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+    }
+}
+
+# 领取离线奖励
+C2GS_GetOfflineAward 1085 {
+	request {
+	    rate 0       					: integer       				# 几倍领取
+	    roleid   1   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+    }
+}
+
+# 装备操作
+C2GS_Equip 1086 {
+	request {
+		type 0       				: integer       				# 类型 1锁定 2重置 3重新随机
+	    equipSerialId 1       		: integer       				# 装备唯一标识
+		openFrom 	  2       		: integer       				# 打开来源
+		heroId 	      3       		: integer       				# 英雄Id
+		roleid   4   		        : integer
+		playType 5                  : integer                       # 广告播放类型
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		equipLock 2                 : integer           			# 装备锁定
+		equipData 3 				: EquipData					 	# 装备数据
+    }
+}
+
+
+
+# 派遣地点格子数据
+.ItemDispatchGridData {
+	col 0                   : integer              # 列
+	row 1                   : integer              # 行
+	state 2                 : integer              # 状态
+	id 3                    : integer              # 资源Id
+	isDouble 4              : integer              # 是否双倍奖励
+	boxLv 5                 : integer              # 宝箱等级（0就不是宝箱）
+	rewardList 6            : *RewardData          # 奖励列表
+}
+
+# 派遣地点数据
+.ItemDispatchData {
+	dispatchGridDataList 0                  : *ItemDispatchGridData                     # 派遣地点格子数据
+	petId 1                                 : integer                                   # 派遣宠物Id
+	startTime 2                             : integer                                   # 派遣开始时间
+	placeId 3                               : integer                                   # 地点
+}
+
+# 派遣数据
+.DispatchData {
+	itemDispatchDict 0                  : *ItemDispatchData                        # 派遣地点数据
+	initCount 1                         : integer                                  # 当日初始次数
+	useCount 2                          : integer                                  # 当日已派遣次数
+}
+
+# 派遣操作
+C2GS_Dispatch 1087 {
+	request {
+	    type 0       					: integer       			    # 消息类型 1 获取所有数据  2 获取某个地点的派遣数据  3 开始派遣  4 领取奖励
+	     
+	    placeId 1       		        : integer       				# 地点            2，3，4
+		petId 2       		            : integer       				# 派遣宠物Id       3
+		row   3       		            : integer       				# 派遣所在行       3
+		col   4       		            : integer       				# 派遣所在列       3
+		roleid   5   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		type 2                      : integer                       # 消息类型 1 获取所有数据  2 获取某个地点的派遣数据  3 开始派遣  4 领取奖励
+		
+		dispatchData 3              : DispatchData                  # 1
+		itemDispatchData  4         : ItemDispatchData              # 2
+		rewardList 5                : *RewardData                 	# 奖励信息
+    }
+}
+
+# 宠物数据
+.PetData {
+    petSerialId 0                   : integer                                  # 宠物唯一id
+    contaninerId 1                  : integer                                  # 容器id
+	id 2                     		: integer                                  # 宠物id
+	quality  3                     	: integer                                  # 品质
+	evolutionExp 4                 	: integer                                  # 进化经验
+	exp 5                 			: integer                                  # 等级经验
+	isLock 6                 		: integer                                  # 是否加锁
+	attrType 7                 		: integer                                  # 稀有宠物当前属性类型
+}
+
+# 宠物图鉴数据
+.PetAtlasData {
+	id      0                     	: integer                                  # 宠物id
+	val     1                     	: integer                                  # 是否激活，是否领取了奖励
+}
+
+# 所有宠物数据
+.PetListData {
+	petDict 0                     	: *PetData                                  # 宠物列表
+	petAtlsDict 1                   : *PetAtlasData                             # 图鉴列表
+	unlockIndex 2                   : integer                                   # 已解锁的格子索引
+	eggTime 3                       : integer                                   # 宠物蛋恢复倒计时
+}
+
+# 称号数据
+.titleData {
+    id 0                            : integer                                  # id
+    limitedTime 1                   : integer                                  # 到期时间
+	num 2                     		: integer                                  # 数量
+	activate  3                     : integer                                  # 是否激活
+	putOn 4                 	    : integer                                  # 是否佩戴
+	redTip 5                 	    : integer                                  # 红点是否显示过
+}
+
+# 宠物
+C2GS_Pet 1088 {
+	request {
+		type 0       				: integer       				# 
+	    paramInt 1       		    : integer       				#
+	    
+	    oldPos 2       		    : integer       				    # 
+	    pos 3       		    : integer       				    # 
+	    roleid   4   		: integer
+		
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		result 1                  	: integer         				# 返回状态码
+		msg 2                   	: string           				# 返回信息描述
+		petData 3                   : PetListData
+    }
+}
+
+# 米大师支付
+C2GS_MidasPay 1089 {
+	request {
+	    roleid 0       					: integer       				# 
+		outTradeNo 1					: string						# 订单编号
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		offerId 2                   : string						# 米大师offer_id
+		buyQuantity 3               : integer         				# 购买金额
+    }
+}
+
+# 设置键值对数据
+C2GS_SetDataKV 1090 {
+	request {
+		key 0       				: string       				# 
+		type 1       				: integer       			# 
+	    varInt 2       		        : integer       			 #需要设置的数据
+	    varStr 3       		        : string       			    #需要设置的数据
+	    roleid   4   		: integer
+	    
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		data 2                      : *DataKV                       #键值对数据
+    }
+}
+
+# 竞技场排行榜数据
+.ArenaRankData {
+	pid 0                  		: integer         				# 玩家唯一标识
+	name 1                   	: string           				# 玩家名称
+	avatar 2                   	: string           				# 玩家名称
+	pos 3                  		: integer         				# 排名
+	score 4                  	: integer         				# 分数
+	advLevel 5                  : integer         				# 冒险等级
+	profession 6                : integer         				# 职业Id
+	unionName 7                 : string         				# 工会名称
+	protectTime 8               : integer         				# 保护时间
+	victoryDiamondNum 9         : integer         				# 胜利奖励钻石
+	arenaId 10         			: integer         				# 竞技场配置表Id
+	titleid 11         			: integer         				# 称号
+	petId 12         			: integer         				# 宠物Id
+	wingId 13         			: integer         				# 翅膀Id
+	skinId 14         			: integer         				# 皮肤Id
+	powerVal 15         		: integer         				# 战力值	
+	serverson 16         		: integer         				# 子服
+}
+
+# 竞技日志数据
+.ArenaRecordData {
+	id 0                  		: integer         				# 记录标识
+	pid 1                  		: integer         				# 玩家唯一标识
+	name 2                   	: string           				# 玩家名称
+	avatar 3                   	: string           				# 玩家名称
+	score 4                  	: integer         				# 分数
+	advLevel 5                  : integer         				# 冒险等级
+	upScore 6                	: integer         				# 加/减 积分
+	createTime 7                : integer         				# 挑战时间
+	challenge 8                 : integer         				# 是否挑战(复仇)
+	victoryDiamondNum 9         : integer         				# 胜利奖励钻石
+	arenaId 10         			: integer         				# 竞技场配置表Id
+	playbackSerialId 11         : string         				# 战斗回放唯一标识
+	type 12 					: integer 						# 1主动挑战 2被挑战
+	profession 13               : integer 						# 职业
+	skinId 14                   : integer 						# 皮肤
+	result 15                   : integer 						# 0失败 1成功
+	serverson 16                : integer 						# 子服
+}
+
+# 竞技场职业数据
+.ArenaProfessionData {
+	profession 0                  		: integer         				# 职业
+	count 1                  			: integer         				# 数量
+}
+
+# 竞技场奖励数据
+.ArenaRewardData {
+	myRank 0                  	: integer         				# 我的排名
+	rewardLeftTime 1            : integer         				# 奖励剩余时间
+	dayRewardLeftTime 2         : integer         				# 每日奖励剩余时间
+	rewardRank 3         		: integer         				# 每周奖励排名
+	dayRewardRank 4        		: integer         				# 每日奖励排名
+	profession 5        		: integer         				# 职业
+}
+
+# 竞技场挑战复仇
+.ArenaChallengeRecordData {
+	profession 0                  		: integer         				# 职业
+	record 1                  			: integer         				# 记录标识 0 or 1
+}
+
+
+# 竞技场数据
+.ArenaData {
+	rewardDataList 0 					: *ArenaRewardData                          # 奖励
+	recordDataList 1 					: *ArenaChallengeRecordData                 # 复仇记录
+}
+
+# 竞技场
+C2GS_Arena 1091 {
+	request {
+		type 0       				: integer       				# 1 职业排行榜 2 挑战列表 3 挑战玩家数据 4 刷新挑战列表
+	    profession 1       		    : integer       				# 职业
+		page 2     		  		    : integer       				# 第几页
+		pageNum 3       		    : integer       				# 一页有几条数据
+		challengePid 4     		    : integer       				# 挑战玩家pd
+		rewardType 5     		    : integer       				# 奖励类型
+		roleid   6   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		rankData 2                  : *ArenaRankData                # 职业排行榜
+		myRankData 3                : ArenaRankData                 # 我的排行
+		fistRankData 4              : *ArenaRankData                # 职业第一名
+		challengeData 5             : *ArenaRankData                # 挑战数据
+		heroData 6                  : HeroItemData                  # 英雄数据
+		scienceData 7               : ScienceData                   # 科技数据
+		recordData 8                : *ArenaRecordData              # 日志数据
+		arenaLeftTime 9             : integer         				# 竞技场剩余时间
+		refreshCountData 10         : *ArenaProfessionData          # 刷新数据
+		challengeCountData 11       : *ArenaProfessionData          # 挑战数据
+		rewardData 12       		: ArenaRewardData          		# 奖励数据
+		petData 13 		      		: PetData          				# 宠物数据
+		runeData 14   			    : *StoneItemData                # 符石数据
+		challengeRecordData 15   	: ArenaChallengeRecordData      # 挑战记录数据
+		rewardDataList 16 			: *ArenaRewardData              # 奖励
+		recordDataList 17 			: *ArenaChallengeRecordData     # 复仇记录红点
+		haloData 18 				: HaloData					    # 光环数据
+		arenaTicketOnlineTime 19    : integer         				# 挑战券在线时间
+		arenaTicketOnlineCount 20    : integer         				# 挑战券在线次数
+		petDataList 21 		      		: *PetData          			# 宠物数据助战
+		rewardServerson 22    		: integer         				# 奖励调整
+    }
+}
+
+# 购买资源
+C2GS_AddRes 1092 {
+	request {
+		type 0       				: integer       				# 类型  1竞技场挑战券
+		num 1       				: integer       				# 数量
+		roleid   2   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		guildExpeditionChallengeCount 2            : integer        # 工会远征挑战次数
+		guildExpeditionChallengeBuyCount 3         : integer        # 工会远征挑战购买次数
+		legendArenaTicketNum 4      : integer        				# 传奇竞技场挑战券
+		rankContestTicketBuyNum 5  : integer        				# 多服排位赛挑战券购买次数
+		scuffleTicketBuyNum 6  		: integer        				# 地下城乱斗挑战券购买次数
+    }
+}
+
+# 领取月卡奖励
+C2GS_ReceiveMonthCardReward 1093 {
+	request {
+		type 0       				: integer       				# 月卡类型
+		roleid   1   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		rewardList 2			    : *RewardData                 	# 奖励信息
+    }
+}
+
+# 战令数据
+.TokenData {
+	season 0                  	: integer         				# 赛季
+	level 1                     : integer         				# 等级
+	exp 2                       : integer         				# 经验
+	rewardMap 3         	    : *OpenItemData         		# 奖励数据
+	expireTime 4        		: integer         				# 过期时间
+	activeState 5        	    : integer         				# 激活状态
+}
+
+# 战令
+C2GS_TokenRequest 1094 {
+	request {
+		type 0       				: integer       				# 消息类型，1-领取奖励，2-购买等级，3-同步数据
+		rewardLevel 1               : integer       				# 1 领取奖励等级
+		rewardType 2                : integer       				# 1 领取奖励类型
+		resId 3                     : integer       				# 1 领取的资源id
+		roleid   4   		: integer
+	}	
+	response {
+        code 0                  	: integer         				# 返回状态码
+        msg 1                   	: string           				# 返回信息描述
+        rewardList 2			    : *RewardData                 	# 奖励信息
+        level 3                  	: integer         				# 战令等级
+        exp 4                  	    : integer         				# 战令经验
+        rewardMap 5			    	: *OpenItemData                 # 已领取的奖励数据
+    }
+}
+
+
+# 钓鱼物品数据
+.ItemFishData {
+    itemId 0                  		: integer         				# 物品id
+    count 1                  		: integer         				# 数量
+    initNo 2                  		: integer         				# 初始区域序号
+}
+
+# 鱼塘数据
+.FishPondData{
+    placeId 0                  	    : integer         				# 区域id
+    itemFishList 1                  : *ItemFishData         		# 物品列表
+}
+
+# 钓鱼数据
+.FishData {
+	fishPondData 0                  : FishPondData           		# 物品列表
+    fishCount 1                  	: integer         				# 钓鱼次数
+    isGetReward 2                  	: integer         				# 是否领取奖励
+	fishTime 3                  	: integer         				# 钓鱼时间
+}
+
+
+# 钓鱼相关
+C2GS_Fish 1095 {
+	request {
+		type 0       				: integer       				# 类型 1 钓鱼数据 2 钓鱼奖励
+		getFishNoList 1       		: *integer       				# 奖励id列表
+		placeId 2       			: integer       				# 区域id
+		roleid   3   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		rewardList 2			    : *RewardData                 	# 奖励信息
+		fishData 3					: FishData						# 钓鱼数据
+    }
+}
+
+# 领取奖励
+C2GS_ReceiveReward 1096 {
+	request {
+		id 0       					: integer       				# 具体的配置表id
+		type 1       				: integer       				# 类型
+		roleid 2   		            : integer
+		adType 3       				: integer       				# 广告类型 0 不看广告 1 看广告 2 花钻石 3 免广告
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		rewardList 2			    : *RewardData                 	# 奖励信息
+		giftCheapList 3             : *GiftCheapData                # 特惠礼包数据
+		giftDayData 4               : GiftDayData                   # 每日礼包数据
+    }
+}
+
+# 重置礼包数据
+C2GS_ResetGift 1097 {
+	request {
+		type 0       				: integer       				# 类型
+		roleid   1   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		giftCheapList 2             : *GiftCheapData                # 特惠礼包数据
+		giftDayData 3               : GiftDayData                   # 每日礼包数据
+    }
+}
+
+# 限时礼包请求
+C2GS_LimitGiftRequest 1098 {
+	request {
+		type 0       				: integer       				# 消息类型
+		roleid   1   				: integer
+		giftType   2   				: integer						# 礼包类型
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		giftLimitData 2             : GiftLimitData					# 限时礼包数据
+    }
+}
+
+# 皮肤请求
+C2GS_ShopSkinRequest 1099 {
+	request {
+		type 0       				: integer       				# 消息类型
+		roleid   1   				: integer
+		unlock  2   				: boolean                       # 解锁皮肤
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		shopSkinData 2              : ShopSkinData					# 皮肤数据
+    }
+}
+
+
+# 向服务器取深渊关卡的战斗数据
+C2GS_GetAbyssBattleDataByProgress 1100 {
+	request {
+	    roleid 0       					: integer       				# 
+		progress 1					    : integer						# 关卡
+	}
+	response {
+            code 0                  	: integer         				# 返回状态码
+            msg 1                   	: string           				# 返回信息描述
+            battleData 2				: string			            # 深渊战斗数据
+    }
+}
+
+# 广告相关
+C2GS_AdData 1101 {
+    request {
+        roleid 0                : integer                
+        type 1                  : integer                    # 类型 1 请求广告数据  2 增加广告次数
+        adType 2                : integer                    # 广告类型
+        useType 3               : integer                    # 消耗类型 1 广告 2 钻石
+    }
+    response {
+        code 0                  : integer                    # 返回状态码
+        msg 1                   : string                     # 返回信息描述
+        adData 2                : AdData                     # 广告数据
+    }
+}
+
+# 广告数据
+.AdData {
+	adCountDict 0                   : *ItemAdData           		# 广告数据
+}
+
+.ItemAdData {
+	type 0                          : string           		        # 广告类型
+	count 1                         : integer                       # 次数
+}
+
+# 新手礼包请求
+C2GS_NewPlayerGiftRequest 2001 {
+	request {
+		type 0       				: integer       				# 消息类型
+		roleid   1   				: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		giftNewPlayerData 2			: GiftNewPlayerData				# 新手礼包数据
+    }
+}
+
+
+C2GS_GetTime 2002 {
+	request {
+		roleid   1   		: integer
+	}
+	response {
+       code 0               : integer         				# 返回状态码
+       
+        time 1              : integer
+      }
+}
+
+# 修改玩家昵称
+C2GS_Rename 2003 {
+	request {
+		roleid   0   		: integer
+		name     1          : string                        # 修改名称
+	}
+	response {
+       code 0               : integer         				# 返回状态码
+       msg 1                : string           				# 返回信息描述
+       renameCount 2        : integer                       # 修改昵称次数
+    }
+}
+
+# 光环数据
+.HaloData {
+	stage   0   		: integer                         # 阶数
+	level   1   		: integer                         # 等级
+	exp   2   			: integer                         # 经验
+	haloIdList   3   	: *integer                        # 已解锁光环
+	evolutionData 4     : *HaloItemEvolution              # 赋能数据
+}
+
+# 光环赋能
+.HaloItemEvolution {
+	id   0   		: integer                         # id
+	level   1   	: integer                         # 等级
+	failNum   2   	: integer                         # 失败次数
+}
+
+# 光环
+C2GS_Halo 2004 {
+	request {
+		roleid   0   		: integer
+		type   	1   		: integer                       # 1光环信息 2光环选择 3光环升级 4光环解锁 5光环赋能
+		haloId  2   		: integer                       # 光环Id
+		heroId  3   		: integer                       # 英雄Id
+		id  4   			: integer                       # 赋能Id
+	}
+	response {
+       code 0               : integer         				# 返回状态码 0成功 1资源不足 2 参数不合法 7达到最大等级
+       msg 1                : string           				# 返回信息描述
+       haloData 2           : HaloData           			# 光环数据 type 1 3 4 会返回该参数
+	   stage 3   			: integer                       # 是否进阶 0否 1是
+	   expType 4   			: integer                       # 加经验值的类型
+	   level 5   			: integer                       # 是否升级 0否 1是
+	   haloEvolutionData 6  : *HaloItemEvolution            # 赋能数据
+    }
+}
+
+# 消息数据
+.MessageData {
+	id   0   				: integer                         # 消息id
+	state   1   			: integer                         # 开关状态，0-关, 1-开
+	time   2   				: integer                         # 订阅时间
+	tmplSubVal 3            : string                          # 订阅消息值
+}
+
+# 推送消息请求
+C2GS_MessageRequest 2005 {
+	request {
+		type 0       				: integer       				# 消息类型
+		roleid   1   				: integer
+		id   2   				    : integer                       # 消息id
+		state 3                     : integer                       # 消息开关状态
+		tmplSubVal 4                : string                        # 消息订阅值
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		messageData 2		    	: *MessageData					# 消息数据
+    }
+}
+
+# 七日活动数据
+.SevenDayData {
+	startTime   	0   		: integer                       # 活动开始时间 0表示活动未开启
+	score   	1   			: integer                       # 积分
+	scoreRewardIdList   	2   : *integer                      # 已领取的积分奖励Id
+	rewardIdList   	3   		: *integer                      # 已领取任务奖励Id
+}
+
+# 七日
+C2GS_SevenDay 2006 {
+	request {
+		roleid   0   		: integer
+		type   	1   		: integer                       # 1七日信息 2领取任务奖励 3领取积分奖励
+		taskId  2   		: integer                       # 任务Id 2 3 必选
+		resId  3   		    : integer                       # 宠物Id/皮肤Id 3必传
+	}
+	response {
+       code 0               : integer         				# 返回状态码 0成功 2 参数不合法 10801奖励已领取 10802积分不足或者任务未完成
+       msg 1                : string           				# 返回信息描述
+       sevenDayData 2       : SevenDayData           		# 七日活动数据 type 1 3 4 会返回该参数
+	   rewardList 3       	: *RewardData           		# 奖励信息
+	   skinDataList 4      : *HeroSkinData                  # 皮肤数据
+	   petData 5           : PetListData                    # 宠物数据
+	   petItemData 6       : PetData                    	# 奖励宠物数据
+    }
+}
+
+# 订单状态
+C2GS_OrderStatus 2007 {
+	request {
+		roleid   0   		: integer
+		orderId   	1   	: string                       # 订单id
+	}
+	response {
+       code 0               : integer         				# 返回状态码
+       msg 1                : string           				# 返回信息描述
+       status 2       		: integer           			# 订单状态 
+    }
+}
+
+# 预览玩家英雄数据
+.PreviewPlayerHeroData {
+	heroItemData 0      : HeroItemData              # 英雄数据
+	petData 1 		    : PetData          			# 宠物数据
+	scienceData 2		: ScienceData				# 科技数据
+	haloData 3		    : HaloData                  # 光环数据
+	runeData 4   		: *StoneItemData            # 符石数据
+	starData 5   		: StarData            		# 星座数据
+	newStoneData 6      : *StoneItemData            # 符石数据
+	titleList 7      	: *titleData            	# 称号数据
+	stoneComboDataList 8    : *StoneComboData       # 符石组合数据
+	uppermost_level 9       : *ProfessionInt        # 魔物之地 所有职业当前最大层
+	petSecondData 10 		: PetData          		# 助战宠物数据
+	trammelData 11          : TrammelData           # 羁绊数据
+	blessPlayerCount 12     : integer               # 祈福人数
+    blessBuffList 13        : *integer              # 祈福buff
+    newFishLv 14            : *MapItem              # 新钓鱼等级
+    runeStreng 15           : RuneStrengData        # 符石强化
+	wingDataList 16         : *WingItemData         # 翅膀列表
+	breakMonsterDataList 17 : *ItemBreakMonsterPlaceData         # 魔王讨伐
+	goldSkinList 18         : *integer              # 灵铠
+	lifeCard 19 		    : integer               # 终身卡
+}
+
+# 预览玩家数据
+C2GS_PreviewPlayerData 2008 {
+	request {
+		roleid   0   		: integer
+		type     1          : integer # 类型1 预览英雄数据
+		pid   2          	: integer # 玩家Id
+		heroId   3          : integer # 英雄Id
+		profession   4      : integer # 职业
+	}
+	response {
+       code 0               : integer         				# 返回状态码
+       msg 1                : string           				# 返回信息描述
+       playerHeroData 2      : PreviewPlayerHeroData        # 预览英雄数据
+    }
+}
+
+# 超值礼包请求
+C2GS_SuperGiftRequest 2009 {
+	request {
+		type 0       				: integer       				# 消息类型
+		roleid   1   				: integer
+		giftId   2   				: integer						# 礼包id
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		giftSuperData 2				: GiftSuperData					# 超值礼包数据
+    }
+}
+
+
+# 取战斗分包
+C2GS_BattleGetResultEncode 2010 {
+	request {
+		serialId 0 						: integer 						# 战斗唯一标识
+		mode 1 							: integer                       # 
+		roleid   2   		: integer
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述 
+		
+		resultListEncode 2     : string  								 # 战斗服返回
+    }
+}
+
+.UnionRankData {
+	unionId 0                  :integer                                 #工会Id
+	level 1                    :integer                                 #等级
+	val 2                      :integer                                 #伤害值
+	pos 3                      :integer                                 #排名 -1未上榜
+	name 4                     :string                                  #工会名
+	playerName 5               :string                                  #玩家昵称
+	playerAvatar 6             :string                                  #玩家头像
+	pid 7                      :integer                                 #玩家唯一标识
+	titleid 8                  :integer                                 #称号
+	unionServerson 9           :integer                                 #工会子服
+}
+
+# 排行榜奖励
+.UnionRankReward {
+	state 0                  :integer                                 #奖励领取状态 0不可领 1可领
+	rank 1                   :integer                                 #排名
+}
+
+# 工会排行榜
+C2GS_UnionRank 2011 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 2工会排行榜 4工会玩家排行榜 7工会玩家排行榜奖励领取 8工会排行榜奖励领取 9奖励领取状态
+		
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		rankData 2              : *UnionRankData                         # 排名数据
+		myRank 3       		    : UnionRankData                          # 我的排名
+		unionRankReward 4		: UnionRankReward						 # 工会排行榜奖励
+		unionPlayerRankReward 5	: UnionRankReward						 # 工会玩家排行榜奖励
+		rewardList 6            : *RewardData                            # 奖励列表
+    }
+}
+
+# 爬塔
+C2GS_Tower 2012 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1信息 2升级 3挂机信息 4挂机奖励 5快速挂机 7排名奖励信息 8排名奖励领取 9排名信息
+		star 2 							: integer 						# 星座层数
+		right 3 						: integer 						# 是否右侧属性0否1是
+		playType 4 						: integer 						# 广告类型 1 看广告 2 花钻石 3 免广告
+		id 5 							: integer 						# id
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		starData 2				: StarData								 # 星座数据
+		rankRewardList 3 		: *integer 								 # 排名奖励已领取id
+		rewardList 4            : *RewardData                            # 奖励列表
+		maxFloor   5            : integer                                # 最大塔层
+		rankData 6				: *RankPlayerData			   			 # 排行榜数据	
+		myRank 7				: RankPlayerData			             # 自己的排名
+    }
+}
+
+# 星座数据
+.TalentCustomData {
+	id 0                  : integer								 # 星座层数
+	name 1        		  : string							 # 星座右属性
+	desc 2                : string								 # 描述
+	talentDataList 3      : *TalentData                      # 奖励列表
+}
+
+# 天赋
+C2GS_Talent 2013 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1天赋降级 2自定义天赋保存 3自定义天赋查看 4天赋应用
+		heroId 2 						: integer 						# 英雄Id
+		talentId 3 						: integer 						# 天赋Id
+		customId 4 						: integer 						# 自定义天赋Id
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		talentDataList 2        : *TalentData                            # 天赋
+		talentUseNum 3          : integer                                # 天赋可用点数
+		talentGetNum 4          : integer                                # 天赋获取点数
+		level 5   		        : integer                                # 等级
+		customDataList 6        : *TalentCustomData                      # 自定义天赋数据
+    }
+}
+
+# 庆典活动数据
+.NationalDayData {
+	score   0   					: integer					    # 积分
+	startTime 1 					: integer 						# 活动开始时间
+	endTime  2   					: integer                       # 活动结束时间
+	achievementTypeDict 3           : *AchievementItemData     		# 成就列表
+	scoreRewardIdList  4   		    : *integer                      # 已领取的积分奖励Id
+	rewardIdList   	5   		    : *integer                      # 已领取任务奖励Id
+	giftDict 6           			: *AchievementItemData     		# 已购买礼包列表
+}
+
+# 庆典活动
+C2GS_NationalDay 2014 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1详情 2领取奖励 3领取积分奖励 4免费礼包
+		taskId  2   					: integer                       # 任务Id 2 3必选
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		nationalDayData 2       : NationalDayData                        # 庆典活动数据
+		rewardList 3       		: *RewardData           				 # 奖励信息
+    }
+}
+
+
+# 转盘活动数据
+.RouletteData {
+	score   0   					: integer					    # 已有转盘次数
+	startTime 1 					: integer 						# 活动开始时间
+	endTime  2   					: integer                       # 活动结束时间
+	rouletteAwardDict 3             : *AchievementItemData     		# 转盘已领取奖励
+	achievementTypeDict 4           : *AchievementItemData     		# 成就列表
+	rewardIdList  5   		        : *integer                      # 已领取任务奖励Id
+	taskIDList   	6   		    : *integer                      # 任务列表Id
+	roulettePhase 7                 : integer					    # 转盘第几期
+	todayCount 8                    : integer					    # 今日剩余次数
+}
+
+# 转盘活动
+C2GS_Roulette 2015 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1详情 2领取任务奖励 3开始转盘
+		taskId  2   					: integer                       # 任务Id 2 必选
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		rouletteData 2          : RouletteData                           # 转盘活动数据
+		rewardList 3       		: *RewardData           				 # 奖励信息
+		rouletteid 4            : *integer								 # 中奖id
+		castDiamond 5           : integer								 # 消耗钻石
+    }
+}
+
+# 排行榜英雄数据
+.RankHeroData {
+	skinId 0 					: integer 						# 皮肤
+	petId 1 					: integer 						# 宠物Id
+	profession 2 				: integer 						# 职业
+	powerVal 3 					: integer 						# 战力
+	wingId 4 					: integer 						# 
+}
+
+# 跨服竞技场排名数据
+.KfArenaRankData {
+	profession 0 					: integer 						# 职业
+	pid 1 							: integer 						# 玩家唯一标识
+	serverson 2 					: integer 						# 子服
+	skinId 3 						: integer 						# 皮肤Id
+	petId 4 						: integer 						# 宠物Id
+	rank 5 							: integer 						# 排名
+	name 6							: string 						# 玩家名称
+	avatar 7						: string 						# 头像
+	advLevel 8						: integer 						# 冒险等级
+	unionName 9						: string 						# 工会名称
+	titleid 10                      : integer 						# 称号
+	lv 11                           : integer 						# 魔物之地塔层,跨职业竞技场积分
+	protectTime 12                  : integer 						# 跨职业竞技场保护时间
+	upHeroData 13                   : *RankHeroData 				# 上阵英雄列表
+	score 14 						: integer 						# 积分
+	star 15 						: integer 						# 星星
+	powerVal 16 					: integer 						# 战力值
+	danType 17 						: integer 						# 段位
+	wingId 18                       : integer                       # 翅膀
+	magicSkin 19                    : integer                       # 幻化皮肤
+	playbackSerialId 20             : string                        # 战斗回放唯一标识
+	type 21 						: integer 						# 1主动挑战 2被挑战
+	name1 22						: string 						# 玩家名称
+	avatar1 23						: string 						# 头像
+}
+
+# 跨服竞技场日志
+.KfArenaRecord {
+	pid 0 							: integer 						# 玩家唯一标识
+	rank 1 							: integer 						# 排名变化
+	type 2 							: integer 						# 1主动挑战 2被挑战
+	createTime 3 					: integer 						# 挑战时间
+	name 4							: string 						# 玩家名称
+	avatar 5						: string 						# 头像
+	advLevel 6						: integer 						# 冒险等级
+	playbackSerialId 7         		: string         				# 战斗回放唯一标识
+	serverson 8						: integer 						# 子服
+	result 9						: integer 						# 战斗结果 0失败 1胜利
+}
+
+# 跨服竞技场商品数据
+.KfArenaShopData {
+	shopId 0 							: integer 						# 商品Id
+	num 1 								: integer 						# 购买数量
+}
+
+# 跨服竞技场奖励
+.KfArenaReward {
+	rank 0							: integer 						# 周排名
+	dayRank 1						: integer 						# 日排名 -2不可领取 -1未上榜 大于0排名
+	profession 2 					: integer 						# 职业
+	result 3 						: integer 						# 结果 0不可领 1可领
+	danType 4 						: integer 						# 段位
+	danTypeList 5 					: *integer 						# 已领段位
+}
+
+# 跨服竞技场
+C2GS_KfArena 2016 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1职业第一名详情 2刷新挑战玩家
+		profession 2 					: integer 						# 职业
+		buyNum 3 						: integer 						# 挑战券购买数量
+		shopId 4 						: integer 						# 商品Id
+		resId 5 						: integer 						# 资源Id
+		rewardType 6					: integer 						# 奖励类型 0每日奖励 1每周奖励
+		rank 7					        : integer 						# 挑战玩家排名
+		myRank 8					    : integer 						# 我的排名
+		challengePid 9					: integer 						# 挑战玩家Id
+		challengeType 10				: integer 						# 挑战类型 1普通 2快速
+		pageNum 11				        : integer 						# 页数
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+		firstRankList 3       	: *KfArenaRankData           			 # 职业排名第一信息列表
+		serversonList 4         : *string								 # 跨服Id
+		weekLeftTime 5          : integer								 # 结算剩余时间
+		refreshNum 6            : integer								 # 刷新次数（单个职业）
+		ticketNum 7             : integer								 # 挑战券
+		ticketBuyNum 8          : integer								 # 挑战券购买次数
+		shopData 9          	: *KfArenaShopData						 # 商品购买数据
+		rewardData 10          	: *KfArenaReward						 # 奖励
+		challengeDataList 11    : *KfArenaRankData           			 # 挑战列表
+		challengeDataRefreshTime 12    : integer           			     # 挑战数据刷新时间
+		myRank 13			    : integer 								 # 我的排名
+		rankList 14             : *KfArenaRankData           			 # 排名列表
+		rank3List 15            : *KfArenaRankData           			 # 前3名
+		historyRankList 16      : *KfArenaRankData           			 # 往期前3
+		recordList 17      		: *KfArenaRecord           			     # 日志列表
+		rewardList 18			: *RewardData                 	         # 奖励信息
+		petData 19	            : PetListData                    		 # 宠物数据
+		shopPetId 20       		: integer                    			 # 奖励宠物Id
+		kfArenaRecordData 21    : *KfArenaRecordInfo				 	 # 跨服竞技场日志记录信息
+		dayLeftTime 22          : integer								 # 日结算剩余时间
+    }
+}
+
+
+# 数组
+.SprotoArraryInt {
+	valArr 0							: *integer 						
+}
+
+.ProfessionArraryInt {
+    professionid 0 						: integer        
+	valArr 1							: *integer
+}
+
+.ProfessionInt {
+    professionid 0 						: integer        
+	valInt 1							: integer
+}
+
+.BuffItem {
+    key 0 						    : integer        
+	count 1							: integer
+}
+
+.ProfessionTowerBuffItem {
+    professionid 0 						: integer     
+	buffList 1							: *BuffItem
+}
+
+
+.ProfessionTowerMonster {
+    professionid 0 						: integer        
+	monsterLeftArr 1					: *integer
+	monsterRightArr 2				    : *integer
+}
+
+.ProfessionTowerAward {
+    professionid 0 						: integer        
+	rewardList 1                        : *RewardData                         # 奖励列表		
+}
+
+# 元素塔
+.ProfessionTower {
+    uppermost_level 0                   : *ProfessionInt                      # 所有职业当前最大层
+    resetStateList 1                    : *ProfessionInt                      # 所有职业重置状态
+    sweepStateList 2                    : *ProfessionInt                      # 所有职业扫荡状态
+    buffList 3                          : *ProfessionTowerBuffItem            # 所有职业已选择的buff列表	
+    routeList 4                         : *ProfessionArraryInt                # 所有职业已选择的路线
+    monsterList 5                       : *ProfessionTowerMonster             # 所有职业当前大关的怪物id
+    reward 6                            : *ProfessionTowerAward               # 奖励列表		
+    rewardListGet 7                     : *ProfessionInt                      # 所有职业已领取的奖励最高层	
+    randomBuffList 8                    : *ProfessionArraryInt         		  # 返回随机三个buff
+	viewAchieveIdList 9				    : *integer							  # 查看成就列表
+	
+	sweepRouteStateList 10              : *ProfessionInt                      # 所有职业是否可重新选择当前路线
+	
+	autoBuffIndex 11				    : *integer							  # 自动选择buff
+	autoBuffIndex2 12				    : *integer							  # 自动选择buff 职业2
+	autoBuffIndex3 13				    : *integer							  # 自动选择buff 职业3
+	autoBuffIndex4 14				    : *integer							  # 自动选择buff 职业4
+	autoBuffIndex5 15				    : *integer							  # 自动选择buff 职业5
+}
+
+
+
+# 称号
+C2GS_Title 2017 {
+	request {
+		type 0       				: integer       				# 
+	    paramInt 1       		    : integer       				#
+	    
+	    roleid   4   		: integer
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		result 1                  	: integer         				# 返回状态码
+		msg 2                   	: string           				# 返回信息描述
+		titleData 3                 : *titleData
+    }
+}
+
+
+
+# 元素塔
+C2GS_ProfessionTower 2018 {
+	request {
+		type 0       				: integer       				# 1 请求元素塔数据 2 请求排行榜数据 3 选路线 4 战斗 5 重置 6 扫荡 7 随机三个buff 8 选buff 9 领奖 12 自动选择buff
+		professionid 1              : integer       				#
+		layer 2                     : integer       				# 塔层
+	    paramInt 3       		    : integer       				#
+	    roleid   4   		        : integer
+		viewAchieveIdList 5			: *integer						# 查看成就列表
+		giveup   6   		        : integer                       # 放弃buff 1:放弃 0:不放弃
+		autoBuffList   7   		    : *integer                      # 
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		result 1                  	: integer         				# 返回状态码
+		msg 2                   	: string           				# 返回信息描述
+		
+		professionTowerData 3       : ProfessionTower               # 
+		randomBuffList 4            : *integer         				# 返回随机三个buff
+		rewardList 5                : *RewardData                   # 奖励列表		
+    }
+}
+
+
+
+# 职业塔宝箱装备数据
+.ProfessionTowerBoxEquipData {
+	equipId 0       				: integer       				# 装备Id
+	count 1       		    		: integer       				# 碎片数量
+}
+
+# 职业塔宝箱装备数据
+.ProfessionTowerBoxWishData {
+	profession 0       				: integer       				# 职业
+	wishSuitId 1       		    	: integer       				# 许愿Id
+}
+
+# 职业塔宝箱
+C2GS_ProfessionTowerBox 2019 {
+	request {
+		roleid   0   				: integer
+		type 1       				: integer       				# 1信息  2许愿 3合成 4开箱子 5取消许愿
+	    profession 2       		    : integer       				# 职业Id
+	    suitId 3       		        : integer       				# 套装Id
+	    equipId 4       		    : integer       				# 装备Id
+	}
+	response {
+		code 0                  	: integer         				# 返回状态码
+		msg 1                   	: string           				# 返回信息描述
+		wishList 2                  : *ProfessionTowerBoxWishData   # 许愿数据
+		equipDataList 3             : *ProfessionTowerBoxEquipData  # 装备碎片数据
+		rewardList 4				: *RewardData                 	# 奖励信息
+		equipIdList 5               : *integer         				# 开箱子获得的装备碎片Id
+    }
+}
+
+# 魔物之地排行榜
+C2GS_ProfessionTowerRankRequest 2020 {
+ 	request {
+		type 0       				    : integer       			   # 排行榜类型
+		count 1                         : integer       			   # 排行榜条数
+		profession 2                    : integer       			   # 职业
+		roleid   3   		            : integer
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		rankData 2				        : *KfArenaRankData			   # 排行榜数据	
+		myRank 3				        : KfArenaRankData			   # 自己的排名
+    }
+}
+
+# 冒险
+C2GS_Adventure 2021 {
+ 	request {
+		roleid   0   		            : integer
+		type 1       				    : integer       			   # 类型 1扫荡
+		battleSerialId 2                : integer       			   # 战斗唯一标识Id
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		rewardList 2					: *RewardData                  # 奖励信息
+    }
+}
+
+# 英雄
+C2GS_Hero 2022 {
+ 	request {
+		roleid   0   		            : integer
+		type 1       				    : integer       			   # 类型 1部位强化 2幻化 3羁绊信息 4羁绊激活 5皮肤查看
+		heroId 2    					: integer       			   # 英雄Id
+		part 3    						: integer       			   # 部位
+		magicHeroId 4    				: integer       			   # 幻化皮肤Id
+		id 5 			   				: integer       			   # Id
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		partStrengthList 2    			: *integer       			   # 部位强化等级列表
+		trammelData 3             		: TrammelData                  # 羁绊数据
+		skinDataList 4                  : *HeroSkinData                # 皮肤数据
+    }
+}
+
+# 已领取基金奖励数据
+.FundRewardData {
+	id 0       					: integer       				# 配置表id
+	type 1						: integer       				# 奖励类型，1-免费奖励，2-付费奖励
+}
+
+# 基金数据
+.FundData {
+	type 0       					: integer       				# 基金类型
+	rewardData 1					: *OpenItemData       		    # 领取奖励数据
+    superState  2 					: integer       				# 超值基金激活状态，0-未激活，1-已激活
+    initProgress 3                  : integer                       # 基金初始进度
+}
+
+
+
+# 基金请求
+C2GS_FundRequest 2023 {
+ 	request {
+		roleid 0   		            	: integer
+		type 1    						: integer       			   # 请求类型，1-领取奖励，2-同步基金进度
+		id 2       						: integer       			   # 配置表id
+		rewardType 3       				: integer       			   # 奖励类型，1-免费奖励，2-付费奖励
+		fundType 4       				: integer       			   # 基金类型
+		chooseResId 5       			: integer       			   # 自选资源id
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		rewardList 2					: *RewardData                  # 奖励信息
+		fundData 3  					: *FundData       			   # 基金数据
+    }
+}
+
+# 跳转礼包请求
+C2GS_JumpGiftRequest 2024 {
+ 	request {
+		roleid 0   		            	: integer
+		code 2       					: string       			       # 兑换码
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		jumpGiftData 2  				: JumpGiftData       		   # 跳转礼包数据
+    }
+}
+
+# 商品购买数据
+.GoodsBuyData {
+	goodsId 0   		            	: integer						   # 商品Id
+	count 1       						: integer       			       # 购买次数
+}
+
+# 限时特卖数据
+.FlashSaleData {
+	buyDataList 0                        :*GoodsBuyData                    # 限时商品购买数据
+	weekday 1                            : integer                         # 周数
+	endTime 2                            : integer                         # 活动截止时间
+	resDataList 3                        : *OpenItemData                   # 可选资源
+}
+
+# 累计充值数据
+.TotalRechargeData {
+	totalRechargeMoney 0                 : integer                         # 充值金额
+	rewardIdData 1                       : *integer                        # 已领取奖励列表
+	endTime 2                            : integer                         # 活动截止时间
+	resDataList 3                        : *OpenItemData                   # 可选资源
+}
+
+# 每日充值数据
+.DayRechargeData {
+	dayCount 0                 			 : integer                         # 累充天数
+	rewardIdData 1                       : *OpenItemData                   # 已领取奖励列表
+	endTime 2                            : integer                         # 活动截止时间
+}
+
+# 每日特卖数据
+.DaySpecialData {
+	expireTime 0                 		 : integer                         # 过期时间
+	purchasedData 1                      : *OpenItemData                   # 已购买的商品数据
+}
+
+# 新手补给数据
+.NewPlayerFundData {
+	reward1List 0                 		 : *integer                         # 奖励1已领取id
+	reward2List 1                 		 : *integer                         # 奖励2已领取id
+	reward3List 2                 		 : *integer                         # 奖励3已领取id
+	reward2BuyState 3                 	 : integer                          # 奖励2购买状态
+	reward3BuyState 4                	 : integer                          # 奖励3购买状态
+}
+
+# 钓鱼礼包
+.FishGiftData
+ {
+	expireTime 0                 		 : integer                         # 过期时间
+	purchasedData 1                      : *integer                   	   # 已购买的商品数据
+}
+
+# 终身卡
+.LifeCardData
+ {
+	state 0                 		 	: integer                          # 终身卡状态，0-未激活，1-已激活
+	receiveTime 1                    	: integer                   	   # 领取每日奖励时间
+}
+
+
+# 代金券
+.VoucherData
+ {
+	firstList 0                 		: *integer                          # 首次购买数据
+}
+
+# 商店
+C2GS_Shop 2025 {
+ 	request {
+		roleid 0   		            	: integer
+		type 1       					: integer       			       # 类型 1限时特卖
+		id 2         					: integer       			       # 领取奖励Id
+		resId 3         				: integer       			       # 领取奖励可选资源Id
+		rewardType 4         			: integer       			       # 领取奖励类型
+		goodsId 5         			    : integer       			       # 商品id
+		goodsType 6         			: integer       			       # 商品类型
+		goodsAttach 7         			: string       			           # 商品附加数据
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		rewardList 2					: *RewardData                  # 奖励信息
+		flashSaleData 3					: FlashSaleData                # 限时特卖数据
+		totalRechargeData 4				: TotalRechargeData            # 累计充值数据
+		dayRechargeData 5				: DayRechargeData              # 每日充值数据
+		daySpecialData 6				: DaySpecialData               # 每日特卖数据
+		newYearRechargeData 7			: TotalRechargeData            # 春节累充数据
+		newPlayerFundData 8				: NewPlayerFundData			   # 新手补给数据
+		fishGiftData 9					: FishGiftData				   # 钓鱼礼包数据
+		lifeCardData 10					: LifeCardData				   # 终身卡
+		voucherData 11					: VoucherData				   # 代金券
+    }
+}
+
+
+# 跨职业竞技场排行榜
+C2GS_CrossProfessionArenaRank 2026 {
+ 	request {
+		type 0       				    : integer       			   # 排行榜类型
+		count 1                         : integer       			   # 排行榜条数
+		roleid   2   		            : integer
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		rankData 2				        : *KfArenaRankData			   # 排行榜数据	
+		myRank 3				        : KfArenaRankData			   # 自己的排名
+    }
+}
+
+# 跨职业竞技场
+C2GS_CrossProfessionArena 2027 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1获取竞技场信息（挑战列表，日志） 2刷新挑战列表 3设置今日挑战职业
+		profession 2 					: integer 						# 职业
+		buyNum 3 						: integer 						# 挑战券购买数量
+		challengePid 4					: integer 						# 挑战玩家Id
+	}
+	response {
+        code 0                  : integer								 # 返回状态码
+        msg 1                   : string  								 # 返回信息描述
+	
+		weekLeftTime 2          : integer								 # 结算剩余时间
+		refreshNum 3            : integer								 # 刷新次数（单个职业）
+		ticketNum 4             : integer								 # 挑战券
+		ticketBuyNum 5          : integer								 # 挑战券购买次数
+	
+		
+		challengeDataList 6    : *KfArenaRankData           			 # 挑战列表
+		challengeDataRefreshTime 7    : integer           			     # 挑战数据刷新时间
+		myRank 8			    : integer 								 # 我的排名
+		
+		recordList 9      		: *ArenaRecordData           			     # 日志列表
+	
+		kfArenaRecordData 10    : *KfArenaRecordInfo				 	 # 跨服竞技场日志记录信息
+		dayLeftTime 11          : integer								 # 日结算剩余时间
+		isCrossRank 12          : integer								 # 是否跨战区 0 本区 1 跨区
+		
+		rewardList 13			: *RewardData                   # 奖励数据  
+		seetDayData 14          	: KfArenaReward			                # 排行榜结算奖励
+		seetWeekData 15          	: KfArenaReward			                # 排行榜结算奖励
+		
+		myChallenge 16    : KfArenaRankData           			 # 挑战列表
+		
+		 
+    }
+}
+
+.GuildExpeditionMonsterData {
+	monsterId 0   		           		: integer					   # 怪物Id
+	hp 1       				    	    : integer       			   # 怪物最大血量
+	receive 2       				    : integer       			   # 是否已领取奖励 0否 1是
+	placeId 3       				    : integer       			   # 地点Id
+	maxHp 4       				    	: integer       			   # 怪物最大血量
+}
+
+.GuildExpeditionHelpItemData {
+	pid 0   		           			: integer					   # 玩家唯一标识
+	isHelp 1       				    	: integer       			   # 是否已支援 0否 1是
+	time 2       				    	: integer       			   # 支援时间（毫秒）
+	name 3   		           			: string					   # 玩家昵称
+}
+
+
+.GuildExpeditionShopData {
+	id 0   		           				: integer					   # 商品id
+	resId 1       				    	: integer       			   # 选择的奖励id
+	count 2       				    	: integer       			   # 购买次数
+}
+
+.GuildExpeditionLogItemData {
+	pid 0   		           			: integer					   # 玩家唯一标识
+	type 1       				    	: integer       			   # 类型 1激励 2挑战
+	time 2       				    	: integer       			   # 支援时间（毫秒）
+	name 3   		           			: string					   # 玩家昵称
+	val 4   		           			: integer					   # 伤害值
+}
+
+# 工会远征登录返回数据
+.GuildExpeditionData {
+	isHelp 0   		           			: integer					   # 是否已支援 0否 1是
+	challengeCount 1   		        	: integer					   # 可挑战次数
+	monsterList 2   					: *GuildExpeditionMonsterData  # 怪物列表
+	rankReward 3				    	: UnionRankReward			   # 工会排行榜奖励
+}
+
+# 工会远征
+C2GS_GuildExpedition 2028 {
+ 	request {
+		roleid 0   		           		: integer
+		type 1       				    : integer       			   # 类型 1远征信息 2远征支援 3支援详情 4商品信息 5购买商品 6激励 7杀死怪 8领取击杀奖励 9日志 10公会排名 11个人排名 12领取排名奖励 13排名信息
+        productId 2       				: integer       			   # 商品id
+        resId 3       					: integer       			   # 可选资源id
+		monsterIndex 4       			: integer       			   # 怪物索引
+		page 5       					: integer       			   # 第几页
+		num 6       					: integer       			   # 购买数量
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		isHelp 2   		           		: integer					   # 是否已支援 0否 1是
+		helpList 3						: *GuildExpeditionHelpItemData # 支援列表	
+		monsterList 4   				: *GuildExpeditionMonsterData  # 怪物列表
+		shopData 5						: *GuildExpeditionShopData	   # 商店数据
+		rewardList 6					: *RewardData                  # 奖励数据
+		addBuffCount 7   		        : integer					   # 可用激励次数
+		challengeCount 8   		        : integer					   # 可挑战次数
+		leftTime 9         				: integer					   # 剩余时间
+		logList 10         				: *GuildExpeditionLogItemData  # 日志
+		rankData 11              		: *UnionRankData               # 排名数据
+		myRank 12       		    	: UnionRankData                # 我的排名
+		session 13       		    	: integer              		   # 期数
+		rankReward 14				    : UnionRankReward			   # 工会排行榜奖励
+		historyRank 15       		    : integer              		   # 上期排名
+		serversonList 16         		: *string					   # 跨服Id
+		helpCount 17                    : integer                      # 支援次数
+		challengeBuyCount 18            : integer                      # 挑战购买次数
+    }
+}
+
+
+
+
+.MapItem {
+	key 0   		           			: integer					   # 
+	val 1   		        	        : integer					   # 
+	isGet 2   		        	        : integer					   # 
+}
+
+# 新钓鱼
+C2GS_NewFish 2029 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1获取信息 2钓鱼 3购买鱼饵 4鱼升级 5切换鱼饵 6切渔场 7自动钓鱼
+		fishid 2                        : integer
+		baitid 3                        : integer
+		num 4                           : integer
+		fishgroundid 5                  : integer
+		taskid 6                        : integer
+	}
+	response {
+        code 0                          : integer								 # 返回状态码
+        msg 1                           : string  								 # 返回信息描述
+	
+		fishingGround 2                 : *integer								 # 已解锁的渔场 数组
+		fishData 3                      : *MapItem								 # 鱼数量，key = num
+		fishBait 4                      : *MapItem								 # 鱼饵数量，key = num
+		fishingGroundFishing 5          : *MapItem							     # 渔场钓鱼次数 key = num
+	
+		
+		taskAward 6                     : *MapItem          			        # 任务领奖状态 key = num  2:已领取
+		fishLv 7                        : *MapItem           			        # 鱼等级 key = num
+		fishingCount 8			        : integer 								# 一共钓鱼的次数
+		
+		
+		fishingGroundid 9      		    : integer          			            # 当前渔场id
+		curFishBait 10                  : integer				 	            # 当前使用鱼饵
+		fishPower 11                    : integer				 	            # 钓鱼体力
+		
+		fishtype 12 					: integer 						        # 2
+        fishid 13                       : integer                               # 2
+        
+        fishQualityArr 14               : *integer								# 已钓鱼数量
+        zawuCount 15                     : integer 						        # 杂物数量
+        equipCount 16                    : integer 						        # 装备数量
+        foodCount 17                     : integer 						        # 食物数量
+        usebaitArr 18                    : *MapItem           			        # 消耗鱼饵 key = num
+        rewardList 19					: *RewardData                           # 奖励信息
+        
+        equipQualityArr 20               : *integer								# 已钓装备数量
+        fishingGroundRedPoint 21         : *integer								# 渔场红点
+        fishRedPoint 22                  : *integer								# 鱼红点
+        usefishPower 23                  : integer								# 一共消耗体力
+        
+    }
+}
+
+# 祈福日志
+.GuildBlessLogItemData {
+	pid 0   		           			: integer					   # 玩家唯一标识
+	id 1       				    		: integer       			   # 祈福id
+	time 2       				    	: integer       			   # 祈福时间
+	name 3   		           			: string					   # 玩家昵称
+}
+
+# 公会数据
+.GuildData {
+	taskAchievementList 0           : *AchievementItemData     	   # 成就列表
+	taskRewardIdList  1   		    : *integer                     # 已领取任务奖励Id
+	taskBoxIdList  2	   		    : *integer                     # 领取宝箱奖励Id
+	taskActiveVal 3                 : integer         			   # 今日活跃值
+	blessCount 4                 	: integer         			   # 祈福次数
+	blessPlayerCount 5              : integer         			   # 祈福玩家数
+	blessLog 6                 		: *GuildBlessLogItemData       # 祈福日志
+	blessBuffList 7					: *integer					   # 祈福buff
+	blessPreviewBuffList 8			: *integer					   # 祈福预览buff
+}
+
+# 工会数据
+C2GS_Guild 2030 {
+ 	request {
+		roleid 0   		           		: integer
+		type 1       				    : integer       			   # 类型 1任务信息 2任务奖励领取 3任务宝箱奖励 4祈福信息 5祈福 6祈福日志
+		taskId 2       				    : integer       			   # 任务Id
+		blessId 3       				: integer       			   # 祈福Id
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		guildData 2						: GuildData                    # 公会数据
+		rewardList 3					: *RewardData                  # 奖励数据
+    }
+}
+
+# 公会战--玩家上战信息
+.GuildBattlePlayerInfo {
+	pid 0 								: integer									# 
+	name 1 								: string									# 名字
+	avatar 2 							: string									# 头像
+	titleid 3 							: integer									# 称号
+	powerVal 4 							: integer									# 战力
+	request 5 							: integer									# 是否请求出战
+	battle 6 							: integer									# 是否出战
+	advLevel 7 							: integer									# 冒险等级
+}
+
+# 公会战--公会数据
+.GuildBattleUnionData {
+	unionId 0						: integer									# 公会id
+    name 1							: string									# 公会名称
+    serverson 2						: integer									# 公会区服
+	star 3							: integer									# 星数
+	score 4							: integer									# 分数
+	powerVal 5						: integer									# 战力值
+	level 6							: integer									# 公会等级
+	playerAvatar 7					: string									# 公会头像
+	playerName 8					: string									# 会长名字
+	rank 9							: integer									# 排名
+	result 10						: integer								    # 战斗结果，-1无0负1胜
+	settleScore 11					: integer								    # 结算分数
+	loopNum 12						: integer								    # 轮数
+}
+
+# 战斗日志
+.GuildBattleRecord {
+	name 0							: string									# 名称
+    type 1							: integer									# 类型 -- 1我方打赢了 2我方被打了 3我方成功防御了
+    hard 2							: integer									# 难度系数
+	rank 3							: integer									# 排名
+	challengeName 4					: string									# 名称
+	createTime 5					: integer									# 创建时间
+	star 6							: integer									# 获得星数
+}
+
+# 战斗分组数据
+.GuildBattleGroup {
+	union1Data 0						: GuildBattleUnionData						# 公会1数据
+    union2Data 1						: GuildBattleUnionData						# 公会2数据
+    time 2								: integer									# 时间	
+}
+
+# 公会战数据
+.GuildBattleData {
+	register 0       				    : integer       			   				# 是否报名
+	playerInfoList 1       				: *GuildBattlePlayerInfo       			    # 出战信息
+	shopData 2						    : *GuildExpeditionShopData                  # 商店数据
+	season 3       				    	: integer       			   				# 第几个赛季
+	loopNum 4       				    : integer       			   				# 第几轮
+	leftTime 5       					: integer       			   				# 剩余时间
+	state 6       						: integer       			   				# 当前赛季状态
+	seasonStartTime 7       			: integer       			   				# 赛季开始时间
+	seasonEndTime 8       				: integer       			   				# 赛季结束时间
+	atkHeroData 9          				: *integer								 	# 攻击英雄
+	defHeroData 10          			: *integer								 	# 防守英雄
+	serversonList 11        			: *integer					   			    # 跨服Id
+	rewardData 12          				: *KfArenaReward							# 奖励
+	registerLoopNum 13       			: integer       			   				# 报名轮数
+	matchUnionList 14					: *GuildBattleUnionData                     # 公会数据
+	battleRequest 15       				: integer       			   				# 是否请战过
+	challengeDataList 16       			: *KfArenaRankData           			    # 挑战数据列表
+	challengeNum 17       				: integer       			   				# 挑战次数
+	enemyUpHeroData 18	                : *RankHeroData 							# 敌方防御英雄列表
+	myUpHeroData 19	                    : *RankHeroData 							# 我方上阵英雄列表
+	defSuccessNum 20       				: integer       			   				# 成功防御次数
+	debuff 21       					: integer       			   				# 是否扰乱中
+	star 22       						: integer       			   				# 星星数
+	recordList 23       				: *GuildBattleRecord       			   		# 日志
+	historyRankList 24					: *GuildBattleUnionData                     # 历史排名
+	battleGroupList 25					: *GuildBattleGroup                    		# 分组数据
+	rankList 26							: *GuildBattleUnionData                    	# 当期排名
+	myUnionRank 27						: GuildBattleUnionData                    	# 我的公会排名
+	battleRecordList 28       			: *GuildBattleGroup       			   	    # 对战记录
+	unionPermission 29       			: integer       			   				# 公会权限
+	defRedPointState 30       			: integer       			   				# 防守布阵红点状态
+	seasonScore 31       			    : integer       			   				# 上一赛季分数
+	countDownSeason 32       			: integer       			   				# 倒计时赛季
+	countDownLoopNum 33       			: integer       			   				# 倒计时轮数
+	battleOn 34       					: integer       			   				# 是否出战
+	kfId 35       						: integer       			   				# 跨服Id
+	restLeftTime 36       				: integer       			   				# 休战倒计时
+	historyRankCount 37					: integer                                   # 历史排名列表数量
+	myUnionHistoryRank 38				: GuildBattleUnionData                    	# 我的公会历史排名
+}
+
+# 公会战
+C2GS_GuildBattle 2031 {
+ 	request {
+		roleid 0   		           		: integer
+		type 1       				    : integer       			   # 类型 1入口信息 2报名
+		pid 2       				    : integer       			   # 类型 玩家唯一标识
+		atk 3       				    : integer       			   # 类型 是否攻击阵容
+		up 4       				    	: integer       			   # 类型 是否上阵
+		profession 5       				: integer       			   # 类型 职业
+        productId 6       				: integer       			   # 商品id
+        resId 7       					: integer       			   # 可选资源id
+		challengeIndex 8       			: integer       			   # 挑战索引
+		rewardType 9                    : integer       			   # 领取奖励类型 1对局 2赛季
+		page 10                          : integer       			   # 页数
+		num 11                          : integer       			   # 购买数量
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		guildBattleData 2				: GuildBattleData              # 公会战数据
+		rewardList 3					: *RewardData                  # p奖励数据
+    }
+}
+
+# 传奇竞技数据
+.LegendArenaData {
+	weekLeftTime 0          : integer								 # 结算剩余时间
+	refreshNum 1            : integer								 # 刷新次数
+	ticketNum 2             : integer								 # 挑战券
+	ticketBuyNum 3          : integer								 # 挑战券购买次数
+	challengeDataList 4     : *KfArenaRankData           			 # 挑战列表
+	challengeDataRefreshTime 5    : integer           			     # 挑战数据刷新时间
+	recordList 6      		: *ArenaRecordData           			 # 日志列表
+	kfArenaRecordData 7     : *KfArenaRecordInfo				 	 # 跨服竞技场日志记录信息
+	dayLeftTime 8           : integer								 # 日结算剩余时间
+	rankList 9				: *KfArenaRankData			   			 # 排行榜数据	
+	myRank 10				: integer			   			 		 # 自己的排名
+	atkHeroData 11          : *integer								 # 攻击英雄
+	defHeroData 12          : *integer								 # 防守英雄
+	rewardData 13          	: KfArenaReward							 # 奖励
+	myRankData 14			: KfArenaRankData			   			 # 我的排名数据
+	serversonList 15        : *string					   			 # 跨服Id
+	challengeNum 16         : integer								 # 挑战次数
+	beAtkRecordFlag 17      : integer								 # 被打日志标识
+	atkHeroFlag 18      	: integer								 # 攻击布阵
+	defHeroFlag 19      	: integer								 # 防御布阵
+}
+
+# 传奇竞技
+C2GS_LegendArena 2032 {
+ 	request {
+		roleid 0   		           		: integer
+		type 1       				    : integer       			   # 类型 1排行榜数据 
+		page 2       				    : integer       			   # 第几页
+		challengePid 3       			: integer       			   # 挑战玩家Id
+		rewardType 4       				: integer       			   # 奖励类型 1每日 2每周
+		atk 5       					: integer       			   # 是否攻击阵容
+		up 6       						: integer       			   # 是否上阵
+		profession 7       				: integer       			   # 职业
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		legendArenaData 2				: LegendArenaData              # 传奇竞技数据
+		rewardList 3					: *RewardData                  # 奖励数据
+    }
+}
+
+# 大富翁数据
+.MonopolyData {
+	startTime 0                    : integer								 #
+	endTime 1                      : integer								 #
+	boxCount 2                     : integer								 # 宝箱数
+	scoreTaskAwardState 3          : *integer		     			         # 积分任务领取状态
+	monopolyGiftData 4			   : *GoodsBuyData 						 	 # 礼包数据
+}
+
+# 大富翁
+C2GS_Monopoly 2033 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1获取信息 2投骰子 3开宝箱 4领取积分任务奖励
+		taskid 2                        : integer
+		petid 3                         : integer
+		diceMultiples 4                 : integer
+		goodsId 5                 		: integer						# 商品id
+		
+	}
+	response {
+        code 0                          : integer								 # 返回状态码
+        msg 1                           : string  								 # 返回信息描述
+	
+	    boxCount 2                      : integer								 # 宝箱数
+	    stepCount 3                     : integer								 # 可投骰子次数
+		awardCfgid 4                    : integer								 # 奖励id
+		doubleRate 5                    : integer								 # 是否双倍 1, 2
+		curPos 6                        : integer							     # 骰子最终位置
+		posList 7                       : *integer		     			         # 骰子结果列表
+		chessDict 8                     : *MapItem                                # 奖励格子
+		diceList 9                      : *integer		     			         # 走的格子数
+		useCount 10                     : integer							     # 已投的次数,每轮后会清空上一轮次数
+		round 11                        : integer							     # 积分任务第几轮
+		rewardList 12					: *RewardData                            # 骰子奖励信息
+		
+		scoreTaskAwardState 13          : *integer		     			         # 积分任务领取状态
+		rewardListBox 14				: *RewardData                            # 宝箱奖励
+		rewardListScoreTask 15			: *RewardData                            # 积分任务奖励
+		petData 16                      : PetListData                            # 宠物数据
+        petItemData 17                  : PetData                    	         # 奖励宠物数据
+        
+        rewardListTask 18			    : *RewardData                            # 任务奖励
+        taskRewardIdList  19   		    : *integer                               # 已领取任务奖励Id
+        achievementTypeDict 20           : *AchievementItemData     		         # 成就列表
+
+		monopolyGiftData 21				: *GoodsBuyData 						 # 礼包数据
+		    
+		startTime 22                    : integer								 #
+		endTime 23                      : integer								 #
+    }
+}
+
+# 在线金币
+C2GS_OnlineGold 2034 {
+ 	request {
+		roleid 0   		           		: integer
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+    }
+}
+
+# 同步数据
+C2GS_SyncUserData 2035 {
+ 	request {
+		roleid 0   		           		: integer
+		type 1       				    : integer       			   # 类型 1 打开游戏圈次数
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+    }
+}
+
+# 多服排位赛职业竞猜奖励数据
+.RankContestGuessProfessionRewardData {
+	guessCount 0                        : integer         			   # 猜中几个
+	result 1                        	: integer         			   # 结果 0不可领 1可领 2已领取 3未猜中
+}
+
+# 多服排位赛竞猜奖励数据
+.RankContestGuessRewardData {
+	profession 0                        : integer         			   								   # 职业
+	guessItemDataList 1                 : *RankContestGuessProfessionRewardData         			   # 职业竞猜奖励数据
+}
+
+# 多服排位赛
+.RankContestData {
+	seasonStartTime 1       			: integer       			   				# 赛季开始时间
+	seasonEndTime 2       				: integer       			   				# 赛季结束时间
+	loopNum 3       					: integer       			   				# 第几轮
+	loopLeftTime 4       				: integer       			   				# 轮剩余时间
+	season 5		       				: integer       			   				# 赛季
+	challengeDataList 6					: *KfArenaRankData							# 挑战数据
+	challengeCountList 7				: *ArenaProfessionData						# 挑战次数数据
+	recordList 8 			     		: *KfArenaRecord           			     	# 日志列表
+	historyDataList 9					: *KfArenaRankData							# 上期荣耀
+	seasonRewardDataList 10          	: *KfArenaReward							# 赛季奖励
+	danUpRewardDataList 11          	: *KfArenaReward							# 段位晋升奖励
+	loopRewardDataList 12	          	: *KfArenaReward							# 轮次奖励
+	ticketBuyNum 13 					: integer									# 挑战券购买今日次数
+	serversonList 14        			: *integer					   			    # 跨服Id
+	lastSeasonDanType 15 				: integer 									# 上赛季段位
+	lastLoopDanType 16 					: integer 									# 上轮段位
+	seasonLeftTime 17 					: integer 									# 赛季剩余时间
+	kfArenaRecordDataList 18   			: *KfArenaRecordInfo				 		# 日志新记录信息
+	kfId 19       						: integer       			   				# 跨服Id
+	maxLoopNum 20       				: integer       			   				# 最大轮数
+	historyInfoList 21   				: *KfArenaRecordInfo				 		# 上期荣耀红点信息
+	newLoopRewardData 22	          	: KfArenaReward							    # 轮次奖励
+	isGroupDataList 23	          		: *KfArenaRecordInfo						# 是否已分组
+	peakRewardDataList 24          		: *KfArenaReward							# 巅峰奖励奖励
+	guessLeftTime 25       				: integer       			   				# 竞猜剩余时间
+	guessPidList 26       				: *integer       			   				# 竞猜玩家
+	guessRewardList 27 					: *RankContestGuessRewardData		        # 竞猜奖励数据
+	newHistory 28       				: integer       			   				# 是否新上期荣耀
+	peakStartLeftTime 29       			: integer       			   				# 巅峰赛开启倒计时
+	peakKf 30       					: integer       			   				# 巅峰是否分区
+}
+
+# 多服排位赛
+C2GS_RankContest 2036 {
+ 	request {
+		roleid 0   		           		: integer
+		type 1       				    : integer       			   # 类型 1信息 2组信息 3日志 4上期荣耀 5奖励信息 6奖励领取
+		profession 2       				: integer       			   # 职业
+		challengeRank 3       			: integer       			   # 挑战排名
+		myRank 4   		    			: integer       			   # 我的排名
+		danType 5   		    		: integer       			   # 段位
+		rewardType 6   		    		: integer       			   # 奖励类型 1赛季奖励 2晋升奖励 3轮数奖励
+		guessPid 7   		    		: integer       			   # 竞猜玩家唯一标识
+		guessCount 8   		    		: integer       			   # 猜中几个奖励
+	}
+ 	response {
+        code 0                          : integer         			   # 返回状态码
+        msg 1                           : string           			   # 返回信息描述
+		rankContestData 2				: RankContestData              # 多服排位赛数据
+		rewardList 3					: *RewardData                  # 奖励数据
+    }
+}
+
+# 侧边栏奖励
+C2GS_SideBarReward 2037 {
+  	request {
+  		roleid 0                  		: integer
+ 	}
+	response {
+		code 0                          : integer               # 返回状态码
+		msg 1                           : string                # 返回信息描述
+		rewardList 2                    : *RewardData           # 奖励列表
+		sideBarRewardState 3   			: integer        		# 侧边栏奖励状态
+    }
+}
+
+
+
+# 符石强化
+.RuneStrengData {
+	runeStrengSlot 0                : *integer              # 符石槽位强化等级
+    runeStrengActiveList 1   	    : *integer        		# 已激活的共振
+    curSlot 2                       : integer               # 当前槽位索引
+    jinglian_lv 3                   : integer               # 当前精炼等级
+}
+
+# 符石强化
+C2GS_RuneStreng 2038 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer
+  		paramInt 2                      : integer
+ 	}
+	response {
+		code 0                          : integer               # 返回状态码
+		msg 1                           : string                # 返回信息描述
+		runeStreng 2                    : RuneStrengData        # 符石强化
+    }
+}
+
+# 世界boss
+.WorldBossData {
+	todayDamage 0                         : integer                 # 今日最高伤害
+    historyDamage 1   	                  : integer        		    # 历史最高伤害
+    placeId 2                              : integer                 # gAdventurePlace 索引
+    getAwardList 3                        : *integer                 # 已领取奖励数组  --废弃
+    
+    dayLeftTime 4                         : integer				    # 日结算剩余时间
+    rankList 5				              : *KfArenaRankData		# 排行榜数据
+    myRank 6				              : KfArenaRankData		    # 我的排名数据
+    rewardData 7          	              : KfArenaReward			# 排行榜结算奖励
+    
+    getAwardCfgIndex 8                    : integer				    # 已领取奖励的进度, gDayChallengeReward.id
+}
+
+# 世界boss
+C2GS_WorldBoss 2039 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 1 排行榜  2 世界boss数据 3 领取世界boss奖励  4 领取排行榜奖励
+        page 2       				    : integer       			   # 第几页
+  		paramInt 3                      : integer
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		worldBossData 2                 : WorldBossData 
+		rewardList 3					: *RewardData                   # 奖励数据       
+    }
+}
+
+# 翅膀
+.WingItemData {
+	id 0                            : integer # 翅膀id 
+	star 1                          : integer # 星数
+	level 2                         : integer # 等级
+	initCount 3                     : integer # 初始成就数量
+	count 4                     	: integer # 成就数量
+}
+
+# 翅膀数据
+.WingData {
+	wingDataList 0                       : *WingItemData        # 翅膀列表
+	boxFreeCount 1                       : integer 				# 寻宝免费次数
+	boxResDataList 2                     : *ResDataItem		    # 寻宝碎片数据
+	wingItemData 3                       : WingItemData         # 单个翅膀数据
+	protectCount 4                       : integer 				# 保护次数
+	lifeProtectCount 5                   : integer 				# 终身卡保护次数
+}
+
+# 翅膀
+C2GS_Wing 2040 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer # 类型 1信息 2激活 3穿戴/卸下 4升级 5升星 6寻宝看广告 7寻宝
+  		id 2                            : integer # 翅膀id 
+		heroId 3                        : integer # 英雄Id
+		playType 4                      : integer # 播放类型 1 看广告 2 花钻石 3 免广告
+		boxType 5                       : integer # 寻宝类型 1普通 2十倍
+	}
+	response {
+		code 0                          : integer               # 返回状态码
+		msg 1                           : string                # 返回信息描述
+		wingData 2                      : WingData        		# 翅膀数据
+		rewardList 3					: *RewardData           # 奖励数据
+    }
+}
+
+# 数据
+.PetSevenDayData {
+	startTime 0                    : integer								 #
+	endTime 1                      : integer								 #
+	blessCount 2                   : integer								 # 已祈福次数
+	scoreTaskAwardState 3          : *integer		     			         # 积分任务领取状态
+	petSevenGiftData 4			   : *GoodsBuyData 						 	 # 礼包数据
+}
+
+# 七天神宠活动
+C2GS_petSevenDay 2041 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1获取信息 2祈福1次 3祈福10次 4领积分奖励 5领取任务奖励
+		taskid 2                        : integer
+		petid 3                         : integer
+		goodsId 4                 		: integer						# 商品id	
+	}
+	
+	response {
+        code 0                          : integer								 # 返回状态码
+        msg 1                           : string  								 # 返回信息描述
+	
+		blessResultList 2               : *integer		     			         # 祈福结果列表
+		
+		blessCount 3                    : integer								 # 已祈福次数
+		
+		rewardList 4					: *RewardData                            # 奖励信息
+		
+		scoreTaskAwardState 5          : *integer		     			         # 积分任务领取状态
+		
+		petData 6                      : PetListData                            # 宠物数据
+        petItemData 7                  : PetData                    	         # 奖励宠物数据
+        
+        taskRewardIdList  8   		    : *integer                               # 已领取任务奖励Id
+        achievementTypeDict 9           : *AchievementItemData     		         # 成就列表
+
+		monopolyGiftData 10				: *GoodsBuyData 						 # 礼包数据
+		    
+		startTime 11                    : integer								 #
+		endTime 12                      : integer								 #
+    }
+}
+
+# 魔王讨伐地点数据
+.ItemBreakMonsterPlaceData {
+	placeId 0                            : integer 								# 地点Id
+	maxHard 1                            : integer 								# 通过最大难度
+	rewardIdList 2                       : *integer 							# 已领奖励Id列表
+	todayView 3                          : integer 								# 今日是否已查看
+}
+
+# 魔王讨伐数据
+.BreakMonsterData {
+	placeDataList 0                            : *ItemBreakMonsterPlaceData 	# 地点数据
+	itemPlaceData 1  	                       : ItemBreakMonsterPlaceData  	# 地点数据
+}
+
+# 魔王讨伐
+C2GS_BreakMonster 2042 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer # 类型 1入口信息 2挑战信息 3奖励领取
+  		id 2                            : integer # id 
+	}
+	response {
+		code 0                          : integer               # 返回状态码
+		msg 1                           : string                # 返回信息描述
+		breakMonsterData 2              : BreakMonsterData      # 魔王讨伐数据
+		rewardList 3					: *RewardData           # 奖励数据
+    }
+}
+
+# 邀请-好友数据
+.ItemInviteFriendData {
+	pid 0                      	    : integer								 # 
+	name 1                  		: string								 # 
+	avatar 2                		: string								 # 
+	level 3          		   		: integer		     			         # 
+}
+
+# 邀请-已领奖数据
+.ItemInviteReceiveData {
+	pid 0                      	    : integer								 # 好友id
+	received 1                  	: *integer								 # 已领取奖励
+}
+
+# 邀请数据
+.InviteData {
+	endTime 0                      : integer								 #
+	numReceived 1                  : *integer								 # 人数奖励领取数据
+	levelReceived 2                : *ItemInviteReceiveData					 # 等级奖励领取数据
+	friendList 3          		   : *ItemInviteFriendData		     	     # 好友数据
+}
+
+# 邀请
+C2GS_Invite 2043 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 1信息  2邀请人数奖励 3好友等级奖 
+        id 2       				    	: integer       			   # 奖励id
+  		friend 3                        : integer					   # 好友id
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		inviteData 2                    : InviteData 					# 邀请数据
+		rewardList 3					: *RewardData                   # 奖励数据       
+    }
+}
+
+# 塔罗牌数据
+.TarotData {
+	leftTime  0   					: integer                       # 活动剩余时间
+	loopNum  1   					: integer                       # 第几轮
+	rewardData  2   				: *integer                      # 奖励数据
+	rewardIndexData  3   			: *integer                  	# 已抽取奖励索引
+	countDataList  4   				: *GoodsBuyData                 # 奖励计数
+	achievementTypeList 5           : *AchievementItemData     		# 成就列表
+	taskRewardIdList   	6   		: *integer                      # 已领取任务奖励Id
+	goodsBuyDataList  7   			: *GoodsBuyData                 # 商品购买数据
+	secretRewardState  8   			: integer                       # 神秘奖励状态 0不可领 1可领 2已领
+	openRedPoint 9 		  			: integer                       # 活动开启红点
+	endTime  10   					: integer                       # 活动截止时间
+	secretOpenRedPoint 11 		  	: integer                       # 神秘奖励开启红点
+}
+
+# 塔罗牌
+C2GS_Tarot 2044 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 1信息 2奖励数据同步 3抽奖 4开启新一轮 5领取神秘奖励 6领取任务奖励 7免费礼包 8任务信息 9礼包信息
+        rewardData 2       				: *integer       			   # 奖励数据
+		id 3       				    	: integer                      # id 
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		tarotData 2                     : TarotData 					# 邀请数据
+		rewardList 3					: *RewardData                   # 奖励数据       
+    }
+}
+
+# 大富翁1
+C2GS_Monopoly1 2045 {
+	request {
+		roleid   0   					: integer
+		type 1 							: integer 						# 类型 1获取信息 2投骰子 3开宝箱 4领取积分任务奖励
+		taskid 2                        : integer
+		petid 3                         : integer
+		diceMultiples 4                 : integer
+		goodsId 5                 		: integer						# 商品id
+		
+	}
+	response {
+        code 0                          : integer								 # 返回状态码
+        msg 1                           : string  								 # 返回信息描述
+	
+	    boxCount 2                      : integer								 # 宝箱数
+	    stepCount 3                     : integer								 # 可投骰子次数
+		awardCfgid 4                    : integer								 # 奖励id
+		doubleRate 5                    : integer								 # 是否双倍 1, 2
+		curPos 6                        : integer							     # 骰子最终位置
+		posList 7                       : *integer		     			         # 骰子结果列表
+		chessDict 8                     : *MapItem                                # 奖励格子
+		diceList 9                      : *integer		     			         # 走的格子数
+		useCount 10                     : integer							     # 已投的次数,每轮后会清空上一轮次数
+		round 11                        : integer							     # 积分任务第几轮
+		rewardList 12					: *RewardData                            # 骰子奖励信息
+		
+		scoreTaskAwardState 13          : *integer		     			         # 积分任务领取状态
+		rewardListBox 14				: *RewardData                            # 宝箱奖励
+		rewardListScoreTask 15			: *RewardData                            # 积分任务奖励
+		petData 16                      : PetListData                            # 宠物数据
+        petItemData 17                  : PetData                    	         # 奖励宠物数据
+        
+        rewardListTask 18			    : *RewardData                            # 任务奖励
+        taskRewardIdList  19   		    : *integer                               # 已领取任务奖励Id
+        achievementTypeDict 20           : *AchievementItemData     		         # 成就列表
+
+		monopolyGiftData 21				: *GoodsBuyData 						 # 礼包数据
+		    
+		startTime 22                    : integer								 #
+		endTime 23                      : integer								 #
+    }
+}
+
+# 装备洗练
+.EquipClearData {
+	partDataList 0                        :*EquipClearPartData                     # 部位数据
+	view 1           			  		  : integer                                # 是否查看装备洗练
+}
+
+# 装备洗练部位数据
+.EquipClearPartData {
+	part 0       				    : integer                      # 部位
+	count 1       				    : integer                      # 洗练次数
+	nextPartVal 2       			: integer                      # 下次部位增加值
+	totalPartVal 3       			: integer                      # 部位增加总值
+	holeDataList 4       			: *EquipClearHoleData          # 孔数据
+}
+
+# 装备洗练孔数据
+.EquipClearHoleData {
+	holeId 0       				    : integer                      # 孔Id
+	clearId 1       				: integer                      # 洗练Id
+	quality 2       				: integer                      # 品质
+	rate 3       					: integer                      # 比率
+	isLock 4       					: integer                      # 是否锁定 0否 1是
+}
+
+# 装备洗练
+C2GS_EquipClear 2046 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 1洗练 2锁定
+		heroId 2       				    : integer                      # 英雄Id
+		part 3       				    : integer                      # 部位
+		id 4       				    	: integer                      # id 
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		equipClearData 2                : EquipClearData 				# 洗练数据       
+    }
+}
+
+# 奖励状态
+.RewardState {
+	id 0       				    : integer                      # id
+	state 1       				: integer                      # 状态 1不可领取 2可领取 3已领取
+}
+
+# 游戏圈
+.GameHubData {
+	rewardStateList 0       	: *RewardState                 # 奖励状态列表
+	view 1       				: integer                      # 是否已查看
+	otherTaskList 2       		: *AchievementItemData         # 其他任务进度
+}
+
+# 游戏圈
+C2GS_GameHub 2047 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 1信息 2领奖
+		id 2       				    	: integer                      # id 
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		gameHubData 2                   : GameHubData 				    # 洗练数据 
+		rewardList 3					: *RewardData                   # 奖励数据      
+    }
+}
+
+# 场次数据
+.ScuffleRoundData {
+	result 0         		: integer			                     # 战斗结果 -1未开始 0失败 1胜利
+	rank1Data 1         	: KfArenaRankData			             # 当前玩家信息 有可能为空
+	rank2Data 2         	: KfArenaRankData			             # 敌方玩家信息 有可能为空
+	round 3         		: integer			                     # 场次
+	card 4         			: integer			                     # 是否已选牌 0否 1是
+	matchDataId 5         	: integer			                     # 匹配数据Id
+}
+
+# 卡牌数据
+.ScuffleCardItemData {
+	id 0         		: integer			                     # id
+	key 1         		: integer			                     # 配置表key
+	targetType 2        : integer			                     # 目标类型
+	target 3         	: integer			                     # 目标
+	active 4         	: integer			                     # 是否激活 0否 1是
+}
+
+# 地下城乱斗数据
+.ScuffleData {
+	seasonLeftTime 0        : integer			                     # 赛季剩余时间
+	season 1         		: integer			                     # 赛季
+	loopNum 2         		: integer			                     # 轮数
+	roundNum 3         		: integer			                     # 场次
+	score 4         		: integer			                     # 积分
+	loopBattleFlag 5        : integer			                     # 轮战斗标识
+	roundDataList 6       	: *ScuffleRoundData           			 # 轮次战斗结果数据
+	selectCardDataList 7    : *ScuffleCardItemData           	     # 选牌数据
+	cardBagDataList 8    	: *ScuffleCardItemData           	     # 卡牌背包数据
+	myRankData 9			: KfArenaRankData			   			 # 我的排名数据
+	rankList 10				: *KfArenaRankData			   			 # 排行榜数据
+	rewardData 11          	: KfArenaReward							 # 奖励
+	myRank 12			    : integer 								 # 我的排名
+	serversonList 13        : *integer					   			 # 跨服Id
+	arenaUpData 14			: PlayerArenaUpData                      # 分数/排名
+	historyRankList 15      : *KfArenaRankData           			 # 往期荣耀
+	recordList 16      		: *KfArenaRecord           			     # 日志列表
+	cardBagNew 17           : integer                                # 卡包是否有新卡牌
+	historyRankView 18      : integer                                # 往期荣耀是否查看
+	dayLeftTime 19          : integer								 # 日结算剩余时间
+	ticketBuyNum 20         : integer								 # 挑战券购买次数
+	adRefreshCount 21       : integer								 # 广告刷新次数
+	diamondRefreshCount 22  : integer								 # 钻石刷新次数
+}
+
+# 地下城乱斗
+C2GS_Scuffle 2048 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 类型 1信息 2轮数据 3选牌 4卡牌背包 5卡牌激活/取消 6排行榜数据 7奖励信息 8领奖
+		id 2       				    	: integer                      # id
+		rewardType 3       				: integer                      # 奖励类型 1每日 2每周
+		page 4       					: integer                      # 第几页
+		playType 5       				: integer                      # 1看广告 2花钻石 3免广告
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		scuffleData 2                   : ScuffleData 				    # 地下城乱斗数据 
+		rewardList 3					: *RewardData                   # 奖励数据      
+    }
+}
+
+# 每日任务活跃数据
+.DailyTaskActiveData {
+	score 0        			: integer			                     	# 活跃值
+	receiveList 1        	: *integer			                     	# 已领取奖励数据
+}
+
+# 每日任务数据
+.DailyTaskData {
+	dayActive 0        		: DailyTaskActiveData			            # 日活跃数据
+	weekActive 1        	: DailyTaskActiveData			            # 周活跃数据
+	taskList 2       		: *AchievementItemData         				# 任务进度
+	taskReceiveList 3       : *integer         							# 已领取任务数据
+}
+
+
+# 每日任务
+C2GS_DailyTask 2049 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 类型 1信息 2轮数据 3选牌 4卡牌背包 5卡牌激活/取消 6排行榜数据 7奖励信息 8领奖
+		id 2       				    	: integer                      # id
+		activeType 3       				: integer                      # 活跃类型 1每日 2每周
+		receiveType 4       			: integer                      # 领取类型 0-单个领取 1-全部领取
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		dailyTaskData 2                 : DailyTaskData 				# 每日任务数据
+		rewardList 3					: *RewardData                   # 奖励数据      
+    }
+}
+
+# 方案数据
+.ItemTalentRecommendGodPlanData {
+	serialId 0                          	: integer                      		# 唯一标识
+	id 1    		                      	: integer                      		# id
+	coreType 2    		                    : integer                      		# 核心属性
+	level 3    		                    	: integer                      		# 等级
+	id1 4    		                    	: integer                      		# 特殊Id
+	part 5    		                    	: integer                      		# 部位
+}
+
+# 具体方案
+.TalentRecommendGodPlanData {
+	magicHeroId 0       				    : integer                      		# 幻化皮肤Id
+	powerVal 1       				    	: integer                      		# 战力值
+	petDataList 2       				    : ItemTalentRecommendGodPlanData    # 宠物信息
+	skinId 3       				    		: integer                      		# 皮肤Id
+	haloId 4       				    		: integer                      		# 光环Id
+	index 5       				    		: integer                      		# 索引
+	planId 6                                : integer                           # 方案Id
+	equipDataList 7       				    : ItemTalentRecommendGodPlanData    # 装备信息
+	stoneDataList 8       				    : ItemTalentRecommendGodPlanData    # 装备信息
+	name 9 		                            : string                            # 方案名称
+	save 10 		                        : integer                           # 是否保存过
+}
+
+# 换装数据
+.TalentRecommendGodData {
+	planData 2        						: TalentRecommendGodPlanData            # 方案列表
+}
+
+# 一键换装
+C2GS_TalentRecommendGod 2050 {
+  	request {
+  		roleid 0                        : integer
+  		type 1       				    : integer                      # 类型 1信息
+		profession 2       				: integer                      # 职业
+		name 3      	 				: string                       # 方案名称
+		id 4      	 					: integer                      # 方案Id
+ 	}
+	response {
+		code 0                          : integer                       # 返回状态码
+		msg 1                           : string                        # 返回信息描述
+		talentRecommendGodData 2        : TalentRecommendGodData 		# 换装数据
+    }
+}
+
+#GS2C
+.RoleType {
+	roleid 0 : integer			# 角色ID
+	name 1 : string				# 名字
+	job 2 : string				# 职业
+	sex 3 : integer				# 0--男,1--女
+	shapeid 4 : string			# 造型id
+	lv 5 : integer				# 等级
+	create_serverid 6 : string	# 创建所在服
+	now_serverid 7 : string		# 当前所在服
+	createtime 8 : integer		# 创建时间
+}
+
+# token认证结果
+# 成功: status == 200 and code == 0
+GS2C_CheckTokenResult 1102 {
+	request {
+		status 0 : integer	#http状态码
+		code 1 : integer	#返回码
+		message 2 : string	#返回码描述
+		forward 3 : string	#透传参数
+	}
+}
+
+# 创建角色结果
+# 成功: status == 200 and code == 0
+GS2C_CreateRoleResult 1103 {
+	request {
+		status 0 : integer	#http状态码
+		code 1 : integer	#返回码
+		message 2 : string	#返回码描述
+		# 仅当成功时才有以下数据
+		role 3 : RoleType
+	}
+}
+
+# 进入游戏结果
+# 成功: status == 200 and code == 0
+GS2C_EnterGameResult 1104 {
+	request {
+		status 0 : integer	#http状态码
+		code 1 : integer	#返回码
+		message 2 : string	#返回码描述
+		# 仅当成功时才有以下数据
+		account 3 : string	# 角色账号
+	}
+}
+
+# 服务端控制:要求客户端重新进入指定服务器
+GS2C_ReEnterGame 1105 {
+	request {
+		token 0 : string		# 认证token
+		roleid 1 : integer		# 角色ID
+		go_serverid 2 : string	# 跳转的服务器ID
+		ip 3 : string			# 服务器#ip
+		tcp_port 4 : integer		# 服务器#tcp_port
+		kcp_port 5 : integer		# 服务器#kcp_port
+		websocket_port 6 : integer	# 服务器#websocket_port
+	}
+}
+
+# 服务端主动踢下线前发送此协议
+GS2C_Kick 1106 {
+	request {
+		reason 0 : string
+	}
+}
+
+# ping+pong
+GS2C_Pong 1108 {
+	request {
+		str 0 : string		# 透传C2S_Ping#str
+		time 1 : integer	# server's time
+	}
+}
+
+# 开始进入游戏
+# 时序: GS2C_EnterGameStart -> Other Proto -> GS2C_EnterGameResult
+GS2C_EnterGameStart 1109 {
+}
+
+# 工会相关返回
+GS2C_unionReport 1110 {
+	request {
+		type 0							: integer								# 1 管理员处理申请结果 2 boss血量 3 同步工会狩猎数据
+		code 1                          : integer         						# 返回状态码
+        msg 2                           : string           						# 返回信息描述
+        blood 3                         : integer         						# boss血量
+        maxblood 4                      : integer         						# boss最大血量
+        hunt 5                          : HuntData         			            # 狩猎数据
+	}
+}
+
+# 服务器推送基本信息
+GS2C_attrReport 1111 {
+	request {
+		type 0							: integer								# 1 玩家基本信息
+		code 1                          : integer         						# 返回状态码
+        msg 2                           : string           						# 返回信息描述
+        todayData 3                     : TodayData         				    # 玩家当天数据
+       
+	}
+}
+
+# 服务器向客户端推送某个模块的数据
+GS2C_SendModuleData 1112 {
+	request {
+	        moduleName 0				: string						# 模块名字
+            abyssData 1				    : AbyssAdventureData			# 深渊数据
+            data 2                      : *DataKV                       #键值对数据
+            type 3                      : integer                       # 成就type
+            arg 4                       : integer                       # 成就param
+            scienceData 5				: ScienceData				    # 科技数据
+            taskData 6					: TaskData						# 任务数据
+            gridList 7                  : *HeroGridData                 # 格子列表
+            adData 8                    : AdData                        # 广告数据
+            titleData 9                 : *titleData                    # 称号数据
+            professionTowerData 10      : ProfessionTower               # 魔物之地数据 
+            fishingGroundRedPoint 11    : *integer					    # 渔场红点
+            fishingGround 12            : *integer						# 已解锁渔场
+            fishPower 13                : integer						# 新钓鱼体力
+            decorateSkin 14             : *integer                      # 装饰皮肤
+           	decorateSkinRedPoint 15     : *integer                      # 装饰皮肤红点
+           	activateDecorateSkin 16     : *integer                      # 激活的装饰皮肤
+           	goldSkin 17                 : *integer                     # 灵铠
+            goldSkinRedPoint 18         : *integer              # 
+            goldSkinHeroRedPoint 19     : *integer              # 
+            heroId 20                   : integer               #
+            goldSkinid 21               : integer               # 
+            
+    }
+}
+
+# 服务器向客户端推送发货信息
+GS2C_SendPayOverData 1113 {
+	request {
+	        code 0				    : integer						# 
+	        msg 1				    : string						# 
+			itemId 2				: integer						# 商品id
+	        itemType 3				: integer						# 商品类型
+			rewardList 4			: *RewardData                 	# 奖励信息
+			monthCardList 5			: *MonthCardData                # 月卡数据
+			giftCheapList 6         : *GiftCheapData                # 特惠礼包数据
+			shopSkinData 7         	: ShopSkinData                  # 皮肤数据
+			giftNewPlayerData 8		: GiftNewPlayerData				# 新手礼包数据
+			giftLimitList 9		    : *GiftLimitData				# 限时礼包数据
+			giftDayData 10		    : GiftDayData					# 每日礼包数据
+			nationalDayData 11      : NationalDayData               # 庆典数据
+			jumpGiftData 12      	: JumpGiftData               	# 跳转礼包数据
+			flashSaleData 13		: FlashSaleData                 # 限时特卖数据
+			daySpecialData 14		: DaySpecialData                # 每日特卖数据
+			fishCardExpireTime 15	: integer                		# 钓鱼特权卡过期时间
+			monopolyGiftData 16		: *GoodsBuyData 				# 大富翁礼包数据
+			newPlayerFundData 17	: NewPlayerFundData 			# 新手补给数据
+			fishGiftData 18			: FishGiftData 					# 钓鱼礼包数据
+			lifeCardData 19			: LifeCardData				    # 终身卡
+			tarotData 20			: TarotData				    	# 塔罗牌数据
+			orderId 21				: string				    	# 订单id
+			voucherData 22			: VoucherData				    # 代金券
+    }
+}
+
+# 服务器向客户端推送资源信息
+GS2C_sysRes 1114 {
+	request {
+	        code 0				    : integer						# 
+	        msg 1				    : string						# 
+			resid 2				    : integer						# 资源id
+	        count 3				    : integer						# 数量
+    }
+}
+
+# 广播消息
+.BroadcastMsg {
+	msgId 0							: integer						# 消息Id
+	msgParamList 1					: *DataKV						# 消息参数
+}
+
+# 服务器向客户端推送更新数据消息
+GS2C_UpdateGameData 1115 {
+	request {
+		code 0				    : integer						# 
+		msg 1				    : string						#
+		type 2				    : integer						# 消息类型
+		refreshCountData 3      : *ArenaProfessionData          # 刷新数据
+		challengeCountData 4    : *ArenaProfessionData          # 挑战数据
+		speedRate 5				: string						# 战斗加速
+		statType 6				: integer						# 统计类型
+		statResId 7				: integer						# 统计资源Id
+		statFrom 8				: integer						# 统计来源
+		statCount 9				: integer						# 统计数量
+		statExtra 10			: string						# 统计额外参数
+		signData 11				: SignData						# 签到数据
+		money 12				: integer						# 支付总金额
+		arenaTicketOnlineTime 13    : integer         			# 挑战券在线时间
+		arenaTicketOnlineCount 14    : integer         			# 挑战券在线次数
+		broadcastMsg 15				 : BroadcastMsg             # 广播消息
+		energyData 16                : UnionEnergyData          # 工会体力信息
+		energyDataNew 17             : UnionEnergyDataNew       # 工会体力信息
+		unionRankReward 18			 : UnionRankReward			# 工会排行榜奖励
+		unionPlayerRankReward 19	 : UnionRankReward			# 工会玩家排行榜奖励
+		depot 20                 	 : Depot                    # 仓库
+		atlasDataList 21             : *AtlasData               # 图鉴数据
+		talentUseNum 22              : integer                  # 天赋可用点数
+		talentGetNum 23              : integer                  # 天赋获取点数
+		heroId 24              		 : integer                  # 英雄Id
+		nationalDayData 25           : NationalDayData          # 庆典数据
+		rouletteData 26              : RouletteData             # 转盘数据
+		totalRechargeData 27		 : TotalRechargeData        # 累计充值数据
+		kfArenaRecordData 28    	 : *KfArenaRecordInfo		# 跨服竞技场日志记录信息
+		dayRechargeData 29		 	 : DayRechargeData          # 每日充值数据
+		guildData 30		 	 	 : GuildData          		# 公会数据
+		legendArenaData 31      	 : LegendArenaData			# 传奇竞技场数据
+		guildBattleData 32		     : GuildBattleData			# 公会战数据
+		newYearRechargeData 33   	 : TotalRechargeData        # 春节累充数据
+		rankContestData 34   	 	 : RankContestData          # 多服排位赛
+		profession 35				 : integer					# 职业
+		wingData 36   	 			 : WingData          		# 多服排位赛
+		breakMonsterData 37   	 	 : BreakMonsterData         # 魔王讨伐
+		tarotData 38		   	 	 : TarotData 		        # 塔罗牌数据
+		shopSkinData 40		   	 	 : ShopSkinData 		    # 商店皮肤数据
+		kfTicketNum 41             	 : integer					# 王座挑战券
+		scuffleData 42               : ScuffleData 				# 地下城乱斗数据 
+    }
+}
+
+# 服务器向客户端推送体力
+GS2C_UpdatePower 1116 {
+	request {
+		code 0				    : integer						# 
+		msg 1				    : string						#
+		type 2				    : integer						# 消息类型
+		heroidArr 3             : *integer                       # 英雄id
+		powerArr 4              : *integer                       # 体力
+    }
+}
+
+# 服务器向客户端推送体力
+GS2C_SendBattleResultEncode 1117 {
+	request {
+		serialID 0				: integer						# 战斗唯一id
+		index 1				    : integer						# 当前是第几个包
+		count 2				    : integer						# 一共有几个包
+		resultListEncode 3		: string						#
+		mode 4                  : integer						# 战斗类型
+	
+    }
+}
+
+# 服务器向客户端推送宠物进化消息
+GS2C_SendEatPet 1118 {
+	request {
+		mainPetId 0				: integer						# 
+		mainPetExp 1		    : integer						# 
+		eatPetId 2				: integer						# 
+		eatPetExp 3		        : integer						#
+		quality 4               : integer						# 
+	
+    }
+}

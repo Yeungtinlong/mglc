@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="562,96" designImage="ui://nlt2mg75g1gy4" designImageOffsetX="-93" designImageOffsetY="-674">
+  <controller name="stateController" pages="0,inactive,1,activated" selected="1"/>
+  <controller name="colorController" pages="0,gray,1,green" selected="0"/>
+  <displayList>
+    <image id="n0_ihrl" name="n0" src="ihrl4" fileName="textures/bg_b1.png" pkg="qqeb7ivj" xy="1,2">
+      <gearDisplay controller="stateController" pages="1"/>
+    </image>
+    <image id="n4_ihrl" name="n4" src="ihrl5" fileName="textures/bg_b2.png" pkg="qqeb7ivj" xy="1,2">
+      <gearDisplay controller="stateController" pages="0"/>
+    </image>
+    <text id="n1_ihrl" name="unionLb" xy="200,20" pivot="0.5,0.5" size="90,52" fontSize="36" color="#0c7d00" letterSpacing="-2" ubb="true" text="$1[size=38]+$2[/size]">
+      <gearXY controller="stateController" pages="0,1" values="223,4|200,20"/>
+      <gearColor controller="stateController" pages="1" values="#0c7d00,#000000" default="#585858,#000000"/>
+    </text>
+    <text id="n2_ihrl" name="n1" xy="114,52" size="284,39" fontSize="28" color="#585858" ubb="true" text="需要全身法宝等级达到">
+      <gearDisplay controller="stateController" pages="0"/>
+    </text>
+    <text id="n3_ihrl" name="levelLb" xy="392,52" size="54,42" fontSize="30" color="#585858" ubb="true" text="Lv.5">
+      <gearDisplay controller="stateController" pages="0"/>
+      <gearColor controller="colorController" pages="1" values="#89f528,#000000" default="#585858,#000000"/>
+    </text>
+    <image id="n5_ihrl" name="selectIcon" src="ihrl6" fileName="textures/bg_选中.png" pkg="qqeb7ivj" xy="0,0" visible="false"/>
+    <component id="n6_gdsz" name="effectObj" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="-29,47"/>
+  </displayList>
+</component>

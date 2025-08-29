@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="c33t67ki">
+  <resources>
+    <component id="pdli0" name="BoardPrayItem.xml" path="/" exported="true"/>
+    <image id="pdlih" name="拔萝卜玩法_awd.png" path="/textures/"/>
+    <image id="pdli1" name="拔萝卜玩法_awww.png" path="/textures/"/>
+  </resources>
+  <publish name="" genCode="true"/>
+</packageDescription>

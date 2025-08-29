@@ -1,0 +1,96 @@
+
+{
+    "versionRecordInfoList" : [
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1683615861484,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : "DESKTOP-7IUBJPR"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1683540375268,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : "DESKTOP-7IUBJPR"
+        }
+    ],
+    "releaseTitle"          : "HTML",
+    "releaseContent"        : "HTML",
+    "sdkMap"                : {
+        "IAP" : {
+            "isUse" : false
+        },
+        "facebook" : {
+            "isUse" : false
+        },
+        "taptap"   : {
+            "isUse" : false
+        },
+        "dnSDK"    : {
+            "isUse" : false
+        },
+        "defaultSDK" : {
+            "isUse" : false
+        },
+        "appsFlyer"  : {
+            "isUse" : false
+        },
+        "elkSDK"     : {
+            "isUse" : false
+        },
+        "groMore"    : {
+            "isUse" : false
+        },
+        "fireBase"   : {
+            "isUse" : false
+        },
+        "ironSource" : {
+            "isUse" : false
+        },
+        "wechatmini" : {
+            "isUse" : false
+        },
+        "mmy"        : {
+            "isUse" : false
+        },
+        "DySDK"      : {
+            "isUse" : false
+        },
+        "dnAppSDK"   : {
+            "isUse" : false
+        },
+        "taSDK"      : {
+            "isUse" : false
+        }
+    },
+    "buildAlias"            : "",
+    "packageName"           : "",
+    "buildPassword"         : "",
+    "aliasPassword"         : "",
+    "buildAppBundle"        : false,
+    "exportProject"         : false,
+    "serverAppId"           : "ancientwar",
+    "gameVersion"           : "1.0.6",
+    "tsUrl"                 : "",
+    "cdnURL"                : "https://skyres.youwanshe.cn",
+    "appVersion"            : 1,
+    "assetVersion"          : 1,
+    "hotFixVersion"         : 1,
+    "storeVersion"          : "0.0.3",
+    "serverHttpURL"         : "https://gm.younengren.com/boxhero2",
+    "channelGameUrl"        : "",
+    "privacy"               : false,
+    "isOpenHybridCLR"       : false,
+    "isLocalCacheAssets"    : false,
+    "isRemoteVersionControl" : false,
+    "isInStreamingAsset"     : true,
+    "isAssetsUseMD5"         : true,
+    "channel"                : "html",
+    "versionInfoMd5"         : "634575c2fda3401837ccb583d39feac7"
+}

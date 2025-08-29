@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" designImage="ui://7qs1qymqk2wmoy1ok3" designImageAlpha="100" showSound="ui://qqeb7ivjk2wmoy1ok8" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <controller name="typeController" pages="0,unlock,1,upgrade" selected="0"/>
+  <displayList>
+    <text id="n0_t88l" name="titleLb" xy="206,442" pivot="0.5,0.5" size="336,94" fontSize="72" color="#ffd958" letterSpacing="-7" strokeColor="#000000" strokeSize="2" text="解锁新技能">
+      <gearText controller="typeController" pages="0" values="解锁新技能" default="技能升级"/>
+    </text>
+    <component id="n7_k2wm" name="bgEffect" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="374,792" scale="1.15,1.15"/>
+    <image id="n1_t88l" name="n1" src="t88loy1ojw" fileName="textures/bg_光.png" xy="69,528" visible="false"/>
+    <graph id="n8_k2wm" name="maskIcon" xy="0,0" size="750,1667" type="rect" lineSize="0" lineColor="#00000000" fillColor="#00ffffff"/>
+    <component id="n2_t88l" name="skillBtn" src="h9ofeaaa3o" fileName="ItemButton1.xml" pkg="qqeb7ivj" xy="300,714" size="150,150">
+      <Button icon="ui://qqeb7ivjmuykeaaa6g"/>
+    </component>
+    <text id="n3_t88l" name="skillNameLb" xy="298,877" pivot="0.5,0.5" size="151,56" fontSize="42" color="#ffffff" letterSpacing="-7" strokeColor="#000000" strokeSize="2" text="定海神珠"/>
+    <image id="n9_k2wm" name="n9" src="fptvoy1ok9" fileName="textures/bg_属性板.png" pkg="qqeb7ivj" xy="-12,939" size="784,70">
+      <gearDisplay controller="typeController" pages="1"/>
+    </image>
+    <text id="n10_k2wm" name="n10" xy="137,949" size="86,52" fontSize="38" letterSpacing="-2" text="等级:">
+      <gearDisplay controller="typeController" pages="1"/>
+    </text>
+    <text id="n4_t88l" name="lastLevelLb" xy="232,945" size="26,59" fontSize="44" letterSpacing="-2" text="1">
+      <gearDisplay controller="typeController" pages="1"/>
+    </text>
+    <text id="n5_t88l" name="curLevelLb" xy="467,945" size="26,59" fontSize="44" color="#bffc26" letterSpacing="-2" strokeColor="#000000" strokeSize="2" text="2">
+      <gearDisplay controller="typeController" pages="1"/>
+    </text>
+    <image id="n6_fy7h" name="n6" src="fy7hoy1ojx" fileName="textures/ic_指向.png" xy="361,960" size="27,30" aspect="true">
+      <gearDisplay controller="typeController" pages="1"/>
+    </image>
+    <text id="n11_ind2" name="n11" xy="229,1330" size="292,49" fontSize="36" color="#ffffff" strokeColor="#000000" strokeSize="2" text="点击任意位置关闭"/>
+  </displayList>
+</component>

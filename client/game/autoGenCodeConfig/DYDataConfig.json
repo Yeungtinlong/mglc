@@ -1,0 +1,14 @@
+
+{
+    "version" : 2,
+    "eventInfoDict" : [
+        {
+            "key" : "user",
+            "des" : "用户动态数据"
+        },
+        {
+            "key" : "battle",
+            "des" : "战斗"
+        }
+    ]
+}

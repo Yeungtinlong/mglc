@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="171,203" extention="Button" designImage="ui://7qs1qymqdgpp1k" designImageOffsetX="-23" designImageOffsetY="-1002">
+  <controller name="button" pages="0,up,1,down,2,over,3,selectedOver" selected="0"/>
+  <controller name="powerController" pages="2,none,0,up,1,down" selected="0"/>
+  <displayList>
+    <component id="n0_hbmq" name="equipComp" src="h9of3" fileName="ItemEquip.xml" pkg="5gkfwwzp" xy="3,0"/>
+    <image id="n1_hbmq" name="n1" src="dgpp1j" fileName="textures/zz_遮罩.png" xy="0,8" alpha="0.4" color="#000000">
+      <gearDisplay controller="button" pages="1,3"/>
+    </image>
+    <image id="n6_ik0u" name="n6" src="h9ofeaaa3r" fileName="textures/ic_dugou.png" pkg="qqeb7ivj" xy="33,52">
+      <gearDisplay controller="button" pages="1,3"/>
+    </image>
+    <image id="n2_hbmq" name="upIcon" src="hbmqb" fileName="textures/jt_up箭头.png" pkg="qqeb7ivj" xy="-2,120" size="50,50" aspect="true">
+      <gearDisplay controller="powerController" pages="0"/>
+    </image>
+    <image id="n4_hbmq" name="n4" src="hbmqc" fileName="textures/jt_lo箭头.png" pkg="qqeb7ivj" xy="-2,120" size="50,50" aspect="true">
+      <gearDisplay controller="powerController" pages="1"/>
+    </image>
+    <text id="n3_hbmq" name="valLb" xy="48,123" size="103,49" font="ui://qqeb7ivjupf1eaaa37" fontSize="36" color="#9feb5d" align="center" autoSize="shrink" strokeColor="#000000" text="99999">
+      <gearDisplay controller="powerController" pages="0,1"/>
+      <gearColor controller="powerController" pages="1" values="#ff6767,#000000" default="#9feb5d,#000000"/>
+    </text>
+  </displayList>
+  <Button mode="Radio" sound="ui://qqeb7ivjr9oveaaa9l"/>
+</component>

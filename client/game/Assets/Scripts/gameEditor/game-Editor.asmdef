@@ -1,0 +1,24 @@
+{
+    "name": "game-Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b00ff13dc222748939f0864389f10ccb",
+        "GUID:249147b0c6c164cb7991f505a98762c2",
+        "GUID:5d3a4031897044617b86c66559a1b879",
+        "GUID:72d1fea872bd7a449bf3818f2b0a6708",
+        "GUID:68765d262e2128e4ab49c983f3411946",
+        "GUID:173464ddf4cdb6640a4dfa8a9281ad69",
+        "GUID:0f92008a670a742018fda71066884445"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,321 @@
+
+{
+    "versionRecordInfoList" : [
+        {
+            "versionName" : "1.0.6",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1726212857617,
+            "assetVersion"      : 1,
+            "appVersion"        : 28,
+            "hotFixVersion"     : 28,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.5",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1725619664689,
+            "assetVersion"      : 1,
+            "appVersion"        : 27,
+            "hotFixVersion"     : 27,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.4",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1725421122906,
+            "assetVersion"      : 1,
+            "appVersion"        : 26,
+            "hotFixVersion"     : 26,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.3",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1725280655512,
+            "assetVersion"      : 1,
+            "appVersion"        : 25,
+            "hotFixVersion"     : 25,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.3",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1725271857748,
+            "assetVersion"      : 1,
+            "appVersion"        : 24,
+            "hotFixVersion"     : 24,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.3",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724936696609,
+            "assetVersion"      : 1,
+            "appVersion"        : 23,
+            "hotFixVersion"     : 23,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.3",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724935280091,
+            "assetVersion"      : 1,
+            "appVersion"        : 22,
+            "hotFixVersion"     : 22,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.2",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724903488298,
+            "assetVersion"      : 1,
+            "appVersion"        : 21,
+            "hotFixVersion"     : 21,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.2",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724903097801,
+            "assetVersion"      : 1,
+            "appVersion"        : 20,
+            "hotFixVersion"     : 20,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724864149950,
+            "assetVersion"      : 1,
+            "appVersion"        : 19,
+            "hotFixVersion"     : 19,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724859531194,
+            "assetVersion"      : 1,
+            "appVersion"        : 18,
+            "hotFixVersion"     : 18,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724852889463,
+            "assetVersion"      : 1,
+            "appVersion"        : 17,
+            "hotFixVersion"     : 17,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724852494294,
+            "assetVersion"      : 1,
+            "appVersion"        : 16,
+            "hotFixVersion"     : 16,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1724849169427,
+            "assetVersion"      : 2,
+            "appVersion"        : 15,
+            "hotFixVersion"     : 15,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1723726303759,
+            "assetVersion"      : 1,
+            "appVersion"        : 14,
+            "hotFixVersion"     : 14,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1723725370344,
+            "assetVersion"      : 1,
+            "appVersion"        : 13,
+            "hotFixVersion"     : 13,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1722348294308,
+            "assetVersion"      : 1,
+            "appVersion"        : 12,
+            "hotFixVersion"     : 12,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1722346878884,
+            "assetVersion"      : 1,
+            "appVersion"        : 11,
+            "hotFixVersion"     : 11,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1722345559551,
+            "assetVersion"      : 1,
+            "appVersion"        : 10,
+            "hotFixVersion"     : 10,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1722343985692,
+            "assetVersion"      : 1,
+            "appVersion"        : 9,
+            "hotFixVersion"     : 9,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1722333290752,
+            "assetVersion"      : 1,
+            "appVersion"        : 8,
+            "hotFixVersion"     : 8,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1721988643805,
+            "assetVersion"      : 1,
+            "appVersion"        : 7,
+            "hotFixVersion"     : 7,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1721986261533,
+            "assetVersion"      : 1,
+            "appVersion"        : 6,
+            "hotFixVersion"     : 6,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1721984920817,
+            "assetVersion"      : 1,
+            "appVersion"        : 5,
+            "hotFixVersion"     : 5,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1721910138219,
+            "assetVersion"      : 1,
+            "appVersion"        : 4,
+            "hotFixVersion"     : 4,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1721908075131,
+            "assetVersion"      : 1,
+            "appVersion"        : 3,
+            "hotFixVersion"     : 3,
+            "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "1.0.0",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1721903702871,
+            "assetVersion"      : 1,
+            "appVersion"        : 2,
+            "hotFixVersion"     : 2,
+            "buildDevice"       : "CLJD"
+        }
+    ],
+    "releaseTitle"          : "",
+    "releaseContent"        : "",
+    "sdkMap"                : {
+        "IAP" : {
+            "isUse" : false
+        },
+        "taptap" : {
+            "isUse" : false
+        },
+        "facebook" : {
+            "isUse" : false
+        },
+        "dnSDK"    : {
+            "isUse" : false
+        },
+        "defaultSDK" : {
+            "isUse" : false
+        },
+        "appsFlyer"  : {
+            "isUse" : false
+        },
+        "elkSDK"     : {
+            "isUse" : true
+        },
+        "groMore"    : {
+            "isUse" : false
+        },
+        "fireBase"   : {
+            "isUse" : false
+        },
+        "ironSource" : {
+            "isUse" : false
+        },
+        "wechatmini" : {
+            "isUse" : true
+        },
+        "mmy"        : {
+            "isUse" : false
+        },
+        "dnAppSDK"   : {
+            "isUse" : false
+        },
+        "DySDK"      : {
+            "isUse" : false
+        },
+        "taSDK"      : {
+            "isUse" : true
+        }
+    },
+    "buildAlias"            : "",
+    "packageName"           : "",
+    "buildPassword"         : "",
+    "aliasPassword"         : "",
+    "buildAppBundle"        : false,
+    "exportProject"         : false,
+    "serverAppId"           : "ancientwar",
+    "gameVersion"           : "1.0.6",
+    "tsUrl"                 : "",
+    "cdnURL"                : "https://skyres.youwanshe.cn",
+    "appVersion"            : 28,
+    "assetVersion"          : 1,
+    "hotFixVersion"         : 28,
+    "storeVersion"          : "0.0.0",
+    "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
+    "channelGameUrl"        : "",
+    "privacy"               : false,
+    "isOpenHybridCLR"       : false,
+    "isLocalCacheAssets"    : false,
+    "isRemoteVersionControl" : true,
+    "isInStreamingAsset"     : false,
+    "isAssetsUseMD5"         : true,
+    "channel"                : "wechatmini",
+    "versionInfoMd5"         : ""
+}

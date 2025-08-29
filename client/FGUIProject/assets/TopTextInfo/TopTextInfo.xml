@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,60">
+  <displayList>
+    <graph id="n1_ta6e" name="n1" xy="0,0" size="750,60" group="n2_ta6e" type="rect" lineSize="0" fillColor="#ff55647d"/>
+    <text id="n0_ta6e" name="infoLb" xy="0,0" pivot="0.5,0.5" size="750,60" group="n2_ta6e" fontSize="32" color="#fefae2" align="center" vAlign="middle" autoSize="shrink" text="提示信息"/>
+    <group id="n2_ta6e" name="n2" xy="0,0" size="750,60" advanced="true"/>
+  </displayList>
+  <transition name="show">
+    <item time="0" type="Alpha" target="n2_ta6e" tween="true" startValue="1" endValue="1" duration="24" ease="Circ.Out"/>
+    <item time="0" type="XY" target="n2_ta6e" tween="true" startValue="0,0" endValue="0,-200" duration="24" ease="Circ.Out"/>
+    <item time="24" type="Alpha" target="n2_ta6e" tween="true" startValue="1" endValue="0" duration="12"/>
+    <item time="24" type="XY" target="n2_ta6e" tween="true" startValue="0,-200" endValue="0,-200" duration="12"/>
+  </transition>
+</component>

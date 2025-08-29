@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="144,199" pivot="0.5,0.5" extention="Button" designImage="ui://9647a42krvv8eaaa6a" designImageOffsetX="-311" designImageOffsetY="-382" designImageAlpha="100">
+  <displayList>
+    <component id="n147_ar0t" name="bgEffect" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="66,74"/>
+    <component id="n148_ar0t" name="tailEffect" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="70,70"/>
+    <loader id="n145_rvv8" name="quaLoader" xy="0,0" size="144,141" fill="scaleFree"/>
+    <loader id="n141_hogy" name="resLoader" xy="7,8" pivot="0.5,0.5" size="130,128" url="ui://qqeb7ivj9f2eeaaa3o" fill="scale" clearOnPublish="true"/>
+    <text id="n144_rvv8" name="countLb" xy="68,98" pivot="1,0" size="67,44" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" color="#ffffff" align="center" vAlign="middle" strokeColor="#000000" strokeSize="2" text="x999"/>
+    <text id="n146_rvv8" name="nameLb" xy="3,150" pivot="0.5,0.5" size="139,49" font="ui://qqeb7ivjupf1eaaa37" fontSize="36" align="center" vAlign="middle" leading="0" letterSpacing="-3" text="道具名称"/>
+    <image id="n149_ozyi" name="newTip" src="ctjc3" fileName="textures/txt_xi.png" pkg="qqeb7ivj" xy="119,-23" size="47,59"/>
+    <component id="n150_zvjd" name="heroicPieceEffect" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="70,68"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

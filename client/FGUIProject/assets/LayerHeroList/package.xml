@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="mhvzfadh">
+  <resources>
+    <image id="ctjc0" name="英灵列表_.png" path="/textures/"/>
+    <component id="ctjc4" name="LayerHeroList.xml" path="/" exported="true"/>
+    <image id="fy7h5" name="英灵列表_(1).png" path="/textures/"/>
+    <image id="ocuf6" name="英灵列表_字号修改.png" path="/textures/"/>
+    <image id="flqn7" name="英灵列表_字体色号.png" path="/textures/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

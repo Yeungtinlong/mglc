@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" opaque="false" designImage="ui://9647a42kfawbeaaa5a" designImageAlpha="100">
+  <displayList>
+    <list id="n85_fawb" name="viewList" xy="0,0" size="750,1667" overflow="scroll" scrollBarFlags="264" defaultItem="ui://9647a42kksnweaaa57" autoItemSize="false" autoClearItems="true" scrollItemToViewOnClick="false">
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

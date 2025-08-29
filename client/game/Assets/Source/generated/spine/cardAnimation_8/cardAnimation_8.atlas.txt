@@ -1,0 +1,17 @@
+cardAnimation_8.png
+size:2048,256
+filter:Linear,Linear
+pma:true
+scale:0.7
+01_0
+bounds:340,42,354,188
+01_1
+bounds:696,36,335,194
+01_2
+bounds:2,21,336,209
+01_3
+bounds:1033,2,260,228
+01_4
+bounds:1557,139,88,91
+01_7
+bounds:1295,2,260,228

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="gwo2od3h">
+  <resources>
+    <component id="srnf0" name="BoardBattlePlaceInfo.xml" path="/" exported="true"/>
+    <image id="srnf1" name="挂机奖励_关卡奖励挑战预览.png" path="/textures/"/>
+    <image id="o6ty2" name="关卡奖励.png" path="/textures/"/>
+    <image id="g1gy3" name="挂机奖励_字号修改色号.png" path="/textures/"/>
+  </resources>
+  <publish name="" genCode="true"/>
+</packageDescription>

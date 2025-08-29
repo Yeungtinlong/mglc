@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="324,57" designImage="ui://5ex3g0pcr5acg" designImageOffsetX="-25" designImageOffsetY="-550">
+  <displayList>
+    <text id="n0_h9of" name="textLb" xy="0,0" size="130,39" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" letterSpacing="-4" text="战力：99999"/>
+    <text id="n4_7heh" name="descLb" xy="-2,28" size="152,29" font="ui://qqeb7ivjupf1eaaa37" fontSize="20" color="#b57757" letterSpacing="-4" autoClearText="true" text="有概率完全不受伤害"/>
+    <image id="n1_h9of" name="n1" src="h9of8" fileName="textures/bg_装备属性数字底板.png" xy="293,15" group="n3_k1b1" color="#9d896a"/>
+    <text id="n2_h9of" name="numLb" xy="301,12" pivot="0.5,0.5" size="16,34" group="n3_k1b1" font="ui://qqeb7ivjupf1eaaa37" fontSize="24" letterSpacing="-3" text="1"/>
+    <group id="n3_k1b1" name="levelGroup" xy="293,12" size="31,34" advanced="true"/>
+  </displayList>
+</component>

@@ -1,0 +1,1 @@
+alipays://platformapi/startapp?appId=20000067&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fopx%2Fnormal-k89zo22y%2Fa.html%3FsceneCode%3DKF_ZHCPA%26shareChannel%3DQRCode%26partnerId%3D***%26benefit%3Ddnsffl200908%26growthScene%3DIN_INVITE_UNTARGET_USER%26shareUserId%3D2088141566564765

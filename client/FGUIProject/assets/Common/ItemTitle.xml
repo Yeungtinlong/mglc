@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="386,60" extention="Label">
+  <displayList>
+    <image id="n0_ctjc" name="n0" src="ctjceaaa3m" fileName="textures/bg_标题底板白50透明.png" xy="0,0" color="#6b6b6b"/>
+    <text id="n1_ctjc" name="title" xy="130,6" pivot="0.5,0.5" size="124,54" font="ui://qqeb7ivjupf1eaaa37" fontSize="40" color="#f1f1f1" strokeColor="#000000" strokeSize="2" text="姜子牙"/>
+  </displayList>
+</component>

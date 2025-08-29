@@ -1,0 +1,110 @@
+
+{
+    "version" : 2,
+    "eventInfoDict" : [
+        {
+            "key" : "battleStart",
+            "des" : "战斗开始"
+        },
+        {
+            "key" : "battleEnd",
+            "des" : "战斗结束"
+        },
+        {
+            "key" : "navigation",
+            "des" : "玩家操作"
+        },
+        {
+            "key" : "teach",
+            "des" : "教学统计"
+        },
+        {
+            "key" : "task",
+            "des" : "任务统计"
+        },
+        {
+            "key" : "box",
+            "des" : "开宝箱统计"
+        },
+        {
+            "key" : "level",
+            "des" : "关卡进度统计"
+        },
+        {
+            "key" : "diamondChange",
+            "des" : "钻石改变"
+        },
+        {
+            "key" : "equip",
+            "des" : "装备统计"
+        },
+        {
+            "key" : "pay",
+            "des" : "支付统计"
+        },
+        {
+            "key" : "rune",
+            "des" : "符石"
+        },
+        {
+            "key" : "payPurchase",
+            "des" : "点击购买"
+        },
+        {
+            "key" : "payCharge",
+            "des" : "充值结果"
+        },
+        {
+            "key" : "payOnAccount",
+            "des" : "充值到账"
+        },
+        {
+            "key" : "payTokenChange",
+            "des" : "代币发生变化"
+        },
+        {
+            "key" : "login",
+            "des" : "登录"
+        },
+        {
+            "key" : "register",
+            "des" : "注册"
+        },
+        {
+            "key" : "showApp",
+            "des" : "展示app"
+        },
+        {
+            "key" : "hideApp",
+            "des" : "退出app"
+        },
+        {
+            "key" : "minuteTick",
+            "des" : "分钟事件"
+        },
+        {
+            "key" : "eatPet",
+            "des" : "宠物进化"
+        },
+        {
+            "key" : "prayCount",
+            "des" : "祈愿次数"
+        },
+        {
+            "key" : "heroLevel",
+            "des" : "英雄等级"
+        },
+        {
+            "key" : "advStart",
+            "des" : "开始冒险"
+        },
+        {
+            "key" : "advWin",
+            "des" : "冒险胜利"
+        },
+        {
+            "key" : "advFail",
+            "des" : "冒险失败"
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="7qs1qymq">
+  <resources>
+    <image id="upf10" name="英雄详情_1.png" path="/textures/"/>
+    <component id="upf12" name="LayerHeroInfo.xml" path="/" exported="true"/>
+    <image id="fjv68" name="icon_白羽扇1.png" path="/textures/" exported="true"/>
+    <image id="fjv69" name="bg_品质底板白.png" path="/textures/"/>
+    <component id="fjv6a" name="ItemHeroInfoEquip.xml" path="/"/>
+    <image id="fjv6b" name="bt_+.png" path="/textures/"/>
+    <component id="fjv6c" name="ItemHeroInfoEquipView.xml" path="/"/>
+    <component id="fs12h" name="ItemHeroInfoAttrView.xml" path="/"/>
+    <image id="fs12i" name="bg_角色信息详情底板.png" path="/textures/"/>
+    <image id="fs12j" name="jdt_英雄经验条0.png" path="/textures/"/>
+    <image id="fs12k" name="jdt_英雄经验条1.png" path="/textures/"/>
+    <component id="fs12l" name="ItemHeroInfoAttrText.xml" path="/"/>
+    <image id="ctjcu" name="ta_英雄花纹1.png" path="/textures/"/>
+    <image id="ctjcv" name="ta_英雄花纹2.png" path="/textures/" scale="9grid" scale9grid="260,0,12,305"/>
+    <image id="zextz" name="英雄详情_1技能详情.png" path="/textures/"/>
+    <image id="yeyi10" name="英雄详情.png" path="/textures/"/>
+    <image id="r5ac11" name="bg_英雄属性板.png" path="/textures/"/>
+    <component id="r5ac12" name="BoardHeroInfoAttrDetail.xml" path="/" exported="true"/>
+    <image id="r5ac13" name="英雄详情-技能属性.png" path="/textures/"/>
+    <image id="hbmqd" name="frame_选中.png" path="/textures/"/>
+    <image id="r5ac14" name="英雄详情-技能.png" path="/textures/"/>
+    <image id="7heh15" name="英雄详情_2技能描述.png" path="/textures/"/>
+    <component id="dgpp16" name="pageHeroInfoAttr.xml" path="/"/>
+    <image id="dgpp17" name="英雄详情_2.png" path="/textures/"/>
+    <image id="dgpp18" name="bg_人物花纹.png" path="/textures/"/>
+    <image id="dgpp19" name="bg_英雄花纹2.png" path="/textures/"/>
+    <image id="dgpp1a" name="bg_英雄板.png" path="/textures/" scale="9grid" scale9grid="0,171,750,44"/>
+    <image id="dgpp1b" name="bg_进度等级.png" path="/textures/"/>
+    <component id="dgpp1c" name="pageHeroInfoEquip.xml" path="/"/>
+    <image id="dgpp1d" name="英雄穿戴装备详情比对_界面.png" path="/textures/"/>
+    <image id="dgpp1e" name="bg_八卦1.png" path="/textures/"/>
+    <image id="dgpp1f" name="bg_八卦3.png" path="/textures/"/>
+    <image id="dgpp1g" name="bg_八卦2.png" path="/textures/"/>
+    <image id="dgpp1h" name="bg_八卦4.png" path="/textures/"/>
+    <component id="dgpp1i" name="ItemHeroInfoEquip1.xml" path="/"/>
+    <image id="dgpp1j" name="zz_遮罩.png" path="/textures/"/>
+    <image id="dgpp1k" name="英雄穿戴装备详情比对_.png" path="/textures/"/>
+    <component id="dgpp1l" name="ItemHeroInfoEquipDetail.xml" path="/" exported="true"/>
+    <image id="dgpp1m" name="bg_法器.png" path="/textures/"/>
+    <image id="dgpp1n" name="bt_锁.png" path="/textures/"/>
+    <image id="dgpp1o" name="bt_锁开.png" path="/textures/"/>
+    <component id="dgpp1p" name="ItemHeroInfoEquipDetailText.xml" path="/"/>
+    <image id="dgpp1q" name="英雄穿戴装备详情比对_(1).png" path="/textures/"/>
+    <component id="dgpp1r" name="ItemHeroInfoEquipDetailText1.xml" path="/"/>
+    <image id="dgpp1s" name="bg_装备属性数字底板.png" path="/textures/"/>
+    <image id="dgpp1t" name="法器穿戴.png" path="/textures/"/>
+    <image id="dgpp1u" name="英雄穿戴装备详情比对_145.png" path="/textures/"/>
+    <image id="dgpp1v" name="bg_装备详情板.png" path="/textures/"/>
+    <image id="dgpp1w" name="英雄穿戴装备详情比对_1455.png" path="/textures/"/>
+    <image id="z4xl16" name="英雄详情_详细属性色号.png" path="/textures/"/>
+    <image id="z4xl17" name="bg_详细属性底板.png" path="/textures/"/>
+    <image id="rcb6oy1ojt" name="英雄穿戴装备详情比对_间距修改.png" path="/textures/"/>
+    <component id="t88loy1oju" name="BoardHeroInfoSkillUp.xml" path="/" exported="true"/>
+    <image id="t88loy1ojv" name="英雄详情_2动物3.png" path="/textures/"/>
+    <image id="t88loy1ojw" name="bg_光.png" path="/textures/"/>
+    <image id="fy7hoy1ojx" name="ic_指向.png" path="/textures/"/>
+    <image id="k2wmoy1ok3" name="英雄详情_2解锁弹窗-升级.png" path="/textures/"/>
+    <image id="esydoy1ok4" name="英雄穿戴装备详情比对_共鸣色号.png" path="/textures/"/>
+    <component id="esydoy1ok5" name="ItemHeroInfoEquipAttr.xml" path="/"/>
+    <image id="esydoy1ok6" name="bg_线.png" path="/textures/"/>
+    <component id="g3kxoy1ok7" name="ItemHeroInfoEquipAttrText.xml" path="/"/>
+    <image id="o23yoy1ok8" name="英雄详情_详细属性详细色号.png" path="/textures/"/>
+    <image id="o23yoy1ok9" name="bg_资源条.png" path="/textures/"/>
+    <component id="hrojoy1oka" name="pageHeroInfoStar.xml" path="/"/>
+    <image id="hrojoy1okc" name="bg_技能背景1.png" path="/textures/"/>
+    <image id="hrojoy1okd" name="bg_技能背景2.png" path="/textures/"/>
+    <component id="hrojoy1oke" name="ItemHeroInfoStarSkill.xml" path="/"/>
+    <image id="hrojoy1okf" name="ic_锁技能.png" path="/textures/"/>
+    <image id="hrojoy1okg" name="zz_被动技能遮罩.png" path="/textures/"/>
+    <image id="hrojoy1okh" name="zz_主动技能遮罩.png" path="/textures/"/>
+    <image id="hrojoy1oki" name="ic_封锁技能板.png" path="/textures/"/>
+    <image id="hrojoy1okj" name="ic_封锁.png" path="/textures/"/>
+    <component id="hrojoy1okk" name="ItemHeroInfoStarSkill@big.xml" path="/"/>
+    <image id="hrojoy1okl" name="ic_大招底板.png" path="/textures/" scale="9grid" scale9grid="52,0,15,40"/>
+    <component id="hrojoy1okm" name="ItemHeroInfoStarLight.xml" path="/"/>
+    <image id="hrojoy1okn" name="ic_发光条.png" path="/textures/"/>
+    <image id="hrojoy1oko" name="ic_发条.png" path="/textures/"/>
+    <image id="hrojoy1okp" name="bg_激活底板.png" path="/textures/"/>
+    <component id="hrojoy1oks" name="ItemHeroInfoStarText.xml" path="/"/>
+    <component id="hrojoy1okt" name="BoardUpStarOverview.xml" path="/" exported="true"/>
+    <image id="hrojoy1oku" name="英雄详情_升星加成.png" path="/textures/"/>
+    <component id="hrojoy1okv" name="ItemHeroInfoStarText@big.xml" path="/"/>
+    <image id="pyqkoy1okw" name="英雄详情_技能色号.png" path="/textures/"/>
+    <image id="h6l3oy1okx" name="英雄详情_字号色号.png" path="/textures/"/>
+    <image id="r7gnoy1ol0" name="英雄穿戴装备详情比对_功能2.png" path="/textures/"/>
+    <image id="r7gnoy1ol1" name="英雄穿戴装备详情比对_功能.png" path="/textures/"/>
+    <image id="g1gyoy1ol3" name="英雄穿戴装备详情比对_功能(1).png" path="/textures/"/>
+    <image id="gdszoy1ol4" name="英雄穿戴装备详情比对_字号色号.png" path="/textures/"/>
+    <image id="gdszoy1ol5" name="ic_共鸣.png" path="/textures/"/>
+    <image id="gdszoy1ol6" name="ic_八卦共鸣.png" path="/textures/"/>
+    <image id="gdszoy1ol7" name="英雄穿戴装备详情比对_修1字号.png" path="/textures/"/>
+    <image id="lqwgoy1ola" name="英雄详情_天赋.png" path="/textures/"/>
+    <component id="lqwgoy1olc" name="ItemHeroInfoArrowBtn.xml" path="/"/>
+    <component id="lqwgoy1old" name="ItemHeroInfoArrowBtn@left.xml" path="/"/>
+    <image id="7gojoy1ole" name="英雄详情_升星字号.png" path="/textures/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

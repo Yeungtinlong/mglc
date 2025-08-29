@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="kb2qcfd1">
+  <resources>
+    <component id="inw20" name="SystemRealName.xml" path="/" exported="true"/>
+    <component id="inw21" name="itemSelect.xml" path="/"/>
+    <component id="inw22" name="itemRealNameBtn.xml" path="/"/>
+    <component id="inw23" name="itemExitGameBtn.xml" path="/"/>
+    <component id="inw24" name="itemRealNameTIps.xml" path="/"/>
+    <component id="jroa5" name="SystemMessage.xml" path="/" exported="true"/>
+    <component id="9qkx7" name="SystemAccountInput.xml" path="/" exported="true"/>
+    <component id="9qkx8" name="itemLoginGameBtn.xml" path="/"/>
+    <component id="md6l6" name="SystemTransformScene.xml" path="/" exported="true"/>
+    <component id="md6l4" name="SystemLoading.xml" path="/" exported="true"/>
+    <image id="md6l5" name="icon_loading.png" path="/textures/"/>
+    <component id="hxw19" name="BoardKefu.xml" path="/" exported="true"/>
+    <image id="hxw1b" name="ui_close1_btn.png" path="/textures/"/>
+    <component id="q25nd" name="itemServiceCloseBtn.xml" path="/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

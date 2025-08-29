@@ -1,0 +1,6 @@
+[submodule "tools"]
+	path = tools
+	url = git@code.genwowanba.com:cljd/ShineTools.git
+[submodule "client/game/Assets/ShineFramework"]
+	path = client/game/Assets/ShineFramework
+	url = git@code.genwowanba.com:cljd/shineframework.git

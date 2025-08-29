@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,62" designImage="ui://7qs1qymqhrojoy1okb" designImageOffsetX="-100" designImageOffsetY="-1108">
+  <displayList>
+    <text id="n0_hroj" name="nameLb" xy="0,15" size="123,42" group="n2_h6l3" fontSize="30" text="生命加成"/>
+    <text id="n1_hroj" name="valLb" xy="121,0" size="79,62" group="n2_h6l3" fontSize="46" color="#2a7800" text="+5%">
+      <relation target="n0_hroj" sidePair="left-right"/>
+    </text>
+    <group id="n2_h6l3" name="n2" xy="0,0" size="200,62" advanced="true" layout="hz" colGap="-2" excludeInvisibles="true"/>
+  </displayList>
+  <relation target="n2_h6l3" sidePair="width-width,height-height"/>
+</component>

@@ -1,0 +1,19 @@
+<dependencies>
+  <unityversion>4.1.0</unityversion>
+    <androidPackages>
+        <androidPackage spec="com.android.billingclient:billing:4.1.0">
+            <repositories>
+                <repository>https://maven.google.com/</repository>
+            </repositories>
+        </androidPackage>
+    </androidPackages>
+
+    <androidPackages>
+        <androidPackage spec="com.google.code.gson:gson:2.8.9">
+            <repositories>
+                <repository>https://maven.google.com/</repository>
+            </repositories>
+        </androidPackage>
+    </androidPackages>
+
+</dependencies>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <bool name="lg_debug_switch">false</bool>
+    <string name="lg_app_channel">vapp</string>
+    <string name="lg_app_name">冒险与精灵</string>
+    <string-array name="lg_permission_request">
+        <item>android.permission.READ_PHONE_STATE</item>
+        <item>android.permission.READ_EXTERNAL_STORAGE</item>
+        <item>android.permission.WRITE_EXTERNAL_STORAGE</item>
+        <item>android.permission.ACCESS_FINE_LOCATION</item>
+        <item>android.permission.ACCESS_COARSE_LOCATION</item>
+    </string-array>
+    <integer name="lg_account_login_mode">-1</integer>
+    <bool name="lg_account_silent_login_fail_show_toast_switch">true</bool>
+    <bool name="lg_account_nick_name_system_switch">true</bool>
+    <bool name="lg_account_guest_login_switch">false</bool>
+    <bool name="lg_account_can_show_guest_login_button">false</bool>
+</resources>

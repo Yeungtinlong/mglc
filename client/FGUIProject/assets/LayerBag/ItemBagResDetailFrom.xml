@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="595,90" designImage="ui://mvewrdwzo5q6v" designImageOffsetX="-92" designImageOffsetY="-775" designImageAlpha="100">
+  <controller name="typeController" exported="true" pages="0,battle,1,radish,2,afk,3,pray,4, chapter,5,ad" selected="5">
+    <remark page="0" value="战斗"/>
+    <remark page="1" value="拔萝卜"/>
+    <remark page="2" value="挂机"/>
+    <remark page="3" value="祈愿"/>
+    <remark page="4" value="章节奖励"/>
+    <remark page="5" value="广告"/>
+  </controller>
+  <displayList>
+    <image id="n19_z4xl" name="n19" src="z4xlf" fileName="textures/bg_物品详情板2.png" xy="0,1">
+      <gearDisplay controller="typeController" pages="0,1,2,3,4"/>
+    </image>
+    <image id="n25_o5q6" name="n25" src="o5q6u" fileName="textures/bg_广告条.png" xy="2,0">
+      <gearDisplay controller="typeController" pages="5"/>
+    </image>
+    <image id="n20_z4xl" name="n20" src="z4xloy1ojp" fileName="textures/qualityIcon/frame_blank.png" pkg="qqeb7ivj" xy="10,8" size="69,67" color="#b5b5b5">
+      <gearDisplay controller="typeController" pages="0,1,2,3,4"/>
+    </image>
+    <richtext id="n21_z4xl" name="titleLb" xy="8,14" size="116,54" fontSize="30" ubb="true" text="获得&lt;img src=&apos;ui://Common/icon_blessRune&apos; width=&apos;50&apos; height=&apos;50&apos;/&gt;">
+      <gearXY controller="typeController" pages="5" values="8,14" default="81,24"/>
+    </richtext>
+    <component id="n22_z4xl" name="goBtn" src="fs12eaaa3g" fileName="ItemButton.xml" pkg="qqeb7ivj" xy="337,0" scale="0.6,0.6">
+      <gearDisplay controller="typeController" pages="0,1,2,3,4"/>
+      <Button title="前往" titleFontSize="55" icon="ui://qqeb7ivjfs12eaaa38"/>
+    </component>
+    <loader id="n24_z4xl" name="n24" xy="20,17" size="48,48" aspect="true" url="ui://mvewrdwzz4xlg" align="center" vAlign="middle" fill="scale">
+      <gearDisplay controller="typeController" pages="0,1,2,3,4"/>
+      <gearIcon controller="typeController" pages="1,2,3,4" values="ui://mvewrdwzmtw0q|ui://mvewrdwzmtw0r|ui://mvewrdwzz4xlh|ui://mvewrdwzmtw0s" default="ui://mvewrdwzz4xlg"/>
+    </loader>
+    <component id="n28_o5q6" name="adBtn" src="o5q63" fileName="ItemAdBtn@small.xml" pkg="ap4r4bcn" xy="392,20">
+      <gearDisplay controller="typeController" pages="5"/>
+    </component>
+  </displayList>
+  <customProperty target="titleLb" propertyId="0"/>
+</component>

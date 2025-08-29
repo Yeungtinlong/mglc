@@ -1,0 +1,27 @@
+{
+    "name": "shine-system",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b00ff13dc222748939f0864389f10ccb",
+        "GUID:7d31e8fb2786242d98b3f190d2d954a0",
+        "GUID:2eb77865aafd84e418e31d8edd7f6f56",
+        "GUID:9bff7b530f96b6543aac65fbae33fe1a",
+        "GUID:983fa6c1df738465d960f2fdeff3a218",
+        "GUID:65d38e8d62d1d424785bd1bd9e8dcde6",
+        "GUID:863efe9ee208848fea009c1facbb76c9",
+        "GUID:04f083b8e09404d13b244ebe3e12cfea",
+        "GUID:6f6f47bd52d574c5ca893946764a7e79",
+        "GUID:5efd170ecd8084500bed5692932fe14e",
+        "GUID:0f92008a670a742018fda71066884445",
+        "GUID:9069ac25d95ca17448a247f3bb1c769f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="9647a42k">
+  <resources>
+    <component id="bmqu0" name="LayerHero.xml" path="/" exported="true"/>
+    <image id="fawbeaaa58" name="ui_bg_main.png" path="/textures/"/>
+    <image id="fawbeaaa59" name="ui_bg_jt.png" path="/textures/"/>
+    <image id="fawbeaaa5a" name="刷屏玩法_22.png" path="/textures/"/>
+    <image id="fawbeaaa5c" name="ic_暴击.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5d" name="ic_背包.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5e" name="ic_布阵.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5f" name="ic_法宝.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5g" name="ic_防御.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5h" name="ic_atk.png" path="/textures/icon/" exported="true"/>
+    <image id="fawbeaaa5i" name="ic_生命.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5j" name="ic_速度.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5k" name="ic_英魂.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5l" name="ic_战斗.png" path="/textures/icon/"/>
+    <component id="fawbeaaa5m" name="ItemFuncBtn.xml" path="/"/>
+    <image id="fawbeaaa5v" name="bg_符咒初始.png" path="/textures/icon/"/>
+    <image id="fawbeaaa5w" name="bg_符咒打开.png" path="/textures/icon/"/>
+    <component id="g9rxeaaa5x" name="ItemRuneList.xml" path="/"/>
+    <image id="bo8xeaaa5z" name="ui_bg_heroInfo.png" path="/textures/" scale="9grid" scale9grid="0,15,750,13"/>
+    <component id="bo8xeaaa61" name="ItemHeroInfo.xml" path="/"/>
+    <component id="w7oneaaa64" name="ItemDrag.xml" path="/"/>
+    <image id="py2meaaa65" name="刷屏玩法_22滑动已获得物品.png" path="/textures/"/>
+    <component id="ojnheaaa66" name="ItemEmpty.xml" path="/" exported="true"/>
+    <image id="hogyeaaa67" name="ae_huoyan1.png" path="/textures/"/>
+    <image id="hogyeaaa68" name="ae_huoyan2.png" path="/textures/"/>
+    <image id="hogyeaaa69" name="ae_huoyan3.png" path="/textures/"/>
+    <image id="rvv8eaaa6a" name="主界面.png" path="/textures/"/>
+    <component id="rvv8eaaa6c" name="ItemRune.xml" path="/" exported="true"/>
+    <image id="ozyieaaa6d" name="拔萝卜玩法_.png" path="/textures/"/>
+    <image id="ozyieaaa6e" name="拔萝卜玩法_资源数字滚动.png" path="/textures/"/>
+    <image id="w200eaaa6f" name="拔萝卜玩法_字号色号.png" path="/textures/"/>
+    <image id="tiugeaaa6g" name="拔萝卜玩法_战斗字号.png" path="/textures/"/>
+    <component id="950qeaaa6h" name="ItemBattleEntry.xml" path="/"/>
+    <image id="bn13eaaa6i" name="拔萝卜玩法_经验条.png" path="/textures/"/>
+    <image id="bn13eaaa6l" name="ic_经验条1.png" path="/textures/"/>
+    <image id="bn13eaaa6m" name="ic_经验条2.png" path="/textures/"/>
+  </resources>
+  <publish name="" genCode="true"/>
+</packageDescription>

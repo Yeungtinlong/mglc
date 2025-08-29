@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="162,39" designImage="ui://mhvzfadhh6l36" designImageOffsetX="-68" designImageOffsetY="-449">
+  <displayList>
+    <list id="n0_pyqk" name="starList" xy="0,0" size="369,90" scale="0.44,0.44" layout="row" overflow="scroll" scroll="horizontal" scrollBarFlags="160" colGap="-32" defaultItem="ui://qqeb7ivjtijxoy1olr" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="176,271" pivot="0.5,0.5" extention="Button">
+  <controller name="button" pages="2,up,3,down,4,over,5,selectedOver" selected="0"/>
+  <displayList>
+    <image id="n6_py2m" name="n6" src="py2meaaa9a" fileName="textures/bg_卡牌底板.png" pkg="qqeb7ivj" xy="0,0" size="175,269" aspect="true"/>
+    <text id="n7_py2m" name="nameLb" xy="-12,12" size="200,38" fontSize="27" align="center" vAlign="middle" letterSpacing="-3" autoSize="none" text="散射"/>
+    <text id="n8_py2m" name="desLb" xy="14,178" size="149,77" fontSize="20" leading="0" letterSpacing="-2" autoSize="shrink" text="主动技能弹道数量+1，伤害-30%主动技能弹道数"/>
+    <loader id="n10_py2m" name="iconLoader" xy="89,127" pivot="0.5,0.5" anchor="true" size="78,79" url="ui://qqeb7ivjmuykeaaa6a" align="center" vAlign="middle" fill="scale" playing="false" clearOnPublish="true"/>
+    <image id="n11_py2m" name="n11" src="py2meaaa9b" fileName="textures/k_选中卡牌.png" pkg="qqeb7ivj" xy="1,2" size="175,269">
+      <gearDisplay controller="button" pages="3,5"/>
+    </image>
+    <list id="n12_bb9e" name="starList" xy="52,150" size="153,44" scale="0.5,0.5" layout="row" colGap="-11" defaultItem="ui://qqeb7ivjhee6oy1oki" align="center" vAlign="middle" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+  <Button mode="Check"/>
+</component>

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "552660587316",
+    "project_id": "spritemaster-a9a0f",
+    "storage_bucket": "spritemaster-a9a0f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:552660587316:android:7d340a0008a794b5540b61",
+        "android_client_info": {
+          "package_name": "com.cljd.sprite.gp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "552660587316-nic53krebpc22i3lrbv4nd8p58ni8tdg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cljd.sprite.gp",
+            "certificate_hash": "8c3d5e2ae01b2ea10dc0feb88a9cf2311c186c20"
+          }
+        },
+        {
+          "client_id": "552660587316-hv7saju8v89la32qn95vmttpo0bdnhgu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAECHO58YtFKXogtgf2SkjN0cvLtlVEhmg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "552660587316-hv7saju8v89la32qn95vmttpo0bdnhgu.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "552660587316-iugllrjm3qc40foknge2sh6gf9r6cmem.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.cljd.sprite.global"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

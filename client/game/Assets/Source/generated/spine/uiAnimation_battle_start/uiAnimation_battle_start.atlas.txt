@@ -1,0 +1,12 @@
+uiAnimation_battle_start.png
+size:2048,128
+filter:Linear,Linear
+pma:true
+scale:0.7
+kaishi
+bounds:1039,43,141,75
+line
+bounds:2,2,116,1035
+rotate:90
+zhandou
+bounds:1182,43,141,75

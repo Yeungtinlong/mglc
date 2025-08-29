@@ -1,0 +1,5 @@
+    // LG_Core_Start，此行注释不能删除，用于自动化标记使用
+    // v4、v7包
+    implementation 'com.android.support:support-v4:26.1.0'
+    implementation "com.android.support:appcompat-v7:26.1.0"
+    // LG_Core_End，此行注释不能删除，用于自动化标记使用

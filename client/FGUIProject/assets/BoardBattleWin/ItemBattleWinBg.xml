@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,717" designImage="ui://redvs1r9f2pg3" designImageOffsetY="-627">
+  <displayList>
+    <image id="n11_f2pg" name="n11" src="f2pg4" fileName="textures/bg_战斗胜利底板.png" xy="0,0" size="750,717"/>
+    <image id="n12_f2pg" name="n12" src="mtpfoy1ome" fileName="textures/ic_线.png" pkg="qqeb7ivj" xy="55,507" color="#b5b5b5"/>
+    <image id="n13_f2pg" name="n13" src="mtpfoy1ome" fileName="textures/ic_线.png" pkg="qqeb7ivj" xy="55,118" color="#b5b5b5"/>
+    <text id="n14_f2pg" name="n14" xy="286,61" size="180,59" font="ui://qqeb7ivjupf1eaaa37" fontSize="44" color="#ffffff" strokeColor="#000000" strokeSize="1.5" text="恭喜获得"/>
+    <text id="n15_f2pg" name="n15" xy="306,463" size="140,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" color="#ffffff" strokeColor="#000000" strokeSize="1.5" text="我方阵容"/>
+  </displayList>
+</component>

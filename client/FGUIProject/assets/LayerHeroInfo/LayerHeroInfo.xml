@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" designImage="ui://7qs1qymqlqwgoy1ola" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <controller name="navController" pages="0,,1,,2," selected="0"/>
+  <controller name="campController" pages="0,none,1,human,2,god,3,demon" selected="0">
+    <remark page="1" value="人"/>
+    <remark page="2" value="神"/>
+    <remark page="3" value="妖"/>
+  </controller>
+  <displayList>
+    <image id="n0_upf1" name="n0" src="ctjc5" fileName="textures/bg_全屏底板.png" pkg="qqeb7ivj" xy="0,0"/>
+    <image id="n17_ctjc" name="n17" src="ctjcu" fileName="textures/ta_英雄花纹1.png" xy="28,208"/>
+    <component id="n16_ctjc" name="titleComp" src="ctjceaaa3n" fileName="ItemTitle.xml" pkg="qqeb7ivj" xy="182,199"/>
+    <loader id="n2_upf1" name="campLoader" xy="216,192" size="76,71" fill="scaleFree">
+      <gearIcon controller="campController" pages="1,2,3" values="ui://qqeb7ivjupf14|ui://qqeb7ivjfa3ieaaa5t|ui://qqeb7ivjfa3i9" default=""/>
+    </loader>
+    <loader id="n3_upf1" name="qualityLoader" xy="302,264" size="146,46" url="ui://qqeb7ivjupf15" fill="scaleFree"/>
+    <list id="n19_twkv" name="tagList" xy="170,310" size="410,36" layout="row" overflow="scroll" defaultItem="ui://qqeb7ivjtwkvw" align="center" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <list id="n24_dgpp" name="pageList" xy="0,0" size="750,1450" pageController="navController" layout="row" overflow="scroll" scroll="horizontal" scrollBarFlags="424" autoItemSize="false">
+      <item url="ui://7qs1qymqdgpp16" name="attr"/>
+      <item url="ui://7qs1qymqhrojoy1oka" name="star"/>
+      <item url="ui://7qs1qymqdgpp1c" name="equip"/>
+    </list>
+    <component id="n12_fs12" name="backBtn" src="fs12eaaa3h" fileName="ItemBackButton.xml" pkg="qqeb7ivj" xy="-4,1484"/>
+    <list id="n13_fs12" name="navList" xy="137,1486" size="605,137" layout="row" overflow="scroll" colGap="17" defaultItem="ui://qqeb7ivjtijxoy1omb" selectionController="navController">
+      <item title="属性" name="attr">
+        <property target="selectedTitle" propertyId="0" value="属性"/>
+      </item>
+      <item title="升星" name="star">
+        <property target="selectedTitle" propertyId="0" value="升星"/>
+      </item>
+      <item title="法宝" name="equip">
+        <property target="selectedTitle" propertyId="0" value="法宝"/>
+      </item>
+    </list>
+    <component id="n27_lqwg" name="nextBtn" src="lqwgoy1olc" fileName="ItemHeroInfoArrowBtn.xml" xy="623,244">
+      <Button sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+    <component id="n30_lqwg" name="lastBtn" src="lqwgoy1old" fileName="ItemHeroInfoArrowBtn@left.xml" xy="28,246">
+      <Button sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+  </displayList>
+</component>

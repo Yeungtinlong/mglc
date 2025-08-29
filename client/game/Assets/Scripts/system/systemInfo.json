@@ -1,0 +1,11 @@
+{
+  "systemDict": {
+    "res": "资源系统",
+    "login": "登录",
+    "hero": "角色系统",
+    "pet": "宠物系统",
+    "adventure": "冒险",
+    "user": "用户",
+    "equip": "装备系统"
+  }
+}

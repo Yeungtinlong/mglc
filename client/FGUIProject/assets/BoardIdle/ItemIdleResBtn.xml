@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="284,88" pivot="0.5,0.5" extention="Button" designImage="ui://avgz2o7vu93t6" designImageOffsetX="-232" designImageOffsetY="-1029">
+  <displayList>
+    <loader id="n24_u93t" name="icon" xy="5,-6" pivot="0.5,0.5" size="274,90" url="ui://qqeb7ivjfs12eaaa39" fill="scaleFree"/>
+    <image id="n27_u93t" name="n27" src="9f2eeaaa40" fileName="textures/resIcon/icon_copperCoin.png" pkg="qqeb7ivj" xy="91,9" size="60,60" group="n28_u93t" aspect="true"/>
+    <text id="n25_u93t" name="title" xy="158,15" size="40,49" group="n28_u93t" font="ui://qqeb7ivjupf1eaaa37" fontSize="36" text="10"/>
+    <group id="n28_u93t" name="gRes" xy="91,9" size="107,60" advanced="true">
+      <relation target="" sidePair="center-center"/>
+    </group>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

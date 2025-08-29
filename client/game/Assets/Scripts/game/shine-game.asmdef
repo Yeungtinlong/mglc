@@ -1,0 +1,29 @@
+{
+    "name": "shine-game",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b00ff13dc222748939f0864389f10ccb",
+        "GUID:2cb68a7e1337c47b7aa3ad93e07cc494",
+        "GUID:7d31e8fb2786242d98b3f190d2d954a0",
+        "GUID:9bff7b530f96b6543aac65fbae33fe1a",
+        "GUID:9069ac25d95ca17448a247f3bb1c769f",
+        "GUID:799dbe18b15844b78be3a207e3311a37",
+        "GUID:68765d262e2128e4ab49c983f3411946",
+        "GUID:72d1fea872bd7a449bf3818f2b0a6708",
+        "GUID:65d38e8d62d1d424785bd1bd9e8dcde6",
+        "GUID:863efe9ee208848fea009c1facbb76c9",
+        "GUID:5efd170ecd8084500bed5692932fe14e",
+        "GUID:04f083b8e09404d13b244ebe3e12cfea",
+        "GUID:66748495d5cb848d1997bf26f91556a0",
+        "GUID:6f6f47bd52d574c5ca893946764a7e79"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

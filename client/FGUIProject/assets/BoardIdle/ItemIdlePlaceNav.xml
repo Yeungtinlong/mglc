@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="570,127" mask="n38_bb9e">
+  <displayList>
+    <image id="n28_u93t" name="prevArrowImg" src="u93toy1okc" fileName="textures/ic_三角.png" pkg="qqeb7ivj" xy="170,19"/>
+    <image id="n29_u93t" name="nextArrowImg" src="u93toy1okc" fileName="textures/ic_三角.png" pkg="qqeb7ivj" xy="397,19" scale="-1,1"/>
+    <component id="n17_u93t" name="place1Btn" src="u93t3" fileName="ItemIdlePlaceBtn.xml" xy="2,0"/>
+    <component id="n18_u93t" name="place2Btn" src="u93t3" fileName="ItemIdlePlaceBtn.xml" xy="204,0"/>
+    <component id="n19_u93t" name="place3Btn" src="u93t3" fileName="ItemIdlePlaceBtn.xml" xy="406,0"/>
+    <component id="n37_bb9e" name="place4Btn" src="u93t3" fileName="ItemIdlePlaceBtn.xml" xy="608,0"/>
+    <list id="n26_u93t" name="resList" xy="0,78" size="563,49" layout="row" colGap="46" defaultItem="ui://avgz2o7vu93t4" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <graph id="n38_bb9e" name="n38" xy="0,2" size="570,124" type="rect"/>
+  </displayList>
+</component>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="173,253" pivot="0.5,0.5" extention="Button" designImage="ui://mhvzfadhocuf6" designImageOffsetX="-289" designImageOffsetY="-276" designImageAlpha="100">
+  <controller name="campController" pages="0,none,1,human,2,god,3,demon" selected="0">
+    <remark page="1" value="人"/>
+    <remark page="2" value="神"/>
+    <remark page="3" value="妖"/>
+  </controller>
+  <displayList>
+    <loader id="n9_brvc" name="qualityLoader" xy="0,0" size="173,200" url="ui://qqeb7ivjmuykeaaa5y" fill="scaleFree" clearOnPublish="true"/>
+    <image id="n1_ctjc" name="newIcon" src="ctjc3" fileName="textures/txt_xi.png" xy="137,-11" scale="1.2,1.2" visible="false"/>
+    <loader id="n8_ctjc" name="heroLoader" xy="-46,-65" size="249,281" align="center" vAlign="middle" fill="scale"/>
+    <loader id="n10_uz0e" name="bodyLoader" xy="-46,-65" size="249,281" url="ui://qqeb7ivjp8utoy1ol8" align="center" vAlign="middle" fill="scale" color="#3a3a3a" clearOnPublish="true"/>
+    <text id="n2_ctjc" name="levelLb" xy="0,-7" size="79,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" color="#f1f1f1" letterSpacing="-3" strokeColor="#000000" strokeSize="2" autoClearText="true" text="Lv.999"/>
+    <loader id="n3_ctjc" name="campLoader" xy="4,134" size="52,49" aspect="true" url="ui://qqeb7ivjupf14" fill="scale">
+      <gearIcon controller="campController" pages="2,3" values="ui://qqeb7ivjfa3ieaaa5t|ui://qqeb7ivjfa3i9" default="ui://qqeb7ivjupf14"/>
+    </loader>
+    <image id="n6_ctjc" name="n6" src="ctjc1" fileName="textures/bg_上阵底板白.png" xy="-11,110" size="198,38" group="n7_ctjc" color="#060606"/>
+    <text id="n5_ctjc" name="stateLb" xy="41,108" size="90,42" group="n7_ctjc" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" color="#f1f1f1" letterSpacing="-2" strokeColor="#000000" text="上阵中"/>
+    <group id="n7_ctjc" name="stateGroup" xy="-11,108" size="198,42" visible="false" advanced="true"/>
+    <component id="n12_h6l3" name="starGroup" src="h6l3oy1omi" fileName="ItemStarGroup@style1.xml" xy="6,173"/>
+    <text id="n4_ctjc" name="nameLb" xy="48,207" pivot="0.5,0.5" size="93,44" font="ui://qqeb7ivjupf1eaaa37" fontSize="32" letterSpacing="-2" autoClearText="true" text="姜子牙"/>
+    <component id="n11_12uxm" name="redPoint" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="147,-3" visible="false"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

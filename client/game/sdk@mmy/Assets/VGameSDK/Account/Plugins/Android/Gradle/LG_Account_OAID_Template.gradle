@@ -1,0 +1,10 @@
+    // LG_Account_OAID Start，此行注释不能删除，用于自动化标记使用
+    // 信通院sdk设置
+    packagingOptions {
+        doNotStrip "*/armeabi-v7a/*.so"
+        doNotStrip "*/x86/*.so"
+        doNotStrip "*/arm64-v8a/*.so"
+        doNotStrip "*/x86_64/*.so"
+        doNotStrip "armeabi.so"
+    }
+    // LG_Account_OAID End，此行注释不能删除，用于自动化标记使用

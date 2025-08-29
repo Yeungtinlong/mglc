@@ -1,0 +1,14 @@
+uiAnimation_idleBox_2.png
+size:512,256
+filter:Linear,Linear
+pma:true
+scale:0.7
+box_line02_
+bounds:2,3,210,280
+rotate:90
+di
+bounds:284,85,160,128
+gai
+bounds:284,2,160,81
+kou
+bounds:446,163,52,50

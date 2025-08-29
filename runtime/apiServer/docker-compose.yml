@@ -1,0 +1,13 @@
+version: "3"
+services:
+  appserver:
+    hostname: apiserver
+    container_name: apiserver
+    image: mcr.microsoft.com/dotnet/sdk:7.0
+    ports:
+      - "6051:80"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+       - "../../:/var/boxhero2"
+    command: bash -c "dotnet run --project /var/boxhero2/apiServer/apiServer/apiServer/apiServer.csproj --configuration Release --urls=http://0.0.0.0:80"

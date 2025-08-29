@@ -1,0 +1,13 @@
+info size=12 resizable=true colored=false
+common xadvance=48
+char id=57 img=k7oyeaaaf8 xoffset=0 yoffset=0 xadvance=0
+char id=56 img=k7oyeaaaf9 xoffset=0 yoffset=0 xadvance=0
+char id=55 img=k7oyeaaafa xoffset=0 yoffset=0 xadvance=0
+char id=54 img=k7oyeaaafb xoffset=0 yoffset=0 xadvance=0
+char id=53 img=k7oyeaaafc xoffset=0 yoffset=0 xadvance=0
+char id=52 img=k7oyeaaafd xoffset=0 yoffset=0 xadvance=0
+char id=51 img=k7oyeaaafe xoffset=0 yoffset=0 xadvance=0
+char id=50 img=k7oyeaaaff xoffset=0 yoffset=0 xadvance=0
+char id=49 img=k7oyeaaafg xoffset=0 yoffset=0 xadvance=0
+char id=48 img=k7oyeaaaen xoffset=0 yoffset=0 xadvance=0
+char id=45 img=k7oyeaaafh xoffset=0 yoffset=0 xadvance=0

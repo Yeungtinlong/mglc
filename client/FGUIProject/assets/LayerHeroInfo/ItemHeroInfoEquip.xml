@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="116,116" pivot="0.5,0.5" extention="Button" designImage="ui://7qs1qymqqioooy1ol3" designImageOffsetX="-280" designImageOffsetY="-538">
+  <controller name="stateController" pages="0,empty,1,had" selected="0"/>
+  <controller name="typeController" exported="true" pages="0,physics,1,hp" selected="0">
+    <remark page="0" value="攻击"/>
+    <remark page="1" value="生命"/>
+  </controller>
+  <displayList>
+    <image id="n11_gdsz" name="n11" src="gdszoy1ol9" fileName="textures/bg_底板血.png" xy="5,7" pkg="qqeb7ivj">
+      <gearDisplay controller="typeController" pages="1"/>
+    </image>
+    <image id="n10_gdsz" name="n10" src="gdszoy1ol8" fileName="textures/bg_底板攻.png" xy="5,7" pkg="qqeb7ivj">
+      <gearDisplay controller="typeController" pages="0"/>
+    </image>
+    <image id="n4_h9of" name="n4" src="fjv69" fileName="textures/bg_品质底板白.png" xy="0,0" size="116,116" aspect="true" visible="false">
+      <gearDisplay controller="stateController" pages="1"/>
+    </image>
+    <image id="n2_fjv6" name="n2" src="fjv6b" fileName="textures/bt_+.png" xy="42,41" size="32,33" aspect="true">
+      <gearDisplay controller="stateController" pages="0"/>
+    </image>
+    <component id="n3_h9of" name="equipComp" src="h9of3" fileName="ItemEquip.xml" pkg="5gkfwwzp" xy="-24,-35" aspect="true" scale="0.72,0.72" controller="nameController,1">
+      <gearDisplay controller="stateController" pages="1"/>
+    </component>
+    <text id="n9_zcf2" name="levelLb" xy="3,-3" size="63,36" font="ui://qqeb7ivjupf1eaaa37" fontSize="26" color="#f1f1f1" letterSpacing="-2" ubb="true" strokeColor="#000000" strokeSize="2" text="Lv.999">
+      <gearDisplay controller="stateController" pages="1"/>
+    </text>
+    <image id="n6_r5ac" name="selectIcon" src="hbmqd" fileName="textures/frame_选中.png" xy="-3,-2" size="123,119" aspect="true" visible="false"/>
+    <component id="n5_12uxm" name="redPoint" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="102,-2" visible="false"/>
+    <component id="n7_gt73" name="effectObj" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="57,57"/>
+  </displayList>
+  <Button sound="ui://qqeb7ivjr9oveaaa9l" downEffect="scale" downEffectValue=".9"/>
+</component>

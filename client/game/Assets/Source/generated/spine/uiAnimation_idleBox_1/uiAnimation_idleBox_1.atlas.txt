@@ -1,0 +1,11 @@
+uiAnimation_idleBox_1.png
+size:256,256
+filter:Linear,Linear
+pma:true
+scale:0.7
+di
+bounds:2,85,160,128
+gai
+bounds:2,2,160,81
+kou
+bounds:164,163,52,50

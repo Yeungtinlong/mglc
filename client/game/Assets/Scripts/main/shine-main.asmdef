@@ -1,0 +1,20 @@
+{
+    "name": "shine-main",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b00ff13dc222748939f0864389f10ccb",
+        "GUID:13ba8ce62aa80c74598530029cb2d649",
+        "GUID:5efd170ecd8084500bed5692932fe14e",
+        "GUID:04f083b8e09404d13b244ebe3e12cfea",
+        "GUID:66748495d5cb848d1997bf26f91556a0"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="ap4r4bcn">
+  <resources>
+    <image id="u93t0" name="ic_观看广告.png" path="/textures/"/>
+    <image id="u93t1" name="战斗地图关卡_巡逻提示2.png" path="/textures/"/>
+    <component id="u93t2" name="ItemAdBtn.xml" path="/" exported="true"/>
+    <component id="o5q63" name="ItemAdBtn@small.xml" path="/" exported="true"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

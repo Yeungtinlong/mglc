@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="95,97" pivot="0.5,0.5" anchor="true">
+  <displayList>
+    <loader id="n0_bb9e" name="iconLoader" xy="0,1" size="95,96" url="ui://qqeb7ivjmuykeaaa6a" align="center" vAlign="middle" fill="scale" playing="false" clearOnPublish="true"/>
+    <list id="n1_bb9e" name="starList" xy="13,78" size="141,44" scale="0.5,0.5" layout="row" colGap="-11" defaultItem="ui://qqeb7ivjhee6oy1oki" align="center" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <component id="n2_bb9e" name="itemEffectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="52,91" scale="0.5,0.5"/>
+  </displayList>
+</component>

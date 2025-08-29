@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="150,120">
+  <displayList>
+    <component id="n147_950q" name="battleAnim" src="aiquoy1ojk" fileName="ItemSpineAnim.xml" pkg="qqeb7ivj" xy="74,59"/>
+    <component id="n148_950q" name="redPoint" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="86,16" visible="false"/>
+  </displayList>
+</component>

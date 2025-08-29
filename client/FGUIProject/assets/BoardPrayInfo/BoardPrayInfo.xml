@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" designImage="ui://4axj1l3zw75l2" designImageAlpha="100">
+  <displayList>
+    <component id="n3_w75l" name="maskImg" src="8snq3" fileName="ItemMask.xml" xy="0,0"/>
+    <component id="n1_gafv" name="itemRune" src="rvv8eaaa6c" fileName="ItemRune.xml" pkg="9647a42k" xy="375,683" pivot="0.5,0.5" anchor="true" visible="false"/>
+    <graph id="n2_gafv" name="bornPos" xy="389,652" size="1,1" type="rect">
+      <relation target="" sidePair="center-center,middle-middle"/>
+    </graph>
+    <text id="n4_w75l" name="continueTip" xy="213,1104" size="324,54" fontSize="40" color="#ffffff" text="点击任意位置继续"/>
+  </displayList>
+  <transition name="enter"/>
+</component>

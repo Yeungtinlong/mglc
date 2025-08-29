@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="101,83" pivot="0.5,0.5" extention="Button" designImage="ui://7qs1qymqlqwgoy1ola" designImageOffsetX="-51" designImageOffsetY="-246" designImageAlpha="0">
+  <displayList>
+    <image id="n28_lqwg" name="n28" src="rlxteaaa80" fileName="textures/head_人底板.png" pkg="qqeb7ivj" xy="22,4" size="79,79" aspect="true"/>
+    <loader id="n29_lqwg" name="icon" xy="22,0" size="79,79" aspect="true" url="ui://qqeb7ivjn6azeaaa7i" fill="scale"/>
+    <image id="n30_lqwg" name="n30" src="lqwgoy1olb" fileName="textures/ic_箭头.png" xy="0,23" flip="hz" pkg="qqeb7ivj"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".9"/>
+</component>

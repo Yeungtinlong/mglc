@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,583" designImage="ui://mvewrdwzctjc0" designImageOffsetY="-187">
+  <controller name="stateController" pages="0,,1,,2,,3," selected="3"/>
+  <controller name="typeController" pages="0,below,1,above" selected="1"/>
+  <displayList>
+    <image id="n0_h9of" name="n0" src="fs12r" fileName="textures/bg_技能详情底版.png" pkg="qqeb7ivj" xy="364,23" size="367,558" group="n9_h9of"/>
+    <component id="n2_h9of" name="resComp" src="ctjc2" fileName="ItemRes.xml" pkg="qqeb7ivj" xy="356,14" size="161,164" group="n9_h9of" aspect="true" scale="0.6,0.6"/>
+    <text id="n3_h9of" name="nameLb" xy="497,51" size="61,42" group="n9_h9of" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" color="#f26161" letterSpacing="-3" strokeColor="#000000" text="蟠桃"/>
+    <text id="n5_h9of" name="n5" xy="493,108" size="88,42" group="n9_h9of" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" color="#f1f1f1" letterSpacing="-3" text="拥有："/>
+    <text id="n4_h9of" name="numLb" xy="569,109" size="65,42" group="n9_h9of" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" color="#f1f1f1" letterSpacing="-3" text="99999"/>
+    <text id="n6_h9of" name="descLb" xy="381,173" size="329,87" group="n9_h9of" font="ui://qqeb7ivjupf1eaaa37" fontSize="24" color="#f1f1f1" leading="-2" letterSpacing="-4" autoSize="none" text="这里是道具描述这里是道具描述这里是道具描述这里是道具描述这里是道具描述"/>
+    <text id="n8_h9of" name="n6" xy="377,360" size="138,42" group="n9_h9of" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" color="#f1f1f1" letterSpacing="-4" text="获得途径："/>
+    <component id="n10_h9of" name="n10" src="h9of7" fileName="ItemBagResInfoBtn.xml" xy="381,403" size="325,43" group="n9_h9of"/>
+    <component id="n11_h9of" name="n11" src="h9of7" fileName="ItemBagResInfoBtn.xml" xy="381,457" size="325,43" group="n9_h9of">
+      <Button title="战斗"/>
+    </component>
+    <group id="n9_h9of" name="n9" xy="356,14" size="375,567" advanced="true">
+      <gearXY controller="stateController" pages="0,1,2,3" values="12,16|172,14|312,17|356,14"/>
+    </group>
+    <image id="n1_h9of" name="n1" src="fs12s" fileName="textures/bg_技能详情底版箭头.png" pkg="qqeb7ivj" xy="627,551" size="33,32">
+      <gearDisplay controller="typeController" pages="0"/>
+      <gearXY controller="stateController" pages="0,1,2,3" values="87,550|267,550|447,553|627,551"/>
+    </image>
+    <image id="n12_h9of" name="n12" src="fs12s" fileName="textures/bg_技能详情底版箭头.png" pkg="qqeb7ivj" xy="625,31" size="33,32" scale="1,-1">
+      <gearDisplay controller="typeController" pages="1"/>
+      <gearXY controller="stateController" pages="0,1,2,3" values="87,30|267,30|447,31|625,31"/>
+    </image>
+  </displayList>
+</component>

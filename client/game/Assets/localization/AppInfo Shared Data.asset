@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: AppInfo Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: AppInfo
+  m_TableCollectionNameGuidString: bc6d5836b117e48f5be5ef28d56b4c82
+  m_Entries:
+  - m_Id: 679182589952
+    m_Key: NSPhotoLibraryUsageDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 636451020800
+    m_Key: NSPhotoLibraryAddUsageDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 557954621440
+    m_Key: NSMicrophoneUsageDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513285283840
+    m_Key: NSLocationWhenInUseUsageDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 457782059008
+    m_Key: NSCameraUsageDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195352846336
+    m_Key: NSCalendarsUsageDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720433569792
+    m_Key: NSUserTrackingUsageDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15362678784
+    m_Key: DisplayName
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1654076661446

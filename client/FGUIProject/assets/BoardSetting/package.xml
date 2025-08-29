@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="dfzqnw6g">
+  <resources>
+    <component id="i2up0" name="BoardSetting.xml" path="/" exported="true"/>
+    <image id="i2up1" name="设置_色号.png" path="/textures/"/>
+    <image id="i2up2" name="ic_经验条1.png" path="/textures/"/>
+    <image id="i2up3" name="ic_经验条2.png" path="/textures/" disableTrim="true"/>
+    <image id="i2up4" name="ic_条1.png" path="/textures/"/>
+    <image id="i2up5" name="ic_条2.png" path="/textures/" disableTrim="true"/>
+    <image id="i2up6" name="ic_音乐1.png" path="/textures/"/>
+    <image id="i2up7" name="ic_音乐2.png" path="/textures/"/>
+    <image id="i2up8" name="ic_音效1.png" path="/textures/"/>
+    <image id="i2up9" name="ic_音效2.png" path="/textures/"/>
+    <component id="i2upb" name="ItemMusicSlider_grip.xml" path="/"/>
+    <component id="i2upc" name="ItemMusicSlider.xml" path="/"/>
+    <component id="i2upd" name="ItemSoundSlider_grip.xml" path="/"/>
+    <component id="i2upe" name="ItemSoundSlider.xml" path="/"/>
+    <image id="ar0tf" name="设置.png" path="/textures/"/>
+    <image id="ar0tg" name="头像底框.png" path="/textures/"/>
+    <image id="g1gyh" name="拔萝卜玩法_设置字号.png" path="/textures/"/>
+  </resources>
+  <publish name="" genCode="true"/>
+</packageDescription>

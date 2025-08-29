@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="qqeb7ivj">
+  <resources>
+    <font id="ta6eeaaa33" name="FZY3JW.TTF" path="/font/" exported="true" renderMode="" samplePointSize="16"/>
+    <component id="g9rxeaaa37" name="ItemEffectObj.xml" path="/" exported="true"/>
+    <font id="upf1eaaa37" name="aa_mei_ren_zhuan.ttf" path="/font/" exported="true" renderMode="" samplePointSize="16"/>
+    <image id="fs12eaaa38" name="bt_白色.png" path="/textures/btn/" exported="true"/>
+    <image id="fs12eaaa39" name="bt_橙色.png" path="/textures/btn/" exported="true"/>
+    <image id="fs12eaaa3a" name="bt_底部切页按钮0.png" path="/textures/btn/" exported="true"/>
+    <image id="fs12eaaa3b" name="bt_底部切页按钮1.png" path="/textures/btn/" exported="true"/>
+    <image id="fs12eaaa3c" name="bt_底部切页按钮箭头.png" path="/textures/btn/" exported="true"/>
+    <image id="fs12eaaa3d" name="bt_翻页.png" path="/textures/btn/" exported="true"/>
+    <image id="fs12eaaa3e" name="bt_返回.png" path="/textures/btn/" exported="true"/>
+    <image id="fs12eaaa3f" name="bt_绿色.png" path="/textures/btn/" exported="true"/>
+    <component id="fs12eaaa3g" name="ItemButton.xml" path="/" exported="true"/>
+    <component id="fs12eaaa3h" name="ItemBackButton.xml" path="/" exported="true"/>
+    <component id="fs12eaaa3i" name="ItemNavButton.xml" path="/" exported="true"/>
+    <component id="fs12o" name="ItemResText.xml" path="/" exported="true"/>
+    <image id="fs12eaaa3j" name="bg_战力底版.png" path="/textures/" exported="true"/>
+    <component id="fs12eaaa3k" name="ItemPower.xml" path="/" exported="true"/>
+    <image id="ctjceaaa3m" name="bg_标题底板白50透明.png" path="/textures/" exported="true"/>
+    <component id="ctjceaaa3n" name="ItemTitle.xml" path="/" exported="true"/>
+    <image id="ctjc3" name="txt_xi.png" path="/textures/" exported="true"/>
+    <component id="ctjc2" name="ItemRes.xml" path="/" exported="true"/>
+    <image id="fs12r" name="bg_技能详情底版.png" path="/textures/" exported="true"/>
+    <image id="fs12s" name="bg_技能详情底版箭头.png" path="/textures/" exported="true"/>
+    <image id="fs12n" name="bg_资源数值消耗底板.png" path="/textures/" exported="true" scale="9grid" scale9grid="0,9,693,1"/>
+    <component id="h9ofeaaa3o" name="ItemButton1.xml" path="/" exported="true"/>
+    <image id="h9ofeaaa3p" name="line_线.png" path="/textures/" exported="true"/>
+    <image id="h9ofeaaa3q" name="jt_属性增加箭头.png" path="/textures/" exported="true"/>
+    <image id="h9ofeaaa3r" name="ic_dugou.png" path="/textures/" exported="true"/>
+    <image id="9f2eeaaa3o" name="icon_shell.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3p" name="icon_snowDew.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3q" name="icon_刀币.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3r" name="icon_treasuredTricks.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3s" name="icon_boneMallet.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3t" name="icon_osteotome.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3u" name="icon_tortolse.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3v" name="icon_stone.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3w" name="icon_蟠桃.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3x" name="icon_符.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3y" name="icon_pepino.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa3z" name="icon_pill.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa40" name="icon_copperCoin.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa41" name="icon_heroicStone.png" path="/textures/resIcon/" exported="true"/>
+    <image id="9f2eeaaa42" name="icon_battle.png" path="/textures/resIcon/" exported="true"/>
+    <component id="cfuieaaa43" name="ItemRoleAni.xml" path="/" exported="true"/>
+    <image id="fawbeaaa5s" name="ui_bg_itemNum.png" path="/textures/" exported="true" scale="9grid" scale9grid="17,13,8,5"/>
+    <image id="bo8xeaaa43" name="ic_暴击.png" path="/textures/attr/" exported="true"/>
+    <image id="bo8xeaaa44" name="ic_防御.png" path="/textures/attr/" exported="true"/>
+    <image id="bo8xeaaa45" name="ic_攻击.png" path="/textures/attr/" exported="true"/>
+    <image id="bo8xeaaa46" name="ic_生命.png" path="/textures/attr/" exported="true"/>
+    <image id="bo8xeaaa47" name="ic_速度.png" path="/textures/attr/" exported="true"/>
+    <image id="upf15" name="ic_shangpin.png" path="/textures/" exported="true"/>
+    <image id="upf14" name="ic_human.png" path="/textures/camp/" exported="true"/>
+    <image id="fa3ieaaa5t" name="ic_god.png" path="/textures/camp/" exported="true"/>
+    <image id="fa3i9" name="ic_demon.png" path="/textures/camp/" exported="true"/>
+    <image id="ctjc5" name="bg_全屏底板.png" path="/textures/" exported="true"/>
+    <image id="muykeaaa5t" name="frame_blue.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="muykeaaa5u" name="frame_cs.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="muykeaaa5w" name="frame_orange.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="muykeaaa5y" name="frame_violet.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="muykeaaa5z" name="ic_skill_3021.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa60" name="ic_skill_3022.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa61" name="ic_skill_3023.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa62" name="ic_skill_10031.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa63" name="ic_skill_10032.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa64" name="ic_skill_10033.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa65" name="ic_skill_11.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa66" name="ic_skill_12.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa67" name="ic_skill_13.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa68" name="ic_skill_14.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa69" name="ic_skill_10011.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6a" name="ic_skill_10012.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6b" name="ic_skill_10013.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6c" name="ic_skill_10021.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6d" name="ic_skill_10022.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6e" name="ic_skill_10023.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6f" name="ic_skill_3011.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6g" name="ic_skill_3012.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6h" name="ic_skill_3013.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6i" name="ic_skill_10041.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6j" name="ic_skill_10042.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6k" name="ic_skill_10043.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6l" name="ic_skill_1021.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6m" name="ic_skill_1022.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6n" name="ic_skill_1023.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6o" name="ic_skill_2021.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6p" name="ic_skill_2022.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6q" name="ic_skill_2023.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6r" name="ic_skill_2011.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6s" name="ic_skill_2012.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6t" name="ic_skill_2013.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6u" name="ic_skill_3031.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6v" name="ic_skill_3032.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6w" name="ic_skill_3033.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6x" name="ic_skill_10051.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6y" name="ic_skill_10052.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa6z" name="ic_skill_10053.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa70" name="ic_skill_10061.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa71" name="ic_skill_10062.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa72" name="ic_skill_10063.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa73" name="ic_skill_1031.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa74" name="ic_skill_1032.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa75" name="ic_skill_1033.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa76" name="ic_skill_1011.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa77" name="ic_skill_1012.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="muykeaaa78" name="ic_skill_1013.png" path="/textures/skillIcon/" exported="true"/>
+    <image id="twkveaaa79" name="text_4.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="twkveaaa7a" name="text_2.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="twkveaaa7b" name="text_3.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="twkveaaa7d" name="text_5.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="twkveaaa7e" name="text_1.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="rlxteaaa80" name="head_人底板.png" path="/textures/" exported="true"/>
+    <image id="n6azeaaa7f" name="icon_head_302.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7g" name="icon_head_1.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7h" name="icon_head_301.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7i" name="icon_head_102.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7j" name="icon_head_202.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7k" name="icon_head_201.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7l" name="icon_head_303.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7n" name="icon_head_103.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7o" name="icon_head_101.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7p" name="icon_head_1002.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7q" name="icon_head_1001.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7r" name="icon_head_1004.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7s" name="icon_head_1003.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7t" name="icon_head_1006.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7u" name="icon_head_1005.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="n6azeaaa7v" name="icon_equipment_10201.png" path="/textures/equipmentIcon/" exported="true"/>
+    <image id="n6azeaaa7w" name="icon_equipment_10401.png" path="/textures/equipmentIcon/" exported="true"/>
+    <image id="n6azeaaa7x" name="icon_equipment_20401.png" path="/textures/equipmentIcon/" exported="true"/>
+    <image id="n6azeaaa7y" name="icon_武林秘籍.png" path="/textures/equipmentIcon/" exported="true"/>
+    <image id="n6azeaaa7z" name="icon_equipment_10402.png" path="/textures/equipmentIcon/" exported="true"/>
+    <image id="n6azeaaa80" name="icon_equipment_20301.png" path="/textures/equipmentIcon/" exported="true"/>
+    <image id="n6azeaaa81" name="icon_equipment_20201.png" path="/textures/equipmentIcon/" exported="true"/>
+    <image id="n6azeaaa82" name="ic_skillCard_1.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa83" name="ic_skillCard_2.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa84" name="ic_skillCard_3.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa85" name="ic_skillCard_4.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa86" name="ic_skillCard_5.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa87" name="ic_skillCard_6.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa88" name="ic_skillCard_7.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa89" name="ic_skillCard_8.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa8a" name="ic_skillCard_9.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa8b" name="ic_skillCard_10.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa8c" name="ic_skillCard_11.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa8d" name="ic_skillCard_12.png" path="/textures/skillCardIcon/" exported="true"/>
+    <image id="n6azeaaa8u" name="bg_battleScene_1.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa8v" name="bg_battleScene_3.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa8w" name="bg_battleScene_2.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa8x" name="bg_battleRoad_1.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa8y" name="bg_battleTree_1.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa8z" name="bg_battleBg_1.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa90" name="bg_battleRoad_3.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa91" name="bg_battleTree_3.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa92" name="bg_battleBg_3.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa93" name="bg_battleRoad_2.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa94" name="bg_battleTree_2.png" path="/textures/battleScene/"/>
+    <image id="n6azeaaa95" name="bg_battleBg_2.png" path="/textures/battleScene/"/>
+    <image id="ctjc1" name="bg_上阵底板白.png" path="/textures/" exported="true" scale="9grid" scale9grid="0,4,198,0"/>
+    <component id="qegmeaaa96" name="ItemHero.xml" path="/" exported="true"/>
+    <component id="qegmeaaa97" name="ItemSelectHero.xml" path="/" exported="true"/>
+    <image id="qegmeaaa98" name="zz_遮罩.png" path="/textures/" exported="true"/>
+    <image id="qqr0eaaa99" name="bt_red.png" path="/textures/btn/" exported="true"/>
+    <image id="py2meaaa99" name="bg_阵容标题背景.png" path="/textures/" exported="true"/>
+    <image id="py2meaaa9a" name="bg_卡牌底板.png" path="/textures/" exported="true" scale="9grid" scale9grid="54,83,108,168"/>
+    <image id="py2meaaa9b" name="k_选中卡牌.png" path="/textures/" exported="true"/>
+    <image id="py2meaaa9d" name="bt_圆形关闭按钮.png" path="/textures/btn/" exported="true"/>
+    <component id="py2m3" name="ItemBackButton@circle.xml" path="/" exported="true"/>
+    <image id="srnfeaaa9e" name="bg_三级弹窗.png" path="/textures/" exported="true"/>
+    <component id="pymf2" name="ItemBoardComp.xml" path="/" exported="true"/>
+    <component id="pymf4" name="ItemAttrTxt2.xml" path="/" exported="true"/>
+    <component id="fs12m" name="ItemHeroInfoSkill.xml" path="/" exported="true"/>
+    <component id="twkvw" name="ItemHeroInfoText.xml" path="/" exported="true"/>
+    <sound id="7c4weaaa9g" name="ui_pray.mp3" path="/sound/" exported="true"/>
+    <sound id="7c4weaaa9h" name="ui_upgrade.mp3" path="/sound/" exported="true"/>
+    <sound id="7c4weaaa9i" name="ui_wear.mp3" path="/sound/" exported="true"/>
+    <component id="ftmeeaaa9j" name="ItemHeroInfoSkillDetail.xml" path="/" exported="true"/>
+    <component id="ftmeeaaa9k" name="ItemHeroInfoSkillText.xml" path="/"/>
+    <sound id="nclneaaa9l" name="battle_fail.mp3" path="/sound/" exported="true"/>
+    <sound id="nclneaaa9m" name="battle_win.mp3" path="/sound/" exported="true"/>
+    <image id="zext10" name="ic_锁技能.png" path="/textures/"/>
+    <image id="zext11" name="zz_被动技能遮罩.png" path="/textures/"/>
+    <image id="zext12" name="zz_主动技能遮罩.png" path="/textures/"/>
+    <sound id="r9oveaaa9l" name="ui_click.mp3" path="/sound/" exported="true"/>
+    <component id="12uxmeaaa9o" name="ItemRedPoint.xml" path="/" exported="true"/>
+    <image id="12uxmeaaa9p" name="ui_icon_common_red.png" path="/textures/"/>
+    <image id="900ooy1ojj" name="ic_红点.png" path="/textures/" exported="true"/>
+    <component id="aiquoy1ojk" name="ItemSpineAnim.xml" path="/" exported="true"/>
+    <image id="i54a5" name="bg_二级弹窗板.png" path="/textures/" exported="true"/>
+    <image id="r5acoy1ojl" name="ic_!.png" path="/textures/btn/" exported="true"/>
+    <image id="r5acoy1ojm" name="bg_三级弹窗(1).png" path="/textures/" exported="true"/>
+    <image id="7heh17" name="bg_技能底板1.png" path="/textures/"/>
+    <image id="7heh16" name="bg_技能底板2.png" path="/textures/"/>
+    <image id="7hehoy1ojn" name="bg_详细属性线.png" path="/textures/"/>
+    <image id="hbmqc" name="jt_lo箭头.png" path="/textures/" exported="true"/>
+    <image id="hbmqb" name="jt_up箭头.png" path="/textures/" exported="true"/>
+    <image id="dgppoy1ojo" name="ic_白.png" path="/textures/btn/" exported="true"/>
+    <image id="dgppoy1ojp" name="ic_按键1.png" path="/textures/btn/" exported="true"/>
+    <image id="dgppoy1ojq" name="ic_按键2.png" path="/textures/btn/" exported="true"/>
+    <component id="z4xloy1ojo" name="ItemAttrTxt.xml" path="/" exported="true"/>
+    <image id="z4xloy1ojp" name="frame_blank.png" path="/textures/qualityIcon/" exported="true"/>
+    <component id="itz9oy1ojr" name="ItemHeroInfoSkillDetail@style1.xml" path="/" exported="true"/>
+    <image id="mdhmoy1ojt" name="ic_指向.png" path="/textures/" exported="true"/>
+    <image id="pdlioy1ok7" name="bg_板子11.png" path="/textures/" exported="true"/>
+    <sound id="k2wmoy1ok8" name="ui_getReward.mp3" path="/sound/" exported="true"/>
+    <image id="fptvoy1ok9" name="bg_属性板.png" path="/textures/" exported="true"/>
+    <component id="s66zoy1oka" name="ItemNullBtn.xml" path="/" exported="true"/>
+    <image id="s66zoy1okb" name="ic_尖角.png" path="/textures/" exported="true"/>
+    <image id="u93toy1okc" name="ic_三角.png" path="/textures/" exported="true"/>
+    <image id="u93toy1okd" name="ic_板.png" path="/textures/" exported="true"/>
+    <image id="u93toy1oke" name="bg_提示板子.png" path="/textures/" exported="true"/>
+    <component id="u93toy1okf" name="ItemRes1.xml" path="/" exported="true"/>
+    <component id="eaueoy1okc" name="ItemTitle@short.xml" path="/" exported="true"/>
+    <component id="j35ih" name="ItemHeroResetBtn.xml" path="/" exported="true"/>
+    <image id="c560oy1okc" name="bt_底部切页按钮2.png" path="/textures/btn/" exported="true"/>
+    <image id="hee6oy1oki" name="ic_星.png" path="/textures/" exported="true"/>
+    <image id="ihrl4" name="bg_b1.png" path="/textures/" exported="true" scale="9grid" scale9grid="0,12,555,64"/>
+    <image id="ihrl5" name="bg_b2.png" path="/textures/" exported="true" scale="9grid" scale9grid="0,13,558,63"/>
+    <image id="snu12" name="bg_法宝共鸣.png" path="/textures/" exported="true"/>
+    <image id="ihrl6" name="bg_选中.png" path="/textures/" exported="true"/>
+    <image id="hee6oy1okj" name="bg_奖励板子.png" path="/textures/" exported="true"/>
+    <image id="lo0joy1okj" name="icon_piece_1.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1okk" name="icon_piece_202.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1okl" name="icon_piece_201.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1okm" name="icon_piece_103.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1okn" name="icon_piece_301.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1oko" name="icon_piece_102.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1okp" name="icon_piece_302.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1okq" name="icon_piece_303.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="lo0joy1okr" name="icon_piece_101.png" path="/textures/unitIcon/" exported="true"/>
+    <component id="l7sul" name="ItemRes@style1.xml" path="/" exported="true"/>
+    <component id="dgppoy1ojs" name="ItemHeroInfoNavButton.xml" path="/" exported="true"/>
+    <component id="bb9eoy1oks" name="ItemResBtn.xml" path="/" exported="true"/>
+    <image id="p8utoy1okt" name="icon_blessRune.png" path="/textures/resIcon/" exported="true"/>
+    <image id="p8utoy1oku" name="frame_colour.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="p8utoy1okv" name="frame_red.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="p8utoy1okw" name="frame_green.png" path="/textures/qualityIcon/" exported="true"/>
+    <image id="p8utoy1okx" name="icon_body_1002.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1oky" name="icon_body_1001.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1okz" name="icon_body_302.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol0" name="icon_body_1004.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol1" name="icon_body_1003.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol2" name="icon_body_1.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol3" name="icon_body_1006.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol4" name="icon_body_1005.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol5" name="icon_body_301.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol6" name="icon_body_102.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol7" name="icon_body_202.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol8" name="icon_body_201.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ol9" name="icon_body_303.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ola" name="icon_body_103.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olb" name="icon_body_101.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olc" name="icon_bodyBg_1002.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1old" name="icon_bodyBg_1001.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1ole" name="icon_bodyBg_302.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olf" name="icon_bodyBg_1004.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olg" name="icon_bodyBg_1003.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olh" name="icon_bodyBg_1.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1oli" name="icon_bodyBg_1006.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olj" name="icon_bodyBg_1005.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olk" name="icon_bodyBg_301.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1oll" name="icon_bodyBg_102.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olm" name="icon_bodyBg_202.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1oln" name="icon_bodyBg_201.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olo" name="icon_bodyBg_303.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olp" name="icon_bodyBg_103.png" path="/textures/unitIcon/" exported="true"/>
+    <image id="p8utoy1olq" name="icon_bodyBg_101.png" path="/textures/unitIcon/" exported="true"/>
+    <component id="tijxoy1olr" name="ItemStar.xml" path="/" exported="true"/>
+    <image id="tijxoy1ols" name="ic_星_红3.png" path="/textures/star/"/>
+    <image id="tijxoy1olt" name="ic_星_红2.png" path="/textures/star/"/>
+    <image id="tijxoy1olu" name="ic_星_橙5.png" path="/textures/star/"/>
+    <image id="tijxoy1olv" name="ic_星_红1.png" path="/textures/star/"/>
+    <image id="tijxoy1olw" name="ic_星_橙2.png" path="/textures/star/"/>
+    <image id="tijxoy1olx" name="ic_星_红5.png" path="/textures/star/"/>
+    <image id="tijxoy1oly" name="ic_星_红4.png" path="/textures/star/"/>
+    <image id="tijxoy1olz" name="ic_星_橙3.png" path="/textures/star/"/>
+    <image id="tijxoy1om0" name="ic_星_橙1.png" path="/textures/star/"/>
+    <image id="tijxoy1om1" name="ic_星_橙4.png" path="/textures/star/"/>
+    <image id="tijxoy1om2" name="ic_星_紫3.png" path="/textures/star/"/>
+    <image id="tijxoy1om3" name="ic_星_紫1.png" path="/textures/star/"/>
+    <image id="tijxoy1om4" name="ic_星_紫5.png" path="/textures/star/"/>
+    <image id="tijxoy1om5" name="ic_星_紫4.png" path="/textures/star/"/>
+    <image id="tijxoy1om6" name="ic_星_彩1.png" path="/textures/star/"/>
+    <image id="tijxoy1om7" name="ic_星_彩3.png" path="/textures/star/"/>
+    <image id="tijxoy1om8" name="ic_星_彩2.png" path="/textures/star/"/>
+    <image id="tijxoy1om9" name="ic_星_彩5.png" path="/textures/star/"/>
+    <image id="tijxoy1oma" name="ic_星_彩4.png" path="/textures/star/"/>
+    <component id="tijxoy1omb" name="ItemHeroInfoNavButton@style1.xml" path="/" exported="true"/>
+    <image id="tijxoy1omc" name="ic_星_紫2.png" path="/textures/star/"/>
+    <image id="tijxoy1omd" name="ic_星底.png" path="/textures/star/"/>
+    <component id="pyqkoy1ome" name="ItemStarGroup.xml" path="/" exported="true"/>
+    <image id="lw9toy1omf" name="ic_大招.png" path="/textures/tag/"/>
+    <image id="lw9toy1omg" name="ic_强化.png" path="/textures/tag/"/>
+    <image id="lw9toy1omh" name="ic_普工.png" path="/textures/tag/"/>
+    <image id="z4xle" name="bg_物品详情线.png" path="/textures/" exported="true"/>
+    <image id="mtpfoy1ome" name="ic_线.png" path="/textures/" exported="true"/>
+    <component id="h6l3oy1omi" name="ItemStarGroup@style1.xml" path="/" exported="true"/>
+    <image id="thuboy1omj" name="icon_stoneUnion.png" path="/textures/resIcon/" exported="true"/>
+    <image id="k2wmoy1ojz" name="A.png" path="/textures/" exported="true"/>
+    <image id="k2wmoy1ok0" name="B.png" path="/textures/" exported="true"/>
+    <image id="k2wmoy1ojy" name="C.png" path="/textures/" exported="true"/>
+    <image id="k2wmoy1ok2" name="S.png" path="/textures/" exported="true"/>
+    <image id="k2wmoy1ok1" name="SS.png" path="/textures/" exported="true"/>
+    <image id="r7gnoy1oky" name="ic_剑.png" path="/textures/" exported="true"/>
+    <image id="r7gnoy1okz" name="ic_心.png" path="/textures/" exported="true"/>
+    <image id="qkvjoy1omk" name="ic_小白.png" path="/textures/btn/" exported="true"/>
+    <image id="qkvjoy1oml" name="ic_小灰.png" path="/textures/btn/" exported="true"/>
+    <component id="w200oy1omk" name="ItemResText@style2.xml" path="/" exported="true"/>
+    <image id="llgvoy1omm" name="ic_光环.png" path="/textures/tag/"/>
+    <image id="llgvoy1omn" name="ic_属性.png" path="/textures/tag/"/>
+    <image id="llgvoy1omp" name="ic_战技.png" path="/textures/tag/"/>
+    <image id="g1gyoy1omq" name="英雄详情_sdwww.png" path="/textures/"/>
+    <image id="lqwgoy1olb" name="ic_箭头.png" path="/textures/" exported="true"/>
+    <image id="f1ehoy1omr" name="ic_波次底.png" path="/textures/" exported="true"/>
+    <component id="f1ehoy1oms" name="ItemArrowBtn.xml" path="/" exported="true"/>
+    <image id="lvouoy1omt" name="ic_tanhao.png" path="/textures/btn/" exported="true"/>
+    <image id="gdszoy1ol8" name="bg_底板攻.png" path="/textures/" exported="true"/>
+    <image id="gdszoy1ol9" name="bg_底板血.png" path="/textures/" exported="true"/>
+    <image id="o5q6oy1omu" name="ic_绿.png" path="/textures/btn/" exported="true"/>
+  </resources>
+  <publish name="" genCode="true"/>
+</packageDescription>

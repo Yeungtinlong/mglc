@@ -1,0 +1,9 @@
+uiAnimation_guide_finger.png
+size:512,512
+filter:Linear,Linear
+pma:true
+scale:0.7
+E_Tex_Ring_80
+bounds:2,105,358,358
+Shou
+bounds:2,2,146,101

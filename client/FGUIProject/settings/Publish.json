@@ -1,0 +1,35 @@
+{
+  "path": "此处路径由工具管理，不需要配置（保留当前文本）",
+  "branchPath": "",
+  "fileExtension": "bytes",
+  "packageCount": 2,
+  "compressDesc": true,
+  "binaryFormat": true,
+  "jpegQuality": 80,
+  "compressPNG": false,
+  "codeGeneration": {
+    "allowGenCode": true,
+    "codePath": "此处路径由工具管理，不需要配置（保留当前文本）",
+    "classNamePrefix": "",
+    "memberNamePrefix": "",
+    "packageName": "",
+    "ignoreNoname": true,
+    "getMemberByName": false,
+    "codeType": ""
+  },
+  "includeHighResolution": 1,
+  "branchProcessing": 0,
+  "seperatedAtlasForBranch": false,
+  "atlasSetting": {
+    "maxSize": 2048,
+    "paging": true,
+    "sizeOption": "pot",
+    "forceSquare": false,
+    "allowRotation": false,
+    "trimImage": true
+  },
+  "include2x": true,
+  "include3x": false,
+  "include4x": false,
+  "fileName": "Publish"
+}

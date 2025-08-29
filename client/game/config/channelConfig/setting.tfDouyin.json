@@ -1,0 +1,69 @@
+
+{
+    "versionRecordInfoList" : [
+    ],
+    "releaseTitle"          : "",
+    "releaseContent"        : "",
+    "sdkMap"                : {
+        "IAP" : {
+            "isUse" : false
+        },
+        "taptap" : {
+            "isUse" : false
+        },
+        "facebook" : {
+            "isUse" : false
+        },
+        "dnSDK"    : {
+            "isUse" : false
+        },
+        "appsFlyer" : {
+            "isUse" : false
+        },
+        "groMore"   : {
+            "isUse" : true
+        },
+        "fireBase"  : {
+            "isUse" : false
+        },
+        "ironSource" : {
+            "isUse" : false
+        },
+        "wechatmini" : {
+            "isUse" : false
+        },
+        "mmy"        : {
+            "isUse" : false
+        },
+        "DySDK"      : {
+            "isUse" : false
+        },
+        "taSDK"      : {
+            "isUse" : false
+        }
+    },
+    "buildAlias"            : "spritemaster",
+    "packageName"           : "com.cljd.sprite",
+    "buildPassword"         : "pmDXFeVpM8kO",
+    "aliasPassword"         : "pmDXFeVpM8kO",
+    "buildAppBundle"        : false,
+    "exportProject"         : false,
+    "serverAppId"           : "ancientwar",
+    "gameVersion"           : "1.0.6",
+    "tsUrl"                 : "",
+    "cdnURL"                : "https://skyres.youwanshe.cn",
+    "appVersion"            : 1,
+    "assetVersion"          : 1,
+    "hotFixVersion"         : 1,
+    "storeVersion"          : "1.1.7",
+    "serverHttpURL"         : "https://gm.younengren.com/spritemaster",
+    "channelGameUrl"        : "",
+    "privacy"               : true,
+    "isOpenHybridCLR"       : false,
+    "isLocalCacheAssets"    : false,
+    "isRemoteVersionControl" : true,
+    "isInStreamingAsset"     : true,
+    "isAssetsUseMD5"         : false,
+    "channel"                : "tfDouyin",
+    "versionInfoMd5"         : ""
+}

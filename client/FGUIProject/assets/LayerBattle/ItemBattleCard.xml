@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,152" designImage="ui://7du4ub9hmtpf1b" designImageOffsetY="-307">
+  <displayList>
+    <text id="n25_jms0" name="n25" xy="304,-8" size="142,49" font="ui://qqeb7ivjupf1eaaa37" fontSize="36" align="center" vAlign="middle" letterSpacing="-2" strokeColor="#ffffff" strokeSize="2" text="战场技能"/>
+    <list id="n24_math" name="cardList" xy="0,46" pivot="0.5,0.5" size="750,107" layout="row" colGap="11" defaultItem="ui://7du4ub9hjms016" autoItemSize="false" align="center" vAlign="middle" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <component id="n26_jms0" name="detailComp" src="math14" fileName="ItemBattleCardDetail.xml" xy="194,141" visible="false"/>
+    <component id="n27_jms0" name="maskComp" src="s66zoy1oka" fileName="ItemNullBtn.xml" pkg="qqeb7ivj" xy="-205,-924" size="1000,2000" visible="false"/>
+  </displayList>
+</component>

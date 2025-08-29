@@ -1,0 +1,17 @@
+{
+    "name": "dn_runtime",
+    "rootNamespace": "",
+    "references": [
+        "GUID:924eebed6a9621945aeec4647d2c3cd2",
+        "GUID:1e8ccb870274c4d3dbd4e7aa724ad45e"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

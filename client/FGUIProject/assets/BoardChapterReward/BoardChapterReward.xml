@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="633,979" designImage="ui://acuve215hee61" designImageOffsetX="-60" designImageOffsetY="-335">
+  <displayList>
+    <image id="n0_hee6" name="n0" src="hee6oy1okj" fileName="textures/bg_奖励板子.png" pkg="qqeb7ivj" xy="0,0"/>
+    <image id="n2_hee6" name="n2" src="ctjceaaa3m" fileName="textures/bg_标题底板白50透明.png" pkg="qqeb7ivj" xy="190,28" size="247,58" alpha="0.6" color="#000000"/>
+    <text id="n3_hee6" name="n3" xy="230,31" pivot="0.5,0.5" size="164,54" font="ui://qqeb7ivjupf1eaaa37" fontSize="40" color="#ffffff" strokeColor="#000000" strokeSize="2" text="章节奖励"/>
+    <component id="n1_hee6" name="closeBtn" src="py2m3" fileName="ItemBackButton@circle.xml" pkg="qqeb7ivj" xy="267,897"/>
+    <component id="n4_hee6" name="rewardComp" src="hee63" fileName="ItemChapterRewardList.xml" xy="12,110"/>
+  </displayList>
+</component>

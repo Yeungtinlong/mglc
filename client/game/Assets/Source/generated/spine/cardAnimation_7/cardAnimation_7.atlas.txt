@@ -1,0 +1,17 @@
+cardAnimation_7.png
+size:2048,1024
+filter:Linear,Linear
+pma:true
+scale:0.7
+1
+bounds:2,2,581,274
+2
+bounds:724,677,659,260
+2-1
+bounds:587,275,495,385
+2-2
+bounds:2,278,583,382
+2-3
+bounds:1385,565,589,372
+3
+bounds:2,662,720,275

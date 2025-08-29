@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="52,50" pivot="0.5,0.5" designImage="ui://7du4ub9hd7g9a" designImageOffsetX="-613" designImageOffsetY="-703">
+  <controller name="stateControl" exported="true" pages="0,normal,1,crit,6,dodge,7,parry,8,suck,9,reflect" selected="0">
+    <action type="change_page" fromPage="" toPage="" objectId="n11_qqr0" controller="stateControl" targetPage="~1"/>
+  </controller>
+  <controller name="typeControl" exported="true" pages="0,num,1,iconText" selected="0">
+    <remark page="1" value="闪避等文字"/>
+    <action type="change_page" fromPage="" toPage="" objectId="n11_qqr0" controller="typeControl" targetPage="~1"/>
+  </controller>
+  <displayList>
+    <component id="n11_qqr0" name="itemTextInfo" src="qqr0f" fileName="ItemFloatingTextInfo.xml" xy="26,25" pivot="0.5,0.5" anchor="true" size="52,50" touchable="false">
+      <relation target="" sidePair="center-center,middle-middle"/>
+    </component>
+  </displayList>
+  <transition name="floatAni" frameRate="60">
+    <item time="0" type="Alpha" target="n11_qqr0" tween="true" startValue="0" endValue="1" duration="12"/>
+    <item time="0" type="Scale" target="n11_qqr0" tween="true" startValue="0.6,0.6" endValue="1,1" duration="12" ease="Back.Out"/>
+    <item time="42" type="Alpha" target="n11_qqr0" tween="true" startValue="1" endValue="0" duration="18" ease="Linear"/>
+  </transition>
+  <transition name="floatAni2" frameRate="60">
+    <item time="0" type="Alpha" target="n11_qqr0" value="1"/>
+    <item time="0" type="Scale" target="n11_qqr0" tween="true" startValue="0.5,0.5" endValue="3,3" duration="3" ease="Linear"/>
+    <item time="0" type="XY" target="n11_qqr0" tween="true" startValue="26,25" endValue="26,25" duration="18" ease="Linear"/>
+    <item time="3" type="Scale" target="n11_qqr0" tween="true" startValue="3,3" endValue="2,2" duration="3"/>
+    <item time="6" type="Scale" target="n11_qqr0" tween="true" startValue="2,2" endValue="1,1" duration="12"/>
+    <item time="18" type="XY" target="n11_qqr0" tween="true" startValue="26,25" endValue="26,-5" duration="12" ease="Linear"/>
+    <item time="30" type="XY" target="n11_qqr0" tween="true" startValue="26,-5" endValue="26,-145" duration="48" ease="Linear"/>
+    <item time="66" type="Alpha" target="n11_qqr0" tween="true" startValue="1" endValue="0" duration="6"/>
+  </transition>
+  <transition name="reset">
+    <item time="0" type="Alpha" target="n11_qqr0" value="1"/>
+    <item time="0" type="Scale" target="n11_qqr0" value="1,1"/>
+    <item time="0" type="XY" target="n11_qqr0" value="26,25"/>
+  </transition>
+</component>

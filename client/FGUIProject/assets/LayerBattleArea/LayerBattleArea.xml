@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" designImage="ui://vimqab4gu93tw" designImageAlpha="60" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+  <controller name="fingerAinController" pages="0,battle,1,idle,2,chapter" selected="2"/>
+  <displayList>
+    <loader id="n0_qsdh" name="areaLoader" xy="0,0" size="750,1667" url="ui://vimqab4gaiquj"/>
+    <component id="n18_bnyp" name="titleComp" src="ctjceaaa3n" fileName="ItemTitle.xml" pkg="qqeb7ivj" xy="186,109"/>
+    <text id="n19_bnyp" name="nameLb" xy="283,211" pivot="0.5,0.5" size="184,49" fontSize="36" text="艾尔文森林"/>
+    <component id="n9_qegm" name="backBtn" src="fs12eaaa3h" fileName="ItemBackButton.xml" pkg="qqeb7ivj" xy="2,1485"/>
+    <component id="n10_qegm" name="battleBtn" src="fs12eaaa3g" fileName="ItemButton.xml" pkg="qqeb7ivj" xy="246,1491" scale="1.3,1.3">
+      <Button title="战斗"/>
+    </component>
+    <component id="n11_qegm" name="n11" src="qegmi" fileName="ItemBattleArrayBtn.xml" xy="623,1503" visible="false"/>
+    <component id="n20_u93t" name="boxComp" src="u93ty" fileName="ItemBattleAreaBoxBtn.xml" xy="552,1416"/>
+    <image id="n16_qegm" name="n16" src="ctjc1" fileName="textures/bg_上阵底板白.png" pkg="qqeb7ivj" xy="178,1404" size="397,71" group="n17_pymf" alpha="0.8" color="#000000"/>
+    <text id="n13_qegm" name="n13" xy="285,1381" size="184,42" group="n17_pymf" font="ui://qqeb7ivjupf1eaaa37" fontSize="30" color="#ffffff" strokeColor="#000000" strokeSize="2" text="挂机收益宝箱"/>
+    <text id="n14_qegm" name="timeLb" xy="298,1410" size="180,66" group="n17_pymf" font="ui://qqeb7ivjupf1eaaa37" fontSize="50" color="#ffffff" strokeColor="#000000" strokeSize="2" text="12:59:58"/>
+    <group id="n17_pymf" name="n17" xy="178,1381" size="397,95" visible="false" advanced="true"/>
+    <component id="n21_hee6" name="chapterBtn" src="hee6z" fileName="ItemBattleArenaChapterBtn.xml" xy="611,289"/>
+    <component id="n22_lvou" name="fingerAniComp" src="aiquoy1ojk" fileName="ItemSpineAnim.xml" pkg="qqeb7ivj" xy="669,348" scale="1.5,1.5" rotation="180">
+      <gearXY controller="fingerAinController" pages="1,2" values="648,1491|669,348" default="378,1531"/>
+      <gearLook controller="fingerAinController" pages="2" values="1,180,0,1" default="1,0,0,1"/>
+    </component>
+  </displayList>
+</component>

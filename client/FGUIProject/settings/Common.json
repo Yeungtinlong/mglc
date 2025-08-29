@@ -1,0 +1,32 @@
+{
+  "font": "ui://qqeb7ivjupf1eaaa37",
+  "fontSize": 12,
+  "textColor": "#000000",
+  "fontAdjustment": false,
+  "colorScheme": [
+    "自定义颜色 #FF0000",
+    "1 #70514C",
+    "2 #593630",
+    "3 #bd3b23",
+    "4 #598a24",
+    "5 #FFFFED",
+    "6 #d76161",
+    "7 #ceae78",
+    "8 e19c74"
+  ],
+  "fontSizeScheme": [
+    "自定义字体大小 30"
+  ],
+  "fontScheme": [
+    "默认字体"
+  ],
+  "scrollBars": {
+    "horizontal": "",
+    "vertical": "",
+    "defaultDisplay": "visible"
+  },
+  "tipsRes": "",
+  "buttonClickSound": "ui://qqeb7ivjukx3eaaa30",
+  "pivot": "default",
+  "fileName": "Common"
+}

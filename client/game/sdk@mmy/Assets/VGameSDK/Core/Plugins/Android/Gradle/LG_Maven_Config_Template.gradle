@@ -1,0 +1,11 @@
+        // LG_Maven仓库地址配置 Start，此行注释不能删除，用于自动化标记使用
+        maven {
+            url "https://maven.aliyun.com/repository/google"
+        }
+        maven {
+            url "https://maven.aliyun.com/repository/jcenter"
+        }
+        maven {
+            url 'https://dl.bintray.com/ttgamesdk/public'
+        }
+        // LG_Maven仓库地址配置 End，此行注释不能删除，用于自动化标记使用

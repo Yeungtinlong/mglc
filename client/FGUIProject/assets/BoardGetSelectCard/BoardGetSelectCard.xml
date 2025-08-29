@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="622,956" designImage="ui://rq5k5d65py2m1" designImageAlpha="0">
+  <displayList>
+    <image id="n0_py2m" name="n0" src="i54a5" fileName="textures/bg_二级弹窗板.png" pkg="qqeb7ivj" xy="0,0"/>
+    <image id="n1_py2m" name="n1" src="ctjceaaa3m" fileName="textures/bg_标题底板白50透明.png" pkg="qqeb7ivj" xy="185,39" size="247,60" alpha="0.6" color="#000000"/>
+    <text id="n2_py2m" name="n2" xy="224,39" size="167,58" fontSize="43" color="#ffffff" letterSpacing="-3" strokeColor="#000000" strokeSize="2" text="主角特技"/>
+    <image id="n3_py2m" name="n3" src="h9ofeaaa3p" fileName="textures/line_线.png" pkg="qqeb7ivj" xy="24,113" size="571,11" color="#b7b7b7"/>
+    <component id="n5_py2m" name="backBtn" src="py2m3" fileName="ItemBackButton@circle.xml" pkg="qqeb7ivj" xy="263,896"/>
+    <list id="n11_py2m" name="cardList" xy="35,149" size="577,733" layout="flow_hz" overflow="scroll" lineGap="25" colGap="13" defaultItem="ui://rq5k5d65py2m4" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

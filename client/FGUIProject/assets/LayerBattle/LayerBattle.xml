@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" designImage="ui://7du4ub9hpkua1d" designImageAlpha="100">
+  <displayList>
+    <loader id="n8_d7g9" name="bg" xy="0,0" size="750,1667" url="ui://7du4ub9hd7g99" clearOnPublish="true"/>
+    <image id="n33_mtpf" name="n33" src="ctjceaaa3m" fileName="textures/bg_标题底板白50透明.png" pkg="qqeb7ivj" xy="185,109" color="#6b6b6b"/>
+    <text id="n34_mtpf" name="titleLb" xy="233,112" pivot="0.5,0.5" size="323,54" font="ui://qqeb7ivjupf1eaaa37" fontSize="40" color="#f1f1f1" strokeColor="#000000" strokeSize="2" text="远古战场（2-13）"/>
+    <component id="n20_rn5d" name="bottomEffectGroup" src="rn5dt" fileName="ItemBattleSpineEffectGroup.xml" xy="0,550"/>
+    <component id="n4_eiyv" name="roleGroup" src="eiyv5" fileName="ItemBattleRoleGroup.xml" xy="0,550" size="750,670"/>
+    <component id="n19_mp7z" name="floatingTextGroup" src="mp7zeaaaaq" fileName="ItemFloatingTextGroup.xml" pkg="d76p84j5" xy="0,544" size="748,693" touchable="false"/>
+    <component id="n21_rn5d" name="topEffectGroup" src="rn5dt" fileName="ItemBattleSpineEffectGroup.xml" xy="0,550"/>
+    <text id="n7_p2e3" name="roundTipLb" xy="0,202" size="750,64" font="ui://qqeb7ivjupf1eaaa37" fontSize="40" align="center" vAlign="middle" autoSize="none" text="波次：$1/$2"/>
+    <text id="n6_p2e3" name="battleTimeLb" xy="532,210" pivot="1,0" size="207,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" align="right" vAlign="middle" text="倒计时：$1秒"/>
+    <component id="n15_d7g9" name="cardBuffBtn" src="h9ofeaaa3o" fileName="ItemButton1.xml" pkg="qqeb7ivj" xy="622,1184" size="98,98" visible="false">
+      <Button icon="ui://7du4ub9hmhiu11"/>
+    </component>
+    <text id="n26_u93t" name="skillDescLb" xy="27,1241" size="142,49" visible="false" font="ui://qqeb7ivjupf1eaaa37" fontSize="36" align="center" vAlign="middle" letterSpacing="-2" strokeColor="#ffffff" strokeSize="2" text="主角技能"/>
+    <list id="n18_mp7z" name="skillList" xy="27,1298" size="224,107" visible="false" layout="row" colGap="20" defaultItem="ui://7du4ub9hd7g9c" vAlign="middle" autoClearItems="true">
+      <item/>
+      <item/>
+    </list>
+    <component id="n23_ru7o" name="cardSkill" src="p6y0q" fileName="ItemBattleRoleSkill.xml" xy="375,421" pivot="0.5,0.5" anchor="true" scale="0.9,0.9" visible="false"/>
+    <component id="n25_jms0" name="cardComp" src="jms015" fileName="ItemBattleCard.xml" xy="0,307" visible="false"/>
+    <component id="n30_c560" name="speedBtn" src="c56018" fileName="ItemBattleNavBtn.xml" xy="635,1310" scale="0.9,0.9" controller="stateController,1">
+      <Button title="x2" sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+    <component id="n32_hee6" name="autoBtn" src="c56018" fileName="ItemBattleNavBtn.xml" xy="523,1311" scale="0.9,0.9" visible="false" controller="typeContrller,1">
+      <Button title="自动" sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+    <component id="n31_h3fx" name="pauseBtn" src="h3fx19" fileName="ItemBattlePauseBtn.xml" xy="522,1310" scale="0.9,0.9">
+      <Button sound="ui://qqeb7ivjr9oveaaa9l"/>
+    </component>
+    <list id="n40_pkua" name="showSkillList" xy="16,1421" size="729,202" layout="row" overflow="scroll" defaultItem="ui://7du4ub9hpkua1h" autoItemSize="false" align="center" vAlign="middle" autoClearItems="true">
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

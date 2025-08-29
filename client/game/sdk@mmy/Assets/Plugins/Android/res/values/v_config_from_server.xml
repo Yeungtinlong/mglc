@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,ExtraTranslation">
+
+    <!--region【必填项】cp务必替换成自己的参数-->
+
+    <!--应用名称-->
+    <string name="lg_app_name_v2">冒险与精灵_摸摸鱼_摸摸摸鱼_256</string>
+
+    <!--归一化ID-->
+    <string name="lg_app_id">AEGs8cFuKh8/I+2YlxNDT1kCvcr/fyomMkX1gIYRV1JPUO+5vG4qHz8j7ZiXFVVbTlX4pqc3b19DU/iQgAFNQRoTvfn7UCoDFxOpzcdOPgILE5L8+i1gTUZF44DUUxEPFASS5v1nPwIXOLrQ2QFbQQkCo/L7fSkOBhejzdINWAFIU6ih/TdqXk9f/cfQRkNPWQei4OdmNDAGC67W00wTDiQCveXBZj5NTEX/gJkBBQwOGqT7wXw/DAQCu4CPAQNSTACpoK42bF5FU/qXgRRWW0tV/KSnPGNdE1Ktw9YVQ09ZB7TK/38qJjJF9YDUVBIJTRSj/PJ6IhUEEP+Wl14XCqr96lAFCA==</string>
+
+    <!--隐私政策更新时间，建议为游戏出包时间-->
+    <string name="lg_privacy_time_update">2022-02-23</string>
+
+    <!--隐私政策生效时间，建议为游戏出包时间-->
+    <string name="lg_privacy_time_valid">2022-02-23</string>
+
+    <!--AppLog scheme 联系运营获取，cp务必替换成自己的applog_scheme-->
+    <string name="lg_applog_scheme">rangersapplog.9b30e4c801982eee</string>
+
+    <!--region【可选】账号相关配置-->
+
+    <!--一键登录，移动，AppID-->
+    <string name="lg_account_one_key_app_id_cm"></string>
+    <!--一键登录，移动，AppKey-->
+    <string name="lg_account_one_key_app_key_cm"></string>
+
+    <!--一键登录，联通，AppID-->
+    <string name="lg_account_one_key_app_id_cu"></string>
+    <!--一键登录，联通，AppKey-->
+    <string name="lg_account_one_key_app_key_cu"></string>
+
+    <!--一键登录，电信，AppID-->
+    <string name="lg_account_one_key_app_id_ct"></string>
+    <!--一键登录，电信，AppKey-->
+    <string name="lg_account_one_key_app_key_ct"></string>
+
+    <!--endregion-->
+
+
+    <!--region 【可选】推送配置-->
+    <string name="huawei_app_key"></string>
+    <string name="huawei_appId">appid\=</string>
+    <string name="umeng_message_secret"></string>
+    <string name="umeng_app_key"></string>
+    <string name="xiaomi_push_app_id"></string>
+    <string name="xiaomi_push_app_key"></string>
+    <string name="meizu_push_app_id"></string>
+    <string name="meizu_push_app_key"></string>
+    <string name="oppo_push_app_key"></string>
+    <string name="oppo_push_app_secret"></string>
+    <string name="vivo_api_key"></string>
+    <string name="vivo_app_id"></string>
+    <!--endregion-->
+
+	<!--region 【可选】支付配置-->
+    <!--用于生成支付签名，由运营提供，如果不在客户端生成签名，可不填-->
+    <string name="lg_pay_key">57d8d03e96b8c8493bf4b7ac5c8d59a9</string>
+    <!--endregion-->
+
+	<!--开屏参数-->
+    <!--region【可选】开屏动效，游戏冷启动时，会首先展示ohayoo logo动画 -->
+    <!-- 设置是否启动开屏特效：true启动、false不启动。默认为false不启动 -->
+    <bool name="lg_splash_effect_switch_v2">false</bool>
+
+    <!-- 设置是否展示健康忠告：true启动、false不启动。默认为false不启动 -->
+    <bool name="lg_health_advice_switch">false</bool>
+</resources>

@@ -1,0 +1,339 @@
+
+{
+    "versionRecordInfoList" : [
+        {
+            "versionName" : "2.3.6",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1715953860322,
+            "assetVersion"      : 1,
+            "appVersion"        : 2,
+            "hotFixVersion"     : 5,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "2.2.34",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1712841831838,
+            "assetVersion"      : 1,
+            "appVersion"        : 2,
+            "hotFixVersion"     : 2,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "2.2.21",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1709087589222,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : "\u853A\u661F\u6656\u7684Mac mini"
+        },
+        {
+            "versionName" : "2.2.21",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1709038171972,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : "\u853A\u661F\u6656\u7684Mac mini"
+        },
+        {
+            "versionName" : "2.1.9",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1701705012594,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1674031226475,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1674014341478,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673595816447,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673595380387,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673529764523,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673528693843,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673527631367,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673526381233,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673525914113,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673525141476,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673523905512,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673004863823,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673003517035,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1673003104399,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672995210419,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672994230448,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672993000901,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672992606893,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672992164554,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672990227306,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672989693496,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1672986570728,
+            "assetVersion"      : 1,
+            "appVersion"        : 1,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1671637406727,
+            "assetVersion"      : 1,
+            "appVersion"        : 2,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        },
+        {
+            "versionName" : "0.0.3",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1671635548396,
+            "assetVersion"      : 1,
+            "appVersion"        : 2,
+            "hotFixVersion"     : 1,
+            "buildDevice"       : " \u738B\u91D1\u4EAE\u7684MacBook Pro"
+        }
+    ],
+    "releaseTitle"          : "",
+    "releaseContent"        : "",
+    "sdkMap"                : {
+        "IAP" : {
+            "isUse" : false
+        },
+        "taptap" : {
+            "isUse" : false
+        },
+        "facebook" : {
+            "isUse" : false
+        },
+        "dnSDK"    : {
+            "isUse" : false
+        },
+        "defaultSDK" : {
+            "isUse" : true
+        },
+        "appsFlyer"  : {
+            "isUse" : false
+        },
+        "elkSDK"     : {
+            "isUse" : true
+        },
+        "groMore"    : {
+            "isUse" : false
+        },
+        "fireBase"   : {
+            "isUse" : false
+        },
+        "ironSource" : {
+            "isUse" : false
+        },
+        "wechatmini" : {
+            "isUse" : false
+        },
+        "mmy"        : {
+            "isUse" : false
+        },
+        "DySDK"      : {
+            "isUse" : false
+        },
+        "dnAppSDK"   : {
+            "isUse" : false
+        },
+        "taSDK"      : {
+            "isUse" : true
+        }
+    },
+    "buildAlias"            : "boxhero2",
+    "packageName"           : "com.sky.boxhero2",
+    "buildPassword"         : "8q9GPmACFO53",
+    "aliasPassword"         : "8q9GPmACFO53",
+    "buildAppBundle"        : false,
+    "exportProject"         : false,
+    "serverAppId"           : "ancientwar",
+    "gameVersion"           : "1.0.6",
+    "tsUrl"                 : "",
+    "cdnURL"                : "https://skyres.youwanshe.cn",
+    "appVersion"            : 2,
+    "assetVersion"          : 2,
+    "hotFixVersion"         : 5,
+    "storeVersion"          : "0.0.3",
+    "serverHttpURL"         : "https://gm.younengren.com/boxhero2",
+    "channelGameUrl"        : "https://www.taptap.com/app/230075",
+    "privacy"               : false,
+    "isOpenHybridCLR"       : false,
+    "isLocalCacheAssets"    : true,
+    "isRemoteVersionControl" : true,
+    "isInStreamingAsset"     : true,
+    "isAssetsUseMD5"         : false,
+    "channel"                : "taptap",
+    "versionInfoMd5"         : ""
+}
