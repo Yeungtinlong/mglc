@@ -5,23 +5,8 @@ using UnityEngine;
 /// </summary>
 public class Main : MonoBehaviour
 {
-    /// <summary>
-    /// 初始化完成加载对象
-    /// </summary>
-    public GameObject[] delayLoadList;
-    
     private void Awake()
     {
         new GMainApp().start(gameObject);
-        if (delayLoadList != null)
-        {
-            for (var i = 0; i < delayLoadList.Length; i++)
-            {
-                if (delayLoadList[i] != null)
-                {
-                    Instantiate(delayLoadList[i]);
-                }
-            }
-        }
     }
 }
