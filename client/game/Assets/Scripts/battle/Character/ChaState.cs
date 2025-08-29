@@ -270,10 +270,6 @@ public partial class ChaState
             {
                 skill.cooldown -= petTimePassed;
             }
-            if (skill.cooldown <= 0 && !isInPetQueue(skill.model.skillConfig.id))
-            {
-                addSkillCastDataPet(skill.model.skillConfig.id);
-            }
         }
     }
 
@@ -1134,32 +1130,6 @@ public partial class ChaState
     
     public double hasteTimeScalePet () {
         double scale = 1F;
-
-        if (petId == 0)
-        {
-            return scale;
-        }
-        
-        // 急速
-        double haste =  getPetCS(npcType).pkg[GAttributeType.Haste];
-        
-        var petQualityConfig = GPetQualityConfig.getG(petQuality);
-        if (petQualityConfig == null)
-        {
-            return 1f;
-        }
-        
-        haste *= petQualityConfig.inheritRate;
-        
-        if (haste > 0)
-        {
-            scale *= (1 + haste / (1 + haste));
-        }
-        else
-        {
-            scale /= (1 - haste);
-        }
-
         return scale;
     }
 

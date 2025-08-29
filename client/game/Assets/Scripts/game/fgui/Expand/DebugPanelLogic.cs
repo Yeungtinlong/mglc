@@ -145,8 +145,6 @@ public partial class DebugPanelLogic : BaseLogic
     public void getDebugInfo(SList<DebugItemInfo> list)
     {
         gameTesting(list);
-        battleTesting(list);
-        performanceTesting(list);
     }
 // #endif
 }

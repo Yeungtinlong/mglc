@@ -22,43 +22,6 @@ public partial class ChaState
     /// </summary>
     public void onInitHandleTypeEvent()
     {
-        // init事件
-        BattlePlayerEventData data = createEvevtData(EnumBattlePlayerEventType.InitHandleType);
-        bool isHero = npcType == NPCType.hero;
-        data.eventParams = new []
-        {
-            property.id,
-            npcType,
-            property.resourece.hp,
-            dynamicData._prop.resourece.maxHp,
-            pkg[GAttributeType.Mp],
-            property.resourece.mp,
-            configType,
-            petId,
-            petQuality,
-            haloId,
-            haloLevelConfigId,
-            property.magicHeroId,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[0]] * 100).ToString("0")) : 0,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[1]] * 100).ToString("0")) : 0,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[2]] * 100).ToString("0")) : 0,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[3]] * 100).ToString("0")) : 0,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[4]] * 100).ToString("0")) : 0,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[5]] * 100).ToString("0")) : 0,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[6]] * 100).ToString("0")) : 0,
-            isHero ? Convert.ToInt32((pkg[mainAttrs[7]] * 100).ToString("0")) : 0,
-            wingId,
-            pos.x,
-            pos.y,
-        };
-        if (battlePlayerEventDatas == null)
-        {
-            Ctrl.errorLog("battlePlayerEventDatas 为空");
-        }
-        else
-        {
-            battlePlayerEventDatas.Add(data);
-        }
     }
     
     /// <summary>

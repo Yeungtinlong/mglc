@@ -263,22 +263,6 @@ public class GGameControl : GameControl
         {
             if (GPlayer.data != null)
             {
-                builder.put("prayCount", GPlayer.data.user.prayRuneCount);
-
-                var allHeroData = HeroSystemUtils.getAllHeroData();
-                if (allHeroData != null)
-                {
-                    foreach (var heroData in allHeroData)
-                    {
-                        builder.put("hero_" + heroData.configId, heroData.level);
-                    }
-                }
-                
-                var placeID = AdventureSystemUtils.getAdvPalceId();
-                var waveID = placeID * 100 + AdventureSystemUtils.getAdvWaveId() + 1;
-                builder.put("placeID", placeID);
-                builder.put("waveID",waveID);
-
                 var activeDays = 0;
                 if (!string.IsNullOrEmpty(GPlayer.data.createTime))
                 {
@@ -297,20 +281,6 @@ public class GGameControl : GameControl
             if (GPlayer.data != null)
             {
                 dict.Add("prayCount", GPlayer.data.user.prayRuneCount);
-
-                var allHeroData = HeroSystemUtils.getAllHeroData();
-                if (allHeroData != null)
-                {
-                    foreach (var heroData in allHeroData)
-                    {
-                        dict.Add("hero_" + heroData.configId, heroData.level);
-                    }
-                }
-
-                var placeID = AdventureSystemUtils.getAdvPalceId();
-                var waveID = placeID * 100 + AdventureSystemUtils.getAdvWaveId() + 1;
-                dict.Add("placeID", placeID);
-                dict.Add("waveID", waveID);
                 
                 var activeDays = 0;
                 if (!string.IsNullOrEmpty(GPlayer.data.createTime))

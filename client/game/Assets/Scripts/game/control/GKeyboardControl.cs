@@ -32,12 +32,10 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.Q:
             {
-                EventPrayEndData.create(UserSystemUtils.getPrayRuneId()).dispatch();
                 break;
             }
             case KeyCode.Y:
             {
-                EventBattleStartData.create().dispatch();
                 break;
             }
             case KeyCode.R:
