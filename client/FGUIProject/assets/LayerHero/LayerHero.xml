@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1667" designImage="ui://9647a42ktiugeaaa6g" designImageAlpha="100" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
+<component size="750,1667" designImage="ui://9647a42ktiugeaaa6g" designImageAlpha="100">
   <displayList>
     <text id="n120_bo8x" name="numLb" xy="234,671" pivot="0.5,0.5" size="346,52" font="ui://qqeb7ivjta6eeaaa33" fontSize="38" color="#fffce5" strokeColor="#000000" strokeSize="3" text="欢迎进入游戏！！！"/>
   </displayList>
