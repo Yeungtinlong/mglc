@@ -26,23 +26,7 @@ public class LayerHero : BaseModel
     }
     public LayerHeroLogic logic => (LayerHeroLogic) _logic;
 
-    public GGraph bgEffect;
-    public GGraph wordEffect;
-    public TopInfo topInfo;
-    public FGUILoader iconLoader;
-    public ItemResBtn runeBtn;
     public FGUITextField numLb;
-    public ItemSpineAnim radishAnim;
-    public ItemFuncBtn heroBtn;
-    public ItemFuncBtn equipBtn;
-    public ItemFuncBtn bagBtn;
-    public ItemBattleEntry battleAnim;
-    public ItemHeroInfo heroInfo;
-    public GGraph mask;
-    public ItemSpineAnim guideAnim;
-    public ItemSpineAnim idleAnim;
-    public GGraph clickRange;
-    public ItemSpineAnim fingerAniComp;
     public LayerHero(string subName) : base(subName)
     {
     }
@@ -55,23 +39,7 @@ public class LayerHero : BaseModel
         {
             if (subName == KEYS.none)
             {
-                bgEffect = (GGraph)GetChildAt(0);
-                wordEffect = (GGraph)GetChildAt(1);
-                topInfo = (TopInfo)GetChildAt(2);
-                iconLoader = (FGUILoader)GetChildAt(3);
-                runeBtn = (ItemResBtn)GetChildAt(5);
-                numLb = (FGUITextField)GetChildAt(6);
-                radishAnim = (ItemSpineAnim)GetChildAt(7);
-                heroBtn = (ItemFuncBtn)GetChildAt(8);
-                equipBtn = (ItemFuncBtn)GetChildAt(9);
-                bagBtn = (ItemFuncBtn)GetChildAt(10);
-                battleAnim = (ItemBattleEntry)GetChildAt(11);
-                heroInfo = (ItemHeroInfo)GetChildAt(12);
-                mask = (GGraph)GetChildAt(13);
-                guideAnim = (ItemSpineAnim)GetChildAt(14);
-                idleAnim = (ItemSpineAnim)GetChildAt(15);
-                clickRange = (GGraph)GetChildAt(16);
-                fingerAniComp = (ItemSpineAnim)GetChildAt(17);
+                numLb = (FGUITextField)GetChildAt(0);
             }
         }
         catch (Exception e)
@@ -84,7 +52,6 @@ public class LayerHero : BaseModel
 public partial class LayerHeroData : IShowData
 {
     // logic子节点
-    public TopInfoData topInfoData;
 }
 
 public partial class LayerHeroLogic : BaseLogic
@@ -107,7 +74,6 @@ public partial class LayerHeroLogic : BaseLogic
     }
 
     // logic子节点
-    private TopInfoLogic topInfoLogic;
 
     /** 记录当前类型显示的所有弹窗serialid */
     private static IntIntMap serialIDDict = new IntIntMap();
@@ -125,7 +91,6 @@ public partial class LayerHeroLogic : BaseLogic
 
     private void bindChilds()
     {
-        bindChild(topInfoLogic = new TopInfoLogic("none","topInfo"));
     }
 
     /** 绑定模块名字函数 */
@@ -156,8 +121,6 @@ public partial class LayerHeroLogic : BaseLogic
     public static LayerHeroData newData()
     {
         LayerHeroData showData = new LayerHeroData();
-        showData.topInfoData = new TopInfoData();
-        showData.__childDataDict["topInfo"] = showData.topInfoData;
         return showData;
     }
 

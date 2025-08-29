@@ -86,7 +86,6 @@ public class GKeyboardControl : KeyboardControl
             }
             case KeyCode.W:
             {
-                BoardBattleWinLogic.show(new BoardBattleWinData() { battleSerialId = ConstantUtils.normalBattleSerialId,heroList = AdventureSystemUtils.getHeroIdListNotEmpty()});
                 break;
             }
             case KeyCode.F:
@@ -125,7 +124,6 @@ public class GKeyboardControl : KeyboardControl
             }
             case KeyCode.P:
             {
-                BoardGetSelectCardLogic.show();
                 break;
             }
         }

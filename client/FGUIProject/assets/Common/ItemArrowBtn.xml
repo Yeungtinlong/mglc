@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="55,69" pivot="0.5,0.5" extention="Button">
-  <displayList>
-    <image id="n39_f1eh" name="n39" src="lqwgoy1olb" fileName="textures/ic_箭头.png" xy="13,13"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".9"/>
-</component>

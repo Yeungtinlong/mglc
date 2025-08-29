@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<packageDescription id="5gkfwwzp">
-  <resources>
-    <image id="h9of0" name="法器列表_1.png" path="/textures/"/>
-    <component id="h9of1" name="LayerEquipList.xml" path="/" exported="true"/>
-    <component id="h9of3" name="ItemEquip.xml" path="/" exported="true"/>
-  </resources>
-  <publish name=""/>
-</packageDescription>

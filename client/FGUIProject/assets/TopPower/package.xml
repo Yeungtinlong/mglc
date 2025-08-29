@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<packageDescription id="3hdzh680">
-  <resources>
-    <component id="dxs90" name="TopPower.xml" path="/" exported="true"/>
-    <image id="uc3j1" name="战力提升特效_.png" path="/textures/"/>
-  </resources>
-  <publish name=""/>
-</packageDescription>

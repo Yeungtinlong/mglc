@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<packageDescription id="cte1pjmn">
-  <resources>
-    <component id="pdli0" name="BoardPrayHero.xml" path="/" exported="true"/>
-    <image id="pdli1" name="拔萝卜玩法_色号.png" path="/textures/"/>
-  </resources>
-  <publish name="" genCode="true"/>
-</packageDescription>

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="99,99">
-  <displayList>
-    <image id="n71_lvqo" name="n71" src="lvqoeaaa5w" fileName="textures/头像底框.png" xy="5,5"/>
-    <image id="n67_fawb" name="n67" src="fawbeaaa5o" fileName="textures/bg_玩家等级_00.png" xy="2,3"/>
-    <loader id="n70_he7r" name="headLoader" xy="-1,-11" pivot="0.5,0.5" size="102,102" aspect="true" url="ui://qqeb7ivjn6azeaaa7g" fill="scaleFree"/>
-  </displayList>
-</component>

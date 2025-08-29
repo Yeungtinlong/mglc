@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="159,58" pivot="0.5,0.5" extention="Button" designImage="ui://mvewrdwzo5q6v" designImageOffsetX="-403" designImageOffsetY="-818" designImageAlpha="100">
-  <displayList>
-    <loader id="n24_u93t" name="icon" xy="0,0" pivot="0.5,0.5" size="159,59" url="ui://qqeb7ivjo5q6oy1omu" fill="scale"/>
-    <image id="n27_u93t" name="adImg" src="u93t0" fileName="textures/ic_观看广告.png" xy="29,11" size="42,30" aspect="true"/>
-    <text id="n25_u93t" name="title" xy="76,4" size="66,43" font="ui://qqeb7ivjupf1eaaa37" fontSize="31" text="领取"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".9"/>
-</component>

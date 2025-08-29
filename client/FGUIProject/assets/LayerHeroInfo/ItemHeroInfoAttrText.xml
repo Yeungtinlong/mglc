@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="246,50" designImage="ui://7qs1qymqyeyi10" designImageOffsetX="-52" designImageOffsetY="-977">
-  <displayList>
-    <loader id="n1_fs12" name="iconLoader" xy="5,7" size="40,40" aspect="true" url="ui://qqeb7ivjbo8xeaaa45" fill="scaleFree" color="#000000" clearOnPublish="true"/>
-    <text id="n0_fs12" name="valLb" xy="47,3" size="77,46" font="ui://qqeb7ivjupf1eaaa37" fontSize="34" align="center" vAlign="middle" ubb="true" text="[size=32]$1:[/size]$2"/>
-  </displayList>
-</component>

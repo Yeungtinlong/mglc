@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="276,86" designImage="ui://7qs1qymqupf10" designImageOffsetX="-63" designImageOffsetY="-734">
-  <displayList>
-    <image id="n0_fs12" name="n0" src="fs12eaaa3j" fileName="textures/bg_战力底版.png" xy="0,0"/>
-    <text id="n1_fs12" name="n1" xy="8,34" size="60,39" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" color="#fdd861" text="战力"/>
-    <text id="n2_fs12" name="valLb" xy="70,38" size="144,39" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" color="#f1f1f1" align="center" autoSize="shrink" text="999999999"/>
-  </displayList>
-</component>

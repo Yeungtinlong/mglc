@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="96,130" designImage="ui://redvs1r9f2pg3" designImageOffsetY="-1102" designImageAlpha="0">
-  <displayList>
-    <component id="n0_hee6" name="heroComp" src="qegmeaaa96" fileName="ItemHero.xml" pkg="qqeb7ivj" xy="-37,-59" scale="0.55,0.52"/>
-    <component id="n2_rkz7" name="effectObj" src="g9rxeaaa37" fileName="ItemEffectObj.xml" pkg="qqeb7ivj" xy="49,54"/>
-  </displayList>
-</component>

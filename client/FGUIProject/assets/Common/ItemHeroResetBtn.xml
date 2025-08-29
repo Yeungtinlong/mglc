@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="94,98" pivot="0.5,0.5" extention="Button" designImage="ui://xjyj6wr7j35ij" designImageOffsetX="-600" designImageOffsetY="-1331">
-  <displayList>
-    <image id="n1_j35i" name="n1" src="fs12eaaa3a" fileName="textures/btn/bt_底部切页按钮0.png" xy="0,0"/>
-    <text id="n2_j35i" name="title" xy="13,28" pivot="0.5,0.5" size="67,44" fontSize="32" text="重生"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".9"/>
-</component>

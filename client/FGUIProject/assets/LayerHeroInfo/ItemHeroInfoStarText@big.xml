@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="322,84" designImage="ui://7qs1qymqhrojoy1oku" designImageOffsetX="-258" designImageOffsetY="-662">
-  <displayList>
-    <text id="n0_hroj" name="nameLb" xy="0,19" size="186,62" group="n2_h6l3" fontSize="46" text="生命加成"/>
-    <text id="n1_hroj" name="valLb" xy="183,0" size="141,84" group="n2_h6l3" fontSize="64" color="#2a7800" text="+99%"/>
-    <group id="n2_h6l3" name="n2" xy="0,0" size="324,84" advanced="true" layout="hz" colGap="-3" excludeInvisibles="true"/>
-  </displayList>
-  <relation target="n2_h6l3" sidePair="width-width,height-height"/>
-</component>

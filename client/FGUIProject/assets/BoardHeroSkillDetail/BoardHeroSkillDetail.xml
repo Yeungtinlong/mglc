@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="750,567" showSound="ui://qqeb7ivjr9oveaaa9l" hideSound="ui://qqeb7ivjr9oveaaa9l">
-  <displayList>
-    <component id="n0_ind2" name="skillDetailView" src="ftmeeaaa9j" fileName="ItemHeroInfoSkillDetail.xml" pkg="qqeb7ivj" xy="0,0" size="750,567" controller="indicatorController,1"/>
-  </displayList>
-</component>

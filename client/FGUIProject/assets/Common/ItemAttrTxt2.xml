@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="278,29" designImage="ui://7qs1qymqz4xl16" designImageOffsetX="-101" designImageOffsetY="-570" designImageAlpha="0">
-  <displayList>
-    <text id="n6_pymf" name="attrLb" xy="0,-5" size="151,39" fontSize="28" text="受治疗效果:"/>
-    <text id="n7_z4xl" name="valLb" xy="150,-8" size="132,44" fontSize="32" text="99999999"/>
-  </displayList>
-</component>

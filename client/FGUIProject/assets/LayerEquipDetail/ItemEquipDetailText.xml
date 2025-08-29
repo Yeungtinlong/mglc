@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="182,52" designImage="ui://5ex3g0pch9of1" designImageOffsetX="-54" designImageOffsetY="-386">
-  <displayList>
-    <text id="n0_h9of" name="textLb" xy="0,0" size="199,52" font="ui://qqeb7ivjupf1eaaa37" fontSize="38" letterSpacing="-2" text="攻击：99999"/>
-  </displayList>
-</component>

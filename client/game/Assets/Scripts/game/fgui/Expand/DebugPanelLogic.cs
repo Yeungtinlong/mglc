@@ -68,28 +68,6 @@ public partial class DebugPanelLogic : BaseLogic
         model.point.draggable = true;
         addIntervalFunc((int dt) =>
         {
-            var globalPos = model.point.LocalToGlobal(Vector2.zero);
-            model.pos.setTextParams(globalPos.ToString(), GRoot.inst.GlobalToLocal(globalPos).ToString(),
-                Stage.inst.GlobalToLocal(globalPos).ToString() 
-                + $"\n 按下时间（区分快滑慢滑）：{LayerHeroLogic.touchTime}"
-                + $"\n 滑动最大距离：{LayerHeroLogic.moveDistance}");
-
-            var obj = Stage.inst.HitTest(Stage.inst.GlobalToLocal(globalPos) + new Vector2(0, 35), true);
-
-            if (obj != null && obj.gOwner != null && obj.gOwner.name != "__ggph" && obj.gOwner.name != "")
-            {
-                model.touchMask.alpha = 0.4f;
-                var globalPos2 = obj.LocalToGlobal(new Vector2(0, 0));
-                model.touchMask.position = model.touchMask.parent.GlobalToLocal(globalPos2);
-                model.touchMask.pivotAsAnchor = obj.gOwner.pivotAsAnchor;
-                model.touchMask.size = obj.gOwner.size;
-            }
-            else
-            {
-                model.touchMask.alpha = 0;
-            }
-
-            model.targetName.text = obj?.gOwner?.name == null ? "" : obj?.gOwner?.name;
         }, 16);
 
         getDebugInfo(list);

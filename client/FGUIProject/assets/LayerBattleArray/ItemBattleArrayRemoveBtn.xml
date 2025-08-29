@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="94,85" pivot="0.5,0.5" extention="Button">
-  <displayList>
-    <image id="n12_qegm" name="n12" src="qegm7" fileName="textures/ic_找回.png" xy="21,0"/>
-    <text id="n13_qegm" name="placeLb" xy="0,51" size="94,34" font="ui://qqeb7ivjupf1eaaa37" fontSize="24" color="#f3efd5" leading="0" letterSpacing="-2" strokeColor="#000000" strokeSize="2" text="全部召回"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".9"/>
-</component>

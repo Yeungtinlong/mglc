@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="150,39" designImage="ui://7qs1qymqesydoy1ok4" designImageOffsetX="-53" designImageOffsetY="-465">
-  <controller name="stateController" pages="0,none,1,up,2,lo" selected="0"/>
-  <displayList>
-    <text id="n0_h9of" name="textLb" xy="0,0" size="150,39" font="ui://qqeb7ivjupf1eaaa37" fontSize="28" letterSpacing="-3" text="战力：+99999"/>
-  </displayList>
-</component>

@@ -306,7 +306,6 @@ public partial class ItemRedPointLogic : ItemLogic
         {
              // Ctrl.log($"[红点-覆盖] {_tag} curIndex:{_curRefreshIndex} globalIndex:{LayerHeroLogic.refreshIndex}");
         }
-        _curRefreshIndex = ++LayerHeroLogic.refreshIndex;
          // Ctrl.log($"[红点-添加] {_tag} curIndex:{_curRefreshIndex} globalIndex:{LayerHeroLogic.refreshIndex}");
          
          if (_timeIndex == 0)

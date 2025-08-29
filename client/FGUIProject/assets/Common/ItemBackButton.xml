@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="91,107" pivot="0.5,0.5" extention="Button">
-  <displayList>
-    <loader id="n2_fs12" name="icon" xy="0,0" size="91,107" url="ui://qqeb7ivjfs12eaaa3e" fill="scaleFree"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".9"/>
-</component>

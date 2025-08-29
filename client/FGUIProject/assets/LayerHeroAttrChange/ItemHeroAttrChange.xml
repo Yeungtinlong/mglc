@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="424,43">
-  <displayList>
-    <text id="n9_mdhm" name="desLb" xy="0,1" size="86,42" fontSize="30" color="#ffffff" letterSpacing="-4" strokeColor="#000000" strokeSize="2" text="等级："/>
-    <text id="n10_mdhm" name="oldVal" xy="73,1" size="83,42" fontSize="30" color="#ffffff" letterSpacing="1" strokeColor="#000000" strokeSize="2" text="99999"/>
-    <text id="n11_mdhm" name="newVal" xy="309,0" size="115,42" fontSize="30" color="#bdff26" letterSpacing="1" strokeColor="#000000" strokeSize="2" text="9999999"/>
-    <image id="n14_mdhm" name="n14" src="mdhmoy1ojt" fileName="textures/ic_指向.png" pkg="qqeb7ivj" xy="202,8" scale="0.7,0.7"/>
-  </displayList>
-</component>
