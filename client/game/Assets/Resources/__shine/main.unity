@@ -263,7 +263,7 @@ Camera:
   m_GameObject: {fileID: 960181178}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 2
+  m_ClearFlags: 3
   m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -496,8 +496,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44fb77f99e8174fbb952ceed0dbb2a5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  delayLoadList:
-  - {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

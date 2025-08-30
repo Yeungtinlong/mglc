@@ -27,6 +27,7 @@ public class LayerHero : BaseModel
     public LayerHeroLogic logic => (LayerHeroLogic) _logic;
 
     public FGUITextField numLb;
+    public GButton startBattleBtn;
     public LayerHero(string subName) : base(subName)
     {
     }
@@ -39,7 +40,8 @@ public class LayerHero : BaseModel
         {
             if (subName == KEYS.none)
             {
-                numLb = (FGUITextField)GetChildAt(0);
+                numLb = (FGUITextField)GetChildAt(1);
+                startBattleBtn = (GButton)GetChildAt(2);
             }
         }
         catch (Exception e)

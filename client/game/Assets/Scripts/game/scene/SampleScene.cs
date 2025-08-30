@@ -31,5 +31,4 @@ public class SampleScene : BaseScene
         //添加logic
         addLogic<SampleSceneBLogic>();
     }
-    
 }

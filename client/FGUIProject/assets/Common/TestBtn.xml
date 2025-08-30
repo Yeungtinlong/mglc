@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="258,90" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n0_munz" name="icon" src="fs12eaaa39" fileName="textures/btn/bt_橙色.png" xy="0,0"/>
+    <text id="n1_munz" name="title" xy="11,19" pivot="0.5,0.5" size="234,52" font="ui://qqeb7ivjta6eeaaa33" fontSize="38" color="#fffce5" align="center" autoSize="none" strokeColor="#000000" strokeSize="3" text="测试"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

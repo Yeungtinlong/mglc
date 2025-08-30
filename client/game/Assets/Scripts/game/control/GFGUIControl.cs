@@ -105,6 +105,9 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg LayerHero
 		LayerHero.KEYS.registFGUI();
 
+		// auto add pkg UIBattle
+		UIBattle.KEYS.registFGUI();
+
 		// auto add end
     }
 }
