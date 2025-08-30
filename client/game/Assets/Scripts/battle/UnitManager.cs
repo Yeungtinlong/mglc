@@ -45,7 +45,6 @@ public partial class UnitManager : IManager
     {
         foreach (var keyValuePair in unitCharacters)
         {
-            keyValuePair.Value.simpleAI.startBattle();
         }
     }
 

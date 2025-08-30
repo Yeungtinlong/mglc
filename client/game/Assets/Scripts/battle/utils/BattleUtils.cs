@@ -24,9 +24,7 @@ public static partial class BattleUtils
     /// </summary>
     public static double getDistance(ChaState unit, ChaState unit2)
     {
-        // 计算距离
-        double distance = Math.Sqrt(Math.Pow(unit2.pos.x - unit.pos.x, 2) + Math.Pow(unit2.pos.y - unit.pos.y, 2));
-        return distance;
+        return 1F;
     }
 
 }

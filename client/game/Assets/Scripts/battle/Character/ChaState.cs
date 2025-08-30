@@ -1,5 +1,4 @@
 using System;
-using DesingerTables;
 using System.Collections.Generic;
 using System.Linq;
 using ShineEngine;
@@ -17,87 +16,33 @@ using UnityEngine;
 ///</summary>
 public partial class ChaState
 {
-    /// <summary>
-    /// 单位id
-    /// </summary>
+    // 单位Id
     public int unitId;
-
-    /// <summary>
-    /// 站位id
-    /// </summary>
-    public int posStationIndex;
-
-    /// <summary>
-    /// 单位类型
-    /// </summary>
+    
+    // 单位类型
     public int unitType;
 
-    /// <summary>
-    /// 近战/远战 0未知 1近战 2远战
-    /// </summary>
-    public int unitRange = 0; 
-    
-    /// <summary>
-    /// 单位位置
-    /// </summary>
-    public Vector2 pos;
-    
-    /// <summary>
-    /// 获取 SceneVariants（去单利模式后使用）
-    /// </summary>
-    public Func<SceneVariants> sceneVariants;
-
-    /// <summary>
-    /// 构建单位数据
-    /// </summary>
+    // 构建单位数据
     public CreateChaBattleData createChaBattleData = null;
-
-    /// <summary>
-    /// 动态数据
-    /// </summary>
+    
+    // 动态数据
     public DynamicDataChaState dynamicData = new DynamicDataChaState();
     
-    
-    public SimpleAI simpleAI;
-
-    #region 对外事件
-    
-    /// <summary>
-    /// 战斗中产生的所有事件
-    /// </summary>
-    public List<BattlePlayerEventData> battlePlayerEventDatas = null;
-
-    #endregion
-    
-
-    ///<summary>
-    ///角色的无敌状态持续时间，如果在无敌状态中，子弹不会碰撞，DamageInfo处理无效化
-    ///单位：秒
-    ///</summary>
+    // 无敌状态持续时间
     public float immuneTime
     {
         get { return dynamicData._immuneTime; }
         set { dynamicData._immuneTime = Math.Max(dynamicData._immuneTime, value); }
     }
-
-    ///<summary>
-    ///角色当前的属性
-    ///</summary>
+    
+    // 角色当前的属性
     public ChaProperty property => dynamicData._prop;
     public int npcType => dynamicData._prop.npcType;
     public int configType => dynamicData._prop.configType;
     public AttributePackage pkg => dynamicData._prop.pkg;
-
-
-    ///<summary>
-    ///角色的技能
-    ///</summary>
-    public List<SkillObj> skills = new();
     
-    ///<summary>
-    ///宠物技能
-    ///</summary>
-    public List<SkillObj> petskills = new();
+    // 角色的技能
+    public List<SkillObj> skills = new();
 
     ///<summary>
     ///角色身上的buff
@@ -111,7 +56,6 @@ public partial class ChaState
     
     public ChaState(Func<SceneVariants> func)
     {
-        sceneVariants = func;
         dynamicData.controlState.SetOwer(this);
     }
 
@@ -124,15 +68,6 @@ public partial class ChaState
     public int petParentId;
 
     /// <summary>
-    /// 光环id
-    /// </summary>
-    public int haloId;
-    /// <summary>
-    /// 光环等级
-    /// </summary>
-    public int haloLevelConfigId;
-
-    /// <summary>
     /// 主属性变化标记
     /// </summary>
     public bool mainAttrChangeFlag = false;
@@ -142,11 +77,7 @@ public partial class ChaState
         GAttributeType.Haste, GAttributeType.Accurate, GAttributeType.Combo, GAttributeType.Crit,
         GAttributeType.Def, GAttributeType.Toughness, GAttributeType.Parry, GAttributeType.Dodge
     };
-    
-    /// <summary>
-    /// 翅膀id
-    /// </summary>
-    public int wingId;
+
     public void onUpdate(float delay)
     {
         timePiece += delay;
@@ -165,7 +96,6 @@ public partial class ChaState
             dynamicData._immuneTime -= timePassed;
             if (dynamicData._immuneTime <= 0)
             {
-                onClearEffectHandleEvent(0,"effects/Prefabs/buff_undead");
             }
         }
         // 更新技能信息
@@ -212,13 +142,10 @@ public partial class ChaState
             for (int i = 0; i < _toRemove.Count; i++)
             {
                 BuffObj buff = _toRemove[i];
-                onAddBuffEvent(buff,EnumBattlePlayerEventType.RemoveBuffHandleType);
                 _toRemove[i].Remove(_toRemove[i]);
                 buffs.Remove(_toRemove[i]);
             }
         }
-        
-        simpleAI?.onUpdate(delay);
 
         if (npcType != NPCType.hero)
         {
@@ -227,7 +154,6 @@ public partial class ChaState
         
         if (mainAttrChangeFlag)
         {
-            onMainAttrBattlePlayerEvent();
             mainAttrChangeFlag = false;
         }
         
@@ -261,16 +187,8 @@ public partial class ChaState
                 addSkillCastData(skill);
             }
         }
-        
-        
+
         petTimePassed *= hasteTimeScalePet();
-        foreach (var skill in petskills)
-        {
-            if (skill.cooldown > 0)
-            {
-                skill.cooldown -= petTimePassed;
-            }
-        }
     }
 
     ///<summary>
@@ -284,356 +202,18 @@ public partial class ChaState
             return;
         }
         dynamicData.dead = true;
-
-        onPlayAnimHandleTypeEvent(BattleAnimationName.getAniIndex(BattleAnimationName.dead));
-        onPlayEffectHandleEvent(0,BattleEffectName.dead);
     }
-
-    ///<summary>
-    ///增加角色的血量等资源，直接改变数字的，属于最后一步操作了
-    ///<param name="value">要改变的量，负数为减少</param>
-    ///</summary>
-    public void ModResource(SkillCastResouce value, double isAdd)
-    {
-        // 有护盾
-        if (isAdd < 0 && dynamicData._prop.resourece.shield > 0)
-        {
-            if (value.hp > dynamicData._prop.resourece.shield)
-            {
-                value.hp = value.hp - dynamicData._prop.resourece.shield;
-                onChangeShield(-dynamicData._prop.resourece.shield);
-            }
-            else
-            {
-                onChangeShield(-value.hp);
-                value.hp = 0;
-            }
-        }
-
-        onChangeHp(value.hp * isAdd);
-        onChangeMp(value.mp * isAdd);
-
-        if (dynamicData._prop.resourece.hp <= 0 && !dynamicData.dead)
-        {
-            Kill();
-        }
-    }
-
-    public double getShield()
-    {
-        return dynamicData._prop.resourece.shield;
-    }
-
+    
     private void onChangeHp(double val)
     {
         dynamicData._prop.changeHp(val);
         if (val != 0)
         {
-            onChangeHpHandleTypeEvent(val);
-        }
-    }
-    
-    private void onChangeMp(double val)
-    {
-        dynamicData._prop.changeMp(val);
-        if (val != 0)
-        {
-            onChangeMpHandleTypeEvent(val);
-        }
-    }
-        
-    private void onChangeShield(double val)
-    {
-        dynamicData._prop.changeShield(val);
-        if (val != 0)
-        {
-            onChangeShieldHandleTypeEvent(val);
         }
     }
 
-    public void ModResource(SkillCastResouce value, int isAdd, int skillID)
-    {
-        if (skillID > 0)
-        {
-            var skillConfig = GBattleSkillConfig.getG(skillID);
-            float[][] damageNode = skillConfig.damageNode;
-            if (damageNode != null && damageNode.Length > 0)
-            {
-                for (var i = 0; i < damageNode.Length; i++)
-                {
-                    int index = i;
-                    TimeDriver.instance.setTimeOut(() =>
-                    {
-                        SkillCastResouce tmpVal = new SkillCastResouce((int) (value.hp * damageNode[index][1]),
-                            (int) (value.mp * damageNode[index][1]));
-                        ModResource(tmpVal, isAdd);
-                    }, (int) (damageNode[index][0] * 1000));
-                }
-            }
-            else
-            {
-                ModResource(value, isAdd);
-            }
-        }
-        else
-        {
-            ModResource(value, isAdd);
-        }
-    }
-
-    /// <summary>
-    /// 恢复生命和法力
-    /// </summary>
-    public void resRecover()
-    {
-        if(dynamicData.dead) return;
-        
-        // 生命
-        if (dynamicData._prop.resourece.hp < dynamicData._prop.pkg[GAttributeType.Hp] && dynamicData._prop.pkg[GAttributeType.HpRecover] > 0 &&
-            dynamicData.controlState.canRecoverHP)
-        {
-            onChangeHp(dynamicData._prop.pkg[GAttributeType.HpRecover]);
-        }
-
-        // 法力
-        if (dynamicData._prop.resourece.mp < dynamicData._prop.pkg[GAttributeType.Mp] && dynamicData._prop.pkg[GAttributeType.MpRecover] > 0)
-        {
-            onChangeMp(dynamicData._prop.pkg[GAttributeType.MpRecover]);
-        }
-    }
-
-    /// <summary>
-    /// 反伤
-    /// </summary>
-    /// <param name="val"></param>
-    public void reflectDamage(double val)
-    {
-        if(dynamicData.dead || val <= 0) return;
-        
-        ModResource(new SkillCastResouce(-val, 0), -1);
-        
-        onBeHitHandleTypeEvent(new DamageState()
-        {
-            isReflect = true,
-            val = val,
-            skillID = 0,
-        });
-    }
-
-    /// <summary>
-    /// 处理技能吸血
-    /// </summary>
-    /// <param name="dInfo"></param>
-    /// <param name="val"></param>
-    public void skillSuck(DamageInfo dInfo, double val)
-    {
-        // 攻击者
-        ChaState attackCs = dInfo.attacker;
-        if (attackCs.dynamicData.dead || dInfo.damageVal.battleSkillId == 0) return;
-        var skillConfig = GBattleSkillConfig.getG(dInfo.damageVal.battleSkillId);
-        if (skillConfig == null)
-        {
-            Ctrl.errorLog("找不到 GBattleSkillConfig 配置 key:" + dInfo.damageVal.battleSkillId);
-            return;
-        }
-        if (skillConfig.ordre != 1) return;
-        
-        var reflectRate = attackCs.pkg[GAttributeType.Suck];
-        if (reflectRate <= 0) return;
-        val = val * reflectRate * (1 + attackCs.pkg[GAttributeType.BeTreat]);
-        
-        attackCs.ModResource(new SkillCastResouce(val, 0), 1);
-        onBeHitHandleTypeEvent(new DamageState()
-        {
-            isSuck = true,
-            val = val,
-            skillID = 0,
-        });
-    }
-    
-    //击杀回血
-    public void recoverHP_kill()
-    {
-        if(dynamicData.dead) return;
-            
-        //击杀回血
-        if (dynamicData._prop.pkg[GAttributeType.KillHpRecover] > 0 && dynamicData._prop.resourece.hp < dynamicData._prop.pkg[GAttributeType.Hp] &&
-            dynamicData.controlState.canRecoverHP)
-        {
-            onChangeHp(dynamicData._prop.pkg[GAttributeType.KillHpRecover]);
-            
-            onBeHitHandleTypeEvent(new DamageState()
-            {
-                isHeal = true,
-                val = (int) dynamicData._prop.pkg[GAttributeType.KillHpRecover],
-                skillID = 0,
-            });
-            
-            // EventDamageValData.create(side, true, (int) _prop.pkg[GAttributeType.KillHpRecover], 0, property.slot)
-            //     .dispatch();
-            
-            //触发获得治疗回调点
-            for (var index = 0; index < buffs.Count; index++)
-            {
-                if (buffs[index].model.onTreatment != null)
-                {
-                    buffs[index].model.onTreatment(buffs[index]);
-                }
-            }
-        }
-        
-        //击杀回蓝
-        if (dynamicData._prop.pkg[GAttributeType.KillMpRecover] > 0 && dynamicData._prop.resourece.mp < dynamicData._prop.pkg[GAttributeType.Mp])
-        {
-            onChangeMp(dynamicData._prop.pkg[GAttributeType.KillMpRecover]);
-            
-            onBeHitHandleTypeEvent(new DamageState()
-            {
-                isHeal = true,
-                val = (int) dynamicData._prop.pkg[GAttributeType.KillMpRecover],
-                skillID = 0,
-                isMp = true
-            });
-        }
-
-    }
 
 
-    //连击回血
-    public void recoverHP_combo()
-    {
-        if(dynamicData.dead) return;
-        
-        if (dynamicData._prop.pkg[GAttributeType.ComboRecover] > 0 && dynamicData._prop.resourece.hp < dynamicData._prop.pkg[GAttributeType.Hp] &&
-            dynamicData.controlState.canRecoverHP)
-        {
-            onChangeHp(dynamicData._prop.pkg[GAttributeType.ComboRecover]);
-            
-            onBeHitHandleTypeEvent(new DamageState()
-            {
-                isHeal = true,
-                val = (int) dynamicData._prop.pkg[GAttributeType.ComboRecover],
-                skillID = 0,
-            });
-            
-            // EventDamageValData.create(side, true, (int) _prop.pkg[GAttributeType.ComboRecover], 0, property.slot)
-            //     .dispatch();
-            
-            //触发获得治疗回调点
-            for (var index = 0; index < buffs.Count; index++)
-            {
-                if (buffs[index].model.onTreatment != null)
-                {
-                    buffs[index].model.onTreatment(buffs[index]);
-                }
-            }
-        }
-    }
-
-    //暴击回血
-    public void recoverHP_crit()
-    {
-        if(dynamicData.dead) return;
-        
-        if (dynamicData._prop.pkg[GAttributeType.CritRecover] > 0 && dynamicData._prop.resourece.hp < dynamicData._prop.pkg[GAttributeType.Hp] &&
-            dynamicData.controlState.canRecoverHP)
-        {
-            onChangeHp(dynamicData._prop.pkg[GAttributeType.CritRecover]);
-            
-            onBeHitHandleTypeEvent(new DamageState()
-            {
-                isHeal = true,
-                val = (int) dynamicData._prop.pkg[GAttributeType.CritRecover],
-                skillID = 0,
-            });
-            
-            // EventDamageValData.create(side, true, (int) _prop.pkg[GAttributeType.CritRecover], 0, property.slot)
-            //     .dispatch();
-            
-            //触发获得治疗回调点
-            for (var index = 0; index < buffs.Count; index++)
-            {
-                if (buffs[index].model.onTreatment != null)
-                {
-                    buffs[index].model.onTreatment(buffs[index]);
-                }
-            }
-        }
-    }
-
-    //格挡回血
-    public void recoverHP_parry()
-    {
-        if(dynamicData.dead) return;
-        
-        if (dynamicData._prop.pkg[GAttributeType.ParryRecover] > 0 && dynamicData._prop.resourece.hp < dynamicData._prop.pkg[GAttributeType.Hp] &&
-            dynamicData.controlState.canRecoverHP)
-        {
-            onChangeHp(dynamicData._prop.pkg[GAttributeType.ParryRecover]);
-            
-            onBeHitHandleTypeEvent(new DamageState()
-            {
-                isHeal = true,
-                val = (int) dynamicData._prop.pkg[GAttributeType.ParryRecover],
-                skillID = 0,
-            });
-            
-            // EventDamageValData.create(side, true, (int) _prop.pkg[GAttributeType.ParryRecover], 0, property.slot)
-            //     .dispatch();
-            
-            //触发获得治疗回调点
-            for (var index = 0; index < buffs.Count; index++)
-            {
-                if (buffs[index].model.onTreatment != null)
-                {
-                    buffs[index].model.onTreatment(buffs[index]);
-                }
-            }
-        }
-    }
-
-    //闪避回血
-    public void recoverHP_dodge()
-    {
-        if(dynamicData.dead) return;
-        
-        if (dynamicData._prop.pkg[GAttributeType.DodgeRecover] > 0 && dynamicData._prop.resourece.hp < dynamicData._prop.pkg[GAttributeType.Hp] &&
-            dynamicData.controlState.canRecoverHP)
-        {
-            onChangeHp(dynamicData._prop.pkg[GAttributeType.DodgeRecover]);
-            
-            onBeHitHandleTypeEvent(new DamageState()
-            {
-                isHeal = true,
-                val = (int) dynamicData._prop.pkg[GAttributeType.DodgeRecover],
-                skillID = 0,
-            });
-            
-            // EventDamageValData.create(side, true, (int) _prop.pkg[GAttributeType.DodgeRecover], 0, property.slot)
-            //     .dispatch();
-            
-            //触发获得治疗回调点
-            for (var index = 0; index < buffs.Count; index++)
-            {
-                if (buffs[index].model.onTreatment != null)
-                {
-                    buffs[index].model.onTreatment(buffs[index]);
-                }
-            }
-        }
-    }
-
-    ///<summary>
-    ///判断这个角色是否会被这个damageInfo所杀
-    ///<param name="dInfo">要判断的damageInfo</param>
-    ///<return>如果是true代表角色可能会被这次伤害所杀</return>
-    ///</summary>
-    public bool CanBeKilledByDamageInfo(DamageInfo damageInfo)
-    {
-        if (damageInfo.dphResultData.isRecover || immuneTime > 0 || damageInfo.isHeal() == true) return false;
-        double dValue = damageInfo.DamageValue(false);
-        return dValue >= dynamicData._prop.resourece.hp + dynamicData._prop.resourece.shield;
-    }
 
     /// <summary>
     /// 添加buff
@@ -724,8 +304,6 @@ public partial class ChaState
                     return;
                 }
                 
-                //控制类buff在加同类型buff的时候直接移除已有buff，可以不走正常删除流程
-                onAddBuffEvent(haveObj,EnumBattlePlayerEventType.RemoveBuffHandleType);
                 buffs.Remove(haveObj);
             }
         }
@@ -749,8 +327,6 @@ public partial class ChaState
                     return;
                 }
                 
-                //控制类buff在加同类型buff的时候直接移除已有buff，可以不走正常删除流程
-                onAddBuffEvent(haveObj,EnumBattlePlayerEventType.RemoveBuffHandleType);
                 buffs.Remove(haveObj);
             }
         }
@@ -782,7 +358,6 @@ public partial class ChaState
                 buff.buffModel.onOccur(toAddBuff);
             }
             UpdateBuffs( buff.buffModel);
-            onAddBuffEvent(toAddBuff,EnumBattlePlayerEventType.AddBuffHandleType);
         }
         else
         {
@@ -792,7 +367,6 @@ public partial class ChaState
                 for (int i = 0; i < hasOnes.Count; ++i)
                 {
                     hasOnes[i].stack -= absStack;
-                    onAddBuffEvent(hasOnes[i],EnumBattlePlayerEventType.UpdateBuffHandleType);
                 }
             }
             else if (buff.buffModel.maxStack == 1) // 不能重复叠加
@@ -802,7 +376,6 @@ public partial class ChaState
                 UpdateBuffs( buff.buffModel);
                 if (hasOnes[0].permanent != 1)
                 {
-                    onAddBuffEvent(hasOnes[0],EnumBattlePlayerEventType.UpdateBuffHandleType);
                 }
             }
             else if (hasOnes.Count < buff.buffModel.maxStack) // 小于最大叠加次数
@@ -825,7 +398,6 @@ public partial class ChaState
                     buff.buffModel.onOccur(toAddBuff);
                 }
                 UpdateBuffs(buff.buffModel);
-                onAddBuffEvent(toAddBuff, EnumBattlePlayerEventType.AddBuffHandleType);
             }
         }
     }
@@ -965,9 +537,6 @@ public partial class ChaState
         {
             skillObj.RemoveSkillBuffData(buffId);
         }
-        
-        //战斗播放器事件
-        onSkillBattlePlayerEvent(skillObj, -1,-1);
     }
 
     /// <summary>
@@ -1002,15 +571,6 @@ public partial class ChaState
         dynamicData._prop = cProp;
     }
 
-    public void SetNPCType(int npctype, int id, int configType,int magicHeroId)
-    {
-        dynamicData._prop.npcType = npctype;
-        dynamicData._prop.id = id;
-        dynamicData._prop.magicHeroId = magicHeroId;
-        dynamicData._prop.configType = configType;
-    }
-    
-
     ///<summary>
     ///设置无敌时间
     ///<param name="time">无敌的时间，单位：秒</param>
@@ -1020,21 +580,6 @@ public partial class ChaState
         dynamicData._immuneTime = Math.Max(dynamicData._immuneTime, time);
     }
 
-
-    //加某个属性多少的护盾
-    public void AddShield(string type, float valPercentage)
-    {
-        dynamicData._prop.resourece.shield = (int) (dynamicData._prop.resourece.shield +
-                                                    dynamicData._prop.pkg[AttributeChangePackage.getAttributeType(type)] * valPercentage);
-
-        for (int i = 0; i < buffs.Count; i++)
-        {
-            if (buffs[i].model.addShield != null)
-            {
-                buffs[i].model.addShield(buffs[i]);
-            }
-        }
-    }
 
     public void DoBuffBackPointSeeMonster()
     {
@@ -1135,13 +680,6 @@ public partial class ChaState
 
     public void onDestory()
     {
-        if (simpleAI != null)
-        {
-            simpleAI.onDestory();
-            simpleAI = null;
-        }
-
-        battlePlayerEventDatas = null;
     }
 
     public bool isHaveChontrolState(float[] stateType)

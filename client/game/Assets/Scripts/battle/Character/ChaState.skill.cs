@@ -63,16 +63,13 @@ public partial class ChaState
         if (skillConfig.manaCost != null && skillConfig.manaCost.Length == 2)
         {
             int mp = (int) (skillConfig.manaCost[0] * mpRate);
-            mode.cost = new SkillCastResouce(skillConfig.manaCost[1], mp);
         }
         else if (skillConfig.manaCost != null && skillConfig.manaCost.Length == 1)
         {
             int mp = (int) (skillConfig.manaCost[0] * mpRate);
-            mode.cost = new SkillCastResouce(0, mp);
         }
         else
         {
-            mode.cost = new SkillCastResouce(0, 0);
         }
 
         // 技能释放条件
@@ -90,17 +87,16 @@ public partial class ChaState
         {
             if (conditionConfig.type == 1 || conditionConfig.type == 5)
             {
-                mode.condition = new SkillConstion(conditionConfig.type, conditionConfig.param[0], 0, 0, 0);
+                
             }
             else
             {
-                mode.condition = new SkillConstion(conditionConfig.type, 0, (int) conditionConfig.param[0],
-                    conditionConfig.param[1], conditionConfig.param[2]);
+                
             }
         }
         else
         {
-            mode.condition = SkillConstion.Zero();
+            
         }
 
         mode.coolTime = skillConfig.coolTime;
@@ -108,7 +104,6 @@ public partial class ChaState
         //初始化技能本身基本属性
         if (mode.baseProp == null) mode.baseProp = new AttributePackage();
         mode.baseProp.addAttribute(GAttributeType.Cd, skillConfig.coolTime);
-        mode.baseProp.addAttribute(GAttributeType.Cost, mode.cost.mp);
         mode.baseProp.addAttribute(GAttributeType.Level, skillConfig.level);
 
         // 技能时间线
@@ -137,9 +132,6 @@ public partial class ChaState
         SkillObj skObj = new SkillObj(mode, skillConfig.level);
         skObj.UpdateSkillPkg();
         skills.Add(skObj);
-
-        //战斗播放器事件
-        onSkillBattlePlayerEvent(skObj, (int) -(skObj.initCooldownTime * 1000), (int) (skObj.initCooldownTime * 1000));
     }
 
     /// <summary>
@@ -151,9 +143,6 @@ public partial class ChaState
         for (; i < skills.Count; i++)
         {
             skills[i].setCoolDownTime(skills[i].model.skillConfig.initialCd);
-            //战斗播放器事件
-            onSkillBattlePlayerEvent(skills[i], (int) (timePiece * 1000),
-                (int) (skills[i].model.skillConfig.initialCd * 1000));
         }
     }
 
@@ -182,12 +171,7 @@ public partial class ChaState
         {
             return null;
         }
-
-        if (simpleAI.dynamicData.atkLeftTime > 0)
-        {
-            return null;
-        }
-
+        
         if (manualSkillObj != null && checkSkillCastConstion(manualSkillObj))
             return manualSkillObj;
 
@@ -234,21 +218,6 @@ public partial class ChaState
             return false;
         }
 
-        // 检查法力及释放条件是否满足
-        bool mpFlag = false;
-        bool conditionFlag = false;
-        // 法力
-        mpFlag = property.resourece.MPEnough(tempSkillObj.model.cost);
-        // 技能条件
-        conditionFlag = property.resourece.EnoughConstion(tempSkillObj.model.condition,
-            property.resourece, property.pkg[GAttributeType.Hp],
-            property.pkg[GAttributeType.Hp], sceneVariants().randomFloat());
-
-        if (mpFlag && conditionFlag)
-        {
-            return true;
-        }
-
         return false;
     }
 
@@ -258,70 +227,7 @@ public partial class ChaState
     /// <param name="dynamicSkillData"></param>
     public void castSkill(SkillObj skillObj)
     {
-        if (skillObj != null)
-        {
-            _canSkillList.Remove(skillObj);
-        }
-
-        // 重置技能冷却时间
-        skillObj.setCoolDownTime(skillObj.initCooldownTime);
-        // 重置攻击剩余时间
-        GBattleTimeLineConfig timeLineConfig = skillObj.model.timeLineConfig;
-        simpleAI.setAtkLeftTime(timeLineConfig.duration);
-
-        var targetList = simpleAI.getTargetList(skillObj);
-        int i = 0;
-        int len = targetList.Count;
-        int b = 0;
-        int bLen = buffs.Count;
-        int queueIndex = 0; // 当前技能产生的tianmeline的队列索引
-        for (; i < len; i++)
-        {
-            var targetObj = targetList[i];
-            if (!BattleUtils.isTargetValid(targetObj))
-                continue;
-            // 计算距离
-            double distance = BattleUtils.getDistance(this, targetObj);
-            if (distance > skillObj.model.skillConfig.skillDistance) //不在范围内
-            {
-                continue;
-            }
-
-            TimelineObj timeline = new TimelineObj(skillObj.model.effect, this, targetObj, skillObj, queueIndex);
-            BattleUtils.unpdateTimeLineModeBulletTime(timeline);
-
-            for (b = 0; b < bLen; b++)
-            {
-                if (buffs[b].model.onCast != null)
-                {
-                    timeline = buffs[b].model.onCast(buffs[b], skillObj, timeline);
-                }
-            }
-
-            if (timeline != null)
-            {
-                sceneVariants().CreateTimeline(timeline);
-            }
-
-            queueIndex++;
-        }
-
-        ModResource(skillObj.model.cost, -1);
-        if (skillObj.model.skillConfig.id == 121)
-        {
-            Ctrl.log("释放技能2：" + skillObj.model.skillConfig.id);
-        }
-
-        //战斗播放器事件
-        onSkillBattlePlayerEvent(skillObj, (int) (timePiece * 1000), (int) (skillObj.initCooldownTime * 1000), 1);
-
-        // 手动释放技能
-        if (manualSkillObj != null && skillObj.model.skillConfig.id == manualSkillObj.model.skillConfig.id)
-        {
-            manualSkillObj = null;
-        }
-
-        addBackPointLog(skillObj);
+       
     }
 
 
@@ -393,15 +299,5 @@ public partial class ChaState
 
     public void addBackPointLog(SkillObj skillObj)
     {
-#if UNITY_EDITOR
-        if (DamageManager.isDebug)
-        {
-            string sb = string.Format(
-                "战斗日志: 释放技能  阵营：<color=#00ff00>{0}</color> 单位id:<color=#ff0000>{1}</color>   站位id:<color=#00ff00>{2}</color> 技能id：<color=#ffff00>{3}</color>\n",
-                npcType, $"{unitId}", $"{posStationIndex}", $"{skillObj.model.skillConfig.id}");
-            Ctrl.log(sb);
-        }
-
-#endif
     }
 }

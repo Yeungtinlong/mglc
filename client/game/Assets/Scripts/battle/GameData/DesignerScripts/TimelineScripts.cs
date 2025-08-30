@@ -68,8 +68,6 @@ namespace DesignerScripts
                 {
                     cs.dynamicData.casterPlayAnimIndex = 0;
                 }
-                cs.onPlayAnimHandleTypeEvent(BattleAnimationName.getAniIndex(animName),
-                    args.Length > 1 ? 1 : 0);
             }
         }
 
@@ -110,7 +108,6 @@ namespace DesignerScripts
                 if (cs != null)
                 {
                     var effectId = int.Parse((string)args[0]);
-                    cs.onPlayEffectHandleEvent(effectId);
                 }
             }
         }
@@ -132,9 +129,6 @@ namespace DesignerScripts
                     {
                         skillEffectPath = (string)args[0];
                     }
-
-                    cs.onPlayEffectHandleEvent(effectId, skillEffectPath,
-                        casterNpcType: tlo.caster.npcType, casterPosStationIndex: tlo.caster.posStationIndex);
                 }
             }
         }
@@ -156,10 +150,6 @@ namespace DesignerScripts
                     {
                         skillEffectPath = (string)args[0];
                     }
-
-                    cs.onPlayEffectHandleEvent(effectId, skillEffectPath,loop:true,
-                        casterNpcType: tlo.caster.npcType, casterPosStationIndex: tlo.caster.posStationIndex,
-                        bulletTime: tlo.model.bulletTime);
                 }
             }
         }
@@ -177,7 +167,6 @@ namespace DesignerScripts
                 ChaState cs = tlo.caster;
                 if (cs != null)
                 {
-                    cs.onPlayEffectHandleEvent(int.Parse((string)args[0]), type: EnumBattleEffectType.scene);
                 }
             }
         }
@@ -280,21 +269,9 @@ namespace DesignerScripts
                 dg.Crit = timelineObj.param.curPkg[GAttributeType.Crit];
                 dg.Accurate = timelineObj.param.curPkg[GAttributeType.Accurate];
                 dg.battleSkillId = timelineObj.param.model.skillConfig.id;
-
-                //附带参数攻击
-                timelineObj.caster.sceneVariants().createDamage(timelineObj.caster,
-                    timelineObj.defender,
-                    dg,
-                    DamageOrgin.skillGeneralDamage,
-                    new DamageInfoTag[] { DamageInfoTag.directDamage, });
             }
             else
             {
-                //普攻
-                timelineObj.caster.sceneVariants().createDamage(timelineObj.caster,
-                    timelineObj.defender,
-                    DamageOrgin.generalDamage,
-                    new DamageInfoTag[] { DamageInfoTag.directDamage, });
             }
         }
 
@@ -330,13 +307,6 @@ namespace DesignerScripts
                 target = timelineObj.defender;
 
                 dg.battleSkillId = timelineObj.param.model.skillConfig.id;
-
-                //附带参数攻击
-                timelineObj.caster.sceneVariants().createDamage(timelineObj.caster,
-                    target,
-                    dg,
-                    DamageOrgin.skillGeneralDamage,
-                    new DamageInfoTag[] { DamageInfoTag.directHeal, });
             }
         }
 
@@ -376,12 +346,6 @@ namespace DesignerScripts
                 target = timelineObj.defender;
 
                 dg.battleSkillId = timelineObj.param.model.skillConfig.id;
-                //附带参数攻击
-                timelineObj.caster.sceneVariants().createDamage(timelineObj.caster,
-                    target,
-                    dg,
-                    DamageOrgin.skillGeneralDamage,
-                    new DamageInfoTag[] { DamageInfoTag.directMP, });
             }
         }
 
@@ -415,13 +379,6 @@ namespace DesignerScripts
                 ChaState target;
 
                 target = timelineObj.defender;
-
-                //附带参数攻击
-                timelineObj.caster.sceneVariants().createDamage(timelineObj.caster,
-                    target,
-                    dg,
-                    DamageOrgin.skillGeneralDamage,
-                    new DamageInfoTag[] { DamageInfoTag.directShield, });
             }
         }
 
@@ -458,8 +415,6 @@ namespace DesignerScripts
             if (string.IsNullOrEmpty(soundKey)) return;
 
             ChaState cs = obj;
-
-            cs.onPlaySoundHandleTypeEvent(eventParams);
         }
     }
 }

@@ -28,9 +28,8 @@ namespace DesignerScripts
                 return new List<ChaState>() { target ?? cs };
             }
 
-            return BattleUtils.updateTargetUnit(buff.model.buffModelConfig.id,cs, cs.dynamicData.buffTargetData, buff.model.targetConfig);
+            return new List<ChaState>();
         }
-
     }
     
 }

@@ -116,7 +116,6 @@ public class SkillObj
         if (curPkg == null) return;
 
         setInitCoolDownTime();
-        model.cost.mp = (int)curPkg[GAttributeType.Cost];
     }
 
     /// <summary>
@@ -181,16 +180,6 @@ public class SkillObj
 ///</summary>
 public struct SkillModel
 {
-    ///<summary>
-    ///技能使用的条件，这个游戏中只有资源需求，比如hp、ammo之类的
-    ///</summary>
-    public SkillConstion condition;
-
-    ///<summary>
-    ///技能的消耗，成功之后会扣除这些资源
-    ///</summary>
-    public SkillCastResouce cost;
-
     ///<summary>
     ///技能的效果，必然是一个timeline
     ///</summary>

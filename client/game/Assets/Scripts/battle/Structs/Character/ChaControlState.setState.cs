@@ -30,12 +30,9 @@ public partial class ChaControlState
 
         if (stateTime != 0)
         {
-            cs.onPlayEffectHandleEvent(0, BattleEffectName.debuffDizziness, loop: true);
-            cs.onPlayAnimHandleTypeEvent(BattleAnimationName.getAniIndex(BattleAnimationName.idle));
         }
         else
         {
-            cs.onClearEffectHandleEvent(0, BattleEffectName.debuffDizziness);
         }
     }
 
@@ -58,10 +55,10 @@ public partial class ChaControlState
         }
 
         if (stateTime != 0)
-            cs.onPlayEffectHandleEvent(0, BattleEffectName.debuffWound, loop: true);
+        {
+        }
         else
         {
-            cs.onClearEffectHandleEvent(0, BattleEffectName.debuffWound);
         }
     }
 
@@ -83,10 +80,10 @@ public partial class ChaControlState
         }
 
         if (stateTime != 0)
-            cs.onPlayEffectHandleEvent(0, BattleEffectName.debuffImprison, loop: true);
+        {
+        }
         else
         {
-            cs.onClearEffectHandleEvent(0, BattleEffectName.debuffImprison);
         }
     }
 
@@ -108,10 +105,10 @@ public partial class ChaControlState
         }
 
         if (stateTime != 0)
-            cs.onPlayEffectHandleEvent(0, BattleEffectName.debuffSilence, loop: true);
+        {
+        }
         else
         {
-            cs.onClearEffectHandleEvent(0, BattleEffectName.debuffSilence);
         }
     }
 
@@ -134,10 +131,10 @@ public partial class ChaControlState
         }
 
         if (stateTime != 0)
-            cs.onPlayEffectHandleEvent(0, BattleEffectName.debuffInhibition, loop: true);
+        {
+        }
         else
         {
-            cs.onClearEffectHandleEvent(0, BattleEffectName.debuffInhibition);
         }
     }
 

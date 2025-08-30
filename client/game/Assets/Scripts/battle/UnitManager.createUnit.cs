@@ -34,11 +34,10 @@ public partial class UnitManager : IManager
         }
         
         // 角色资源
-        ChaResource chaRes = new ChaResource((int)package[GAttributeType.Hp], (int)package[GAttributeType.Mp]);
+        ChaResource chaRes = new ChaResource((int)package[GAttributeType.Hp]);
         
         // 角色属性
-        ChaProperty chaProp = new ChaProperty(package, chaRes, 1, 1, createChaBattleData.npcType, createChaBattleData.unitCfgID);
-        chaProp.magicHeroId = createChaBattleData.magicHeroId;
+        ChaProperty chaProp = new ChaProperty();
         
         ChaState mcs = createUnit(sceneVariants, createChaBattleData.npcType, chaProp);
         

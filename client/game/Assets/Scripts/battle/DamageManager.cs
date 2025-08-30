@@ -138,10 +138,7 @@ public partial class DamageManager : IManager
         {
             showDamageLog(dInfo, accterPk);
         }
-
-        //if(dInfo.damageOrigin == 4 ) Ctrl.errorLog("连击====================");
-
-        //if(dInfo.damageOrigin == 4 && dInfo.dphResultData.isHitSucess) Ctrl.errorLog("连击命中====================");
+        
         // 攻击者命中回调点
         attackBackPoint(attackerChaState, dInfo);
 
@@ -152,7 +149,7 @@ public partial class DamageManager : IManager
         bool isHeal = dInfo.isHeal();
         if (!isHeal)
         {
-            bool canbeKill = defenderChaState.CanBeKilledByDamageInfo(dInfo);
+            bool canbeKill = false;
 
             if (canbeKill)
             {
@@ -162,7 +159,6 @@ public partial class DamageManager : IManager
                     ChaState attackerChaStateTemp = attackerChaState;
                     if (attackerChaState.npcType == NPCType.pet)
                     {
-                        attackerChaStateTemp = attackerChaState.sceneVariants().getDistanceNearestTarget(attackerChaState);
                     }
                     
                     for (int i = 0; i < attackerChaStateTemp.buffs.Count; i++)
@@ -225,10 +221,6 @@ public partial class DamageManager : IManager
                     {
                         isMp = true;
                     }
-
-                    defenderChaState.ModResource(
-                        new SkillCastResouce(dInfo.dphResultData.recoverHp, dInfo.dphResultData.recoverMp), 1,
-                        dInfo.damageVal.battleSkillId);
                     dVal = dInfo.dphResultData.recoverHp != 0
                         ? dInfo.dphResultData.recoverHp
                         : dInfo.dphResultData.recoverMp;
@@ -241,20 +233,13 @@ public partial class DamageManager : IManager
                         dInfo.dphResultData.shield =
                             (int)(dInfo.dphResultData.shield * (accterPk[GAttributeType.Crit] + 2));
                     }
-
-                    defenderChaState.changeShield(dInfo.dphResultData.shield);
+                    
                     dVal = dInfo.dphResultData.shield;
                     isShield = true;
                 }
             }
             else
             {
-                if (defenderChaState.property.resourece.shield > 0)
-                {
-                    isShield = true;
-                }
-
-                defenderChaState.ModResource(new SkillCastResouce(dVal, 0), -1, dInfo.damageVal.battleSkillId);
                 
                 //然后走一遍挨打者的beHurtAfter
                 for (int i = 0; i < defenderChaState.buffs.Count; i++)
@@ -268,18 +253,8 @@ public partial class DamageManager : IManager
                 // 技能吸血
                 if (attackerChaState != null)
                 {
-                    attackerChaState.skillSuck(dInfo, dVal);    
                 }
             }
-
-            defenderChaState.onBeHitHandleTypeEvent(new DamageState()
-            {
-                isHeal = isHeal, val = dVal, skillID = dInfo.damageVal.battleSkillId,
-                isCrit = dInfo.dphResultData.isCrit, isDodge = dInfo.dphResultData.isDodge,
-                isParry = dInfo.dphResultData.isParry, isShield = isShield,
-                isMp = isMp,isCombo = dInfo.damageOrigin == DamageOrgin.comboDamage
-            });
-            
 
             if (dVal > 0)
             {
@@ -290,15 +265,6 @@ public partial class DamageManager : IManager
 
         if (isDebug)
         {
-            Ctrl.log(string.Format("战斗日志: <color=#ff0000>伤害包处理结果：</color> " +
-                                   $"阵营：<color=#00ff00>{dInfo.defender.npcType}</color> "+
-                                   $"单位id：<color=#00ff00>{dInfo.defender.unitId}</color> " +
-                                   $"站位id：<color=#00ff00>{dInfo.defender.posStationIndex}</color> " +
-                                   $"受到伤害：<color=#00ff00>{(isHeal ? 0 : dVal)}</color> "+
-                                   $"受到治疗：<color=#00ff00>{dInfo.dphResultData.recoverHp}</color> "+
-                                   $"受到加护盾：<color=#00ff00>{dInfo.dphResultData.shield}</color> " + 
-                                   $"伤害来源：TimeLineId:<color=#ff0000>{dInfo.damageVal.timeLinePointID }</color> "+
-                                   $"伤害来源：buffId:<color=#ff0000>{dInfo.damageVal.buffDamageID }</color> "));
         }
 
 
@@ -547,7 +513,6 @@ public partial class DamageManager : IManager
         // 设置近战/远战
         if (attacker != null)
         {
-            damageInfo.unitRange = attacker.unitRange;
         }
         this.damageInfos.Add(damageInfo);
     }
@@ -567,7 +532,6 @@ public partial class DamageManager : IManager
         // 设置近战/远战
         if (attacker != null)
         {
-            damageInfo.unitRange = attacker.unitRange;
         }
         this.damageInfos.Add(damageInfo);
     }

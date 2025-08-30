@@ -22,8 +22,6 @@ namespace DesignerScripts
             {
                 var target = targetList[i];
                 if (!BattleUtils.isTargetValid(target)) continue;
-
-                target.onPlayEffectHandleEvent(0,"effects/Prefabs/buff_undead");
             
                 target.immuneTime = buff.duration;
             }

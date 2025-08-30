@@ -138,12 +138,6 @@ namespace DesignerScripts
             {
                 var target = targetList[i];
                 if (!BattleUtils.isTargetValid(target)) continue;
-                //附带参数攻击
-                cs.sceneVariants().createDamage(cs,
-                    target,
-                    damage,
-                    buff.model.buffModelConfig.damageOrigin,
-                    new DamageInfoTag[] {DamageInfoTag.periodDamage,});
             }
 
             buff.activateOneTime();

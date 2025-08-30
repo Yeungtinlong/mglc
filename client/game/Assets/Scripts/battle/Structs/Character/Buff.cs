@@ -152,13 +152,13 @@ public partial class BuffObj
     )
     {
 #if  UNITY_EDITOR
-        if (DamageManager.isDebug)
-        {
-            string sb = string.Format(
-                "战斗日志: 获得buff: 阵营： <color=#ff0000>{0}</color>  单位id: <color=#ff0000>{1}</color> ,站位id: <color=#ff0000>{2}</color>  buffid:<color=#ffff00>{3}</color> {4}\n",
-                carrier.npcType, carrier.unitId,carrier.posStationIndex,model.buffModelConfig.id,model.buffModelConfig.describe);
-            Ctrl.log(sb);
-        }
+        // if (DamageManager.isDebug)
+        // {
+        //     string sb = string.Format(
+        //         "战斗日志: 获得buff: 阵营： <color=#ff0000>{0}</color>  单位id: <color=#ff0000>{1}</color> ,站位id: <color=#ff0000>{2}</color>  buffid:<color=#ffff00>{3}</color> {4}\n",
+        //         carrier.npcType, carrier.unitId,carrier.posStationIndex,model.buffModelConfig.id,model.buffModelConfig.describe);
+        //     Ctrl.log(sb);
+        // }
 #endif
         
         this.model = model;
@@ -185,8 +185,7 @@ public partial class BuffObj
             {
                 addAttributePacket.AddAttID(model.addAttributes[i]);
             }
-
-            addAttributePacket.Use(this.pg,this.carrier.unitId,this.carrier.posStationIndex,this.model.buffModelConfig.id,this.carrier.npcType);
+            
             var attIDArry = addAttributePacket.getAttIDArry();
             int tmpMainIndex;
             bool mainAttrChangeFlag = false;
@@ -225,7 +224,6 @@ public partial class BuffObj
     {
         if (addAttributePacket != null)
         {
-            addAttributePacket.Clear(this.pg,this.carrier.unitId,this.carrier.posStationIndex,this.model.buffModelConfig.id,this.carrier.npcType);
             int i,j,attrTypeI,attrTypeJ;
             for (i = 0; i < buffObj.model.addAttributes.Length; i++)
             {
@@ -260,15 +258,7 @@ public partial class BuffObj
     {
         if (condResult == false)
         {
-            foreach (var condition in model.condition)
-            {
-                if (condition.type >= 2 && condition.type <= 4)
-                {
-                    return condition.isSelf;
-                }
-            }
         }
-
         return -1;
     }
 }
@@ -443,11 +433,6 @@ public struct BuffModel
     
     public GBattleTargetConfig targetConfig;
 
-    ///<summary>
-    ///buff触发条件
-    ///</summary>
-    public SList<SkillConstion> condition;
-
 
     public BuffModel(GBuffModelConfig data)
     {
@@ -460,8 +445,6 @@ public struct BuffModel
         this.buffModelConfig = data;
         targetConfig = data.targetType == 0 ? null : GBattleTargetConfig.getG(data.targetType);
         this.addAttributes = data.addAttributes;
-        this.condition = new SList<SkillConstion>();
-        
 
         // buff条件
         if (data.conditionIdArr.Length > 0)
@@ -474,30 +457,6 @@ public struct BuffModel
                     Ctrl.errorLog("找不到 GBattleConditionConfig 配置 key:" + data.conditionIdArr[i]);
                 }
                 if (conditionConfig == null) continue;
-
-                if (conditionConfig.type == 1 || conditionConfig.type == 5 || conditionConfig.type == 6 || conditionConfig.type == 9 || conditionConfig.type == 10) //一个参数
-                {
-                    this.condition.Add(new SkillConstion(conditionConfig.type, conditionConfig.param[0], 0, 0, 0));
-                }
-                else if (conditionConfig.type == 4 ) //两个参数
-                {
-                    this.condition.Add(new SkillConstion(conditionConfig.type, 0, (int)conditionConfig.param[0],
-                        conditionConfig.param[1], 0));
-                }
-                else if (conditionConfig.type == 7 || conditionConfig.type == 8 )
-                {
-                    SkillConstion item = SkillConstion.Zero();
-                    item.type = conditionConfig.type;
-                    item.param = conditionConfig.param;
-                    
-                    this.condition.Add(item);
-                }
-                else
-                {
-                    //三个参数
-                    this.condition.Add(new SkillConstion(conditionConfig.type, 0, (int)conditionConfig.param[0],
-                        conditionConfig.param[1], conditionConfig.param[2]));
-                }
             }
         }
 

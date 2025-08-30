@@ -342,50 +342,10 @@ public struct Damage
     {
         if (type == "all")
         {
-            if (prop.pkg[GAttributeType.Physics] > 0)
-            {
-                mp =(int)(mp + (prop.pkg[GAttributeType.Physics] * val));
-            }
-
-            if (prop.pkg[GAttributeType.Fire] > 0)
-            {
-                mp =(int)(mp + (prop.pkg[GAttributeType.Fire] * val));
-            }
-
-            if (prop.pkg[GAttributeType.Ice] > 0)
-            {
-                mp =(int)(mp + (prop.pkg[GAttributeType.Ice] * val));
-            }
-
-            if (prop.pkg[GAttributeType.Poison] > 0)
-            {
-                mp =(int)(mp + (prop.pkg[GAttributeType.Poison] * val));
-            }
+            
         }
         else
         {
-            switch (AttributeChangePackage.getAttributeType(type))
-            {
-                case GAttributeType.Physics:
-                    mp =(int)(mp + (prop.pkg[GAttributeType.Physics] * val));
-                    break;
-
-                case GAttributeType.Fire:
-                    mp =(int)(mp + (prop.pkg[GAttributeType.Fire] * val));
-                    break;
-                case GAttributeType.Ice:
-                    mp =(int)(mp + (prop.pkg[GAttributeType.Ice] * val));
-                    break;
-                case GAttributeType.Poison:
-                    mp =(int)(mp + (prop.pkg[GAttributeType.Poison] * val));
-                    break;
-                case GAttributeType.Hp:
-                    mp =(int)(mp + (prop.pkg[GAttributeType.Hp] * val));
-                    break;
-                case GAttributeType.Mp:
-                    mp =(int)(mp + (prop.pkg[GAttributeType.Mp] * val));
-                    break;
-            }
         }
     }
 
@@ -415,7 +375,6 @@ public struct Damage
         }
         else if (type == "reduceShield") // 护盾衰减
         {
-            shield =(int)(shield + prop.resourece.shield * val);
         }
         else
         {
