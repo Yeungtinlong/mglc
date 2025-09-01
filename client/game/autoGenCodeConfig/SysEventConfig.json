@@ -2,5 +2,9 @@
 {
     "version" : 2,
     "eventInfoDict" : [
+        {
+            "key" : "battleLevelStart",
+            "des" : "关卡模式战斗开始"
+        }
     ]
 }

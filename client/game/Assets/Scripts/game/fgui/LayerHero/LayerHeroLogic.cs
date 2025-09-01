@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices;
 using FairyGUI;
+using ShineEngine;
 using UnityEngine;
 
 public partial class LayerHeroData : IShowData
@@ -28,7 +30,11 @@ public partial class LayerHeroLogic : BaseLogic
                 UIBattleLogic.show();
             });
         });
+    }
 
+    [BindSysEvent]
+    public void battleLevelStart(EventBattleLevelStartData evt)
+    {
         
     }
 }

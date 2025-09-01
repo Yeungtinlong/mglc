@@ -22,4 +22,13 @@ public class BattleManager : MonoBehaviour
     {
         
     }
+
+    /// <summary>
+    /// update
+    /// </summary>
+    /// <param name="delay"></param>
+    public void update(float delay)
+    {
+        
+    }
 }

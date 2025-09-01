@@ -30,6 +30,11 @@ public class GKeyboardControl : KeyboardControl
 #if UNITY_EDITOR
         switch (code)
         {
+            case KeyCode.F:
+            {
+                EventBattleLevelStartData.create().dispatch();
+                break;
+            }
             case KeyCode.Q:
             {
                 break;
@@ -84,40 +89,6 @@ public class GKeyboardControl : KeyboardControl
             }
             case KeyCode.W:
             {
-                break;
-            }
-            case KeyCode.F:
-            {
-                // BoardBattleFailLogic.show(new BoardBattleFailData() { battleSerialId = ConstantUtils.normalBattleSerialId,heroList = AdventureSystemUtils.getHeroIdListNotEmpty()});
-                // List<RewardData> rewardDataList = new();
-                // for (int i = 0; i < 60; i++)
-                // {
-                //     rewardDataList.Add(new RewardData()
-                //     {
-                //         rewardType = EnumRewardType.res,
-                //         rewardResId = 101,
-                //         rewardNum = 50,
-                //     });
-                // }
-                // BoardCommonRewardLogic.show(new BoardCommonRewardData()
-                // {
-                //     rewardDataList = rewardDataList,
-                // });
-                
-                // 
-                if (GPlayer.data.user.idleData.lastReceiveRewardTime <= 0)
-                {
-                    GPlayer.data.user.idleData.lastReceiveRewardTime = UserSystemUtils.getCurServerTimeMillis();
-                }
-
-                if (GPlayer.data.user.idleData.lastRewardTime <= 0)
-                {
-                    GPlayer.data.user.idleData.lastRewardTime = UserSystemUtils.getCurServerTimeMillis();
-                }
-                
-                GPlayer.data.user.idleData.lastReceiveRewardTime -= 30 * TimeUtils.minuteTime;
-                GPlayer.data.user.idleData.lastRewardTime -= 30 * TimeUtils.minuteTime;
-                
                 break;
             }
             case KeyCode.P:

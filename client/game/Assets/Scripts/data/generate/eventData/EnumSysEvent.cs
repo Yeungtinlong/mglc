@@ -6,4 +6,9 @@ using ShineEngine;
 /// </summary>
 public class EnumSysEvent
 {
+
+    /// <summary>
+    /// 关卡模式战斗开始
+    /// </summary>
+    public const int battleLevelStart = 10001;
 }
