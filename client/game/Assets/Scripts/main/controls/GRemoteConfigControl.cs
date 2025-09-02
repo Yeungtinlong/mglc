@@ -35,28 +35,11 @@ public class GResponseGameConfigData : ResponseGameConfigData
 /// </summary>
 public class GRemoteConfigControl : RemoteConfigControl
 {
-    public string[] abTestArr = new string[]{};
-    
     public override void requestRemoteConfig(Action complateFunc, Action<string> errorFunc)
     {
         initRemoteConfig<GResponseGameConfigData>(() =>
         {
-            var tmpAbTest = config<GResponseGameConfigData>().abTest;
-            if (!string.IsNullOrEmpty(tmpAbTest))
-            {
-                abTestArr = tmpAbTest.Split(",");
-            }
             complateFunc?.Invoke();
         }, errorFunc);
-    }
-
-    /// <summary>
-    /// 该功能是否开启ab测试
-    /// </summary>
-    /// <param name="funcKey"></param>
-    /// <returns></returns>
-    public bool isAbTestOpen(string funcKey)
-    {
-        return Array.IndexOf(abTestArr, funcKey) != -1;
     }
 }

@@ -17,10 +17,9 @@ public class GMainApp : MainApp
     {
         //配置logo对象
         MainLayer.prefab = Resources.Load<GameObject>("__shine/GMainLayer");
+        
         //配置提示窗口对象
         MainDialog.prefab = Resources.Load<GameObject>("__shine/GMainDialog");
-        //配置选择服务器窗口对象
-        MainServerList.prefab = Resources.Load<GameObject>("__shine/GMainServerList");
     }
 
     /** 基础工厂控制 */
