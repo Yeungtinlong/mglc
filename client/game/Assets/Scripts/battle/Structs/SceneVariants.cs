@@ -192,19 +192,6 @@ public partial class SceneVariants : IManager
             return monsterManager.createMonsterUnit(this, createChaBattleData, eventList, startTimePiece);
         }
     }
-    
-    public ChaState CreateNpc(CreateChaBattleData createChaBattleData,List<BattlePlayerEventData> eventList = null,float startTimePiece = 0)
-    {
-        if (createChaBattleData.npcType == NPCType.hero)
-        {
-            return heroManager.createNpcUnit(this, createChaBattleData,eventList,startTimePiece);
-        }
-        else
-        {
-            return monsterManager.createNpcUnit(this, createChaBattleData,eventList,startTimePiece);
-        }
-    }
-    
 
     /// <summary>
     /// 设置逻辑状态
@@ -241,27 +228,7 @@ public partial class SceneVariants : IManager
             monsterManager.setAllUnitStartBattle();
         }
     }
-
-
-    /// <summary>
-    /// 执行指定buff
-    /// </summary>
-    /// <param name="role"></param>
-    /// <param name="backPoint"></param>
-    public void executeBuff(string backPoint)
-    {
-        var backPoints = new[] { backPoint };
-        if (heroManager != null)
-        {
-            heroManager.executeBuff(backPoints);
-        }
-
-        if (monsterManager != null)
-        {
-            monsterManager.executeBuff(backPoints);
-        }
-    }
-
+    
     public void clear()
     {
         heroManager.clear();

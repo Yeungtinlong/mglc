@@ -1,12 +1,35 @@
-using ShineEngine;
+using UnityEngine;
 
 public partial class BaseUnit
 {
+    // 单位唯一标识
+    public int unitSerialId;
+    
     // 单位资源(比如血量)
     public UnitProperty unitProperty;
 
     // 单位动态数据
     public DynamicUnitData dynamicData = new DynamicUnitData();
+
+    // 单位对象
+    public GameObject unitObj;
+
+    // 位置参数
+    public PathPosParam posParam;
+
+    // 位置
+    public Vector2 posVec;
+
+    // 目标位置参数
+    public PathPosParam targetParam;
+    
+    /// <summary>
+    /// 构造函数
+    /// </summary>
+    public BaseUnit()
+    {
+        unitSerialId = BattleManager.instance.getAndIncrUnitSerialId();
+    }
     
     /// <summary>
     /// update更新
@@ -18,6 +41,9 @@ public partial class BaseUnit
             return;
         }
 
+        // 更新角色位置
+        updatePos(delay);
+        
         // buff
         buffUpdate(delay);
         
@@ -26,12 +52,40 @@ public partial class BaseUnit
     }
 
     /// <summary>
-    /// 选取目标
+    /// 更新角色位置
     /// </summary>
-    /// <param name="count">数量</param>
-    /// <returns></returns>
-    public virtual SList<BaseUnit> selectTarget(int count)
+    public void updatePos(float delay)
     {
-        return new SList<BaseUnit>();
+        var tmpVec = targetParam.pos - posVec;
+        var tmpDir = tmpVec.normalized;
+
+        // 是否到达目标位置
+        var isArrive = false;
+        
+        // 移动距离
+        var moveDistance = unitProperty.moveSpeed * delay;
+        if (tmpVec.magnitude <= moveDistance)
+        {
+            moveDistance = tmpVec.magnitude;
+            isArrive = true;
+        }
+
+        posVec += tmpDir * moveDistance;
+        
+        // unitObj.transform.position = posVec;
+        
+        DYBattleData.shareData().monsterPosMap[unitSerialId] = posVec;
+
+        // 到达目标位置, 寻找下一个目标位置
+        if (isArrive)
+        {
+            posParam = targetParam;
+            posVec = targetParam.pos;
+            targetParam = BattleManager.instance.getNextPosParam(posParam);
+        }
+    }
+    
+    public void onDestory()
+    {
     }
 }

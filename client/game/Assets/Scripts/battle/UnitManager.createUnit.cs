@@ -3,21 +3,6 @@ using System.Collections.Generic;
 public partial class UnitManager : IManager
 {
     /// <summary>
-    /// 创建NPC
-    /// </summary>
-    /// <param name="sceneVariants"></param>
-    /// <param name="createChaBattleData"></param>
-    /// <param name="eventList"></param>
-    /// <param name="startTimePiece"></param>
-    /// <returns></returns>
-    public ChaState createNpcUnit(SceneVariants sceneVariants, CreateChaBattleData createChaBattleData,
-        List<BattlePlayerEventData> eventList = null, float startTimePiece = 0)
-    {
-        npcPlayer = createUnit(sceneVariants, createChaBattleData, eventList, startTimePiece);
-        return npcPlayer;
-    }
-
-    /// <summary>
     /// 创建英雄ChaState
     /// </summary>
     /// <param name="sceneVariants"></param>
