@@ -10,37 +10,15 @@ using SprotoType;
 [MemoryPackable,UnityEngine.Scripting.Preserve]
 public partial class SDUserData : BaseSaveData
 {
-    /// <summary>
-    /// 时间
-    /// </summary>
+    // 时间
     public SDTimeData timeData = new SDTimeData();
-
-    /// <summary>
-    /// 是否第一次滑动
-    /// </summary>
-    public bool isFirstHavePrayRune = true;
-
-    /// <summary>
-    /// 祈愿次数
-    /// </summary>
-    public int prayRuneCount = 0;
-
-    /// <summary>
-    /// 功能解锁list
-    /// </summary>
-    public List<int> funcUnlockList = new List<int>();
-    
-    /// <summary>
-    /// 功能解锁火提示
-    /// </summary>
-    public List<int> funcUnlockFireList = new List<int>();
-
-    // 巡逻数据
-    public IdleData idleData = new IdleData();
     
     // 广告数据
     public ADData adData = new ADData();
 
     // 累计在线时长
     public long totalOnlineTime = 0;
+
+    // 体力数据
+    public EnergyData energyData = new EnergyData();
 }

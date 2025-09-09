@@ -14,6 +14,5 @@ public partial class ResSystem : BaseSystem<SDResData>
     public override void onRegist()
     {
         base.onRegist();
-        saveData.resDict[GResType.PrayerRune] = new ResData(GResType.PrayerRune, GConstant.initialPrayerRuneNum);
     }
 }

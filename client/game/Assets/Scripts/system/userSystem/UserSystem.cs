@@ -11,6 +11,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
     public override void onRegist()
     {
         MainC.nativeSdk.statRegister(GPlayer.data.saveUuid);
+        
+        // 初始体力
+        UserSystemUtils.initEnergyData();
     }
 
 
@@ -39,5 +42,8 @@ public partial class UserSystem : BaseSystem<SDUserData>
         {
             GPlayer.data.user.totalOnlineTime += dt;
         }
+        
+        // 体力恢复
+        UserSystemUtils.energyUpdate(dt);
     }
 }

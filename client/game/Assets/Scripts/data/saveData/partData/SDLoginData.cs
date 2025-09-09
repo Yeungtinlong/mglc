@@ -21,9 +21,4 @@ public partial class SDLoginData : BaseSaveData
     /// 离线时间
     /// </summary>
     public long offlineTime = 0;
-
-    /// <summary>
-    /// 登陆活动信息List
-    /// </summary>
-    public List<LoginActivityInfoData> loginActivityInfoList;
 }

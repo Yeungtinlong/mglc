@@ -17,6 +17,4 @@ public partial class RewardData
     /// 奖励数量
     /// </summary>
     public int rewardNum;
-    
-    public EquipData equipData;
 }

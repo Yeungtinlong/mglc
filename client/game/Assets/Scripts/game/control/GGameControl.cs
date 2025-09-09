@@ -280,8 +280,6 @@ public class GGameControl : GameControl
         {
             if (GPlayer.data != null)
             {
-                dict.Add("prayCount", GPlayer.data.user.prayRuneCount);
-                
                 var activeDays = 0;
                 if (!string.IsNullOrEmpty(GPlayer.data.createTime))
                 {

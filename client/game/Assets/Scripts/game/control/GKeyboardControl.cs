@@ -32,7 +32,7 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                EventBattleLevelStartData.create().dispatch();
+                UserSystemUtils.updateEnergyCount(10);
                 break;
             }
             case KeyCode.Q:
@@ -57,34 +57,10 @@ public class GKeyboardControl : KeyboardControl
             }
             case KeyCode.V:
             {
-                if (GPlayer.data?.adventure == null)
-                {
-                    return;
-                }
-
-                if (!GPlayer.data.adventure.isSpeed && GPlayer.data.adventure.speedUpRate > 0)
-                {
-                    GPlayer.data.adventure.isSpeed = true;
-                }
-                else
-                {
-                    GPlayer.data.adventure.speedUpRate += 1;
-                    GPlayer.data.adventure.isSpeed = GPlayer.data.adventure.speedUpRate != 0;
-                }
-
-                TopTextInfoLogic.show("调试：加速：" + GPlayer.data.adventure.speedUpRate + "倍");
                 break;
             }
             case KeyCode.C:
             {
-                GPlayer.data.adventure.speedUpRate -= 1;
-                if (GPlayer.data.adventure.speedUpRate <= 0)
-                {
-                    GPlayer.data.adventure.speedUpRate = 0;
-                }
-
-                GPlayer.data.adventure.isSpeed = GPlayer.data.adventure.speedUpRate != 0;
-                TopTextInfoLogic.show("调试：加速：" + GPlayer.data.adventure.speedUpRate + "倍");
                 break;
             }
             case KeyCode.W:
