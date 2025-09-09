@@ -3,5 +3,24 @@
 /// </summary>
 public class BattleHeroUnitManager : BattleUnitManager
 {
+    /// <summary>
+    /// 创建一个英雄单位
+    /// </summary>
+    public BaseUnit createHeroUnit(CreateBattleUnitParam unitParam)
+    {
+        BaseUnit unit = new BaseUnit();
+        unit.unitObj = unitParam.unitObj;
+        unit.emiter = unitParam.unitObj.GetComponent<BaseEmiter>();
         
+        UnitProperty unitProperty = new UnitProperty();
+        unitProperty.npcType = NPCType.hero;
+        unitProperty.id = unitParam.unitId;
+        unitProperty.resourece = new UnitResource(100);
+        
+        unit.unitProperty = unitProperty;
+
+        unitMap.put(unit.unitSerialId, unit);
+        
+        return unit;
+    }
 }

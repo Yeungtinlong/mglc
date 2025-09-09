@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 
@@ -18,6 +17,52 @@ public class EnumSysBattleState
     public const int move = 6;
     public const int finish = 7;
     public const int destory = 8;
+}
+
+/// <summary>
+/// 战斗事件参数
+/// </summary>
+public class BattleEventParam
+{
+    // 事件类型
+    public int eventType;
+}
+
+/// <summary>
+/// 战斗到UI类型
+/// </summary>
+public class Battle2UIType
+{
+    public const int none = 0;
+}
+
+/// <summary>
+/// 战斗2UI参数
+/// </summary>
+public class Battle2UIParam
+{
+    public int type;
+
+    // 基座Id
+    public int pedestalId;
+}
+
+/// <summary>
+/// 战斗事件类型
+/// </summary>
+public class BattleEventType
+{
+    public const int none = 0;
+    
+    // 创建怪物
+    public const int createMonster = 1;
+    // 怪物销毁
+    public const int destoryMonster = 2;
+
+    // 创建子弹
+    public const int createBullet = 100;
+    // 销毁子弹
+    public const int destroyBullet = 101;
 }
 
 #if UNITY_EDITOR
@@ -44,7 +89,6 @@ public class EnumSysBattleStateStr
 public partial class DYBattleData : BaseDynamicData
 {
     private int _sysState = EnumSysBattleState.none;
-
     public int sysState
     {
         set
@@ -54,33 +98,48 @@ public partial class DYBattleData : BaseDynamicData
         }
         get => _sysState;
     }
-
-    /// <summary>
-    /// 战斗状态更新回调
-    /// </summary>
+    // 战斗状态更新回调
     public Action<int> updateBattleStateAction;
-
-    /// <summary>
-    /// 我方上阵英雄
-    /// </summary>
-    public List<int> heroIdList = new();
     
-    /// <summary>
-    /// 敌方上阵英雄
-    /// </summary>
-    public List<int> monsterIdList = new();
-
+    // 战斗事件类型
+    private int _battleEventType = BattleEventType.none;
+    public Action<BattleEventParam> updateBattleEventAction;
+    
+    // 战斗到UI类型
+    private int _battle2UIType = Battle2UIType.none;
+    public Action<Battle2UIParam> battle2UIAction;
+    
     // 怪物位置
     public SMap<int, Vector2> monsterPosMap = new SMap<int, Vector2>();
+
+    /// <summary>
+    /// 更新战斗事件
+    /// </summary>
+    /// <param name="battleEventType"></param>
+    /// <param name="param"></param>
+    public void updateBattleEventType(int battleEventType, BattleEventParam param)
+    {
+        _battleEventType = battleEventType;
+        updateBattleEventAction?.Invoke(param);
+    }
+
+    /// <summary>
+    /// 更新战斗到UI类型
+    /// </summary>
+    /// <param name="battle2UIType"></param>
+    /// <param name="param"></param>
+    public void updateBattle2UIType(int battle2UIType, Battle2UIParam param)
+    {
+        _battle2UIType = battle2UIType;
+        battle2UIAction?.Invoke(param);
+    }
 
     public override void onUse()
     {
         base.onUse();
         sysState = EnumSysBattleState.none;
         updateBattleStateAction = null;
-        
-        heroIdList.Clear();
-        monsterIdList.Clear();
+        updateBattleEventAction = null;
         monsterPosMap.clear();
     }
 
@@ -89,8 +148,7 @@ public partial class DYBattleData : BaseDynamicData
         base.onRecycle();
         sysState = EnumSysBattleState.destory;
         updateBattleStateAction = null;
-        heroIdList.Clear();
-        monsterIdList.Clear();
+        updateBattleEventAction = null;
         monsterPosMap.clear();
     }
 }

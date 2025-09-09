@@ -5,26 +5,15 @@ using UnityEngine;
 /// </summary>
 public class Pedestal : MonoBehaviour
 {
-    void Start()
-    {
-        
-    }
-    
-    void Update()
-    {
-        // 检查点击
-        checkClick();
-    }
+    // 基座Id
+    public int id;
 
-    /// <summary>
-    /// 检查点击事件
-    /// </summary>
-    public void checkClick()
+    // 基座类型 
+    public int turretType;
+    
+    private void OnMouseDown()
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            onPedestal();
-        }
+        onPedestal();
     }
 
     /// <summary>
@@ -32,5 +21,16 @@ public class Pedestal : MonoBehaviour
     /// </summary>
     public void onPedestal()
     {
+        if (GameC.data != null)
+        {
+            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+            {
+                type = Battle2UIType.none,
+            });    
+        }
+        else
+        {
+            Debug.Log("按钮被点击了。。。");
+        }
     }
 }

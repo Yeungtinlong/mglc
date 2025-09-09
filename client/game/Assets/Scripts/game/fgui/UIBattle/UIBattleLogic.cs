@@ -6,6 +6,12 @@ public partial class UIBattleLogic : BaseLogic
 {
     public override void onShow()
     {
+        base.onShow();
+        
+        DYBattleData.shareData().battle2UIAction = (param) =>
+        { 
+            handleBattle2UI(param);
+        };
     }
 
     public override void onBindUIEvent()

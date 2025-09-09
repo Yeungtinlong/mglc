@@ -37,7 +37,7 @@ public class Monster : MonoBehaviour
     /// </summary>
     public void updatePos()
     {
-        if (unitSerialId < 0) return;
+        if (unitSerialId < 0 || true) return;
         
         if (DYBattleData.shareData().monsterPosMap.tryGetValue(unitSerialId, out var pos))
         {

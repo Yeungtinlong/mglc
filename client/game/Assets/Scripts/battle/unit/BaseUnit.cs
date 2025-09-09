@@ -22,13 +22,19 @@ public partial class BaseUnit
 
     // 目标位置参数
     public PathPosParam targetParam;
+
+    // 发射器
+    public BaseEmiter emiter;
+    
+    // 是否死亡
+    public bool isDie => dynamicData.dead;
     
     /// <summary>
     /// 构造函数
     /// </summary>
     public BaseUnit()
     {
-        unitSerialId = BattleManager.instance.getAndIncrUnitSerialId();
+        unitSerialId = BattleManager.instance.getAndIncrSerialId();
     }
     
     /// <summary>
@@ -40,12 +46,15 @@ public partial class BaseUnit
         {
             return;
         }
-
+        
         // 更新角色位置
         updatePos(delay);
         
         // buff
         buffUpdate(delay);
+        
+        // 发射器
+        emiter?.update(delay);
         
         // 异常状态
         dynamicData.controlState.updateStateTime(delay);
@@ -56,6 +65,8 @@ public partial class BaseUnit
     /// </summary>
     public void updatePos(float delay)
     {
+        if (targetParam == null) return;
+        
         var tmpVec = targetParam.pos - posVec;
         var tmpDir = tmpVec.normalized;
 
@@ -72,9 +83,9 @@ public partial class BaseUnit
 
         posVec += tmpDir * moveDistance;
         
-        // unitObj.transform.position = posVec;
+        unitObj.transform.position = posVec;
         
-        DYBattleData.shareData().monsterPosMap[unitSerialId] = posVec;
+        // DYBattleData.shareData().monsterPosMap[unitSerialId] = posVec;
 
         // 到达目标位置, 寻找下一个目标位置
         if (isArrive)
@@ -84,7 +95,9 @@ public partial class BaseUnit
             targetParam = BattleManager.instance.getNextPosParam(posParam);
         }
     }
-    
+
+     
+
     public void onDestory()
     {
     }

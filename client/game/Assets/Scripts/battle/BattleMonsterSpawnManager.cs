@@ -24,6 +24,10 @@ public class BattleMonsterSpawnManager : MonoBehaviour
         {
             spawnMonster();
         }
+        else if (Input.GetKeyDown(KeyCode.Q))
+        {
+            fireBullet();
+        }
     }
 
     /// <summary>
@@ -45,5 +49,26 @@ public class BattleMonsterSpawnManager : MonoBehaviour
             targetPosParam = BattleManager.instance.getNextPosParam(startPosParam),
         });
         monsterObj.GetComponent<Monster>().setUnitSerialId(baseUnit.unitSerialId);
+    }
+    
+    /// <summary>
+    /// 发射子弹
+    /// </summary>
+    public void fireBullet()
+    {
+        var bullet = BattleObjectPool.instance.getFromPool(BattleManager.instance.bulletPrefab);
+        bullet.transform.position = Vector2.zero;
+
+        var monsterArr = BattleManager.instance.GetComponentsInChildren<Monster>();
+        if (monsterArr.Length <= 0)
+        {
+            Ctrl.log("未找到怪物信息");
+            return;
+        }
+        
+        var targetObj = monsterArr[Random.Range(0, monsterArr.Length)].gameObject;
+        bullet.GetComponent<Bullet>().targetObj = targetObj;
+        bullet.GetComponent<Bullet>().speed = 10F;
+        bullet.GetComponent<Bullet>().maxTime = Time.time + 3;
     }
 }

@@ -1,10 +1,13 @@
 using UnityEngine;
 
-public class BattleManager : MonoBehaviour
+public partial class BattleManager : MonoBehaviour
 {
     // 单位唯一标识
-    public static int unitSerialId = 100000;
+    public static int battleSerialId = 100000;
 
+    // 基座
+    public PedestalManager pedestalManager;
+    
     // 英雄单位
     [HideInInspector]
     public BattleHeroUnitManager heroUnitManager;
@@ -17,11 +20,18 @@ public class BattleManager : MonoBehaviour
     [HideInInspector]
     public BattleMonsterSpawnManager monsterSpawnManager;
     
+    // 战斗数据
+    [HideInInspector]
+    public BattleDataManager battleDataManager;
+    
     // 地图路径
     public MapPathPos mapPathPos;
 
     // 战斗是否开始
     public bool isBattleStart;
+
+    // 子弹预制体(测试使用)
+    public GameObject bulletPrefab;
     
     public static BattleManager instance
     {
@@ -35,6 +45,9 @@ public class BattleManager : MonoBehaviour
 
         heroUnitManager = new BattleHeroUnitManager();
         monsterUnitManager = new BattleMonsterUnitManager();
+        battleDataManager = new BattleDataManager();
+        
+        // initBattleEvent();
     }
 
     public void Start()
@@ -44,9 +57,12 @@ public class BattleManager : MonoBehaviour
 
     public void Update()
     {
+        checkMouseClick();
+        
         update(Time.deltaTime);
 
         monsterUnitManager.setAllUnitIsBattleing(isBattleStart);
+        heroUnitManager.setAllUnitIsBattleing(isBattleStart);
     }
 
     /// <summary>
@@ -63,9 +79,9 @@ public class BattleManager : MonoBehaviour
     /// 获取角色唯一标识
     /// </summary>
     /// <returns></returns>
-    public int getAndIncrUnitSerialId()
+    public int getAndIncrSerialId()
     {
-        return ++unitSerialId;
+        return ++battleSerialId;
     }
     
     /// <summary>
