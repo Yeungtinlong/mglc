@@ -11,4 +11,9 @@ public class EnumSysEvent
     /// 关卡模式战斗开始
     /// </summary>
     public const int battleLevelStart = 10001;
+
+    /// <summary>
+    /// 发放奖励
+    /// </summary>
+    public const int sendReward = 10002;
 }

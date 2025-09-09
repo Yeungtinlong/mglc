@@ -223,8 +223,21 @@ public class EnumRewardType
     // 资源
     public const int res = 1;
     
-    // 装备
-    public const int equip = 2;
+    // 道具
+    public const int item = 2;
+    
+    // 体力
+    public const int energy = 3;
+}
+
+
+/// <summary>
+/// 道具类型
+/// </summary>
+public class EnumItemType
+{
+    // 碎片
+    public const int heroPiece = 1;
 }
 
 /// <summary>

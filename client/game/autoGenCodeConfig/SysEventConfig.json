@@ -5,6 +5,10 @@
         {
             "key" : "battleLevelStart",
             "des" : "关卡模式战斗开始"
+        },
+        {
+            "key" : "sendReward",
+            "des" : "发放奖励"
         }
     ]
 }

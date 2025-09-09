@@ -9,6 +9,8 @@ public partial class ResSystem : BaseSystem<SDResData>
 {
     public override void onInitSystem()
     {
+        // 初始化奖励处理
+        ResSystemUtils.initRewardHandle();
     }
 
     public override void onRegist()
