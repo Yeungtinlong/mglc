@@ -35,10 +35,11 @@ public partial class BattleDataManager
     /// <param name="delay"></param>
     public void updateEmitPos(float delay)
     {
+        var removeItemList = new List<EmitItemData>();
         foreach (var kv in emitItemDict)
         {
             var itemData = kv.Value;
-            if (itemData.itemObj == null || itemData.targetUnit == null || itemData.targetUnit.isDie)
+            if (itemData.targetUnit == null || itemData.targetUnit.isDie)
             {
                 return;
             }
@@ -53,7 +54,6 @@ public partial class BattleDataManager
             
             // 目标位置
             var targetPos = itemData.targetUnit.posVec;
-            itemData.targetPos = targetPos;
             
             var tmpDir = targetPos - pos;
             var distance = tmpDir.magnitude; // 计算距离
@@ -61,20 +61,40 @@ public partial class BattleDataManager
             if (distance <= moveDistance)
             {
                 pos = targetPos;
-                Ctrl.log("销毁子弹, 到达攻击目标");
-                BattleObjectPool.instance.backToPool(itemData.itemObj);
+                Ctrl.log("销毁发射物, 到达攻击目标");
+                removeItemList.Add(itemData);
                 
                 // 产生伤害
                 
+                // 销毁子弹
+                BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
+                {
+                    eventType = BattleSceneEventType.destroyBullet,
+                    serialId = itemData.itemSerialId,
+                });
             }
             else
             {
                 var dir = tmpDir.normalized;
                 pos += dir * moveDistance;
             }
-            itemData.itemObj.transform.position = pos;
-            
-            // DYBattleData.shareData().monsterPosMap[itemData.itemSerialId] = pos;
+
+            itemData.itemPos = pos;
+            BattleManager.instance.battleDataManager.posMap[itemData.itemSerialId] = pos;
         }
+        
+        // 删除
+        foreach (var itemData in removeItemList)
+        {
+            removeEmitItemData(itemData);
+        }
+    }
+
+    /// <summary>
+    /// 发射物销毁
+    /// </summary>
+    public void emitDestroy()
+    {
+        emitItemDict.Clear();
     }
 }

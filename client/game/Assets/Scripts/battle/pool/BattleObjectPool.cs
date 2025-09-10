@@ -28,6 +28,24 @@ public class BattleObjectPool
         }
     }
 
+    public void destroy()
+    {
+        poolObjectMap.forEachValue(queue =>
+        {
+            foreach (var obj in queue)
+            {
+                Object.Destroy(obj);
+            }
+            queue.Clear();
+        });
+        poolObjectMap.clear();
+        
+        if (objectPoolNode)
+        {
+            Object.Destroy(objectPoolNode);    
+        }
+    }
+
     /// <summary>
     /// 从对象池中获取
     /// </summary>

@@ -19,7 +19,7 @@ public class BattleHeroUnitManager : BattleUnitManager
         
         unit.unitProperty = unitProperty;
 
-        unitMap.put(unit.unitSerialId, unit);
+        unitMap.Add(unit.unitSerialId, unit);
         
         return unit;
     }

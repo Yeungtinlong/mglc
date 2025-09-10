@@ -27,6 +27,7 @@ public class UIBattle : BaseModel
     public UIBattleLogic logic => (UIBattleLogic) _logic;
 
     public GButton pauseBtn;
+    public GButton continueBtn;
     public GButton exitBtn;
     public UIBattle(string subName) : base(subName)
     {
@@ -41,7 +42,8 @@ public class UIBattle : BaseModel
             if (subName == KEYS.none)
             {
                 pauseBtn = (GButton)GetChildAt(0);
-                exitBtn = (GButton)GetChildAt(1);
+                continueBtn = (GButton)GetChildAt(1);
+                exitBtn = (GButton)GetChildAt(2);
             }
         }
         catch (Exception e)

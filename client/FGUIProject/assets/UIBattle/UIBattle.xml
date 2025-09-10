@@ -4,6 +4,9 @@
     <component id="n0_munz" name="pauseBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="18,43">
       <Button title="暂停&#xA;"/>
     </component>
+    <component id="n4_pe71" name="continueBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="18,43" visible="false">
+      <Button title="继续"/>
+    </component>
     <component id="n3_munz" name="exitBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="18,235">
       <Button title="退出"/>
     </component>

@@ -1,10 +1,3 @@
-using UnityEngine;
-using UnityEngine.UI;
-using ShineEngine;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 public class SampleScene : BaseScene
 {
     public int _aLogicSerialID;
@@ -20,7 +13,6 @@ public class SampleScene : BaseScene
     public override void onSceneLoad()
     {
         base.onSceneLoad();
-        SystemMaskLogic.show();
         UIShowUtils.initAndShow();
     }
 

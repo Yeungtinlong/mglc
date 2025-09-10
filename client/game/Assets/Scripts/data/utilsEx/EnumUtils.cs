@@ -279,14 +279,3 @@ public class EnumResType
     public const int piece = 2;
 }
 
-/// <summary>
-/// 装备类型
-/// </summary>
-public class EnumEquipType
-{
-    // 攻击
-    public const int physics = 1;
-    // 生命
-    public const int hp = 2;
-}
-

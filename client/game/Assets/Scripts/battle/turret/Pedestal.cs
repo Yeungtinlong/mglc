@@ -21,8 +21,9 @@ public class Pedestal : MonoBehaviour
     /// </summary>
     public void onPedestal()
     {
-        if (GameC.data != null)
+        if (!BattleManager.instance.isBattleOnly)
         {
+            BattleManager.instance.pedestalManager.createTurretObj(id, TurretType.Gun);
             DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
             {
                 type = Battle2UIType.none,
@@ -30,7 +31,19 @@ public class Pedestal : MonoBehaviour
         }
         else
         {
-            Debug.Log("按钮被点击了。。。");
+            if (BattleManager.instance.battleDataManager.pedestalDict.TryGetValue(id, out var pedestalItemData))
+            {
+                if (pedestalItemData.turretType == 0)
+                {
+                    BattleManager.instance.pedestalManager.createTurretObj(id, TurretType.Gun);
+                    Object.Destroy(gameObject);        
+                }
+                else
+                {
+                    BattleManager.instance.pedestalManager.removeTurretObj(id);
+                    Object.Destroy(gameObject);
+                }
+            }
         }
     }
 }

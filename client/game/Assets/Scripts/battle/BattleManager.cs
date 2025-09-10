@@ -32,6 +32,26 @@ public partial class BattleManager : MonoBehaviour
 
     // 子弹预制体(测试使用)
     public GameObject bulletPrefab;
+
+    // 战斗状态
+    [HideInInspector]
+    public int battleState = BattleState.none;
+    
+    [Header("炮台")]
+    [Tooltip("炮台--基座")]
+    public GameObject pedestalPrefab;
+    [Tooltip("炮台--枪")]
+    public GameObject turretGunPrefab;
+    
+    // 是否调试模式
+    [Header("调试")]
+    // 是否显示日志
+    public bool isShowLog = true;
+    // 是否只有战斗
+    public bool isBattleOnly = true;
+    // 怪物预制体
+    [Tooltip("怪物预制体")]
+    public GameObject[] monsterPrefab;
     
     public static BattleManager instance
     {
@@ -46,8 +66,11 @@ public partial class BattleManager : MonoBehaviour
         heroUnitManager = new BattleHeroUnitManager();
         monsterUnitManager = new BattleMonsterUnitManager();
         battleDataManager = new BattleDataManager();
+        monsterSpawnManager = new BattleMonsterSpawnManager();
         
-        // initBattleEvent();
+        initBattleUI();
+        initBattleSceneEventAction();
+        battleState = BattleState.battleing;
     }
 
     public void Start()
@@ -61,8 +84,8 @@ public partial class BattleManager : MonoBehaviour
         
         update(Time.deltaTime);
 
-        monsterUnitManager.setAllUnitIsBattleing(isBattleStart);
-        heroUnitManager.setAllUnitIsBattleing(isBattleStart);
+        monsterUnitManager?.setAllUnitIsBattleing(isBattleStart);
+        heroUnitManager?.setAllUnitIsBattleing(isBattleStart);
     }
 
     /// <summary>
@@ -71,8 +94,13 @@ public partial class BattleManager : MonoBehaviour
     /// <param name="delay"></param>
     public void update(float delay)
     {
-        heroUnitManager.onUpdate(delay);
-        monsterUnitManager.onUpdate(delay);
+        if (battleState == BattleState.battleing)
+        {
+            heroUnitManager?.onUpdate(delay);
+            monsterUnitManager?.onUpdate(delay);
+            battleDataManager?.onUpdate(delay);    
+            monsterSpawnManager?.onUpdate(delay);
+        }
     }
 
     /// <summary>
@@ -116,4 +144,31 @@ public partial class BattleManager : MonoBehaviour
     {
         heroUnitManager.setAllUnitIsBattleing(true);
     }
+
+    /// <summary>
+    /// 退出战斗
+    /// </summary>
+    public void exitBattle()
+    {
+        // 英雄单位
+        heroUnitManager.clear();
+        // 怪物单位
+        monsterUnitManager.clear();
+        // 销毁战斗数据
+        battleDataManager.destroy();
+        // 销毁对象池对象
+        BattleObjectPool.instance.destroy();
+    }
+}
+
+class BattleState
+{
+    // 
+    public const int none = 0;
+    
+    // 战斗中
+    public const int battleing = 1;
+    
+    // 暂停
+    public const int pause = 2;
 }

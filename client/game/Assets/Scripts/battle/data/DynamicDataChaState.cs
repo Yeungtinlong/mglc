@@ -39,11 +39,6 @@ public class DynamicDataChaState
     public ChaProperty _prop;
     
     /// <summary>
-    /// buff目标数据
-    /// </summary>
-    public DynamicDataTargetData buffTargetData = new DynamicDataTargetData();
-    
-    /// <summary>
     /// 释放技能动作索引（技能动作可以配置多个，轮流播放）
     /// </summary>
     public int casterPlayAnimIndex = 0;

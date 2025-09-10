@@ -1,4 +1,3 @@
-using ShineEngine;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -6,20 +5,6 @@ public class Bullet : MonoBehaviour
     // 唯一标识
     [HideInInspector]
     public int serialId;
-    
-    // 子弹的目标
-    public GameObject targetObj;
-
-    // 子弹速度
-    public float speed;
-
-    // 子弹最大存活
-    public float maxTime;
-    
-    void Start()
-    {
-        
-    }
     
     void Update()
     {
@@ -31,14 +16,14 @@ public class Bullet : MonoBehaviour
     /// </summary>
     public void updatePos()
     {
-        // 销毁子弹
-        if (Time.time > maxTime)
+        if (serialId <= 0)
         {
-            Ctrl.log("销毁子弹, 时间到了");
-            BattleObjectPool.instance.backToPool(gameObject);
             return;
         }
 
-        
+        if (BattleManager.instance.battleDataManager.posMap.TryGetValue(serialId, out var pos))
+        {
+            transform.position = pos;
+        }
     }
 }

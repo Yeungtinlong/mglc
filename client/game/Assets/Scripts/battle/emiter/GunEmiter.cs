@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 /// <summary>
 /// 机枪发射器
@@ -13,34 +11,30 @@ public class GunEmiter : BaseEmiter
 
     public override void emit()
     {
-        // 创建发射物
-        GameObject obj = BattleObjectPool.instance.getFromPool(prefab);
-        // 设置发射物位置
-        obj.transform.position = firePos.transform.position;
-        
-        var monsterArr = BattleManager.instance.GetComponentsInChildren<Monster>();
-        if (monsterArr.Length <= 0)
+        var targetUnit = randomOneUnit();
+        if (targetUnit == null)
         {
             Debug.Log("未找到怪物信息");
             return;
         }
-        
-        var targetObj = monsterArr[Random.Range(0, monsterArr.Length)].gameObject;
-        var monster = targetObj.GetComponent<Monster>();
-        
+
+        var startPos = firePos.transform.position;
         var itemData = new EmitItemData()
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-            itemObj = obj,
-            itemPos = obj.transform.position,
-            targetUnit = targetObj.GetComponent<BaseUnit>(),
-            targetPos = targetObj.transform.position,
+            itemPos = startPos,
+            targetUnit = targetUnit,
             speed = 10F,
+            prefab = prefab,
         };
         BattleManager.instance.battleDataManager.addEmitItemData(itemData);
         
-        obj.GetComponent<Bullet>().targetObj = targetObj;
-        obj.GetComponent<Bullet>().speed = 10F;
-        obj.GetComponent<Bullet>().maxTime = Time.time + 3;
+        // 创建怪物对象
+        BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
+        {
+            eventType = BattleSceneEventType.createBullet,
+            serialId = itemData.itemSerialId,
+            prefab = prefab,
+        });
     }
 }

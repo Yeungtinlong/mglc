@@ -82,10 +82,8 @@ public partial class BaseUnit
         }
 
         posVec += tmpDir * moveDistance;
-        
-        unitObj.transform.position = posVec;
-        
-        // DYBattleData.shareData().monsterPosMap[unitSerialId] = posVec;
+
+        BattleManager.instance.battleDataManager.posMap[unitSerialId] = posVec; 
 
         // 到达目标位置, 寻找下一个目标位置
         if (isArrive)
@@ -96,9 +94,17 @@ public partial class BaseUnit
         }
     }
 
-     
-
+    /// <summary>
+    /// 销毁战斗单位
+    /// </summary>
     public void onDestory()
     {
+        if (unitObj != null)
+        {
+            Object.Destroy(unitObj);
+        }
+        
+        buffObjList.Clear();
+        needRemoveBuffObjList.Clear();
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BaseEmiter : MonoBehaviour, IEmiter
@@ -21,6 +22,11 @@ public class BaseEmiter : MonoBehaviour, IEmiter
     /// <param name="delay"></param>
     public void update(float delay)
     {
+        if (nextFireTime == 0)
+        {
+            nextFireTime = Time.time + fireRate;
+        }
+        
         if (Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + fireRate;
@@ -33,5 +39,29 @@ public class BaseEmiter : MonoBehaviour, IEmiter
     /// </summary>
     public virtual void emit()
     {
+    }
+
+    /// <summary>
+    /// 随机一个目标单位
+    /// </summary>
+    /// <returns></returns>
+    public BaseUnit randomOneUnit()
+    {
+        var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
+
+        var tmpList = new List<BaseUnit>();
+        foreach (var kv in unitMap)
+        {
+            if (kv.Value.isDie) continue;
+            
+            tmpList.Add(kv.Value);
+        }
+
+        if (tmpList.Count > 0)
+        {
+            return tmpList[Random.Range(0, tmpList.Count)];
+        }
+        
+        return null;
     }
 }

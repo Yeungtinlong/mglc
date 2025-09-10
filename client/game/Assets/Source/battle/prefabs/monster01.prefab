@@ -98,6 +98,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a97e2adc7eb54a9ca9d7c97ba9e7bd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  unitId: 0
+  unitSerialId: 0
   moveSpeed: 0.6
 --- !u!1001 &7288932546755180848
 PrefabInstance:
@@ -247,6 +249,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2700515968405421572, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: fill
+      value: 
+      objectReference: {fileID: 2334149112359287038}
+    - target: {fileID: 2700515968405421572, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: curHp
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2874980119324720999, guid: f1ead199787f240119491011d906e422,
         type: 3}
       propertyPath: m_Layer
@@ -272,11 +284,48 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 224129337
       objectReference: {fileID: 0}
+    - target: {fileID: 8825357510480310444, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8825357510480310444, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8825357510480310444, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8825357510480310444, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.00030517578
+      objectReference: {fileID: 0}
+    - target: {fileID: 8825357510480310444, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.00041723246
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f1ead199787f240119491011d906e422, type: 3}
+--- !u!114 &2334149112359287038 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4991094256913859022, guid: f1ead199787f240119491011d906e422,
+    type: 3}
+  m_PrefabInstance: {fileID: 7288932546755180848}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &8756361358935827010 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2063675346325314418, guid: f1ead199787f240119491011d906e422,

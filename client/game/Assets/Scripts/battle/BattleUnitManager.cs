@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 
@@ -7,16 +8,16 @@ using UnityEngine;
 public class BattleUnitManager : IManager
 {
     // 角色
-    public SMap<int, BaseUnit> unitMap = new SMap<int, BaseUnit>();
+    public Dictionary<int, BaseUnit> unitMap = new Dictionary<int, BaseUnit>();
     
     /// <summary>
     /// 设置所有单位为战斗状态
     /// </summary>
     public void setAllUnitIsBattleing(bool isBattleing)
     {
-        foreach (var unitObj in unitMap)
+        foreach (var kv in unitMap)
         {
-            unitObj.dynamicData.isBattleing = isBattleing;
+            kv.Value.dynamicData.isBattleing = isBattleing;
         }
     }
     
@@ -26,9 +27,21 @@ public class BattleUnitManager : IManager
     /// <param name="delay"></param>
     public void onUpdate(float delay)
     {
-        foreach (var unitObj in unitMap)
+        foreach (var kv in unitMap)
         {
-            unitObj.onUpdate(delay);
+            kv.Value.onUpdate(delay);
+        }
+    }
+    
+    /// <summary>
+    /// 设置战斗单位死亡
+    /// </summary>
+    /// <param name="unitSerialId"></param>
+    public void setDead(int unitSerialId)
+    {
+        if (unitMap.TryGetValue(unitSerialId, out var unit))
+        {
+            unit.dynamicData.dead = true;
         }
     }
     
@@ -38,9 +51,9 @@ public class BattleUnitManager : IManager
     /// <returns></returns>
     public bool isAllDead()
     {
-        foreach (var unitOj in unitMap)
+        foreach (var kv in unitMap)
         {
-            if (unitOj.dynamicData.dead == false)
+            if (kv.Value.dynamicData.dead == false)
             {
                 return false;
             }
@@ -56,7 +69,7 @@ public class BattleUnitManager : IManager
     /// <returns></returns>
     public bool isDead(int unitSerialId)
     {
-        if (unitMap.tryGetValue(unitSerialId, out var unitObj))
+        if (unitMap.TryGetValue(unitSerialId, out var unitObj))
         {
             return unitObj.dynamicData.dead;
         }
@@ -69,12 +82,12 @@ public class BattleUnitManager : IManager
     /// <param name="slot"></param>
     public void clear()
     {
-        foreach (var unitObj in unitMap)
+        foreach (var kv in unitMap)
         {
-            unitObj.onDestory();
+            kv.Value.onDestory();
         }
         
-        unitMap.clear();
+        unitMap.Clear();
     }
 }
 

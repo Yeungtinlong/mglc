@@ -7,13 +7,13 @@ public class MapPathPos : MonoBehaviour
     public GameObject[] startPosObj;
 
     /// <summary>
-    // /// 获取起始位置点
-    // /// </summary>
-    // /// <param name="startIndex"></param>
-    // /// <returns></returns>
+    /// 获取起始位置点
+    /// </summary>
+    /// <param name="startIndex"></param>
+    /// <returns></returns>
     public PathPosParam getStartPosParam(int startIndex)
     {
-        var startObj =  startPosObj[startIndex];
+        var startObj = startPosObj[startIndex];
         return new PathPosParam()
         {
             posObj = startObj,

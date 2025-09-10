@@ -2,19 +2,17 @@ using UnityEngine;
 
 public class Monster : MonoBehaviour
 {
+    // 单位Id
+    [HideInInspector]
+    public int unitId;
+    
     // 单位唯一标识
-    private int unitSerialId;
+    [HideInInspector]
+    public int unitSerialId;
 
+    [Header("调试")]
     // 移动速度
     public float moveSpeed = 0.5F;
-    
-    /// <summary>
-    /// 设置单位唯一标识
-    /// </summary>
-    public void setUnitSerialId(int serialId)
-    {
-        unitSerialId = serialId;
-    }
 
     void Start()
     {
@@ -23,10 +21,15 @@ public class Monster : MonoBehaviour
     
     void Update()
     {
+        if (BattleManager.instance == null)
+        {
+            return;
+        }
+        
         updatePos();
         
-        // 
-        if (BattleManager.instance.monsterUnitManager.unitMap.tryGetValue(unitSerialId, out var baseUnit))
+        // 测试使用
+        if (BattleManager.instance.monsterUnitManager.unitMap.TryGetValue(unitSerialId, out var baseUnit))
         {
             baseUnit.unitProperty.moveSpeed = moveSpeed;
         }
@@ -37,9 +40,9 @@ public class Monster : MonoBehaviour
     /// </summary>
     public void updatePos()
     {
-        if (unitSerialId < 0 || true) return;
+        if (unitSerialId < 0) return;
         
-        if (DYBattleData.shareData().monsterPosMap.tryGetValue(unitSerialId, out var pos))
+        if (BattleManager.instance.battleDataManager.posMap.TryGetValue(unitSerialId, out var pos))
         {
             transform.position = pos;
         }
