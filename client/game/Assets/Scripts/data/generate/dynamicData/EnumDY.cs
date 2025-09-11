@@ -16,4 +16,9 @@ public class EnumDY
     /// 战斗
     /// </summary>
     public const int battle = 10002;
+
+    /// <summary>
+    /// 红点
+    /// </summary>
+    public const int redPoint = 10003;
 }

@@ -20,6 +20,12 @@ public partial class UserSystem : BaseSystem<SDUserData>
     public override void onInitSystem()
     {
         MainC.nativeSdk.statLogin(GPlayer.data.saveUuid);
+        
+        // 初始化红点
+        UserSystemUtils.initRedPointData();
+
+        // 初始化解锁事件
+        UserSystemUtils.initUnlockEventData();
     }
 
     public override void onUpdate(int dt)

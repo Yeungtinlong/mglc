@@ -9,6 +9,10 @@
         {
             "key" : "battle",
             "des" : "战斗"
+        },
+        {
+            "key" : "redPoint",
+            "des" : "红点"
         }
     ]
 }

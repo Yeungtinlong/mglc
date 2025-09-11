@@ -16,4 +16,9 @@ public class EnumSysEvent
     /// 发放奖励
     /// </summary>
     public const int sendReward = 10002;
+
+    /// <summary>
+    /// 红点
+    /// </summary>
+    public const int setRedPoint = 10003;
 }

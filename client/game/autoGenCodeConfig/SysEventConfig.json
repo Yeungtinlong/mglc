@@ -9,6 +9,10 @@
         {
             "key" : "sendReward",
             "des" : "发放奖励"
+        },
+        {
+            "key" : "setRedPoint",
+            "des" : "红点"
         }
     ]
 }
