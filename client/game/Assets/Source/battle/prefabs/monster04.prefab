@@ -98,6 +98,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a97e2adc7eb54a9ca9d7c97ba9e7bd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hpBar: {fileID: 3558699609909997739}
+  unitId: 0
+  unitSerialId: 0
   moveSpeed: 1
 --- !u!1001 &1448226721077825199
 PrefabInstance:
@@ -223,3 +226,15 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 1448226721077825199}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3558699609909997739 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2700515968405421572, guid: f1ead199787f240119491011d906e422,
+    type: 3}
+  m_PrefabInstance: {fileID: 1448226721077825199}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02c0304c285dd466d99ad720a7e55238, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

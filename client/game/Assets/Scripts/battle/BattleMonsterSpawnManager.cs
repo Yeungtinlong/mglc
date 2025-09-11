@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -24,6 +25,10 @@ public class BattleMonsterSpawnManager
     {
         var unitIdArr = new [] {1001, 1002, 1003, 1004};
         var unitId = unitIdArr[Random.Range(0, unitIdArr.Length)];
+
+        var attrKvList = new List<AttributeKVData>();
+        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Def, value = 5});
+        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = 100});
         
         var startPosParam = BattleManager.instance.getStartPosParam(0);
         var startPos = new Vector3(startPosParam.pos.x, startPosParam.pos.y, 0);
@@ -32,6 +37,7 @@ public class BattleMonsterSpawnManager
             unitId = 1,
             posParam = startPosParam,
             targetPosParam = BattleManager.instance.getNextPosParam(startPosParam),
+            attrKvList = attrKvList,
         });
         
         // 创建怪物对象
@@ -41,6 +47,8 @@ public class BattleMonsterSpawnManager
             unitId = unitId,
             serialId = baseUnit.unitSerialId,
             pos = startPos,
+            maxHp = baseUnit.maxHp,
+            curHp = baseUnit.hp,
         });
     }
 }

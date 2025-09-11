@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 public partial class BaseUnit
@@ -27,7 +28,18 @@ public partial class BaseUnit
     public BaseEmiter emiter;
     
     // 是否死亡
-    public bool isDie => dynamicData.dead;
+    public bool isDie
+    {
+        get => dynamicData.dead;
+        set => dynamicData.dead = value;
+    }
+
+    // 血量
+    public int hp => unitProperty.resourece.hp;
+    public int maxHp => unitProperty.resourece.maxHp;
+
+    // 属性包
+    public AttributePackage pkg => unitProperty.pkg;
     
     /// <summary>
     /// 构造函数
@@ -65,7 +77,15 @@ public partial class BaseUnit
     /// </summary>
     public void updatePos(float delay)
     {
-        if (targetParam == null) return;
+        if (delay > 0.005)
+        {
+            Ctrl.log("怪物移动", delay);    
+        }
+        
+        if (targetParam == null)
+        {
+            return;
+        }
         
         var tmpVec = targetParam.pos - posVec;
         var tmpDir = tmpVec.normalized;
@@ -82,7 +102,7 @@ public partial class BaseUnit
         }
 
         posVec += tmpDir * moveDistance;
-
+        
         BattleManager.instance.battleDataManager.posMap[unitSerialId] = posVec; 
 
         // 到达目标位置, 寻找下一个目标位置

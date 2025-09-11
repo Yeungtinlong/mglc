@@ -107,4 +107,7 @@ public class CreateBattleUnitParam
 
     // 目标位置参数
     public PathPosParam targetPosParam;
+    
+    // 属性
+    public List<AttributeKVData> attrKvList = new List<AttributeKVData>();
 }

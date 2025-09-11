@@ -116,8 +116,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02c0304c285dd466d99ad720a7e55238, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cam: {fileID: 0}
-  fill: {fileID: 0}
+  bgImg: {fileID: 2572089963041502411}
+  proImg: {fileID: 4991094256913859022}
   maxHp: 100
   curHp: 100
 --- !u!1 &2874980119324720999
@@ -152,11 +152,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2063675346325314418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 432, y: 32}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 0.00030517578, y: 0.00041723246}
+  m_SizeDelta: {x: 100, y: 32}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &8656707605196420677
 CanvasRenderer:
   m_ObjectHideFlags: 0

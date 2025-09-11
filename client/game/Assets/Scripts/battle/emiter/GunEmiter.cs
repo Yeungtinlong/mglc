@@ -11,6 +11,12 @@ public class GunEmiter : BaseEmiter
 
     public override void emit()
     {
+        if (unit == null)
+        {
+            Debug.Log("发射器未设置所属对象");
+            return;
+        }
+        
         var targetUnit = randomOneUnit();
         if (targetUnit == null)
         {
@@ -23,9 +29,9 @@ public class GunEmiter : BaseEmiter
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
             itemPos = startPos,
+            sourceUnit = unit,
             targetUnit = targetUnit,
             speed = 10F,
-            prefab = prefab,
         };
         BattleManager.instance.battleDataManager.addEmitItemData(itemData);
         

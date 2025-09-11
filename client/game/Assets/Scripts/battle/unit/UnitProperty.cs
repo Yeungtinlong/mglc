@@ -13,4 +13,7 @@ public class UnitProperty
     
     // 单位资源
     public UnitResource resourece;
+
+    // 血量
+    public int hp => resourece.hp;
 }

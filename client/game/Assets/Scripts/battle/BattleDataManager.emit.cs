@@ -60,11 +60,28 @@ public partial class BattleDataManager
             float moveDistance = itemData.speed * Time.deltaTime;
             if (distance <= moveDistance)
             {
-                pos = targetPos;
-                Ctrl.log("销毁发射物, 到达攻击目标");
-                removeItemList.Add(itemData);
+                if (BattleManager.instance.isShowLog)
+                {
+                    Ctrl.log("销毁发射物, 到达攻击目标");    
+                }
                 
+                pos = targetPos;
+                removeItemList.Add(itemData);
+
                 // 产生伤害
+                var dhpResultData = BattleDamageUtils.getAttributeDPH(new DPHBattleDamageParam()
+                {
+                    atkPkg = itemData.sourceUnit.pkg,
+                    defPkg = itemData.targetUnit.pkg,
+                });
+                
+                BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
+                {
+                    eventType = BattleSceneEventType.hpChange,
+                    serialId = itemData.targetUnit.unitSerialId,
+                    curHp = itemData.targetUnit.hp,
+                    val = -(int)dhpResultData.damageVal,
+                });
                 
                 // 销毁子弹
                 BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()

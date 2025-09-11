@@ -43,6 +43,11 @@ public partial class BattleManager : MonoBehaviour
     [Tooltip("炮台--枪")]
     public GameObject turretGunPrefab;
     
+    [Header("伤害瓢字")]
+    // 伤害瓢字预制体
+    [Tooltip("伤害瓢字预制体")]
+    public GameObject popupTextPrefab;
+    
     // 是否调试模式
     [Header("调试")]
     // 是否显示日志
@@ -71,6 +76,11 @@ public partial class BattleManager : MonoBehaviour
         initBattleUI();
         initBattleSceneEventAction();
         battleState = BattleState.battleing;
+
+        if (isBattleOnly)
+        {
+            AttributePackageTools.initConfig();
+        }
     }
 
     public void Start()

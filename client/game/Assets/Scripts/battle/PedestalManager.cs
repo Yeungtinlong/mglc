@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 
@@ -60,12 +61,20 @@ public class PedestalManager : MonoBehaviour
         pedestalComp.id = id;
         pedestalComp.turretType = turretType;
         
+        var attrKvList = new List<AttributeKVData>();
+        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Physics, value = 20});
+        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = 100});
+        
         // 创建一个战斗单位
         var unit = BattleManager.instance.heroUnitManager.createHeroUnit(new CreateBattleUnitParam()
         {
             unitObj = obj,
             unitId = 0,
+            attrKvList = attrKvList,
         });
+        
+        var emiterComp = obj.GetComponent<BaseEmiter>();
+        emiterComp.unit = unit;
         
         // 炮台数据
         pedestalItemData.turretType = turretType;

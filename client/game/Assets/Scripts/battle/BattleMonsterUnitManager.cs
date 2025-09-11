@@ -11,6 +11,16 @@ public class BattleMonsterUnitManager : BattleUnitManager
     /// <param name="unitParam"></param>
     public BaseUnit createMonsterUnit(CreateBattleUnitParam unitParam)
     { 
+        // 属性包
+        AttributePackage pkg = new AttributePackage();
+        if (unitParam.attrKvList != null)
+        {
+            foreach (var attributeKvData in unitParam.attrKvList)
+            {
+                pkg.addAttribute(attributeKvData.tag, attributeKvData.value);
+            }
+        }
+        
         BaseUnit unit = new BaseUnit();
         unit.unitObj = unitParam.unitObj;
         unit.posParam = unitParam.posParam;
@@ -21,7 +31,8 @@ public class BattleMonsterUnitManager : BattleUnitManager
         unitProperty.npcType = NPCType.monster;
         unitProperty.id = unitParam.unitId;
         unitProperty.moveSpeed = 0.1F;
-        unitProperty.resourece = new UnitResource(100);
+        unitProperty.resourece = new UnitResource((int)pkg[GAttributeType.Hp]);
+        unitProperty.pkg = pkg;
         
         unit.unitProperty = unitProperty;
 

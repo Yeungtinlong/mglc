@@ -5,9 +5,8 @@ public partial class BattleManager : MonoBehaviour
     // 检测鼠标点击
     public void checkMouseClick()
     {
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetMouseButton(0))
         {
-            spawnGun();
         }
     }
 

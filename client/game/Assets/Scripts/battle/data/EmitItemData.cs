@@ -11,12 +11,12 @@ public class EmitItemData
     // 发射对象位置
     public Vector2 itemPos;
     
-    // 目标数据
+    // 发射单位
+    public BaseUnit sourceUnit;
+    
+    // 目标单位
     public BaseUnit targetUnit;
 
     // 飞行速度
     public float speed;
-    
-    // 发射物预制体
-    public GameObject prefab;
 }

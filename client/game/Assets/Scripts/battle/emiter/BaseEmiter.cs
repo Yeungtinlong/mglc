@@ -16,6 +16,10 @@ public class BaseEmiter : MonoBehaviour, IEmiter
     [HideInInspector]
     public float nextFireTime = 0f;
 
+    // 战斗单位
+    [HideInInspector]
+    public BaseUnit unit;
+    
     /// <summary>
     /// 帧更新
     /// </summary>

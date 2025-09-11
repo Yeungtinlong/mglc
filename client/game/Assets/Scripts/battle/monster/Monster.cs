@@ -1,7 +1,12 @@
+using ShineEngine;
 using UnityEngine;
 
 public class Monster : MonoBehaviour
 {
+    // 血条
+    [Tooltip("血条")]
+    public HpBar hpBar;
+    
     // 单位Id
     [HideInInspector]
     public int unitId;
@@ -17,6 +22,16 @@ public class Monster : MonoBehaviour
     void Start()
     {
         
+    }
+
+    /// <summary>
+    /// 初始化怪物血量
+    /// </summary>
+    /// <param name="curHp"></param>
+    /// <param name="maxHp"></param>
+    public void initHp(int curHp, int maxHp)
+    {
+        hpBar.setHp(curHp, maxHp);
     }
     
     void Update()

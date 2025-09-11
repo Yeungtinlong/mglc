@@ -1,38 +1,21 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HpBar : MonoBehaviour
 {
-    [Header("绑定对象")]
-    public Camera cam;                       // 主相机
-
     [Header("UI绑定")]
-    public Image fill;                       // 填充条 Image（type=Filled）
+    public Image bgImg; 
+    public Image proImg;                       // 填充条 Image（type=Filled）
 
     [Header("血量")]
-    public float maxHp = 100f;
-    public float curHp = 100f;
+    public int maxHp;
+    public int curHp;
 
-    void Awake()
+     
+    private void Awake()
     {
-        if (cam == null)
-        {
-            cam = Camera.main;
-        }
         
-        // 初始化一次显示
-        updateFill();
-    }
-
-    void LateUpdate()
-    {
-        // 朝向相机（2D下保证面向屏幕）
-        if (cam != null)
-        {
-            Vector3 forward = cam.transform.rotation * Vector3.forward;
-            Vector3 up = cam.transform.rotation * Vector3.up;
-            transform.rotation = Quaternion.LookRotation(forward, up);
-        }
     }
 
     /// <summary>
@@ -40,10 +23,10 @@ public class HpBar : MonoBehaviour
     /// </summary>
     /// <param name="current"></param>
     /// <param name="max"></param>
-    public void setHp(float curHp, float maxHp)
+    public void setHp(int curHp, int maxHp)
     {
-        this.curHp = Mathf.Max(0f, curHp);
-        this.maxHp = Mathf.Max(1f, maxHp);
+        this.curHp = Mathf.Max(0, curHp);
+        this.maxHp = Mathf.Max(1, maxHp);
         updateFill();
     }
 
@@ -51,8 +34,9 @@ public class HpBar : MonoBehaviour
     /// 改变血量
     /// </summary>
     /// <param name="curHp"></param>
-    public void changeHp(float curHp)
+    public void changeHp(int curHp)
     {
+        this.curHp = Mathf.Max(0, curHp);
         updateFill();
     }
 
@@ -61,9 +45,12 @@ public class HpBar : MonoBehaviour
     /// </summary>
     private void updateFill()
     {
-        if (fill != null)
+        if (bgImg != null && proImg != null)
         {
-            fill.fillAmount = Mathf.Clamp01(curHp / maxHp);
+            var sizeVec = bgImg.rectTransform.sizeDelta;
+            var x = (curHp / (float)maxHp) * sizeVec.x;
+            var size = new Vector2(x, sizeVec.y);
+            proImg.rectTransform.sizeDelta = size ;
         }
     }
 }

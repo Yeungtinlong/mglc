@@ -40,6 +40,10 @@ public partial class BattleManager
         {
             destroyBullet(param);
         }
+        else if (param.eventType == BattleSceneEventType.hpChange)
+        {
+            hpChange(param);
+        }
     }
 
     /// <summary>
@@ -70,6 +74,7 @@ public partial class BattleManager
         monsterComp.unitId = param.unitId;
         monsterComp.unitSerialId = param.serialId;
         monsterObj.transform.position = param.pos;
+        monsterComp.initHp(param.curHp, param.maxHp);
 
         instance.battleDataManager.objDict.Add(param.serialId, monsterObj);
         
@@ -110,6 +115,22 @@ public partial class BattleManager
         {
             BattleObjectPool.instance.backToPool(tmpObj);
             instance.battleDataManager.objDict.Remove(param.serialId);
+        }
+    }
+
+    /// <summary>
+    /// 血量变化
+    /// </summary>
+    /// <param name="param"></param>
+    public void hpChange(BattleSceneEventParam param)
+    {
+        if (instance.battleDataManager.objDict.TryGetValue(param.serialId, out var tmpObj))
+        {
+            var monsterComp = tmpObj.GetComponent<Monster>();
+            monsterComp.hpBar.changeHp(param.curHp);
+            var popupTextObj = BattleObjectPool.instance.getFromPool(BattleManager.instance.popupTextPrefab);
+            popupTextObj.GetComponent<PopupText>().resetData();
+            popupTextObj.transform.position = tmpObj.transform.position;
         }
     }
 }
@@ -154,4 +175,11 @@ public class BattleSceneEventParam
 
     // 预制体
     public GameObject prefab;
+
+    // 血量
+    public int maxHp;
+    public int curHp;
+
+    // 值
+    public float val;
 }

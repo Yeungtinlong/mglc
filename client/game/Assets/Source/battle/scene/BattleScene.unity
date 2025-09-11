@@ -1101,6 +1101,8 @@ MonoBehaviour:
     type: 3}
   turretGunPrefab: {fileID: 2540521057741318976, guid: 060fb91704dd244529d44f0cbb52ac06,
     type: 3}
+  popupTextPrefab: {fileID: 8160680655036775437, guid: cd02c41cfdd2447f987808f813ef8501,
+    type: 3}
   isShowLog: 1
   isBattleOnly: 1
   monsterPrefab:
