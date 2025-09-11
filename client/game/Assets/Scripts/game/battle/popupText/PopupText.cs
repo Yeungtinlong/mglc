@@ -14,10 +14,10 @@ public class PopupText : MonoBehaviour
     [Tooltip("向上移动方向")] 
     public Vector3 moveUpVec3 = new Vector3(0, 1, 0);
     [Tooltip("向上移动速度")]
-    public float moveUpSpeed = 1F;
+    public float moveUpSpeed = 0.2F;
 
     // 最大消失时间
-    private const float _disappearTimeMax = 0.2F;
+    private const float _disappearTimeMax = 0.5F;
     private float _curDisappearTime;
 
     // 记录初始移动方向
@@ -25,7 +25,6 @@ public class PopupText : MonoBehaviour
     private void Awake()
     {
         _textMesh = GetComponent<TextMeshPro>();
-        _color = _textMesh.color;
         _initUpVec3 = moveUpVec3;
     }
 
@@ -35,7 +34,6 @@ public class PopupText : MonoBehaviour
     public void resetData(int damageVal)
     {
         _curDisappearTime = _disappearTimeMax;
-        _color.a = 1F;
         moveUpVec3 = _initUpVec3;
         
         _textMesh.text = damageVal.ToString();
@@ -49,13 +47,7 @@ public class PopupText : MonoBehaviour
         _curDisappearTime -= Time.deltaTime;
         if (_curDisappearTime <= 0)
         {
-            _color.a -= 5F * Time.deltaTime;
-            _textMesh.color = _color;
-            
-            if (_color.a < 0)
-            {
-                BattleObjectPool.instance.backToPool(gameObject);
-            }
+            BattleObjectPool.instance.backToPool(gameObject);
         }
     }
 }

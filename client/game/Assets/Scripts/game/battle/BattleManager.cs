@@ -78,6 +78,8 @@ public partial class BattleManager : MonoBehaviour
         initBattleSceneEventAction();
         battleState = BattleState.battleing;
 
+        isBattleOnly = GameC.data == null;
+        
         if (isBattleOnly)
         {
             AssemblyControl.init();

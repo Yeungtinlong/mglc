@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public partial class BattleManager
@@ -40,9 +41,9 @@ public partial class BattleManager
         {
             destroyBullet(param);
         }
-        else if (param.eventType == BattleSceneEventType.hpChange)
+        else if (param.eventType == BattleSceneEventType.beAtk)
         {
-            hpChange(param);
+            beAtk(param);
         }
     }
 
@@ -119,10 +120,10 @@ public partial class BattleManager
     }
 
     /// <summary>
-    /// 血量变化
+    /// 被攻击
     /// </summary>
     /// <param name="param"></param>
-    public void hpChange(BattleSceneEventParam param)
+    public void beAtk(BattleSceneEventParam param)
     {
         if (instance.battleDataManager.objDict.TryGetValue(param.serialId, out var tmpObj))
         {
@@ -131,6 +132,14 @@ public partial class BattleManager
             var popupTextObj = BattleObjectPool.instance.getFromPool(BattleManager.instance.popupTextPrefab);
             popupTextObj.GetComponent<PopupText>().resetData((int)param.val);
             popupTextObj.transform.position = tmpObj.transform.position;
+
+            if (param.isDie)
+            {
+                instance.battleDataManager.objDict.Remove(param.serialId);
+                BattleObjectPool.instance.backToPool(tmpObj);
+                
+                // 播放死亡动画
+            }
         }
     }
 }
@@ -152,8 +161,8 @@ public class BattleSceneEventType
     // 销毁子弹
     public const int destroyBullet = 101;
 
-    // 血量变化
-    public const int hpChange = 200;
+    // 被攻击
+    public const int beAtk = 200;
 }
 
 /// <summary>
@@ -182,4 +191,7 @@ public class BattleSceneEventParam
 
     // 值
     public float val;
+    
+    // 是否死亡
+    public bool isDie;
 }

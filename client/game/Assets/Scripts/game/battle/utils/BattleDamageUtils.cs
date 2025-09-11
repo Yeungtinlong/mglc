@@ -1,3 +1,5 @@
+using System;
+
 /// <summary>
 /// 战斗伤害
 /// </summary>
@@ -24,17 +26,32 @@ public partial class BattleDamageUtils
             
             //计算伤害
             dphResultData.damageVal = atkPkg[GAttributeType.Physics];
+            handleDef(dphResultData, defPkg);
         }, AttributePackage.EnumAttributeOpposeMargeType.all, opposeFlags);
 
         return dphResultData;
     }
-
+    
     /// <summary>
     /// 处理命中
     /// </summary>
+    /// <param name="dphResultData"></param>
+    /// <param name="defPkg"></param>
     public static void handleHit(DPHBattleResultData dphResultData, AttributePackage defPkg)
     {
         dphResultData.isHit = true;
+    }
+    
+    /// <summary>
+    /// 处理防御减伤(最少伤害是1)
+    /// </summary>
+    /// <param name="dphResultData"></param>
+    /// <param name="defPkg"></param>
+    public static void handleDef(DPHBattleResultData dphResultData, AttributePackage defPkg)
+    {
+        double def = Math.Abs(defPkg[GAttributeType.Def]);
+        var damageVal = dphResultData.damageVal;
+        dphResultData.damageVal = MathF.Max(1, (int)(damageVal - def));
     }
 }
 

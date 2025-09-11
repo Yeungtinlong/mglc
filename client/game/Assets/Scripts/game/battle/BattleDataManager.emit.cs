@@ -39,14 +39,9 @@ public partial class BattleDataManager
         foreach (var kv in emitItemDict)
         {
             var itemData = kv.Value;
-            if (itemData.targetUnit == null || itemData.targetUnit.isDie)
+            if (itemData.targetUnit == null)
             {
-                return;
-            }
-
-            if (itemData.targetUnit.unitObj == null)
-            {
-                return;
+                continue;
             }
 
             // 发射物位置
@@ -68,6 +63,7 @@ public partial class BattleDataManager
                 pos = targetPos;
                 removeItemList.Add(itemData);
 
+                var tmpHp = itemData.targetUnit.hp;
                 // 产生伤害
                 var dhpResultData = BattleDamageUtils.getAttributeDPH(new DPHBattleDamageParam()
                 {
@@ -79,10 +75,11 @@ public partial class BattleDataManager
                 itemData.targetUnit.changeHp(damageVal);
                 BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
                 {
-                    eventType = BattleSceneEventType.hpChange,
+                    eventType = BattleSceneEventType.beAtk,
                     serialId = itemData.targetUnit.unitSerialId,
                     curHp = itemData.targetUnit.hp,
                     val = damageVal,
+                    isDie = tmpHp > 0 && itemData.targetUnit.isDie,
                 });
                 
                 // 销毁子弹
