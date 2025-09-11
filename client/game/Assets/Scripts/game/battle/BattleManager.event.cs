@@ -129,7 +129,7 @@ public partial class BattleManager
             var monsterComp = tmpObj.GetComponent<Monster>();
             monsterComp.hpBar.changeHp(param.curHp);
             var popupTextObj = BattleObjectPool.instance.getFromPool(BattleManager.instance.popupTextPrefab);
-            popupTextObj.GetComponent<PopupText>().resetData();
+            popupTextObj.GetComponent<PopupText>().resetData((int)param.val);
             popupTextObj.transform.position = tmpObj.transform.position;
         }
     }

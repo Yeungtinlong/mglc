@@ -26,7 +26,7 @@ public class BattleHeroUnitManager : BattleUnitManager
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = NPCType.hero;
         unitProperty.id = unitParam.unitId;
-        
+        unitProperty.pkg = pkg;
         unitProperty.resourece = new UnitResource((int)pkg[GAttributeType.Hp]);
         
         unit.unitProperty = unitProperty;

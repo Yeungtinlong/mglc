@@ -77,7 +77,7 @@ public partial class BaseUnit
     /// </summary>
     public void updatePos(float delay)
     {
-        if (delay > 0.005)
+        if (delay > 0.02)
         {
             Ctrl.log("怪物移动", delay);    
         }

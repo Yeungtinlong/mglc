@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 public partial class BattleManager : MonoBehaviour
@@ -79,7 +80,22 @@ public partial class BattleManager : MonoBehaviour
 
         if (isBattleOnly)
         {
-            AttributePackageTools.initConfig();
+            AssemblyControl.init();
+            ThreadControl.init();
+            AssetControl.init();
+            GameC.factory = new GGameFactoryControl();
+            GameC.config = GameC.factory.createConfigControl();
+            GameC.config.preInit();
+            GameC.config.load(() =>
+            {
+                Ctrl.log("[GameMainControl] stepLoadConfig... finish");
+                AttributePackageTools.initConfig();
+            }, () =>
+            {
+                Ctrl.errorLog("加载配置出错");
+                Ctrl.log("[GameMainControl] stepLoadConfig... finish");
+            });
+            
         }
     }
 

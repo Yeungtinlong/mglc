@@ -74,13 +74,15 @@ public partial class BattleDataManager
                     atkPkg = itemData.sourceUnit.pkg,
                     defPkg = itemData.targetUnit.pkg,
                 });
-                
+
+                var damageVal = -(int)dhpResultData.damageVal;
+                itemData.targetUnit.changeHp(damageVal);
                 BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
                 {
                     eventType = BattleSceneEventType.hpChange,
                     serialId = itemData.targetUnit.unitSerialId,
                     curHp = itemData.targetUnit.hp,
-                    val = -(int)dhpResultData.damageVal,
+                    val = damageVal,
                 });
                 
                 // 销毁子弹

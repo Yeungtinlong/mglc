@@ -32,11 +32,13 @@ public class PopupText : MonoBehaviour
     /// <summary>
     /// 重置数据
     /// </summary>
-    public void resetData()
+    public void resetData(int damageVal)
     {
         _curDisappearTime = _disappearTimeMax;
         _color.a = 1F;
         moveUpVec3 = _initUpVec3;
+        
+        _textMesh.text = damageVal.ToString();
     }
     
     private void Update()
