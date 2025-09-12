@@ -107,6 +107,31 @@ public partial class DYBattleData : BaseDynamicData
     // UI到战斗类型
     private int _ui2battleType = UI2BattleType.none;
     public Action<UI2BattleParam> ui2BattleAction;
+
+    // 战斗模式
+    public int battleMode = EnumBattleMode.none;
+
+    // 是否加速模式
+    public bool isSpeed = false;
+
+    // 灵魂球
+    public int soulBallNum;
+
+    // 战斗时间
+    public int battleTime;
+    
+    // 最大战斗时间
+    public int maxBattleTime;
+    
+    // 主动退出战斗
+    public bool exit = false;
+    
+    // 最终结果（玩家是否胜利）
+    public bool playResult;
+
+    // 开始战斗动画时间
+    public int beginBattleTime;
+    public int defaultBeginBattleTime;
     
     /// <summary>
     /// 更新战斗到UI类型
@@ -128,21 +153,5 @@ public partial class DYBattleData : BaseDynamicData
     {
         _ui2battleType = ui2BattleType;
         ui2BattleAction?.Invoke(param);
-    }
-    
-    public override void onUse()
-    {
-        base.onUse();
-        sysState = EnumSysBattleState.none;
-        updateBattleStateAction = null;
-        battle2UIAction = null;
-        ui2BattleAction = null;
-    }
-
-    public override void onRecycle()
-    {
-        base.onRecycle();
-        sysState = EnumSysBattleState.destory;
-        updateBattleStateAction = null;
     }
 }

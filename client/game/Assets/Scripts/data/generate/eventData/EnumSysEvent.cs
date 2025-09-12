@@ -21,4 +21,9 @@ public class EnumSysEvent
     /// 红点
     /// </summary>
     public const int setRedPoint = 10003;
+
+    /// <summary>
+    /// 普通战斗模式
+    /// </summary>
+    public const int normalBattleStart = 10004;
 }

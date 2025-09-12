@@ -13,6 +13,10 @@
         {
             "key" : "setRedPoint",
             "des" : "红点"
+        },
+        {
+            "key" : "normalBattleStart",
+            "des" : "普通战斗模式"
         }
     ]
 }
