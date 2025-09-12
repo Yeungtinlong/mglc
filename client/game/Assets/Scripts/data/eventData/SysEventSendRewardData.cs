@@ -1,4 +1,3 @@
-using System;
 using ShineEngine;
 
 /// <summary>
@@ -6,16 +5,16 @@ using ShineEngine;
 /// </summary>
 public partial class EventSendRewardData : BaseSystemEvt
 {
+    // 奖励配置Id
+    public int rewardConfigId;
+    
     // 奖励
     public SList<RewardData> rewardList;
-    
-    // 实际发放的奖励
-    public SList<RewardData> resultList;
     
     public override void onUse()
     {
         base.onUse();
+        rewardConfigId = 0;
         rewardList = null;
-        resultList = null;
     }
 }

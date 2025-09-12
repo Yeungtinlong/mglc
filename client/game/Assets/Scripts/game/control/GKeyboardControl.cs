@@ -1,8 +1,5 @@
-using System.Collections.Generic;
 using ShineEngine;
-using SprotoType;
 using UnityEngine;
-using UnityEngine.Networking;
 
 public class SeedPackage
 {
@@ -32,15 +29,13 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                var shopEvt = EventShopBuyData.create();
-                shopEvt.id = 1;
-                shopEvt.dispatch();
+                var rewardEvt = EventSendRewardData.create();
+                rewardEvt.rewardConfigId = 100007;
+                rewardEvt.dispatch();
                 break;
             }
             case KeyCode.Q:
             {
-                var itemData1 = UserSystemUtils.getShopItemData(1);
-                var itemData2 = UserSystemUtils.getShopItemData(2);
                 break;
             }
             case KeyCode.Y:

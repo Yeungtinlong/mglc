@@ -3,18 +3,9 @@ using MemoryPack;
 [MemoryPackable,UnityEngine.Scripting.Preserve]
 public partial class RewardData
 {
-    /// <summary>
-    /// 奖励类型
-    /// </summary>
-    public int rewardType;
-    
-    /// <summary>
-    /// 奖励资源id
-    /// </summary>
+    // 资源Id
     public int rewardResId;
     
-    /// <summary>
-    /// 奖励数量
-    /// </summary>
+    // 数量
     public int rewardNum;
 }

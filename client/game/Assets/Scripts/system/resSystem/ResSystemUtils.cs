@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using ShineEngine;
 
 /// <summary>
@@ -14,53 +13,114 @@ public static partial class ResSystemUtils
     /// <param name="evt">奖励事件</param>
     public static void sendReward(EventSendRewardData evt)
     {
-        SList<RewardData> resultList = new SList<RewardData>();
-        
-        evt.rewardList.forEach(rewardData =>
-        {
-            RewardData resultData = rewardHandleMap[rewardData.rewardType]?.Invoke(rewardData);
-            if (resultData != null)
-            {
-                resultList.add(resultData);
-            }
-        });
+        var reswardList = new SList<RewardData>();
 
-        resultList.forEach(resultData =>
+        if (evt.rewardConfigId > 0)
         {
-            if (resultData.rewardType == EnumRewardType.res && resultData.rewardResId > 0)
+            var rewardConfig = GRewardConfig.getG(evt.rewardConfigId);
+            if (rewardConfig != null)
             {
+                if (rewardConfig.type == 1)
+                {
+                    handleType1(rewardConfig, reswardList);
+                }
+                else if (rewardConfig.type == 2)
+                {
+                    handleType2(rewardConfig, reswardList);
+                }
+                else if (rewardConfig.type == 3)
+                {
+                    handleType3(rewardConfig, ref reswardList);
+                }
             }
-        });
-
-        evt.resultList = resultList;
-    }
-     
-    public static long getResCount(int resId)
-    {
-        if (GPlayer.data.res.resDict.ContainsKey(resId))
-        {
-            return GPlayer.data.res.resDict[resId].count;
         }
 
-        return 0;
+        evt.rewardList = reswardList;
+    }
+
+    /// <summary>
+    /// 处理类型1奖励
+    /// </summary>
+    /// <param name="rewardConfig"></param>
+    /// <param name="reswardList"></param>
+    public static void handleType1(GRewardConfig rewardConfig, SList<RewardData> reswardList)
+    {
+        foreach (var packArr in rewardConfig.pack)
+        {
+            var resId = packArr[0];
+            var count = packArr[1];
+            resUpdate(resId, count);
+            reswardList.add(new RewardData() { rewardResId = resId, rewardNum = count });
+        }
+    }
+    
+    /// <summary>
+    /// 处理类型2奖励
+    /// </summary>
+    /// <param name="rewardConfig"></param>
+    /// <param name="reswardList"></param>
+    public static void handleType2(GRewardConfig rewardConfig, SList<RewardData> reswardList)
+    {
+    }
+    
+    /// <summary>
+    /// 处理类型3奖励
+    /// </summary>
+    /// <param name="rewardConfig"></param>
+    /// <param name="reswardList"></param>
+    public static void handleType3(GRewardConfig rewardConfig, ref SList<RewardData> reswardList)
+    {
+        var num = rewardConfig.num;
+        reswardList = UserSystemUtils.randomHeroPieceRewardData(num);
+        foreach (var rewardData in reswardList)
+        {
+            resUpdate(rewardData.rewardResId, rewardData.rewardNum);
+        }
+    }
+    
+    /// <summary>
+    /// 获取资源数量
+    /// </summary>
+    /// <param name="resId"></param>
+    /// <returns></returns>
+    public static long getResCount(int resId)
+    {
+        return getResData(resId).count;
     }
     
     /// <summary>
     /// 更新资源数据
     /// </summary>
-    /// <param name="needResArr"></param>
-    /// <param name="isReduce"></param> 是否减少
-    public static void resUpdate(int[][] needResArr, bool isReduce = false)
+    /// <param name="resId"></param>
+    /// <param name="count">数量</param> 
+    public static void resUpdate(int resId, int count)
     {
-        foreach (var resArr in needResArr)
+        var resData = getResData(resId);
+        resData.count += count;
+        if (resData.count < 0)
         {
-            var resId = resArr[1];
-            var count = resArr[2];
-            if (isReduce && count > 0)
-            {
-                count = -count;
-            }
+            resData.count = 0;
         }
+    }
+
+    /// <summary>
+    /// 获取资源数据
+    /// </summary>
+    /// <param name="resId"></param>
+    /// <returns></returns>
+    public static ResData getResData(int resId)
+    {
+        var resDict = GPlayer.data.res.resDict;
+        if (!resDict.TryGetValue(resId, out var resData))
+        {
+            resData = new ResData()
+            {
+                resID = resId,
+                count = 0,
+            };
+            resDict[resId] = resData;
+        }
+        return resData;
     }
     
     /// <summary>
@@ -72,54 +132,5 @@ public static partial class ResSystemUtils
     public static bool isEnoughResData(int id, long needCount)
     {
         return getResCount(id) >= Math.Abs(needCount);
-    }
-    
-    
-    /// <summary>
-    /// 需要资源是否充足 true充足，false不充足
-    /// </summary>
-    /// <param name="needResArr"></param>
-    /// <returns></returns>
-    public static bool isEnoughResData(int[][] needResArr)
-    {
-        foreach (var resArr in needResArr)
-        {
-            var resId = resArr[1];
-            var count = resArr[2];
-            if (!isEnoughResData(resId, count))
-            {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /// <summary>
-    /// 获取资源列表
-    /// </summary>
-    /// <param name="resDataArr"></param>
-    /// <returns></returns>
-    public static List<ResData> genResDataList(int[][] resDataArr)
-    {
-        List<ResData> resList = new List<ResData>();
-
-        for (var i = 0; i < resDataArr.Length; i++)
-        {
-            ResData resData = new ResData();
-            resData.resID = resDataArr[i][1];
-            resData.count = resDataArr[i][2];
-            resList.Add(resData);
-        }
-
-        return resList;
-    }
-    
-    public static RewardData GenRewardData(int[] resDataArr)
-    {
-        RewardData rewardData = new RewardData();
-        rewardData.rewardResId = resDataArr[1];
-        rewardData.rewardNum = resDataArr[2];
-        rewardData.rewardType = resDataArr[0];
-        return rewardData;
     }
 }

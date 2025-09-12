@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using ShineEngine;
+
 /// <summary>
 /// 英雄数据
 /// </summary>
@@ -55,6 +58,66 @@ public static partial class UserSystemUtils
     public static void initHeroRedPoint()
     {
         
+    }
+
+    /// <summary>
+    /// 已有英雄Id列表
+    /// </summary>
+    /// <returns></returns>
+    public static SList<int> getHeroIdList()
+    {
+        var idList = new SList<int>();
+
+        var heroDict = GPlayer.data.user.heroData.heroItemDict;
+        foreach (var kv in heroDict)
+        {
+            idList.Add(kv.Key);
+        }
+        
+        return idList;
+    }
+
+    /// <summary>
+    /// 随机英雄碎片
+    /// </summary>
+    /// <param name="count"></param>
+    /// <returns></returns>
+    public static SMap<int, int> randomHeroPiece(int count)
+    {
+        var countMap = new SMap<int, int>();
+        var heroIdList = getHeroIdList();
+        for (int i = 0; i < count; i++)
+        {
+            var index = MathUtils.randomRange(0, heroIdList.Count);
+            var heroId = heroIdList[index];
+            if (!countMap.tryGetValue(heroId, out var tmpCount))
+            {
+                tmpCount = 0;
+                countMap[heroId] = tmpCount;
+            }
+            countMap[heroId] = tmpCount + 1;
+        }
+        return countMap;
+    }
+    
+    /// <summary>
+    /// 随机英雄碎片
+    /// </summary>
+    /// <param name="count"></param>
+    /// <returns></returns>
+    public static SList<RewardData> randomHeroPieceRewardData(int count)
+    {
+        var rewardList = new SList<RewardData>();
+        var countMap = randomHeroPiece(count);
+        countMap.forEach((heroId, tmpCount) =>
+        {
+            rewardList.Add(new RewardData()
+            {
+                rewardResId = heroId,
+                rewardNum = tmpCount
+            });
+        });
+        return rewardList;
     }
     
     /// <summary>
