@@ -21,4 +21,7 @@ public partial class SDUserData : BaseSaveData
     
     //  商品数据
     public ShopData shopData = new ShopData();
+    
+    // 英雄数据
+    public HeroData heroData = new HeroData();
 }

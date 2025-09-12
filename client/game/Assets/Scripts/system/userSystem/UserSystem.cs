@@ -14,6 +14,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
         
         // 初始体力
         UserSystemUtils.initEnergyData();
+        
+        // 新用户初始化英雄数据
+        UserSystemUtils.initNewHeroData();
     }
 
 

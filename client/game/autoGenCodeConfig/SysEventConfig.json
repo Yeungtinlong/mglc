@@ -29,6 +29,10 @@
         {
             "key" : "newDay",
             "des" : "新的一天"
+        },
+        {
+            "key" : "heroLevel",
+            "des" : "英雄升级"
         }
     ]
 }
