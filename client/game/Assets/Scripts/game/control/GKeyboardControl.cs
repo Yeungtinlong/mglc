@@ -32,11 +32,15 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                UserSystemUtils.updateEnergyCount(10);
+                var shopEvt = EventShopBuyData.create();
+                shopEvt.id = 1;
+                shopEvt.dispatch();
                 break;
             }
             case KeyCode.Q:
             {
+                var itemData1 = UserSystemUtils.getShopItemData(1);
+                var itemData2 = UserSystemUtils.getShopItemData(2);
                 break;
             }
             case KeyCode.Y:

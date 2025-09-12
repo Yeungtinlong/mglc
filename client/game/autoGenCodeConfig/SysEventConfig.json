@@ -17,6 +17,18 @@
         {
             "key" : "normalBattleStart",
             "des" : "普通战斗模式"
+        },
+        {
+            "key" : "redPointUnlock",
+            "des" : "红点解锁"
+        },
+        {
+            "key" : "shopBuy",
+            "des" : "商店购买"
+        },
+        {
+            "key" : "newDay",
+            "des" : "新的一天"
         }
     ]
 }

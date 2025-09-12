@@ -18,4 +18,7 @@ public partial class SDUserData : BaseSaveData
 
     // 体力数据
     public EnergyData energyData = new EnergyData();
+    
+    //  商品数据
+    public ShopData shopData = new ShopData();
 }

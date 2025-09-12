@@ -26,6 +26,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
 
         // 初始化解锁事件
         UserSystemUtils.initUnlockEventData();
+        
+        // 商店红点
+        UserSystemUtils.initShopRedPoint();
     }
 
     public override void onUpdate(int dt)
@@ -39,8 +42,10 @@ public partial class UserSystem : BaseSystem<SDUserData>
             lastTime = curTime;
         }
 
+        // 新的一天
         if (!TimeUtils.isSameDay(lastTime, curTime))
         {
+            EventNewDayData.create().dispatch();
         }
 
         GPlayer.data.user.timeData.curServerTime = curTime;
@@ -51,5 +56,16 @@ public partial class UserSystem : BaseSystem<SDUserData>
         
         // 体力恢复
         UserSystemUtils.energyUpdate(dt);
+    }
+
+    /// <summary>
+    /// 新的一天
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onNewDay(EventNewDayData evt)
+    {
+        // 重置商店数据
+        UserSystemUtils.resetShopDayData();
     }
 }

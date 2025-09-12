@@ -26,4 +26,19 @@ public class EnumSysEvent
     /// 普通战斗模式
     /// </summary>
     public const int normalBattleStart = 10004;
+    
+    /// <summary>
+    /// 红点解锁
+    /// </summary>
+    public const int redPointUnlock = 10005;
+    
+    /// <summary>
+    /// 红点解锁
+    /// </summary>
+    public const int shopBuy = 10006;
+    
+    /// <summary>
+    /// 新的一天
+    /// </summary>
+    public const int newDay = 10007;
 }
