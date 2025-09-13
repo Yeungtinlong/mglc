@@ -12,6 +12,13 @@ public partial class UserSystem
     [BindSysEvent]
     public void onShopBuy(EventShopBuyData evt)
     {
-        UserSystemUtils.shopBuy(evt.id);
+        if (evt.type == 1)
+        {
+            UserSystemUtils.shopBuy(evt);    
+        }
+        else if (evt.type == 2)
+        {
+            UserSystemUtils.dayReward(evt);
+        }
     }
 }

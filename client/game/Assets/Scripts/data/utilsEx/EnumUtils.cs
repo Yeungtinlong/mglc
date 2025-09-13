@@ -272,10 +272,33 @@ public class EnumRewardErrType
 /// </summary>
 public class EnumResType
 {
-    // 资源
-    public const int res = 1;
+    // 金币
+    public const int gold = 1;
+
+    // 钻石
+    public const int diamond = 2;
+    
+    // 广告券
+    public const int adTicket = 3;
+
+    // 体力(车票)
+    public const int energy = 4;
+    
+    // 齿轮
+    public const int gear = 5;
 
     // 碎片
-    public const int piece = 2;
+    public const int piece = 10;
 }
 
+/// <summary>
+/// 货币类型
+/// </summary>
+public class EnumCurrencyType
+{
+    // 广告
+    public const int ad = 1;
+    
+    // 钻石
+    public const int diamond = 1;
+}

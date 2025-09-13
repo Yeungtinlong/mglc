@@ -29,9 +29,13 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                var rewardEvt = EventSendRewardData.create();
-                rewardEvt.rewardConfigId = 100007;
-                rewardEvt.dispatch();
+                var shopEvt = EventShopBuyData.create();
+                shopEvt.type = 2;
+                shopEvt.id = 101;
+                shopEvt.dispatch(() =>
+                {
+                    Ctrl.log("[购买成功]: " + shopEvt.message);
+                });
                 break;
             }
             case KeyCode.Q:
