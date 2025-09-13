@@ -1,4 +1,3 @@
-using ShineEngine;
 using UnityEngine;
 
 public partial class BaseUnit
@@ -11,9 +10,6 @@ public partial class BaseUnit
 
     // 单位动态数据
     public DynamicUnitData dynamicData = new DynamicUnitData();
-
-    // 单位对象
-    public GameObject unitObj;
 
     // 位置参数
     public PathPosParam posParam;
@@ -98,7 +94,7 @@ public partial class BaseUnit
 
         posVec += tmpDir * moveDistance;
         
-        BattleManager.instance.battleDataManager.posMap[unitSerialId] = posVec; 
+        DYBattleData.shareData().posMap[unitSerialId] = posVec; 
 
         // 到达目标位置, 寻找下一个目标位置
         if (isArrive)
@@ -114,11 +110,6 @@ public partial class BaseUnit
     /// </summary>
     public void onDestory()
     {
-        if (unitObj != null)
-        {
-            Object.Destroy(unitObj);
-        }
-        
         buffObjList.Clear();
         needRemoveBuffObjList.Clear();
     }

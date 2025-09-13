@@ -21,7 +21,7 @@ public class Bullet : MonoBehaviour
             return;
         }
 
-        if (BattleManager.instance.battleDataManager.posMap.TryGetValue(serialId, out var pos))
+        if (DYBattleData.shareData().posMap.TryGetValue(serialId, out var pos))
         {
             transform.position = pos;
         }

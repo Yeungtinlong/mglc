@@ -57,7 +57,7 @@ public partial class BattleDataManager
             {
                 if (BattleManager.instance.isShowLog)
                 {
-                    Ctrl.log("销毁发射物, 到达攻击目标");    
+                    Ctrl.log("销毁发射物, 到达攻击目标");        
                 }
                 
                 pos = targetPos;
@@ -73,9 +73,11 @@ public partial class BattleDataManager
 
                 var damageVal = -(int)dhpResultData.damageVal;
                 itemData.targetUnit.changeHp(damageVal);
-                BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
+                
+                // 被攻击
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
-                    eventType = BattleSceneEventType.beAtk,
+                    type = Battle2SceneType.beAtk,
                     serialId = itemData.targetUnit.unitSerialId,
                     curHp = itemData.targetUnit.hp,
                     val = damageVal,
@@ -83,9 +85,9 @@ public partial class BattleDataManager
                 });
                 
                 // 销毁子弹
-                BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
-                    eventType = BattleSceneEventType.destroyBullet,
+                    type = Battle2SceneType.destroyBullet,
                     serialId = itemData.itemSerialId,
                 });
             }
@@ -96,7 +98,7 @@ public partial class BattleDataManager
             }
 
             itemData.itemPos = pos;
-            BattleManager.instance.battleDataManager.posMap[itemData.itemSerialId] = pos;
+            DYBattleData.shareData().posMap[itemData.itemSerialId] = pos;
         }
         
         // 删除

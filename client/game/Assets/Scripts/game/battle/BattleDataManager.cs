@@ -6,20 +6,8 @@ using UnityEngine;
 /// </summary>
 public partial class BattleDataManager
 {
-    // 基座数据
-    public Dictionary<int, PedestalItemData> pedestalDict = new Dictionary<int, PedestalItemData>();
-    
-    // 炮台Id
-    public List<int> turretIdList = new List<int>();
-    
     // 炮台等级数据
     public Dictionary<int, TurretItemLevelData> turretLevelDict = new Dictionary<int, TurretItemLevelData>();
-
-    // 对象数据(怪, 子弹等)
-    public Dictionary<int, GameObject> objDict = new Dictionary<int, GameObject>();
-    
-    // 位置
-    public Dictionary<int, Vector2> posMap = new Dictionary <int, Vector2>();
     
     /// <summary>
     /// 帧更新
@@ -36,8 +24,6 @@ public partial class BattleDataManager
     /// </summary>
     public void destroy()
     {
-        pedestalDict.Clear();
-        turretIdList.Clear();
         turretLevelDict.Clear();
         
         emitDestroy();

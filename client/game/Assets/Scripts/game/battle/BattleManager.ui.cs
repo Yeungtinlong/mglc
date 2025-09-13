@@ -1,21 +1,10 @@
 public partial class BattleManager
 {
-    public void initBattleUI()
-    {
-        if (!isBattleOnly)
-        {
-            DYBattleData.shareData().ui2BattleAction = param =>
-            {
-                handleUI(param);
-            };    
-        }
-    }
-    
     /// <summary>
     /// 处理UI事件
     /// </summary>
     /// <param name="param"></param>
-    public void handleUI(UI2BattleParam param)
+    public void handleUI(Scene2BattleParam param)
     {
         if (param.type == UI2BattleType.pauseBattle)
         {
@@ -34,7 +23,7 @@ public partial class BattleManager
     /// <summary>
     /// 暂停战斗
     /// </summary>
-    public void pauseBattleUI(UI2BattleParam param)
+    public void pauseBattleUI(Scene2BattleParam param)
     {
         battleState = BattleState.pause;
     }
@@ -42,7 +31,7 @@ public partial class BattleManager
     /// <summary>
     /// 继续战斗
     /// </summary>
-    public void continueBattleUI(UI2BattleParam param)
+    public void continueBattleUI(Scene2BattleParam param)
     {
         battleState = BattleState.battleing;
     }
@@ -50,7 +39,7 @@ public partial class BattleManager
     /// <summary>
     /// 继续战斗
     /// </summary>
-    public void exitBattleUI(UI2BattleParam param)
+    public void exitBattleUI(Scene2BattleParam param)
     {
         exitBattle();
     }

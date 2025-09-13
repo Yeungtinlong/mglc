@@ -4,7 +4,7 @@ public partial class UIBattleLogic : BaseLogic
     /// 战斗到UI
     /// </summary>
     /// <param name="param"></param>
-    public void handleBattle2UI(Battle2UIParam param)
+    public void handleBattle2UI(Scene2UIParam param)
     {
         if (param.type == Battle2UIType.none)
         {
@@ -16,7 +16,7 @@ public partial class UIBattleLogic : BaseLogic
     /// 无操作
     /// </summary>
     /// <param name="param"></param>
-    public void handleNone(Battle2UIParam param)
+    public void handleNone(Scene2UIParam param)
     {
         TopTextInfoLogic.show("被点击了。。。");
     }

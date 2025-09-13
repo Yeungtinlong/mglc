@@ -36,9 +36,9 @@ public class GunEmiter : BaseEmiter
         BattleManager.instance.battleDataManager.addEmitItemData(itemData);
         
         // 创建怪物对象
-        BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
-            eventType = BattleSceneEventType.createBullet,
+            type = Battle2SceneType.createBullet,
             serialId = itemData.itemSerialId,
             prefab = prefab,
         });

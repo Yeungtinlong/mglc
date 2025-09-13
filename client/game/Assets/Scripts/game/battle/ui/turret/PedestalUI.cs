@@ -1,0 +1,28 @@
+using UnityEngine;
+
+/// <summary>
+/// 炮塔基座
+/// </summary>
+public class PedestalUI : MonoBehaviour
+{
+    // 基座Id
+    public int id;
+
+    // 基座类型 
+    public int turretType;
+    
+    private void OnMouseDown()
+    {
+        if (BattleUIManager.instance.pedestalUIManager.pedestalDict.TryGetValue(id, out var pedestalItemData) && 
+            pedestalItemData.turretType > 0)
+        {
+            DYBattleData.shareData().updateScene2UIType(Scene2UIType.tips, new Scene2UIParam()
+            {
+                msg = "这是炮台详情界面"
+            });
+            return;
+        }
+        
+        BattleUIManager.instance.pedestalUIManager.createTurretObj(id, TurretType.Gun);
+    }
+}

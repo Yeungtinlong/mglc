@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 /// <summary>
 /// 英雄战斗单位
 /// </summary>
@@ -20,8 +18,8 @@ public class BattleHeroUnitManager : BattleUnitManager
         }
         
         BaseUnit unit = new BaseUnit();
-        unit.unitObj = unitParam.unitObj;
-        unit.emiter = unitParam.unitObj.GetComponent<BaseEmiter>();
+        unit.emiter = unitParam.emiter;
+        unit.emiter.unit = unit;
         
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = NPCType.hero;
