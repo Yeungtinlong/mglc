@@ -93,14 +93,16 @@ public static partial class ResSystemUtils
     /// </summary>
     /// <param name="resId"></param>
     /// <param name="count">数量</param> 
-    public static void resUpdate(int resId, int count)
+    public static bool resUpdate(int resId, int count)
     {
         var resData = getResData(resId);
         resData.count += count;
         if (resData.count < 0)
         {
             resData.count = 0;
+            return false;
         }
+        return true;
     }
 
     /// <summary>

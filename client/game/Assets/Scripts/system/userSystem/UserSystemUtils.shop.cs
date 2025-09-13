@@ -10,6 +10,7 @@ public static partial class UserSystemUtils
     {
         var shopData = GPlayer.data.user.shopData;
         shopData.shopItemDict.Clear();
+        shopData.dayReward = 0;
         
         initShopRedPoint();
     }
@@ -18,27 +19,76 @@ public static partial class UserSystemUtils
     /// 商品购买
     /// </summary>
     /// <param name="id"></param>
-    public static void shopBuy(int id)
+    public static void shopBuy(EventShopBuyData evt)
     {
-        var shopData = GPlayer.data.user.shopData;
-        var shopItemDict = shopData.shopItemDict;
+        var id = evt.id;
+        var shopConfig = GShopConfig.getG(id);
+        if (shopConfig == null)
+        {
+            evt.code = ErrorCode.ERROR_CODE_PARAM_INVALID;
+            evt.message = "商品不存在";
+            return;
+        }
+        
+        var shopItemData = getShopItemData(id);
         
         // 是否已售罊
-
-        // 判断资源是否足够
-
-        // 发奖
-
-        // 更新商品数据
-        var shopItemData = getShopItemData(id);
-        shopItemData.buyCount += 1;
-
-        if (id == getShopDayRewardId())
+        if (shopItemData.buyCount >= shopConfig.maxCount)
         {
-            initShopRedPoint();
+            evt.code = ErrorCode.ERROR_CODE_PARAM_INVALID;
+            evt.message = "商品已售罊";
+            return;
         }
+        
+        // 判断资源是否足够
+        if (shopConfig.currencytype == EnumCurrencyType.diamond)
+        {
+            var result = ResSystemUtils.resUpdate(EnumCurrencyType.diamond, -shopConfig.price);
+            if (!result)
+            {
+                evt.code = ErrorCode.ERROR_CODE_RES_NOT_ENOUGH;
+                evt.message =  GLanguageConfig.getText("zuanshibuzu");
+                return;
+            }
+        }
+        
+        // 发奖
+        var rewardEvt = EventSendRewardData.create();
+        rewardEvt.rewardConfigId = shopConfig.reward;
+        rewardEvt.dispatch();
+        
+        evt.rewardList = rewardEvt.rewardList;
+        
+        // 更新商品数据
+        shopItemData.buyCount += 1;
     }
 
+    /// <summary>
+    /// 每日奖励
+    /// </summary>
+    /// <param name="evt"></param>
+    public static void dayReward(EventShopBuyData evt)
+    {
+        var shopData = GPlayer.data.user.shopData;
+        if (shopData.dayReward == 1)
+        {
+            evt.code = ErrorCode.ERROR_CODE_PARAM_INVALID;
+            evt.message = "商品已售罊";
+            return;
+        }
+        
+        GPlayer.data.user.shopData.dayReward = 1;
+        
+        // 发奖
+        var rewardEvt = EventSendRewardData.create();
+        rewardEvt.rewardConfigId = getDayRewardId();
+        rewardEvt.dispatch();
+        
+        evt.rewardList = rewardEvt.rewardList;
+        
+        initShopRedPoint();
+    }
+    
     /// <summary>
     /// 获取单个商品数据
     /// </summary>
@@ -67,9 +117,9 @@ public static partial class UserSystemUtils
     /// 商品每日奖励Id
     /// </summary>
     /// <returns></returns>
-    public static int getShopDayRewardId()
+    public static int getDayRewardId()
     {
-        return 1;
+        return 100001;
     }
 
     /// <summary>
@@ -93,8 +143,6 @@ public static partial class UserSystemUtils
     /// <returns></returns>
     public static bool isShopDayRewardCanReceive()
     {
-        var id = getShopDayRewardId();
-        var shopItemData = getShopItemData(id);
-        return shopItemData.buyCount == 0;
+        return GPlayer.data.user.shopData.dayReward == 0;
     }
 }
