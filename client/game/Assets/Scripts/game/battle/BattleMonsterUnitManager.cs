@@ -22,7 +22,6 @@ public class BattleMonsterUnitManager : BattleUnitManager
         }
         
         BaseUnit unit = new BaseUnit();
-        unit.unitObj = unitParam.unitObj;
         unit.posParam = unitParam.posParam;
         unit.posVec = unitParam.posParam.pos;
         unit.targetParam = unitParam.targetPosParam;

@@ -41,9 +41,9 @@ public class BattleMonsterSpawnManager
         });
         
         // 创建怪物对象
-        BattleManager.instance.battleSceneEventAction?.Invoke(new BattleSceneEventParam()
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
-            eventType = BattleSceneEventType.createMonster,
+            type = Battle2SceneType.createMonster,
             unitId = unitId,
             serialId = baseUnit.unitSerialId,
             pos = startPos,

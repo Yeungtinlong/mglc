@@ -8,10 +8,8 @@ public partial class UIBattleLogic : BaseLogic
     {
         base.onShow();
         
-        DYBattleData.shareData().battle2UIAction = (param) =>
-        { 
-            handleBattle2UI(param);
-        };
+        // 战斗场景2UI
+        DYBattleData.shareData().scene2UIAction = handleBattle2UI;
     }
 
     public override void onBindUIEvent()
@@ -21,10 +19,10 @@ public partial class UIBattleLogic : BaseLogic
         // 退出游戏
         model.exitBtn.onClick.Set(() =>
         {
-            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
-            {
-                type = UI2BattleType.exitBattle
-            });
+            // DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            // {
+            //     type = UI2BattleType.exitBattle
+            // });
             
             GameC.scene.openScene(new DefaultScene(), () =>
             {
@@ -38,10 +36,10 @@ public partial class UIBattleLogic : BaseLogic
         {
             model.continueBtn.visible = true;
             model.pauseBtn.visible = false;
-            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
-            {
-                type = UI2BattleType.pauseBattle
-            });
+            // DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            // {
+            //     type = UI2BattleType.pauseBattle
+            // });
         });
         
         // 继续
@@ -49,10 +47,10 @@ public partial class UIBattleLogic : BaseLogic
         {
             model.continueBtn.visible = false;
             model.pauseBtn.visible = true;
-            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
-            {
-                type = UI2BattleType.continueBattle
-            });
+            // DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            // {
+            //     type = UI2BattleType.continueBattle
+            // });
         });
     }
 

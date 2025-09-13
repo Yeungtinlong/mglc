@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 
@@ -99,14 +100,6 @@ public partial class DYBattleData : BaseDynamicData
     }
     // 战斗状态更新回调
     public Action<int> updateBattleStateAction;
-    
-    // 战斗到UI类型
-    private int _battle2UIType = Battle2UIType.none;
-    public Action<Battle2UIParam> battle2UIAction;
-    
-    // UI到战斗类型
-    private int _ui2battleType = UI2BattleType.none;
-    public Action<UI2BattleParam> ui2BattleAction;
 
     // 战斗模式
     public int battleMode = EnumBattleMode.none;
@@ -133,25 +126,6 @@ public partial class DYBattleData : BaseDynamicData
     public int beginBattleTime;
     public int defaultBeginBattleTime;
     
-    /// <summary>
-    /// 更新战斗到UI类型
-    /// </summary>
-    /// <param name="battle2UIType"></param>
-    /// <param name="param"></param>
-    public void updateBattle2UIType(int battle2UIType, Battle2UIParam param)
-    {
-        _battle2UIType = battle2UIType;
-        battle2UIAction?.Invoke(param);
-    }
-
-    /// <summary>
-    /// 更新战斗到UI类型
-    /// </summary>
-    /// <param name="battle2UIType"></param>
-    /// <param name="param"></param>
-    public void updateUI2BattleType(int ui2BattleType, UI2BattleParam param)
-    {
-        _ui2battleType = ui2BattleType;
-        ui2BattleAction?.Invoke(param);
-    }
+    // 位置
+    public Dictionary<int, Vector2> posMap = new Dictionary <int, Vector2>();
 }

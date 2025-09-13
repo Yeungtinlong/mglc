@@ -1,12 +1,15 @@
-using System;
 using UnityEngine;
 
-public class PathPos : MonoBehaviour
+public class PathPosUI : MonoBehaviour
 {
     // 下一个路径点位置
     [Tooltip("下一个路径点位置")]
     public GameObject nextPosObj;
 
+    // 是否最后一个路径点
+    [Tooltip("是否最后一个路径点")]
+    public bool isLastPos = false;
+    
     private void Awake()
     {
         GetComponent<SpriteRenderer>().enabled = false;

@@ -99,9 +99,6 @@ public class CreateBattleUnitParam
     // 单位Id
     public int unitId;
     
-    // 战斗单位
-    public GameObject unitObj;
-    
     // 位置参数
     public PathPosParam posParam;
 
@@ -110,4 +107,10 @@ public class CreateBattleUnitParam
     
     // 属性
     public List<AttributeKVData> attrKvList = new List<AttributeKVData>();
+
+    // 位置
+    public Vector2 pos;
+    
+    // 发射器
+    public BaseEmiter emiter;
 }

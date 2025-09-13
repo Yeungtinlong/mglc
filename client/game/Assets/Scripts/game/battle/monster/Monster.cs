@@ -36,11 +36,6 @@ public class Monster : MonoBehaviour
     
     void Update()
     {
-        if (BattleManager.instance == null)
-        {
-            return;
-        }
-        
         updatePos();
         
         // 测试使用
@@ -57,7 +52,7 @@ public class Monster : MonoBehaviour
     {
         if (unitSerialId < 0) return;
         
-        if (BattleManager.instance.battleDataManager.posMap.TryGetValue(unitSerialId, out var pos))
+        if (DYBattleData.shareData().posMap.TryGetValue(unitSerialId, out var pos))
         {
             transform.position = pos;
         }
