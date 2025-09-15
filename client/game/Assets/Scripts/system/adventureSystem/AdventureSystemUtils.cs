@@ -23,7 +23,6 @@ public static class AdventureSystemUtils
         
         if (DYBattleData.shareData().isSpeed)
         {
-            upRate += GConstant.battleSpeedUp;
         }
         
         return upRate;

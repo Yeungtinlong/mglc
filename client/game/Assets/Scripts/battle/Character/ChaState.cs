@@ -667,7 +667,6 @@ public partial class ChaState
         double scale = 1F;
         if (skillObj.model.skillConfig.title == 1)
         {
-            scale -= pkg[GAttributeType.BigSkillCd];;
         }
 
         return scale;
