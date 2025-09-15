@@ -15,7 +15,7 @@ public static class UIShowUtils
         //添加需要打开的界面 addPanelAction(action,isTop) //isTop为true时，将会把该界面置顶显示，否则将会按添加的顺序显示
         addPanelAction(() =>
         {
-            LayerHeroLogic.show();
+            LayerGameLogic.show();
             return true;
         },true);
         

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="100,122" pivot="0.5,0.5" extention="Button">
+  <controller name="stateController" pages="0,pass,1,select,2,unpass" selected="0">
+    <remark page="0" value="通过"/>
+    <remark page="1" value="选中"/>
+    <remark page="2" value="未通过"/>
+  </controller>
+  <controller name="starShowController" pages="0,none,1,show" selected="1">
+    <remark page="0" value="不显示"/>
+    <remark page="1" value="显示"/>
+  </controller>
+  <displayList>
+    <image id="n24_rdox" name="n24" src="rdox5" fileName="textures/ic_mb1.png" xy="0,0">
+      <gearDisplay controller="stateController" pages="0"/>
+    </image>
+    <image id="n25_rdox" name="n25" src="rdox6" fileName="textures/ic_mb2.png" xy="0,0">
+      <gearDisplay controller="stateController" pages="1"/>
+    </image>
+    <image id="n27_rdox" name="n27" src="rdox5" fileName="textures/ic_mb1.png" xy="0,0" grayed="true">
+      <gearDisplay controller="stateController" pages="2"/>
+    </image>
+    <list id="n26_rdox" name="starList" xy="3,89" size="92,33" layout="row" colGap="-3" defaultItem="ui://qqeb7ivjrdoxoy1ol5" autoClearItems="true">
+      <gearDisplay controller="starShowController" pages="1"/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

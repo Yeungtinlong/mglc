@@ -302,3 +302,26 @@ public class EnumCurrencyType
     // 钻石
     public const int diamond = 1;
 }
+
+/// <summary>
+/// 底部导航类型
+/// </summary>
+public class EnumNavType
+{
+    public const int none = 0;
+
+    // 商店
+    public const int shop = 1;
+    
+    // 防御塔
+    public const int turret = 2;
+    
+    // 战斗
+    public const int battle = 3;
+    
+    // 车头
+    public const int train = 4;
+    
+    // 英雄
+    public const int hero = 5;
+}

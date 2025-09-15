@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" opaque="false" designImage="ui://17rozxrvrdox7">
+  <controller name="navigationController" pages="0,none,1,shop,2,turret,3,battle,4,train,5,hero" selected="0">
+    <remark page="1" value="商店"/>
+    <remark page="2" value="防御塔"/>
+    <remark page="3" value="战斗"/>
+    <remark page="4" value="车头"/>
+    <remark page="5" value="英雄"/>
+  </controller>
+  <displayList>
+    <component id="n4_rdox" name="shopBtn" src="rdox0" fileName="ItemNavigation.xml" xy="-11,1485">
+      <Button title="商店" icon="ui://17rozxrvrdox3" controller="navigationController" page="1"/>
+    </component>
+    <component id="n3_rdox" name="turretBtn" src="rdox0" fileName="ItemNavigation.xml" xy="135,1485">
+      <Button title="防御塔" icon="ui://17rozxrvrdox2" controller="navigationController" page="2"/>
+    </component>
+    <component id="n1_rdox" name="battleBtn" src="rdox0" fileName="ItemNavigation.xml" xy="283,1485">
+      <Button title="战斗" controller="navigationController" page="3"/>
+    </component>
+    <component id="n0_rdox" name="trainBtn" src="rdox0" fileName="ItemNavigation.xml" xy="433,1485">
+      <Button title="车头" icon="ui://17rozxrvrdox1" controller="navigationController" page="4"/>
+    </component>
+    <component id="n2_rdox" name="heorBtn" src="rdox0" fileName="ItemNavigation.xml" xy="583,1485">
+      <Button title="英雄" icon="ui://17rozxrvrdox5" controller="navigationController" page="5"/>
+    </component>
+  </displayList>
+</component>

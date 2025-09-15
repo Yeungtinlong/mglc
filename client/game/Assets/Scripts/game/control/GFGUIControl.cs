@@ -101,12 +101,40 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg Common
 		ItemRedPoint.KEYS.registFGUI();
 		ItemEffectObj.KEYS.registFGUI();
+		ItemRes.KEYS.registFGUI();
+		ItemResAdd.KEYS.registFGUI();
+		ItemFuncBtn.KEYS.registFGUI();
+		ItemResEnergyAdd.KEYS.registFGUI();
+		ItemStar.KEYS.registFGUI();
 
 		// auto add pkg LayerHero
 		LayerHero.KEYS.registFGUI();
 
 		// auto add pkg UIBattle
 		UIBattle.KEYS.registFGUI();
+
+		// auto add pkg LayerMain
+		LayerMain.KEYS.registFGUI();
+		ItemChapterLevelBtn.KEYS.registFGUI();
+		ItemMainLevelPass.KEYS.registFGUI();
+		ItemMainGoBtn.KEYS.registFGUI();
+
+		// auto add pkg UINavigation
+		ItemNavigation.KEYS.registFGUI();
+		UINavigation.KEYS.registFGUI();
+		ItemNavigationContent.KEYS.registFGUI();
+
+		// auto add pkg LayerGame
+		LayerGame.KEYS.registFGUI();
+
+		// auto add pkg LayerShop
+		LayerShop.KEYS.registFGUI();
+
+		// auto add pkg LayerTurret
+		LayerTurret.KEYS.registFGUI();
+
+		// auto add pkg LayerTrain
+		LayerTrain.KEYS.registFGUI();
 
 		// auto add end
     }

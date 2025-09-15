@@ -46,4 +46,14 @@ public class EnumSysEvent
     /// 英雄升级
     /// </summary>
     public const int heroLevel = 10008;
+
+    /// <summary>
+    /// 炮台升级
+    /// </summary>
+    public const int turretLevel = 10009;
+
+    /// <summary>
+    /// 资源变化
+    /// </summary>
+    public const int resUpdate = 10010;
 }

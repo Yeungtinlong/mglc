@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" pivot="0.5,0.5" extention="Button" designImage="ui://qqeb7ivjgaj6oy1okc">
+  <displayList>
+    <image id="n4_rdox" name="n4" src="gaj6oy1okp" fileName="textures/ic_db.png" xy="609,359" size="118,264"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

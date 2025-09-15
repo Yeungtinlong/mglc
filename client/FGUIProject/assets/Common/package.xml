@@ -7,6 +7,35 @@
     <component id="12uxmeaaa9o" name="ItemRedPoint.xml" path="/" exported="true"/>
     <component id="s66zoy1oka" name="ItemNullBtn.xml" path="/" exported="true"/>
     <component id="munz1" name="TestBtn.xml" path="/" exported="true"/>
+    <image id="gaj6oy1okb" name="ic_huobit.png" path="/textures/" exported="true"/>
+    <image id="gaj6oy1okc" name="主界面字号.png" path="/textures/"/>
+    <component id="gaj6oy1okd" name="ItemRes.xml" path="/" exported="true"/>
+    <image id="gaj6oy1oke" name="icon_xing.png" path="/textures/" exported="true"/>
+    <component id="gaj6oy1okf" name="ItemResAdd.xml" path="/" exported="true"/>
+    <image id="gaj6oy1okg" name="icon_+.png" path="/textures/"/>
+    <image id="gaj6oy1okh" name="icon_chepiao.png" path="/textures/" exported="true"/>
+    <component id="gaj6oy1oki" name="ItemResAddBtn.xml" path="/"/>
+    <component id="gaj6oy1okj" name="ItemRes@style1.xml" path="/" exported="true"/>
+    <image id="gaj6oy1okk" name="icon_guanggao.png" path="/textures/"/>
+    <image id="gaj6oy1okl" name="icon_!hong.png" path="/textures/"/>
+    <image id="gaj6oy1okm" name="ic_sz.png" path="/textures/"/>
+    <component id="gaj6oy1okn" name="ItemTest.xml" path="/"/>
+    <component id="gaj6oy1oko" name="ItemSettingBtn.xml" path="/" exported="true"/>
+    <image id="gaj6oy1okp" name="ic_db.png" path="/textures/" exported="true" scale="9grid" scale9grid="29,21,58,42"/>
+    <image id="gaj6oy1okq" name="ic_phb.png" path="/textures/"/>
+    <component id="rdoxoy1okr" name="ItemRankBtn.xml" path="/" exported="true"/>
+    <image id="rdoxoy1oks" name="ic_rw.png" path="/textures/" exported="true"/>
+    <image id="rdoxoy1okt" name="ic_tzs.png" path="/textures/" exported="true"/>
+    <component id="rdoxoy1oku" name="ItemFuncBtn.xml" path="/" exported="true"/>
+    <image id="rdoxoy1okw" name="ic_yqyl.png" path="/textures/" exported="true"/>
+    <image id="rdoxoy1okx" name="ic_yxq.png" path="/textures/" exported="true"/>
+    <image id="rdoxoy1oky" name="ic_lh.png" path="/textures/" exported="true"/>
+    <component id="rdoxoy1ol0" name="ItemResEnergyAdd.xml" path="/" exported="true"/>
+    <image id="rdoxoy1ol1" name="icon_fanye.png" path="/textures/" exported="true"/>
+    <image id="rdoxoy1ol2" name="icon_lanse.png" path="/textures/" exported="true"/>
+    <image id="rdoxoy1ol3" name="icon_lvse.png" path="/textures/" exported="true"/>
+    <image id="rdoxoy1ol4" name="ic_mbxing.png" path="/textures/" exported="true"/>
+    <component id="rdoxoy1ol5" name="ItemStar.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

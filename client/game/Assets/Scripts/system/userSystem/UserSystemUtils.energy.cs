@@ -49,7 +49,7 @@ public static partial class UserSystemUtils
         }
         
         var lastRecoverTime = energyData.lastRecoverTime;
-        var curTime = getCurServerTimeMillis();
+        var curTime = getCurTimeMs();
         if (lastRecoverTime == 0)
         {
             energyData.lastRecoverTime = curTime;
@@ -70,8 +70,9 @@ public static partial class UserSystemUtils
         // 恢复体力数
         recoverCount *= tmpRecoverCount;
         recoverCount = Mathf.Min(recoverCount, maxCount - energyData.count);
+
+        updateEnergyCount(recoverCount);
         
-        energyData.count += recoverCount;
         if (energyData.count >= maxCount)
         {
             energyData.lastRecoverTime = 0;
@@ -103,14 +104,49 @@ public static partial class UserSystemUtils
             // 扣体力后，小于最大体力需要计时
             if (beforeCount >= maxCount && tmpCount < maxCount)
             {
-                energyData.lastRecoverTime = getCurServerTimeMillis();
+                energyData.lastRecoverTime = getCurTimeMs();
             }
         }
         
         energyData.count += val;
+
+        // 体力变化
+        var resEvt = EventResUpdateData.create();
+        resEvt.resId = EnumResType.energy;
+        resEvt.dispatch();
+        
         return true;
     }
-    
+
+    /// <summary>
+    /// 体力倒计时剩余时间
+    /// </summary>
+    /// <returns></returns>
+    public static int getEnergyLeftTime()
+    {
+        var energyData = GPlayer.data.user.energyData;
+        var maxCount = getEnergyMaxCount();
+        var count = energyData.count;
+        if (maxCount <= count)
+        {
+            return 0;
+        }
+        
+        var recoverTime = getEnergyRecoverTime();
+        var curTime = getCurTimeMs();
+        if (curTime == 0)
+        {
+            return 0;
+        }
+        
+        var leftTime = energyData.lastRecoverTime + recoverTime - curTime;
+        if (leftTime <= 0)
+        {
+            leftTime = 0;
+        }
+        return (int)leftTime;
+    }
+
     /// <summary>
     /// 体力是否足够
     /// </summary>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="17rozxrv">
+  <resources>
+    <component id="rdox0" name="ItemNavigation.xml" path="/"/>
+    <image id="rdox1" name="icon_dct.png" path="/textures/"/>
+    <image id="rdox2" name="icon_dlt.png" path="/textures/"/>
+    <image id="rdox3" name="icon_dsd.png" path="/textures/"/>
+    <image id="rdox4" name="icon_dxz.png" path="/textures/"/>
+    <image id="rdox5" name="icon_dyx.png" path="/textures/"/>
+    <image id="rdox6" name="icon_dzhand.png" path="/textures/"/>
+    <image id="rdox7" name="主界面字号.png" path="/textures/"/>
+    <image id="rdox8" name="主界面1334.png" path="/textures/"/>
+    <component id="rdox9" name="UINavigation.xml" path="/" exported="true"/>
+    <component id="rdoxa" name="ItemNavigationContent.xml" path="/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>
