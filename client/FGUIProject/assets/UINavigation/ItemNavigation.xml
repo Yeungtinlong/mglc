@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="185,185" extention="Button" designImage="ui://17rozxrvrdox7" designImageOffsetX="-281" designImageOffsetY="-1485" designImageAlpha="0">
+  <controller name="button" exported="true" pages="0,up,1,down" selected="1">
+    <remark page="1" value="选中"/>
+  </controller>
+  <displayList>
+    <image id="n0_rdox" name="n0" src="rdox4" fileName="textures/icon_dxz.png" xy="7,6">
+      <gearDisplay controller="button" pages="1"/>
+    </image>
+    <loader id="n1_rdox" name="icon" xy="0,-14" size="180,180" url="ui://17rozxrvrdox6">
+      <gearXY controller="button" pages="0,1" values="5,15|0,-14"/>
+    </loader>
+    <text id="n2_rdox" name="title" xy="49,123" pivot="0.5,0.5" size="82,53" font="ui://qqeb7ivjta6eeaaa33" fontSize="39" color="#dbf1f4" align="center" strokeColor="#000000" strokeSize="5" text="战斗">
+      <gearDisplay controller="button" pages="1"/>
+    </text>
+    <component id="n6_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="114,13" visible="false">
+      <relation target="n1_rdox" sidePair="top-top"/>
+    </component>
+  </displayList>
+  <Button mode="Radio"/>
+</component>

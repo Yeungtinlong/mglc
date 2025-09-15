@@ -29,17 +29,12 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                var shopEvt = EventShopBuyData.create();
-                shopEvt.type = 2;
-                shopEvt.id = 101;
-                shopEvt.dispatch(() =>
-                {
-                    Ctrl.log("[购买成功]: " + shopEvt.message);
-                });
+                UserSystemUtils.getTurrentLevelCostResCount();
                 break;
             }
             case KeyCode.Q:
             {
+                UserSystemUtils.updateEnergyCount(-1);
                 break;
             }
             case KeyCode.Y:

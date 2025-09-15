@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="199,52" designImage="ui://qqeb7ivjgaj6oy1okc">
+  <displayList>
+    <component id="n4_gaj6" name="resComp" src="gaj6oy1okd" fileName="ItemRes.xml" xy="1,1"/>
+    <component id="n3_gaj6" name="addBtn" src="gaj6oy1oki" fileName="ItemResAddBtn.xml" xy="152,4"/>
+  </displayList>
+</component>

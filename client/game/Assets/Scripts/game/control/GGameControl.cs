@@ -39,22 +39,20 @@ public class GGameControl : GameControl
     {
         SSet<string> set = new SSet<string>();
         set.add("scene/root.unity");
-        set.add("fonts/aa_mei_ren_zhuan.ttf");
+        set.add("fonts/FZY3JW.ttf");
 
         MainLayer.updatInfo("加载资源...");
 
         int loadCount = 0;
         AssetControl.loadSetVersionAsset(set, ((b, s, arg3) =>
         {
-            Font font = (Font)arg3["fonts/aa_mei_ren_zhuan.ttf"];
-            FontManager.RegisterFont(new DynamicFont("aa_mei_ren_zhuan", font));
+            Font font = (Font)arg3["fonts/FZY3JW.ttf"];
+            FontManager.RegisterFont(new DynamicFont("FZY3JW", font));
             //编辑器用的默认字体配置
-            UIConfig.defaultFont = "aa_mei_ren_zhuan";
+            UIConfig.defaultFont = "FZY3JW";
             //预加载package
             GameC.fgui.preLoadPackage(() => { onStepPreLoadAssetsOver(); });
         }));
-        
-        
     }
 
     protected override void onPrivacyAndEula(Action over)

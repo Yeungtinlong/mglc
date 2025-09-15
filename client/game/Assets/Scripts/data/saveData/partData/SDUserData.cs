@@ -24,4 +24,7 @@ public partial class SDUserData : BaseSaveData
     
     // 英雄数据
     public HeroData heroData = new HeroData();
+    
+    // 炮台数据
+    public TurretData turretData = new TurretData();
 }

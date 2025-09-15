@@ -33,6 +33,14 @@
         {
             "key" : "heroLevel",
             "des" : "英雄升级"
+        },
+        {
+            "key" : "turretLevel",
+            "des" : "炮台升级"
+        },
+        {
+            "key" : "resUpdate",
+            "des" : "资源变化"
         }
     ]
 }

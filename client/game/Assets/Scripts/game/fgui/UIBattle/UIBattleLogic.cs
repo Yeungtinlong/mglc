@@ -26,7 +26,7 @@ public partial class UIBattleLogic : BaseLogic
             
             GameC.scene.openScene(new DefaultScene(), () =>
             {
-                LayerHeroLogic.layerHeroLogic.model.visible = true;
+                LayerHeroLogic.logic.model.visible = true;
                 UIBattleLogic.dispose();
             });
         });

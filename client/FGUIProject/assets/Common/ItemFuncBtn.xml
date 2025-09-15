@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="106,117" pivot="0.5,0.5" extention="Button" designImage="ui://qqeb7ivjgaj6oy1okc" designImageOffsetX="-618" designImageOffsetY="-352">
+  <displayList>
+    <loader id="n5_rdox" name="icon" xy="0,-2" size="100,100" url="ui://qqeb7ivjrdoxoy1oks" clearOnPublish="true"/>
+    <component id="n6_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="64,7"/>
+    <text id="n7_rdox" name="title" xy="27,88" pivot="0.5,0.5" size="44,29" font="ui://qqeb7ivjta6eeaaa33" fontSize="20" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="任务"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

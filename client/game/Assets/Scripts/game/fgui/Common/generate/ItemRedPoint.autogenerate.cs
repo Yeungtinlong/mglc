@@ -27,7 +27,7 @@ public class ItemRedPoint : BaseItemModel
     }
     public ItemRedPointLogic logic => (ItemRedPointLogic) _logic;
 
-    public FGUITextField numLb;
+    public GImage redPointImg;
 
     public ItemRedPoint(string subName) : base(subName)
     {
@@ -51,7 +51,7 @@ public class ItemRedPoint : BaseItemModel
         {
             if (subName == KEYS.none)
             {
-                numLb = (FGUITextField)GetChildAt(1);
+                redPointImg = (GImage)GetChildAt(0);
             }
         }
         catch (Exception e)

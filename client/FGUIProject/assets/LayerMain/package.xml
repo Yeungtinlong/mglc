@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="jnq181g9">
+  <resources>
+    <component id="gaj60" name="LayerMain.xml" path="/" exported="true"/>
+    <image id="gaj61" name="bg_mdh.png" path="/textures/"/>
+    <image id="gaj62" name="主界面字号.png" path="/textures/"/>
+    <image id="rdox3" name="bg_chetou.png" path="/textures/"/>
+    <component id="rdox4" name="ItemMainArrow.xml" path="/"/>
+    <image id="rdox5" name="ic_mb1.png" path="/textures/"/>
+    <image id="rdox6" name="ic_mb2.png" path="/textures/"/>
+    <component id="rdox7" name="ItemChapterLevelBtn.xml" path="/"/>
+    <image id="rdox8" name="ic_mbh.png" path="/textures/"/>
+    <image id="rdox9" name="ic_mbk.png" path="/textures/"/>
+    <image id="rdoxa" name="ic_tiao1.png" path="/textures/"/>
+    <image id="rdoxb" name="bg_tg.png" path="/textures/"/>
+    <image id="rdoxc" name="ic_tiao2.png" path="/textures/" scale="9grid" scale9grid="5,7,10,7"/>
+    <component id="rdoxd" name="ItemMainLevelPass.xml" path="/"/>
+    <image id="rdoxe" name="icon_db.png" path="/textures/"/>
+    <image id="rdoxf" name="bg_zj3.png" path="/textures/"/>
+    <image id="rdoxg" name="bg_zj1.png" path="/textures/"/>
+    <image id="rdoxh" name="bg_zj2.png" path="/textures/"/>
+    <component id="rdoxi" name="ItemMainGoNewChapterBtn.xml" path="/"/>
+    <component id="rdoxj" name="ItemMainGoBtn.xml" path="/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

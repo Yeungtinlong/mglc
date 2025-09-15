@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="32,30">
+  <controller name="stateController" pages="0,none,1,star" selected="1"/>
+  <displayList>
+    <image id="n0_rdox" name="n0" src="rdoxoy1ol4" fileName="textures/ic_mbxing.png" xy="0,1">
+      <gearDisplay controller="stateController" pages="0"/>
+    </image>
+    <image id="n1_rdox" name="n1" src="gaj6oy1oke" fileName="textures/icon_xing.png" xy="0,1" size="32,30">
+      <gearDisplay controller="stateController" pages="1"/>
+    </image>
+  </displayList>
+</component>

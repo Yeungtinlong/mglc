@@ -32,6 +32,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
         
         // 商店红点
         UserSystemUtils.initShopRedPoint();
+        
+        // 炮台红点
+        UserSystemUtils.initTurrentRedPoint();
     }
 
     public override void onUpdate(int dt)

@@ -4,7 +4,7 @@
     <graph id="n150_munz" name="n150" xy="0,0" size="750,1667" type="rect" lineSize="0" fillColor="#ff999900">
       <relation target="" sidePair="width-width,height-height"/>
     </graph>
-    <text id="n120_bo8x" name="numLb" xy="255,666" pivot="0.5,0.5" size="232,52" font="ui://qqeb7ivjta6eeaaa33" fontSize="38" color="#fffce5" strokeColor="#000000" strokeSize="3" text="欢迎进入游戏"/>
+    <text id="n120_bo8x" name="numLb" xy="236,666" pivot="0.5,0.5" size="270,52" font="ui://qqeb7ivjta6eeaaa33" fontSize="38" color="#fffce5" strokeColor="#000000" strokeSize="3" text="这是英雄级界面"/>
     <component id="n149_munz" name="startBattleBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="53,44">
       <Button title="战斗"/>
     </component>

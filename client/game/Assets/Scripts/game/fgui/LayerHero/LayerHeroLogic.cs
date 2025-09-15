@@ -9,12 +9,16 @@ public partial class LayerHeroData : IShowData
 }
 public partial class LayerHeroLogic : BaseLogic
 {
-    public static LayerHeroLogic layerHeroLogic;
+    private static LayerHeroLogic _logic;
+    public static LayerHeroLogic logic => _logic;
+
 
     public override void onShow()
     {
         base.onShow();
-        layerHeroLogic = this;
+        _logic = this;
+        
+        addTimeOutFunc((() => { MainC.audio.playMusic(ConstantUtils.bgmMusic, true); }), 5000);
     }
 
     public override void onBindUIEvent()
@@ -26,7 +30,7 @@ public partial class LayerHeroLogic : BaseLogic
         {
             GameC.scene.openScene(new BattleScene(), () =>
             {
-                layerHeroLogic.model.visible = false;
+                model.visible = false;
                 UIBattleLogic.show();
             });
         });
