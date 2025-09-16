@@ -3,66 +3,79 @@
     [
         "0",
         "",
+        "",
         ""
     ],
     [
         "章节ID",
         "包含小关",
-        "章节名字"
+        "章节名字",
+        "场景入口图标"
     ],
     [
         "csk",
         "cs",
-        "cs"
+        "cs",
+        "csr"
     ],
     [
         "int",
         "int[]",
+        "string",
         "string"
     ],
     [
         "id",
         "level",
-        "desc"
+        "desc",
+        "icon"
     ],
     [
         "1",
         "101,102",
-        "chapter1"
+        "chapter1",
+        "icon/chapter/130101.png"
     ],
     [
         "2",
         "111,112,113",
-        "chapter2"
+        "chapter2",
+        "icon/chapter/130101.png"
     ],
     [
         "3",
         "121,122,123",
-        "chapter3"
+        "chapter3",
+        "icon/chapter/130101.png"
     ],
     [
         "4",
         "131,132,133",
-        "chapter4"
+        "chapter4",
+        "icon/chapter/130101.png"
     ],
     [
         "5",
         "141,142,143",
-        "chapter5"
+        "chapter5",
+        "icon/chapter/130101.png"
     ],
     [
         "6",
         "151,152,153",
-        "chapter6"
+        "chapter6",
+        "icon/chapter/130101.png"
     ],
     [
         "7",
         "161,162,163",
-        "chapter7"
+        "chapter7",
+        "icon/chapter/130101.png"
     ],
     [
         "8",
         "171,172,173",
-        "chapter8"
+        "chapter8",
+        "icon/chapter/130101.png"
     ]
 ]
