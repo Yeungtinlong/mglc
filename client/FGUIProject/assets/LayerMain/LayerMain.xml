@@ -14,23 +14,23 @@
     <component id="n8_rdox" name="rankBtn" src="rdoxoy1okr" fileName="ItemRankBtn.xml" pkg="qqeb7ivj" xy="608,217"/>
     <component id="n12_rdox" name="settingBtn" src="gaj6oy1oko" fileName="ItemSettingBtn.xml" pkg="qqeb7ivj" xy="24,240"/>
     <image id="n21_rdox" name="n21" src="rdox3" fileName="textures/bg_chetou.png" xy="3,233"/>
-    <image id="n7_rdox" name="n7" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="608,359" size="118,242" group="n13_rdox">
+    <image id="n7_rdox" name="n7" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="608,359" size="118,246" group="n13_rdox">
       <relation target="n14_rdox" sidePair="bottomext-bottom"/>
     </image>
-    <list id="n14_rdox" name="rightFuncBtnList" xy="618,351" size="107,252" group="n13_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
+    <list id="n14_rdox" name="rightFuncBtnList" xy="618,351" size="107,241" group="n13_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
       <item/>
       <item/>
     </list>
-    <group id="n13_rdox" name="gRightBtn" xy="608,351" size="118,252"/>
-    <image id="n15_rdox" name="n15" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="24,359" size="118,366" group="n17_rdox">
+    <group id="n13_rdox" name="gRightBtn" xy="608,351" size="118,254"/>
+    <image id="n15_rdox" name="n15" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="24,359" size="118,373" group="n17_rdox">
       <relation target="n16_rdox" sidePair="bottomext-bottom"/>
     </image>
-    <list id="n16_rdox" name="leftFuncBtnList" xy="34,351" size="107,369" group="n17_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
+    <list id="n16_rdox" name="leftFuncBtnList" xy="34,351" size="107,368" group="n17_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <group id="n17_rdox" name="gLeftBtn" xy="24,351" size="118,374"/>
+    <group id="n17_rdox" name="gLeftBtn" xy="24,351" size="118,381"/>
     <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="78,824"/>
     <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="612,824" scale="-1,1"/>
     <list id="n27_rdox" name="levelList" xy="212,914" size="317,128" layout="row" colGap="14" defaultItem="ui://jnq181g9rdox7" align="center" autoClearItems="true">

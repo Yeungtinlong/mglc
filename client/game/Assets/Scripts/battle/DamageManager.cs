@@ -112,8 +112,6 @@ public partial class DamageManager : IManager
             {
                 dInfo.dphResultData = getAttributeDPH(accterPk, dInfo.defenderAG, dInfo.damageOrigin);
                 dInfo.dphResultData.isRecover = true;
-                dInfo.dphResultData.recoverHp = (int)dInfo.damageVal.hp * (1 + accterPk[GAttributeType.Treat]) *
-                                                (1 + dInfo.defenderAG[GAttributeType.BeTreat]);
                 dInfo.dphResultData.recoverMp = (int)dInfo.damageVal.mp;
                 dInfo.dphResultData.shield = (int)dInfo.damageVal.shield;
 
@@ -328,7 +326,7 @@ public partial class DamageManager : IManager
         //攻击-防御
         var physicsActionId = attrPackage.addAction(GAttributeType.Physics, 
             AttributePackage.EnumAttributesAction.ADD, 
-            -dInfo.defender.pkg[GAttributeType.Def] * dInfo.defender.pkg[GAttributeType.DefRate]);
+            -dInfo.defender.pkg[GAttributeType.Def]);
         cacheActions.Add(new ValueTuple<int, int>(GAttributeType.Physics, physicsActionId));
 
         if (timelineDamage != null)

@@ -19,6 +19,7 @@ public partial class UINavigationLogic : BaseLogic
         navBtns.Add(model.navComp.trainBtn);
         navBtns.Add(model.navComp.heorBtn);
         
+
         // 导航变化事件
         model.navComp.navigationController.onChanged.Set(() =>
         {

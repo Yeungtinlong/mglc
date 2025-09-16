@@ -12,7 +12,7 @@ public static partial class BattleUtils
     {
         var newTimelineModel = timeline.model;
         var distance = getDistance(timeline.caster, timeline.defender);
-        var bulletTime = (float)distance / GConstant.bulletSpeed;
+        var bulletTime = 1F;
         newTimelineModel.bulletTime = bulletTime;
         
         var bulletHandle = TimelineScripts.functions[TimelineScripts.playSightEffectOnDefenderBullet];
