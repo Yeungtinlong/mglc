@@ -16,6 +16,10 @@ public partial class LayerMainLogic : BaseLogic
         
         config.isCenter = true;
         config.isNotFullScreen = false;
+        
+        model.topGra.visible = false;
+        model.bottomGra.visible = false;
+        model.bottom1Gra.visible = false;
     }
 
     public override void onBindUIEvent()

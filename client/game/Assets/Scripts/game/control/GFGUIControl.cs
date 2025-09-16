@@ -41,7 +41,7 @@ public class GFGUIControl : FGUIControl
     {
         Vector2 info = getResolutionInfo();
         GRoot.inst.SetContentScaleFactor((int) info.x, (int) info.y,
-            UIContentScaler.ScreenMatchMode.MatchHeight);
+            UIContentScaler.ScreenMatchMode.MatchWidth);
     }
     /// <summary>
     /// 预缓存FGUI

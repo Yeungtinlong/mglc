@@ -21,6 +21,7 @@
     <image id="rdoxh" name="bg_zj2.png" path="/textures/"/>
     <component id="rdoxi" name="ItemMainGoNewChapterBtn.xml" path="/"/>
     <component id="rdoxj" name="ItemMainGoBtn.xml" path="/"/>
+    <image id="rdoxm" name="主界面1334.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

@@ -33,6 +33,7 @@ public class LayerMain : BaseModel
     public ItemResEnergyAdd energyComp;
     public ItemRes starComp;
     public GGroup gResTop2;
+    public GGroup gTop;
     public GButton rankBtn;
     public GButton settingBtn;
     public GList rightFuncBtnList;
@@ -41,8 +42,13 @@ public class LayerMain : BaseModel
     public GButton rightArrowBtn;
     public GList levelList;
     public GList passList;
-    public GButton goChapterBtn;
+    public GGroup gContent;
+    public GGraph topGra;
+    public GGraph bottomGra;
+    public GGraph bottom1Gra;
     public ItemMainGoBtn goBtn;
+    public GButton goChapterBtn;
+    public GGroup gBottom;
     public LayerMain(string subName) : base(subName)
     {
     }
@@ -62,16 +68,22 @@ public class LayerMain : BaseModel
                 energyComp = (ItemResEnergyAdd)GetChildAt(5);
                 starComp = (ItemRes)GetChildAt(6);
                 gResTop2 = (GGroup)GetChildAt(7);
-                rankBtn = (GButton)GetChildAt(8);
-                settingBtn = (GButton)GetChildAt(9);
-                rightFuncBtnList = (GList)GetChildAt(12);
-                leftFuncBtnList = (GList)GetChildAt(14);
-                leftArrowBtn = (GButton)GetChildAt(15);
-                rightArrowBtn = (GButton)GetChildAt(16);
-                levelList = (GList)GetChildAt(17);
-                passList = (GList)GetChildAt(20);
-                goChapterBtn = (GButton)GetChildAt(21);
-                goBtn = (ItemMainGoBtn)GetChildAt(22);
+                gTop = (GGroup)GetChildAt(8);
+                rankBtn = (GButton)GetChildAt(9);
+                settingBtn = (GButton)GetChildAt(10);
+                rightFuncBtnList = (GList)GetChildAt(13);
+                leftFuncBtnList = (GList)GetChildAt(15);
+                leftArrowBtn = (GButton)GetChildAt(16);
+                rightArrowBtn = (GButton)GetChildAt(17);
+                levelList = (GList)GetChildAt(18);
+                passList = (GList)GetChildAt(21);
+                gContent = (GGroup)GetChildAt(22);
+                topGra = (GGraph)GetChildAt(23);
+                bottomGra = (GGraph)GetChildAt(24);
+                bottom1Gra = (GGraph)GetChildAt(25);
+                goBtn = (ItemMainGoBtn)GetChildAt(26);
+                goChapterBtn = (GButton)GetChildAt(27);
+                gBottom = (GGroup)GetChildAt(28);
             }
         }
         catch (Exception e)
