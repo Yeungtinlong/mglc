@@ -57,11 +57,11 @@ public class ItemNavigationContent : BaseItemModel
             if (subName == KEYS.none)
             {
                 navigationController = GetControllerAt(0);
-                shopBtn = (ItemNavigation)GetChildAt(0);
-                turretBtn = (ItemNavigation)GetChildAt(1);
-                battleBtn = (ItemNavigation)GetChildAt(2);
-                trainBtn = (ItemNavigation)GetChildAt(3);
-                heorBtn = (ItemNavigation)GetChildAt(4);
+                shopBtn = (ItemNavigation)GetChildAt(1);
+                turretBtn = (ItemNavigation)GetChildAt(2);
+                battleBtn = (ItemNavigation)GetChildAt(3);
+                trainBtn = (ItemNavigation)GetChildAt(4);
+                heorBtn = (ItemNavigation)GetChildAt(5);
             }
         }
         catch (Exception e)

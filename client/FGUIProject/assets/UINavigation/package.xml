@@ -12,6 +12,7 @@
     <image id="rdox8" name="主界面1334.png" path="/textures/"/>
     <component id="rdox9" name="UINavigation.xml" path="/" exported="true"/>
     <component id="rdoxa" name="ItemNavigationContent.xml" path="/"/>
+    <image id="rdoxb" name="icon_db.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
