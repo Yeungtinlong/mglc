@@ -28,7 +28,9 @@ public partial class LayerMainLogic
         // 前往最新章节
         model.goChapterBtn.onClick.Set(() =>
         {
+            hideChapterAniItem();
             goChapter(0);
+            playChapterAni();
         });
         
         minChapterId = AdventureSystemUtils.minChapterId;
@@ -63,6 +65,9 @@ public partial class LayerMainLogic
         // 显示章节关卡奖励
         showChapterLevelReward();
 
+        // 发车状态
+        refreshGoBtnState();
+        
         // 前往最新章节
         refreshGoNewChapter();
         
@@ -178,6 +183,38 @@ public partial class LayerMainLogic
         }
     }
 
+    /// <summary>
+    /// 刷新发车按钮状态
+    /// </summary>
+    public void refreshGoBtnState()
+    {
+        if (curChapterId > AdventureSystemUtils.nextChapterId)
+        {
+            model.goBtn.visible = false;
+        }
+        else
+        {
+            model.goBtn.visible = true;
+
+            if (AdventureSystemUtils.curLevelId == AdventureSystemUtils.nextLevelId)
+            {
+                model.goBtn.text = GLanguageConfig.getText("fachele");    
+            }
+            else
+            {
+                var itemData = AdventureSystemUtils.getLevelItemData(AdventureSystemUtils.curLevelId);
+                if (itemData == null || itemData.star < 3)
+                {
+                    model.goBtn.text = GLanguageConfig.getText("fachele");
+                }
+                else
+                {
+                    model.goBtn.text = GLanguageConfig.getText("zaicitiaozhan");
+                }
+            }
+        }
+    }
+    
     /// <summary>
     /// 前往最新章节
     /// </summary>
