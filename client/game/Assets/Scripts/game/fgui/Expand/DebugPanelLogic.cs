@@ -1,14 +1,6 @@
-/** This is an automatically generated class by FairyGUI. Please do not modify it. **/
-
 using System;
-using System.Collections.Generic;
-using System.Reflection;
-using System.Text;
-using ShineEngine;
 using ShineEngine;
 using FairyGUI;
-using FairyGUI.Utils;
-using SprotoType;
 using UnityEngine;
 
 

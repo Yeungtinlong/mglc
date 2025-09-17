@@ -44,25 +44,25 @@
     <group id="n45_rdox" name="gContent" xy="0,0" size="749,893" advanced="true"/>
   </displayList>
   <transition name="chapterAni">
-    <item time="0" type="Alpha" target="n27_rdox" tween="true" startValue="0" endValue="1" duration="6" ease="Quad.In"/>
-    <item time="0" type="Alpha" target="n38_rdox" tween="true" startValue="0" endValue="1" duration="6" ease="Quad.In"/>
-    <item time="0" type="Alpha" target="n62_rdox" tween="true" startValue="0" endValue="1" duration="6" ease="Quad.In"/>
+    <item time="0" type="Alpha" target="n27_rdox" tween="true" startValue="0" endValue="1" duration="12" ease="Quad.In"/>
+    <item time="0" type="Alpha" target="n38_rdox" tween="true" startValue="0" endValue="1" duration="12" ease="Quad.In"/>
+    <item time="0" type="Alpha" target="n62_rdox" tween="true" startValue="0" endValue="1" duration="12" ease="Quad.In"/>
     <item time="0" type="Visible" target="n27_rdox" value="true"/>
     <item time="0" type="Visible" target="n38_rdox" value="true"/>
     <item time="0" type="Visible" target="n62_rdox" value="true"/>
-    <item time="0" type="XY" target="n27_rdox" tween="true" startValue="208,734" endValue="208,642" duration="6" ease="Quad.In"/>
-    <item time="0" type="XY" target="n38_rdox" tween="true" startValue="130,910" endValue="130,767" duration="6" ease="Quad.In"/>
-    <item time="0" type="XY" target="n62_rdox" tween="true" startValue="263,20" endValue="263,133" duration="6" ease="Quad.In"/>
-    <item time="6" type="Visible" target="n27_rdox" value="true"/>
-    <item time="6" type="Visible" target="n38_rdox" value="true"/>
-    <item time="6" type="Visible" target="n62_rdox" value="true"/>
+    <item time="0" type="XY" target="n27_rdox" tween="true" startValue="208,734" endValue="208,642" duration="12" ease="Elastic.InOut"/>
+    <item time="0" type="XY" target="n38_rdox" tween="true" startValue="130,910" endValue="130,767" duration="12" ease="Elastic.InOut"/>
+    <item time="0" type="XY" target="n62_rdox" tween="true" startValue="263,20" endValue="263,133" duration="12" ease="Elastic.InOut"/>
+    <item time="12" type="Visible" target="n27_rdox" value="true"/>
+    <item time="12" type="Visible" target="n38_rdox" value="true"/>
+    <item time="12" type="Visible" target="n62_rdox" value="true"/>
   </transition>
   <transition name="entryAni">
     <item time="0" type="Visible" target="n13_rdox" value="true"/>
     <item time="0" type="Visible" target="n17_rdox" value="true"/>
-    <item time="0" type="XY" target="n13_rdox" tween="true" startValue="750,55" endValue="605,55" duration="6" ease="Quad.In"/>
-    <item time="0" type="XY" target="n17_rdox" tween="true" startValue="-120,-" endValue="22,95" duration="6" ease="Quad.In"/>
-    <item time="6" type="Visible" target="n13_rdox" value="true"/>
-    <item time="6" type="Visible" target="n17_rdox" value="true"/>
+    <item time="0" type="XY" target="n13_rdox" tween="true" startValue="750,55" endValue="605,55" duration="18" ease="Elastic.InOut"/>
+    <item time="0" type="XY" target="n17_rdox" tween="true" startValue="-120,-" endValue="22,95" duration="18" ease="Elastic.InOut"/>
+    <item time="18" type="Visible" target="n13_rdox" value="true"/>
+    <item time="18" type="Visible" target="n17_rdox" value="true"/>
   </transition>
 </component>

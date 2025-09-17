@@ -50,12 +50,13 @@
     </component>
   </displayList>
   <transition name="entryAni">
-    <item time="0" type="Alpha" target="n55_rdox" tween="true" startValue="0" endValue="1" duration="6"/>
+    <item time="0" type="Alpha" target="n55_rdox" tween="true" startValue="0" endValue="1" duration="18" ease="Circ.In"/>
     <item time="0" type="Visible" target="n55_rdox" value="true"/>
-    <item time="0" type="XY" target="n55_rdox" tween="true" startValue="224,1142,0.299,0.856" endValue="224,967.828" duration="6"/>
+    <item time="0" type="XY" target="n55_rdox" tween="true" startValue="224,1151,0.299,0.863" endValue="224,967.828" duration="18" ease="Elastic.InOut"/>
   </transition>
   <transition name="topAni">
     <item time="0" type="Visible" target="n46_rdox" value="true"/>
-    <item time="0" type="XY" target="n46_rdox" tween="true" startValue="30,-115" endValue="30,17.967" duration="6" ease="Quad.In"/>
+    <item time="0" type="XY" target="n46_rdox" tween="true" startValue="30,-115" endValue="30,17.967" duration="12" ease="Elastic.InOut"/>
+    <item time="12" type="Visible" target="n46_rdox" value="true"/>
   </transition>
 </component>

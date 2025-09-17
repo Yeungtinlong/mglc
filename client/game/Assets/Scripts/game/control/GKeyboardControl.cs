@@ -29,12 +29,18 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                UserSystemUtils.getTurrentLevelCostResCount();
+                var evt = EventTurretLevelData.create();
+                evt.dispatch(() =>
+                {
+                    if (evt.code != ErrorCode.ERROR_CODE_OK)
+                    {
+                        TopTextInfoLogic.show(evt.message);
+                    }
+                });
                 break;
             }
             case KeyCode.Q:
             {
-                UserSystemUtils.updateEnergyCount(-1);
                 break;
             }
             case KeyCode.Y:

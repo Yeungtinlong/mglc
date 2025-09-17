@@ -28,6 +28,10 @@ public partial class LayerMainLogic : BaseLogic
         {
             model.energyComp.logic.refreshUI();
         }
+        else if (evt.resId == EnumResType.star)
+        {
+            refreshStarUI();
+        }
     }
     
     /// <summary>

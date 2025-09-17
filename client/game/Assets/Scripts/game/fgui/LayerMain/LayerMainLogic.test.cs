@@ -48,7 +48,10 @@ public partial class LayerMainLogic : BaseLogic
 
         var levelData = AdventureSystemUtils.getLevelItemDataOrCreate(levelId);
         levelData.star = star;
-
+        
+        // 更新星星总数
+        AdventureSystemUtils.updateTotalStarCount(star);
+        
         AdventureSystemUtils.updateNextLevel(levelId);
         AdventureSystemUtils.curLevelId = AdventureSystemUtils.nextLevelId;
         

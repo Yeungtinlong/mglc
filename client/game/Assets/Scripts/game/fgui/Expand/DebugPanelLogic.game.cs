@@ -1,15 +1,4 @@
-/** This is an automatically generated class by FairyGUI. Please do not modify it. **/
-
-using System;
-using System.Collections.Generic;
-using System.Reflection;
-using System.Text;
 using ShineEngine;
-using ShineEngine;
-using FairyGUI;
-using FairyGUI.Utils;
-using SprotoType;
-using UnityEngine;
 
 public partial class DebugPanelLogic : BaseLogic
 {
@@ -40,34 +29,7 @@ public partial class DebugPanelLogic : BaseLogic
                     num = info.args[1];
                 }
 
-                if (resId == 0)
-                {
-                    Type type = typeof(GResType);
-                    FieldInfo[] field =
-                        type.GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy);
-                    foreach (var fieldInfo in field)
-                    {
-                        if (fieldInfo.Name == "size")
-                        {
-                            continue;
-                        }
-
-                        int value = (int) fieldInfo.GetValue(null);
-                        if (!GPlayer.data.res.resDict.ContainsKey(value))
-                        {
-                            GPlayer.data.res.resDict[value] = new ResData(value, 0);
-                        }
-                    }
-
-                    
-                }
-                else
-                {
-                    if (!GPlayer.data.res.resDict.ContainsKey(resId))
-                    {
-                        GPlayer.data.res.resDict[resId] = new ResData(resId, 0);
-                    }
-                }
+                resUpdate(resId, num);
             }
         });
         
@@ -106,5 +68,30 @@ public partial class DebugPanelLogic : BaseLogic
             }
         });
     }
-// #endif
+    
+    /// <summary>
+    /// 资源更新
+    /// </summary>
+    /// <param name="resId"></param>
+    /// <param name="num"></param>
+    public void resUpdate(int resId, int num)
+    {
+        GItemConfig.getGDic().forEachValue(tmpConfig =>
+        {
+            if (tmpConfig != null)
+            {
+                if (resId == 0 || tmpConfig.id == resId)
+                {
+                    if (tmpConfig.id == EnumResType.energy)
+                    {
+                        UserSystemUtils.updateEnergyCount(num);
+                    }
+                    else
+                    {
+                        ResSystemUtils.resUpdate(tmpConfig.id, num);    
+                    }
+                }
+            }
+        });
+    }
 }

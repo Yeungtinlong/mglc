@@ -96,12 +96,18 @@ public static partial class ResSystemUtils
     public static bool resUpdate(int resId, int count)
     {
         var resData = getResData(resId);
-        resData.count += count;
-        if (resData.count < 0)
+        if (count < 0 && resData.count < Math.Abs(count))
         {
-            resData.count = 0;
             return false;
         }
+        
+        resData.count += count;
+
+        var resEvt = EventResUpdateData.create();
+        resEvt.resId = resId;
+        resEvt.count = count;
+        resEvt.dispatch();
+       
         return true;
     }
 

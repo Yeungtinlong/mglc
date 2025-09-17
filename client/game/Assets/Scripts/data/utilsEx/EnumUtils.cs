@@ -289,6 +289,9 @@ public class EnumResType
 
     // 碎片
     public const int piece = 10;
+
+    // 星星(仅供刷新使用)
+    public const int star = 10000;
 }
 
 /// <summary>

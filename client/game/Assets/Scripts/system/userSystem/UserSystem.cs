@@ -17,6 +17,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
         
         // 新用户初始化英雄数据
         UserSystemUtils.initNewHeroData();
+
+        // 新用户初始化炮台数据
+        UserSystemUtils.initNewTurretData();
     }
 
 
@@ -36,7 +39,7 @@ public partial class UserSystem : BaseSystem<SDUserData>
         // 炮台红点
         UserSystemUtils.initTurrentRedPoint();
 
-        // 
+        // 主解密阿尼红点
         UserSystemUtils.initMainRedPoint();
     }
 
@@ -76,5 +79,18 @@ public partial class UserSystem : BaseSystem<SDUserData>
     {
         // 重置商店数据
         UserSystemUtils.resetShopDayData();
+    }
+    
+    /// <summary>
+    /// 监听资源更新事件
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onResUpdate(EventResUpdateData evt)
+    {
+        if (evt.resId == EnumResType.gold)
+        {
+            UserSystemUtils.initTurrentRedPoint();    
+        }
     }
 }

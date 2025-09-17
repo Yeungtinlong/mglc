@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="135,127" pivot="0.5,0.5" extention="Button">
-  <controller name="stateController" pages="0,none,1,pass" selected="1">
+  <controller name="stateController" pages="0,none,1,pass" selected="0">
     <remark page="1" value="通过"/>
   </controller>
   <displayList>
@@ -14,7 +14,7 @@
       <gearDisplay controller="stateController" pages="1"/>
     </image>
     <text id="n35_rdox" name="descLb" xy="19,94" pivot="0.5,0.5" size="83,32" font="ui://qqeb7ivjta6eeaaa33" fontSize="22" color="#e4e9e8" align="center" strokeColor="#306170" strokeSize="2" text="1星通关"/>
-    <component id="n37_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="93,-1"/>
+    <component id="n37_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="82,-1" visible="false"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

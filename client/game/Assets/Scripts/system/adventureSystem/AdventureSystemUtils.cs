@@ -37,6 +37,21 @@ public static partial class AdventureSystemUtils
     
     // 最大可显示章节Id
     public static int maxShowChapterId => getMaxShowChapterId();
+
+    // 总星数
+    public static int _totalStarCount = -1;
+    public static int totalStarCount
+    {
+        get
+        {
+            if (_totalStarCount == -1)
+            {
+                _totalStarCount = getTotalStarCount();
+            }
+            return _totalStarCount;
+        }
+        set => _totalStarCount = value;
+    }
     
     /// <summary>
     /// 获取第几关
@@ -177,5 +192,36 @@ public static partial class AdventureSystemUtils
     public static int getMaxShowUnlockChapterNum()
     {
         return 4;
+    }
+
+    /// <summary>
+    /// 总星数
+    /// </summary>
+    /// <returns></returns>
+    public static int getTotalStarCount()
+    {
+        var count = 0;
+        foreach (var levelItemData in GPlayer.data.adventure.levelItemDict)
+        {
+            if (levelItemData.Value.star > 0)
+            {
+                count += levelItemData.Value.star;    
+            }
+        }
+        return count;
+    }
+
+    /// <summary>
+    /// 更新总星数
+    /// </summary>
+    /// <param name="star"></param>
+    public static void updateTotalStarCount(int star)
+    {
+        totalStarCount += star;
+
+        var evt = EventResUpdateData.create();
+        evt.resId = EnumResType.star;
+        evt.count = star;
+        evt.dispatch();
     }
 }

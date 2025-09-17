@@ -8,6 +8,7 @@ public partial class LayerMainLogic : BaseLogic
         refreshGoldUI();
         refreshDiamondUI();
         refreshAdTicketUI();
+        refreshStarUI();
     }
 
     /// <summary>
@@ -35,5 +36,13 @@ public partial class LayerMainLogic : BaseLogic
     {
         model.adComp.iconLoader.url = GItemConfig.getG(EnumResType.adTicket).icon1;
         model.adComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.adTicket));
+    }
+
+    /// <summary>
+    /// 更新总星数
+    /// </summary>
+    public void refreshStarUI()
+    {
+        model.starComp.numLb.text = AdventureSystemUtils.totalStarCount.ToString();
     }
 }
