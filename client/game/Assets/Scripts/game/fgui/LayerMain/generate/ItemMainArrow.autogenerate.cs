@@ -27,7 +27,9 @@ public class ItemMainArrow : BaseButtonModel
     }
     public ItemMainArrowLogic logic => (ItemMainArrowLogic) _logic;
 
+    public Controller dirController;
     public GImage arrowImg;
+    public ItemRedPoint redPointComp;
 
     public ItemMainArrow(string subName) : base(subName)
     {
@@ -51,7 +53,9 @@ public class ItemMainArrow : BaseButtonModel
         {
             if (subName == KEYS.none)
             {
+                dirController = GetControllerAt(0);
                 arrowImg = (GImage)GetChildAt(0);
+                redPointComp = (ItemRedPoint)GetChildAt(1);
             }
         }
         catch (Exception e)

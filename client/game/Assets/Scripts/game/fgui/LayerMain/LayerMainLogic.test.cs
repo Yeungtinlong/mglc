@@ -53,5 +53,7 @@ public partial class LayerMainLogic : BaseLogic
         AdventureSystemUtils.curLevelId = AdventureSystemUtils.nextLevelId;
         
         refreshChapterUI();
+        
+        UserSystemUtils.initMainRedPoint();
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -56,7 +55,11 @@ public partial class LayerMainLogic
         // 前往最新章节
         refreshGoNewChapter();
         
+        // 左右箭头状态
         refreshArrowState();
+        
+        // 左右箭头红点
+        refreshArrowRedPoint();
     }
     
     /// <summary>
@@ -78,25 +81,32 @@ public partial class LayerMainLogic
             {
                 itemLevel.starShowController.selectedIndex = 0;
                 itemLevel.stateController.selectedIndex = 2;
+                itemLevel.redPointComp.visible = false;
                 return;
             }
             
             if (level == maxUnlockLevelId)
             {
                 itemLevel.starShowController.selectedIndex = 0;
+                itemLevel.redPointComp.visible = false;
             }
             else
             {
                 itemLevel.starShowController.selectedIndex = 1;
                 
+                var itemData = AdventureSystemUtils.getLevelItemData(level);
+                var star = itemData == null ? 0 : itemData.star;
+                var rewardStar = itemData == null ? 0 : itemData.rewardStar;
+                
                 // 几星通过
                 itemLevel.starList.itemRenderer = (index, item) =>
                 {
                     var itemStar = item as ItemStar;
-                    var itemData = AdventureSystemUtils.getLevelItemData(level);
-                    itemStar.stateController.selectedIndex = index + 1 <= itemData.star ? 1 : 0;
+                    itemStar.stateController.selectedIndex = index + 1 <= star ? 1 : 0;
                 };
                 itemLevel.starList.numItems = 3;
+                
+                itemLevel.redPointComp.visible = star > 0 && star > rewardStar;
             }
             
             itemLevel.stateController.selectedIndex = level == AdventureSystemUtils.curLevelId ? 1 : 0;
@@ -119,6 +129,28 @@ public partial class LayerMainLogic
             itemReward.stateController.selectedIndex = index + 1 <= star ? 1 : 0;
             itemReward.descLb.text = GLanguageConfig.getText("tongguan" + (index + 1));
             itemReward.redPointComp.visible = index + 1 <= star && index + 1 > rewardStar;
+            
+            itemReward.onClick.Set(() =>
+            {
+                // 已通过
+                if (itemReward.stateController.selectedIndex == 1)
+                {
+                    if (itemReward.redPointComp.visible)
+                    {
+                        var chapterEvt = EventChapterData.create();
+                        chapterEvt.type = chapterEvt.receiveLevelRewardType();
+                        chapterEvt.level = level;
+                        chapterEvt.dispatch(refreshChapterUI);
+                    }
+                    else
+                    {
+                    }
+                }
+                else // 未通过
+                {
+                    TopTextInfoLogic.show("弹出奖励详情");
+                }
+            });
         };
         model.rewardList.numItems = 3;
         if (star <= 1)
@@ -167,6 +199,36 @@ public partial class LayerMainLogic
     }
 
     /// <summary>
+    /// 左右箭头红点
+    /// </summary>
+    public void refreshArrowRedPoint()
+    {
+        if (curChapterId > minChapterId)
+        {
+            var tmpChapterId = curChapterId - 1;
+            var chapterConfig = GChapterConfig.getG(tmpChapterId);
+            var tmpLevel = chapterConfig.level[^1];
+            model.leftArrowBtn.redPointComp.visible = AdventureSystemUtils.isBeforeLevelCanReceive(tmpLevel);
+        }
+        else
+        {
+            model.leftArrowBtn.redPointComp.visible = false;
+        }
+
+        if (curChapterId >= AdventureSystemUtils.nextChapterId)
+        {
+            model.rightArrowBtn.redPointComp.visible = false;
+        }
+        else
+        {
+            var tmpChapterId = curChapterId + 1;
+            var chapterConfig = GChapterConfig.getG(tmpChapterId);
+            var tmpLevel = chapterConfig.level[0];
+            model.rightArrowBtn.redPointComp.visible = AdventureSystemUtils.isAfterLevelCanReceive(tmpLevel);
+        }
+    }
+    
+    /// <summary>
     /// 点击箭头
     /// </summary>
     /// <param name="dir"></param>
@@ -197,10 +259,12 @@ public partial class LayerMainLogic
     /// </summary>
     public void onGo()
     {
-        GameC.scene.openScene(new BattleScene(), () =>
-        {
-            UIBattleLogic.show();
-        });
+        TopTextInfoLogic.show("暂未开启");
+        //
+        // GameC.scene.openScene(new BattleScene(), () =>
+        // {
+        //     UIBattleLogic.show();
+        // });
     }
 
     /// <summary>

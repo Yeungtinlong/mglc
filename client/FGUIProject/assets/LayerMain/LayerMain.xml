@@ -36,9 +36,9 @@
       <item/>
     </list>
     <group id="n17_rdox" name="gLeftBtn" xy="25,242" size="118,381" group="n45_rdox"/>
-    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="79,661" size="55,78" group="n45_rdox"/>
-    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="613,661" size="55,78" group="n45_rdox" scale="-1,1"/>
-    <list id="n27_rdox" name="levelList" xy="217,695" size="317,128" group="n45_rdox" layout="row" colGap="14" defaultItem="ui://jnq181g9rdox7" align="center" autoClearItems="true">
+    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="85,658" size="55,78" group="n45_rdox" controller="dirController,0"/>
+    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="612,658" size="55,78" group="n45_rdox" controller="dirController,1"/>
+    <list id="n27_rdox" name="levelList" xy="209,695" size="335,128" group="n45_rdox" layout="row" colGap="14" defaultItem="ui://jnq181g9rdox7" align="center" autoClearItems="true">
       <item/>
       <item/>
       <item/>

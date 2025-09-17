@@ -30,6 +30,7 @@ public class ItemChapterLevelBtn : BaseButtonModel
     public Controller stateController;
     public Controller starShowController;
     public GList starList;
+    public ItemRedPoint redPointComp;
 
     public ItemChapterLevelBtn(string subName) : base(subName)
     {
@@ -56,6 +57,7 @@ public class ItemChapterLevelBtn : BaseButtonModel
                 stateController = GetControllerAt(0);
                 starShowController = GetControllerAt(1);
                 starList = (GList)GetChildAt(3);
+                redPointComp = (ItemRedPoint)GetChildAt(4);
             }
         }
         catch (Exception e)

@@ -37,7 +37,10 @@ public partial class UINavigationLogic : BaseLogic
         config.isCenter = true;
         config.isNotFullScreen = false;
         
+        // 初始化按钮名称
         initTitleName();
+        
+        // 初始化红点
         initRed();
     }
 
