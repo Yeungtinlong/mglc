@@ -120,6 +120,7 @@ public class GFGUIControl : FGUIControl
 		ItemMainLevelPass.KEYS.registFGUI();
 		ItemMainGoNewChapterBtn.KEYS.registFGUI();
 		ItemMainGoBtn.KEYS.registFGUI();
+		ItemMainContent.KEYS.registFGUI();
 
 		// auto add pkg UINavigation
 		ItemNavigation.KEYS.registFGUI();
