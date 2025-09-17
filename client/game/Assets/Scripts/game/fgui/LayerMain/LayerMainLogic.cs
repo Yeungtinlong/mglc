@@ -1,5 +1,3 @@
-using ShineEngine;
-
 public partial class LayerMainData : IShowData
 {
 
@@ -46,9 +44,15 @@ public partial class LayerMainLogic : BaseLogic
         
         // 章节
         refreshChapterUI();
+        playEntryChapterAni();
         
         // 功能按钮
         refreshLeftFuncBtnList();
         refreshRightFuncBtnList();
+    }
+
+    public void hideHandle()
+    {
+        hideEntryAniItem();
     }
 }

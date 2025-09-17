@@ -94,7 +94,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2247488228840135612}
-  - component: {fileID: 1781322388054802227}
   - component: {fileID: 5824138724801592477}
   - component: {fileID: 1533370342287346605}
   m_Layer: 7
@@ -122,22 +121,6 @@ Transform:
   - {fileID: 8149458193285501951}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1781322388054802227
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2540521057741318976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d11c4af0cf7d4f3997fc9ffd28cc0dc9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prefab: {fileID: 3678375789566367328, guid: ac3b32da870f74ffeab5344b880c3fe6, type: 3}
-  firePos: {fileID: 295277575767441249}
-  fireRate: 2
-  nextFireTime: 0
 --- !u!61 &5824138724801592477
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -197,6 +180,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 0
   turretType: 0
+  firePosArr:
+  - {fileID: 8149458193285501951}
 --- !u!1 &4791762277335415107
 GameObject:
   m_ObjectHideFlags: 0

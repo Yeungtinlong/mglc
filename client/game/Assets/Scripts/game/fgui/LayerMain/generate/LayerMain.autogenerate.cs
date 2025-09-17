@@ -34,19 +34,7 @@ public class LayerMain : BaseModel
     public ItemRes starComp;
     public GGroup gResTop2;
     public GGroup gTop;
-    public GButton rankBtn;
-    public GButton settingBtn;
-    public GList rightFuncBtnList;
-    public GList leftFuncBtnList;
-    public ItemMainArrow leftArrowBtn;
-    public ItemMainArrow rightArrowBtn;
-    public GList levelList;
-    public GImage proBgImg;
-    public GImage proImg;
-    public GList rewardList;
-    public FGUITextField titleLb;
-    public GButton explainBtn;
-    public GGroup gContent;
+    public ItemMainContent contentComp;
     public ItemMainGoBtn goBtn;
     public ItemMainGoNewChapterBtn goChapterBtn;
     public GGroup gBottom;
@@ -56,6 +44,8 @@ public class LayerMain : BaseModel
     public ItemMainGoBtn go1Btn;
     public ItemMainGoBtn go2Btn;
     public ItemMainGoBtn go3Btn;
+    public Transition entryAni;
+    public Transition topAni;
     public LayerMain(string subName) : base(subName)
     {
     }
@@ -76,28 +66,18 @@ public class LayerMain : BaseModel
                 starComp = (ItemRes)GetChildAt(6);
                 gResTop2 = (GGroup)GetChildAt(7);
                 gTop = (GGroup)GetChildAt(8);
-                rankBtn = (GButton)GetChildAt(9);
-                settingBtn = (GButton)GetChildAt(10);
-                rightFuncBtnList = (GList)GetChildAt(13);
-                leftFuncBtnList = (GList)GetChildAt(15);
-                leftArrowBtn = (ItemMainArrow)GetChildAt(16);
-                rightArrowBtn = (ItemMainArrow)GetChildAt(17);
-                levelList = (GList)GetChildAt(18);
-                proBgImg = (GImage)GetChildAt(19);
-                proImg = (GImage)GetChildAt(20);
-                rewardList = (GList)GetChildAt(21);
-                titleLb = (FGUITextField)GetChildAt(22);
-                explainBtn = (GButton)GetChildAt(23);
-                gContent = (GGroup)GetChildAt(24);
-                goBtn = (ItemMainGoBtn)GetChildAt(25);
-                goChapterBtn = (ItemMainGoNewChapterBtn)GetChildAt(26);
-                gBottom = (GGroup)GetChildAt(27);
-                topGra = (GGraph)GetChildAt(28);
-                bottomGra = (GGraph)GetChildAt(29);
-                bottom1Gra = (GGraph)GetChildAt(30);
-                go1Btn = (ItemMainGoBtn)GetChildAt(31);
-                go2Btn = (ItemMainGoBtn)GetChildAt(32);
-                go3Btn = (ItemMainGoBtn)GetChildAt(33);
+                contentComp = (ItemMainContent)GetChildAt(9);
+                goBtn = (ItemMainGoBtn)GetChildAt(10);
+                goChapterBtn = (ItemMainGoNewChapterBtn)GetChildAt(11);
+                gBottom = (GGroup)GetChildAt(12);
+                topGra = (GGraph)GetChildAt(13);
+                bottomGra = (GGraph)GetChildAt(14);
+                bottom1Gra = (GGraph)GetChildAt(15);
+                go1Btn = (ItemMainGoBtn)GetChildAt(16);
+                go2Btn = (ItemMainGoBtn)GetChildAt(17);
+                go3Btn = (ItemMainGoBtn)GetChildAt(18);
+                entryAni = GetTransitionAt(0);
+                topAni = GetTransitionAt(1);
             }
         }
         catch (Exception e)

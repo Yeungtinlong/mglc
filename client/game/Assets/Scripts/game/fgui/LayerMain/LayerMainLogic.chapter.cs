@@ -11,13 +11,13 @@ public partial class LayerMainLogic
     public void onChapterBindUIEvent()
     {
         // 向左箭头
-        model.leftArrowBtn.onClick.Set(() =>
+        model.contentComp.leftArrowBtn.onClick.Set(() =>
         {
             onChapterArrow(-1);
         });
         
         // 向右箭头
-        model.rightArrowBtn.onClick.Set(() =>
+        model.contentComp.rightArrowBtn.onClick.Set(() =>
         {
             onChapterArrow(1);
         });
@@ -28,11 +28,24 @@ public partial class LayerMainLogic
         // 前往最新章节
         model.goChapterBtn.onClick.Set(() =>
         {
+            hideChapterAniItem();
             goChapter(0);
+            playChapterAni();
         });
         
         minChapterId = AdventureSystemUtils.minChapterId;
         maxChapterId = AdventureSystemUtils.maxShowChapterId;
+    }
+
+    /// <summary>
+    /// 切换到战斗动画
+    /// </summary>
+    public void playEntryChapterAni()
+    {
+        addTimeOutFunc(() =>
+        {
+            playEntryAni();
+        }, 100);
     }
     
     /// <summary>
@@ -44,7 +57,7 @@ public partial class LayerMainLogic
         var curLevelId = AdventureSystemUtils.curLevelId;
         var chapterConfig = GChapterConfig.getG(curChapterId);
         var levelNum = AdventureSystemUtils.getLevelNum(curLevelId);
-        model.titleLb.text = curChapterId + "-" + levelNum + " " + GLanguageConfig.getText(chapterConfig.desc);
+        model.contentComp.titleLb.text = curChapterId + "-" + levelNum + "  " + GLanguageConfig.getText(chapterConfig.desc);
 
         // 显示章节等级
         showChapterLevel();
@@ -52,6 +65,9 @@ public partial class LayerMainLogic
         // 显示章节关卡奖励
         showChapterLevelReward();
 
+        // 发车状态
+        refreshGoBtnState();
+        
         // 前往最新章节
         refreshGoNewChapter();
         
@@ -70,7 +86,7 @@ public partial class LayerMainLogic
         // 最大解锁关卡Id
         var maxUnlockLevelId = AdventureSystemUtils.nextLevelId;
         var chapterConfig = GChapterConfig.getG(curChapterId);
-        model.levelList.itemRenderer = (index, item) =>
+        model.contentComp.levelList.itemRenderer = (index, item) =>
         {
             var itemLevel = item as ItemChapterLevelBtn;
             var level = chapterConfig.level[index];
@@ -111,7 +127,7 @@ public partial class LayerMainLogic
             
             itemLevel.stateController.selectedIndex = level == AdventureSystemUtils.curLevelId ? 1 : 0;
         };
-        model.levelList.numItems = chapterConfig.level.Length;
+        model.contentComp.levelList.numItems = chapterConfig.level.Length;
     }
 
     /// <summary>
@@ -123,7 +139,7 @@ public partial class LayerMainLogic
         var itemData = AdventureSystemUtils.getLevelItemData(level);
         var star = itemData == null ? 0 : itemData.star;
         var rewardStar = itemData == null ? 0 : itemData.rewardStar;
-        model.rewardList.itemRenderer = (index, item) =>
+        model.contentComp.rewardList.itemRenderer = (index, item) =>
         {
             var itemReward = item as ItemMainLevelPass;
             itemReward.stateController.selectedIndex = index + 1 <= star ? 1 : 0;
@@ -152,21 +168,53 @@ public partial class LayerMainLogic
                 }
             });
         };
-        model.rewardList.numItems = 3;
+        model.contentComp.rewardList.numItems = 3;
         if (star <= 1)
         {
-            model.proImg.width = 0;
+            model.contentComp.proImg.width = 0;
         }
         else if (star <= 2)
         {
-            model.proImg.width = model.proBgImg.width / 2F;
+            model.contentComp.proImg.width = model.contentComp.proBgImg.width / 2F;
         }
         else
         {
-            model.proImg.width = model.proBgImg.width;
+            model.contentComp.proImg.width = model.contentComp.proBgImg.width;
         }
     }
 
+    /// <summary>
+    /// 刷新发车按钮状态
+    /// </summary>
+    public void refreshGoBtnState()
+    {
+        if (curChapterId > AdventureSystemUtils.nextChapterId)
+        {
+            model.goBtn.visible = false;
+        }
+        else
+        {
+            model.goBtn.visible = true;
+
+            if (AdventureSystemUtils.curLevelId == AdventureSystemUtils.nextLevelId)
+            {
+                model.goBtn.text = GLanguageConfig.getText("fachele");    
+            }
+            else
+            {
+                var itemData = AdventureSystemUtils.getLevelItemData(AdventureSystemUtils.curLevelId);
+                if (itemData == null || itemData.star < 3)
+                {
+                    model.goBtn.text = GLanguageConfig.getText("fachele");
+                }
+                else
+                {
+                    model.goBtn.text = GLanguageConfig.getText("zaicitiaozhan");
+                }
+            }
+        }
+    }
+    
     /// <summary>
     /// 前往最新章节
     /// </summary>
@@ -194,8 +242,8 @@ public partial class LayerMainLogic
     /// </summary>
     public void refreshArrowState()
     {
-        model.leftArrowBtn.visible = curChapterId > minChapterId;
-        model.rightArrowBtn.visible = curChapterId < maxChapterId;
+        model.contentComp.leftArrowBtn.visible = curChapterId > minChapterId;
+        model.contentComp.rightArrowBtn.visible = curChapterId < maxChapterId;
     }
 
     /// <summary>
@@ -208,24 +256,64 @@ public partial class LayerMainLogic
             var tmpChapterId = curChapterId - 1;
             var chapterConfig = GChapterConfig.getG(tmpChapterId);
             var tmpLevel = chapterConfig.level[^1];
-            model.leftArrowBtn.redPointComp.visible = AdventureSystemUtils.isBeforeLevelCanReceive(tmpLevel);
+            model.contentComp.leftArrowBtn.redPointComp.visible = AdventureSystemUtils.isBeforeLevelCanReceive(tmpLevel);
         }
         else
         {
-            model.leftArrowBtn.redPointComp.visible = false;
+            model.contentComp.leftArrowBtn.redPointComp.visible = false;
         }
 
         if (curChapterId >= AdventureSystemUtils.nextChapterId)
         {
-            model.rightArrowBtn.redPointComp.visible = false;
+            model.contentComp.rightArrowBtn.redPointComp.visible = false;
         }
         else
         {
             var tmpChapterId = curChapterId + 1;
             var chapterConfig = GChapterConfig.getG(tmpChapterId);
             var tmpLevel = chapterConfig.level[0];
-            model.rightArrowBtn.redPointComp.visible = AdventureSystemUtils.isAfterLevelCanReceive(tmpLevel);
+            model.contentComp.rightArrowBtn.redPointComp.visible = AdventureSystemUtils.isAfterLevelCanReceive(tmpLevel);
         }
+    }
+
+    /// <summary>
+    /// 章节动画
+    /// </summary>
+    public void playChapterAni()
+    {
+        model.contentComp.chapterAni.invalidateBatchingEveryFrame = true;
+        model.entryAni.Play();
+        model.contentComp.chapterAni.Play();
+    }
+
+    public void playEntryAni()
+    {
+        model.entryAni.Play();
+        model.contentComp.entryAni.Play();
+        playChapterAni();
+        model.topAni.Play();
+    }
+    
+    /// <summary>
+    /// 隐藏功能动画Item
+    /// </summary>
+    public void hideChapterAniItem()
+    {
+        model.gBottom.visible = false;
+        model.contentComp.gTitle.visible = false;
+        model.contentComp.gReward.visible = false;
+        model.contentComp.levelList.visible = false;
+    }
+    
+    /// <summary>
+    /// 隐藏进入动画Item
+    /// </summary>
+    public void hideEntryAniItem()
+    {
+        model.contentComp.gLeftBtn.visible = false;
+        model.contentComp.gRightBtn.visible = false;
+        model.gTop.visible = false;
+        hideChapterAniItem();
     }
     
     /// <summary>
@@ -234,6 +322,9 @@ public partial class LayerMainLogic
     /// <param name="dir"></param>
     public void onChapterArrow(int dir)
     {
+        // 隐藏章节动画
+        hideChapterAniItem();
+        
         curChapterId += dir;
         curChapterId = Mathf.Clamp(curChapterId, minChapterId, maxChapterId);
         var chapterConfig = GChapterConfig.getG(curChapterId);
@@ -252,6 +343,8 @@ public partial class LayerMainLogic
         }
 
         goChapter(tmpLevel);
+        
+        playChapterAni();
     }
     
     /// <summary>

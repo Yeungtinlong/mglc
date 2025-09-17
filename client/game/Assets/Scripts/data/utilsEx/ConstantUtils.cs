@@ -37,13 +37,13 @@ public class ConstantUtils
     // 已达最大等级
     public static string hasMaxLevelTxt => GLanguageConfig.getText("yimanji");
     // 邀请有礼
-    public static string inviteTxt => "邀请有礼";
+    public static string inviteTxt => GLanguageConfig.getText("battleyaoqing");
     // 游戏圈
-    public static string gameHubTxt => "游戏圈";
+    public static string gameHubTxt => GLanguageConfig.getText("battleyouxiquan");
     // 礼包放送
-    public static string giftTxt => "礼包放送";
+    public static string giftTxt => GLanguageConfig.getText("battlehaoli");
     // 任务
-    public static string taskTxt => "任务";
+    public static string taskTxt => GLanguageConfig.getText("battlerenwu");
     // 挑战赛
-    public static string challengeTxt => "挑战赛";
+    public static string challengeTxt => GLanguageConfig.getText("battletiaozhansai");
 }

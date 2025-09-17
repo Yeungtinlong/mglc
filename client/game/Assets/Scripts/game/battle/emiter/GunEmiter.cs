@@ -5,10 +5,6 @@ using UnityEngine;
 /// </summary>
 public class GunEmiter : BaseEmiter
 {
-    private void Awake()
-    {
-    }
-
     public override void emit()
     {
         if (unit == null)
@@ -20,11 +16,10 @@ public class GunEmiter : BaseEmiter
         var targetUnit = randomOneUnit();
         if (targetUnit == null)
         {
-            Debug.Log("未找到怪物信息");
             return;
         }
 
-        var startPos = firePos.transform.position;
+        var startPos = firePos;
         var itemData = new EmitItemData()
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
@@ -33,14 +28,13 @@ public class GunEmiter : BaseEmiter
             targetUnit = targetUnit,
             speed = 10F,
         };
-        BattleManager.instance.battleDataManager.addEmitItemData(itemData);
+        BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
         
         // 创建怪物对象
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
             type = Battle2SceneType.createBullet,
             serialId = itemData.itemSerialId,
-            prefab = prefab,
         });
     }
 }

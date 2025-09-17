@@ -22,6 +22,7 @@ public partial class UINavigationLogic : BaseLogic
         if (LayerMainLogic.logic != null)
         {
             LayerMainLogic.logic.model.visible = false;
+            LayerMainLogic.logic.hideHandle();
         }
         
         // 车头界面
@@ -65,6 +66,7 @@ public partial class UINavigationLogic : BaseLogic
         {
             if (LayerMainLogic.logic != null)
             {
+                LayerMainLogic.logic.playEntryAni();
                 LayerMainLogic.logic.model.visible = true;
             }
             else

@@ -12,16 +12,16 @@ public partial class LayerMainLogic : BaseLogic
     public void onFuncBtnBindUIEvent()
     {
         // 左侧功能按钮
-        model.leftFuncBtnList.onClickItem.Set(onFuncBtn);
+        model.contentComp.leftFuncBtnList.onClickItem.Set(onFuncBtn);
         
         // 右侧功能按钮
-        model.rightFuncBtnList.onClickItem.Set(onFuncBtn);
+        model.contentComp.rightFuncBtnList.onClickItem.Set(onFuncBtn);
         
         // 排行榜
-        model.rankBtn.onClick.Set(onRankBtn);
+        model.contentComp.rankBtn.onClick.Set(onRankBtn);
         
         // 设置
-        model.settingBtn.onClick.Set(onSettingBtn);
+        model.contentComp.settingBtn.onClick.Set(onSettingBtn);
     }
 
     /// <summary>
@@ -129,7 +129,7 @@ public partial class LayerMainLogic : BaseLogic
     public void refreshLeftFuncBtnList()
     {
         var showBtnList = getShowFuncBtnList(leftFuncBtnList);
-        refreshBtnList(showBtnList, model.leftFuncBtnList);
+        refreshBtnList(showBtnList, model.contentComp.leftFuncBtnList);
     }
     
     /// <summary>
@@ -138,7 +138,7 @@ public partial class LayerMainLogic : BaseLogic
     public void refreshRightFuncBtnList()
     {
         var showBtnList = getShowFuncBtnList(rightFuncBtnList);
-        refreshBtnList(showBtnList, model.rightFuncBtnList);
+        refreshBtnList(showBtnList, model.contentComp.rightFuncBtnList);
     }
 
     /// <summary>

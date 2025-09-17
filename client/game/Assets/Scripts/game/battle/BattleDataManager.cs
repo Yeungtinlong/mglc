@@ -15,8 +15,6 @@ public partial class BattleDataManager
     /// <param name="delay"></param>
     public void onUpdate(float delay)
     {
-        // 更新发射物位置
-        updateEmitPos(delay);
     }
 
     /// <summary>
@@ -25,7 +23,5 @@ public partial class BattleDataManager
     public void destroy()
     {
         turretLevelDict.Clear();
-        
-        emitDestroy();
     }
 }

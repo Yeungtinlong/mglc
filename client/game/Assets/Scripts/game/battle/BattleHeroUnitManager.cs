@@ -18,8 +18,13 @@ public class BattleHeroUnitManager : BattleUnitManager
         }
         
         BaseUnit unit = new BaseUnit();
-        unit.emiter = unitParam.emiter;
-        unit.emiter.unit = unit;
+        
+        // 发射器
+        unit.emiterArr = unitParam.emiterArr;
+        foreach (var emiter in unit.emiterArr)
+        {
+            emiter.unit = unit;  
+        }
         
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = NPCType.hero;

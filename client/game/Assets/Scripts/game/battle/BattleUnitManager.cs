@@ -112,5 +112,5 @@ public class CreateBattleUnitParam
     public Vector2 pos;
     
     // 发射器
-    public BaseEmiter emiter;
+    public BaseEmiter[] emiterArr;
 }
