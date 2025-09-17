@@ -21,7 +21,7 @@ public partial class BaseUnit
     public PathPosParam targetParam;
 
     // 发射器
-    public BaseEmiter emiter;
+    public BaseEmiter[] emiterArr;
     
     // 是否死亡
     public bool isDie
@@ -62,7 +62,13 @@ public partial class BaseUnit
         buffUpdate(delay);
         
         // 发射器
-        emiter?.update(delay);
+        if (emiterArr != null)
+        {
+            foreach (var emiter in emiterArr)
+            {
+                emiter?.update(delay);
+            }    
+        }
         
         // 异常状态
         dynamicData.controlState.updateStateTime(delay);

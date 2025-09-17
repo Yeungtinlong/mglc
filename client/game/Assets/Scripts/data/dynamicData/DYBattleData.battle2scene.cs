@@ -48,9 +48,6 @@ public class Battle2SceneParam
     // 位置
     public Vector3 pos;
 
-    // 预制体
-    public GameObject prefab;
-
     // 血量
     public int maxHp;
     public int curHp;

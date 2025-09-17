@@ -17,6 +17,9 @@ public partial class BattleManager
     // 战斗数据
     public BattleDataManager battleDataManager;
 
+    // 发射物
+    public BattleEmiterItemManager emiterItemManager;
+    
     // 战斗是否开始
     public bool isBattleStart;
 
@@ -35,6 +38,7 @@ public partial class BattleManager
         monsterUnitManager = new BattleMonsterUnitManager();
         battleDataManager = new BattleDataManager();
         monsterSpawnManager = new BattleMonsterSpawnManager();
+        emiterItemManager = new BattleEmiterItemManager();
     }
 
     /// <summary>
@@ -49,6 +53,7 @@ public partial class BattleManager
             monsterUnitManager?.onUpdate(delay);
             battleDataManager?.onUpdate(delay);    
             monsterSpawnManager?.onUpdate(delay);
+            emiterItemManager?.onUpdate(delay);
         }
 
         heroUnitManager?.setAllUnitIsBattleing(true);
@@ -108,6 +113,8 @@ public partial class BattleManager
         monsterUnitManager.clear();
         // 销毁战斗数据
         battleDataManager.destroy();
+        // 发射物
+        emiterItemManager.emitDestroy();
         // 销毁对象池对象
         BattleObjectPool.instance.destroy();
     }

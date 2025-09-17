@@ -39,9 +39,9 @@ public class CreateTurretParam
     
     // 炮台类型
     public int turretType;
-    
-    // 发射器
-    public BaseEmiter emiter;
+
+    // 发射位置
+    public Vector2[] firePosArr;
 }
 
 /// <summary>
@@ -69,9 +69,9 @@ public class Scene2BattleParam
     public int turretId;
     public int turretType;
     
-    // 发射器
-    public BaseEmiter emiter;
-
+    // 开火点
+    public Vector2[] firePosArr;
+    
     // 单位
     public BaseUnit unit;
 

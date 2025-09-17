@@ -72,9 +72,9 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void createBullet(Battle2SceneParam param)
     {
-        if (BattleManager.instance.battleDataManager.emitItemDict.TryGetValue(param.serialId, out var itemData))
+        if (BattleManager.instance.emiterItemManager.emitItemDict.TryGetValue(param.serialId, out var itemData))
         {
-            GameObject obj = BattleObjectPool.instance.getFromPool(param.prefab);
+            GameObject obj = BattleObjectPool.instance.getFromPool(instance.bulletPrefab);
             obj.transform.position = itemData.itemPos;
             var bulletComp = obj.GetComponent<Bullet>();
             bulletComp.serialId = param.serialId;

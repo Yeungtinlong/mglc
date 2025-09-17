@@ -34,7 +34,7 @@ public partial class BattleManager
         {
             id = param.turretId,
             turretType = param.turretType,
-            emiter = param.emiter,
+            firePosArr = param.firePosArr,
         });
         param.unit = baseUnit;
     }

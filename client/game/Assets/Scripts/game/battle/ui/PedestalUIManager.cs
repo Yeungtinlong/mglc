@@ -32,8 +32,11 @@ public class PedestalUIManager : MonoBehaviour
     /// </summary>
     /// <param name="id"></param>
     /// <param name="turretType"></param>
-    public void createTurretObj(int id, int turretType)
+    public void createTurretObj(CreateTurretParam createParam)
     {
+        int id = createParam.id;
+        int turretType = createParam.turretType;
+        
         if (!pedestalDict.TryGetValue(id, out var pedestalItemData))
         {
             return;
@@ -46,7 +49,7 @@ public class PedestalUIManager : MonoBehaviour
         GameObject obj = null;
         if (turretType == TurretType.Gun)
         {
-            obj = Instantiate(BattleUIManager.instance.turretGunPrefab, transform);
+            obj = Instantiate(BattleUIManager.instance.turretGunPrefab2, transform);
         }
 
         if (obj == null) return;
@@ -56,13 +59,19 @@ public class PedestalUIManager : MonoBehaviour
         pedestalComp.id = id;
         pedestalComp.turretType = turretType;
 
+        var posArr = new Vector2[pedestalComp.firePosArr.Length];
+        for (int i = 0; i < pedestalComp.firePosArr.Length; i++)
+        {
+            posArr[i] = pedestalComp.firePosArr[i].position;
+        }
+        
         // 通知战斗建造炮台
         var param = new Scene2BattleParam()
         {
             type = Scene2BattleType.createTurret,
             turretId = id,
             turretType = turretType,
-            emiter = obj.GetComponent<BaseEmiter>(),
+            firePosArr = posArr,
         };
         BattleManager.instance.scene2BattleAction?.Invoke(param);
         

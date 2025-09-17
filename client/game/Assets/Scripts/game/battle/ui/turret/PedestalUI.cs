@@ -6,10 +6,16 @@ using UnityEngine;
 public class PedestalUI : MonoBehaviour
 {
     // 基座Id
+    [Tooltip("基座Id")]
     public int id;
 
-    // 基座类型 
+    // 基座类型
+    [Tooltip("炮台类型")]
     public int turretType;
+
+    // 开火点
+    [Tooltip("开火点")]
+    public Transform[] firePosArr;
     
     private void OnMouseDown()
     {
@@ -23,6 +29,10 @@ public class PedestalUI : MonoBehaviour
             return;
         }
         
-        BattleUIManager.instance.pedestalUIManager.createTurretObj(id, TurretType.Gun);
+        BattleUIManager.instance.pedestalUIManager.createTurretObj(new CreateTurretParam()
+        {
+            id = id,
+            turretType = TurretType.Gun,
+        });
     }
 }

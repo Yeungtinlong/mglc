@@ -1,23 +1,18 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BaseEmiter : MonoBehaviour, IEmiter
+public class BaseEmiter : IEmiter
 {
-    // 发射物预制体
-    public GameObject prefab;
-
     // 发射位置
-    public GameObject firePos;
+    public Vector2 firePos;
     
     // 发射速度
     public float fireRate = 3f;
     
     // 下次发射时间
-    [HideInInspector]
     public float nextFireTime = 0f;
 
     // 战斗单位
-    [HideInInspector]
     public BaseUnit unit;
     
     /// <summary>

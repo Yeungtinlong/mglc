@@ -29,6 +29,8 @@ public partial class BattleUIManager : MonoBehaviour
     public GameObject pedestalPrefab;
     [Tooltip("炮台--枪")]
     public GameObject turretGunPrefab;
+    [Tooltip("炮台--双管机枪")]
+    public GameObject turretGunPrefab2;
     // 子弹预制体(测试使用)
     public GameObject bulletPrefab;
     

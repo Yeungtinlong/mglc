@@ -1114,6 +1114,8 @@ MonoBehaviour:
     type: 3}
   turretGunPrefab: {fileID: 2540521057741318976, guid: 060fb91704dd244529d44f0cbb52ac06,
     type: 3}
+  turretGunPrefab2: {fileID: 2540521057741318976, guid: 2122ca097411a4bcea52fc4f4f0bf40e,
+    type: 3}
   bulletPrefab: {fileID: 3678375789566367328, guid: ac3b32da870f74ffeab5344b880c3fe6,
     type: 3}
   battleState: 0
