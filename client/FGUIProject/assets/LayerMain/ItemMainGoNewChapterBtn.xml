@@ -4,7 +4,7 @@
     <image id="n40_rdox" name="n40" src="rdoxf" fileName="textures/bg_zj3.png" xy="5,0"/>
     <image id="n41_rdox" name="n41" src="rdoxh" fileName="textures/bg_zj2.png" xy="202,11"/>
     <image id="n42_rdox" name="n42" src="rdoxg" fileName="textures/bg_zj1.png" xy="0,3"/>
-    <text id="n43_rdox" name="title" xy="54,9" pivot="0.5,0.5" size="142,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="前往最新章节"/>
+    <text id="n43_rdox" name="titleLb" xy="54,9" pivot="0.5,0.5" size="142,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="前往最新章节"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

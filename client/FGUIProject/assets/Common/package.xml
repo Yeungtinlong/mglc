@@ -36,6 +36,8 @@
     <image id="rdoxoy1ol3" name="icon_lvse.png" path="/textures/" exported="true"/>
     <image id="rdoxoy1ol4" name="ic_mbxing.png" path="/textures/" exported="true"/>
     <component id="rdoxoy1ol5" name="ItemStar.xml" path="/" exported="true"/>
+    <image id="rdoxoy1ol6" name="icon_!.png" path="/textures/"/>
+    <component id="rdoxoy1ol7" name="ItemExplainBtn.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

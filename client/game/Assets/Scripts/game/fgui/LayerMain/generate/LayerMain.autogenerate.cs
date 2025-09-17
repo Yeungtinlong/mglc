@@ -38,17 +38,24 @@ public class LayerMain : BaseModel
     public GButton settingBtn;
     public GList rightFuncBtnList;
     public GList leftFuncBtnList;
-    public GButton leftArrowBtn;
-    public GButton rightArrowBtn;
+    public ItemMainArrow leftArrowBtn;
+    public ItemMainArrow rightArrowBtn;
     public GList levelList;
-    public GList passList;
+    public GImage proBgImg;
+    public GImage proImg;
+    public GList rewardList;
+    public FGUITextField titleLb;
+    public GButton explainBtn;
     public GGroup gContent;
+    public ItemMainGoBtn goBtn;
+    public ItemMainGoNewChapterBtn goChapterBtn;
+    public GGroup gBottom;
     public GGraph topGra;
     public GGraph bottomGra;
     public GGraph bottom1Gra;
-    public ItemMainGoBtn goBtn;
-    public GButton goChapterBtn;
-    public GGroup gBottom;
+    public ItemMainGoBtn go1Btn;
+    public ItemMainGoBtn go2Btn;
+    public ItemMainGoBtn go3Btn;
     public LayerMain(string subName) : base(subName)
     {
     }
@@ -73,17 +80,24 @@ public class LayerMain : BaseModel
                 settingBtn = (GButton)GetChildAt(10);
                 rightFuncBtnList = (GList)GetChildAt(13);
                 leftFuncBtnList = (GList)GetChildAt(15);
-                leftArrowBtn = (GButton)GetChildAt(16);
-                rightArrowBtn = (GButton)GetChildAt(17);
+                leftArrowBtn = (ItemMainArrow)GetChildAt(16);
+                rightArrowBtn = (ItemMainArrow)GetChildAt(17);
                 levelList = (GList)GetChildAt(18);
-                passList = (GList)GetChildAt(21);
-                gContent = (GGroup)GetChildAt(22);
-                topGra = (GGraph)GetChildAt(23);
-                bottomGra = (GGraph)GetChildAt(24);
-                bottom1Gra = (GGraph)GetChildAt(25);
-                goBtn = (ItemMainGoBtn)GetChildAt(26);
-                goChapterBtn = (GButton)GetChildAt(27);
-                gBottom = (GGroup)GetChildAt(28);
+                proBgImg = (GImage)GetChildAt(19);
+                proImg = (GImage)GetChildAt(20);
+                rewardList = (GList)GetChildAt(21);
+                titleLb = (FGUITextField)GetChildAt(22);
+                explainBtn = (GButton)GetChildAt(23);
+                gContent = (GGroup)GetChildAt(24);
+                goBtn = (ItemMainGoBtn)GetChildAt(25);
+                goChapterBtn = (ItemMainGoNewChapterBtn)GetChildAt(26);
+                gBottom = (GGroup)GetChildAt(27);
+                topGra = (GGraph)GetChildAt(28);
+                bottomGra = (GGraph)GetChildAt(29);
+                bottom1Gra = (GGraph)GetChildAt(30);
+                go1Btn = (ItemMainGoBtn)GetChildAt(31);
+                go2Btn = (ItemMainGoBtn)GetChildAt(32);
+                go3Btn = (ItemMainGoBtn)GetChildAt(33);
             }
         }
         catch (Exception e)

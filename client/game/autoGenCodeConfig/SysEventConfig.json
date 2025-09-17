@@ -41,6 +41,10 @@
         {
             "key" : "resUpdate",
             "des" : "资源变化"
+        },
+        {
+            "key" : "chapter",
+            "des" : "章节"
         }
     ]
 }

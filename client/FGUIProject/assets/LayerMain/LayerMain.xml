@@ -1,72 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1667" pivot="0.5,0.5" designImage="ui://jnq181g9rdoxm">
+<component size="750,1334" pivot="0.5,0.5" designImage="ui://jnq181g9rdoxm">
   <displayList>
-    <image id="n0_gaj6" name="n0" src="gaj61" fileName="textures/bg_mdh.png" xy="0,1" size="750,1667">
+    <image id="n0_gaj6" name="n0" src="gaj61" fileName="textures/bg_mdh.png" xy="0,-164" size="750,1667">
       <relation target="" sidePair="middle-middle%"/>
     </image>
-    <component id="n1_gaj6" name="diamondComp" src="gaj6oy1okf" fileName="ItemResAdd.xml" pkg="qqeb7ivj" xy="30,205" group="n19_rdox"/>
-    <component id="n2_gaj6" name="goldComp" src="gaj6oy1okf" fileName="ItemResAdd.xml" pkg="qqeb7ivj" xy="243,205" group="n19_rdox"/>
-    <component id="n5_gaj6" name="adComp" src="gaj6oy1okj" fileName="ItemRes@style1.xml" pkg="qqeb7ivj" xy="461,205" group="n19_rdox"/>
-    <group id="n19_rdox" name="gResTop1" xy="30,205" size="562,52" group="n46_rdox" advanced="true"/>
-    <component id="n18_rdox" name="energyComp" src="rdoxoy1ol0" fileName="ItemResEnergyAdd.xml" pkg="qqeb7ivj" xy="30,257" group="n20_rdox"/>
-    <component id="n6_gaj6" name="starComp" src="gaj6oy1okd" fileName="ItemRes.xml" pkg="qqeb7ivj" xy="245,257" group="n20_rdox">
+    <component id="n1_gaj6" name="diamondComp" src="gaj6oy1okf" fileName="ItemResAdd.xml" pkg="qqeb7ivj" xy="30,17" group="n19_rdox"/>
+    <component id="n2_gaj6" name="goldComp" src="gaj6oy1okf" fileName="ItemResAdd.xml" pkg="qqeb7ivj" xy="243,17" group="n19_rdox"/>
+    <component id="n5_gaj6" name="adComp" src="gaj6oy1okj" fileName="ItemRes@style1.xml" pkg="qqeb7ivj" xy="461,17" group="n19_rdox"/>
+    <group id="n19_rdox" name="gResTop1" xy="30,17" size="562,52" group="n46_rdox" advanced="true"/>
+    <component id="n18_rdox" name="energyComp" src="rdoxoy1ol0" fileName="ItemResEnergyAdd.xml" pkg="qqeb7ivj" xy="30,69" group="n20_rdox"/>
+    <component id="n6_gaj6" name="starComp" src="gaj6oy1okd" fileName="ItemRes.xml" pkg="qqeb7ivj" xy="245,69" group="n20_rdox">
       <property target="iconLoader" propertyId="1" value="ui://qqeb7ivjgaj6oy1oke"/>
     </component>
-    <group id="n20_rdox" name="gResTop2" xy="30,257" size="397,77" group="n46_rdox" advanced="true"/>
-    <group id="n46_rdox" name="gTop" xy="30,205" size="562,129" advanced="true">
+    <group id="n20_rdox" name="gResTop2" xy="30,69" size="397,77" group="n46_rdox" advanced="true"/>
+    <group id="n46_rdox" name="gTop" xy="30,17" size="562,129" advanced="true">
       <relation target="n53_rdox" sidePair="bottom-bottom"/>
     </group>
-    <component id="n8_rdox" name="rankBtn" src="rdoxoy1okr" fileName="ItemRankBtn.xml" pkg="qqeb7ivj" xy="606,355" size="118,129" group="n45_rdox"/>
-    <component id="n12_rdox" name="settingBtn" src="gaj6oy1oko" fileName="ItemSettingBtn.xml" pkg="qqeb7ivj" xy="23,395" size="100,100" group="n45_rdox"/>
-    <image id="n21_rdox" name="n21" src="rdox3" fileName="textures/bg_chetou.png" xy="1,300" size="749,747" group="n45_rdox"/>
-    <image id="n7_rdox" name="n7" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="609,497" size="118,246" group="n13_rdox">
+    <component id="n8_rdox" name="rankBtn" src="rdoxoy1okr" fileName="ItemRankBtn.xml" pkg="qqeb7ivj" xy="606,108" size="118,129" group="n45_rdox"/>
+    <component id="n12_rdox" name="settingBtn" src="gaj6oy1oko" fileName="ItemSettingBtn.xml" pkg="qqeb7ivj" xy="23,148" size="100,100" group="n45_rdox"/>
+    <image id="n21_rdox" name="n21" src="rdox3" fileName="textures/bg_chetou.png" xy="1,53" size="749,747" group="n45_rdox"/>
+    <image id="n7_rdox" name="n7" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="609,250" size="118,246" group="n13_rdox">
       <relation target="n14_rdox" sidePair="bottomext-bottom"/>
     </image>
-    <list id="n14_rdox" name="rightFuncBtnList" xy="619,489" size="107,241" group="n13_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
+    <list id="n14_rdox" name="rightFuncBtnList" xy="619,242" size="107,241" group="n13_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
       <item/>
       <item/>
     </list>
-    <group id="n13_rdox" name="gRightBtn" xy="609,489" size="118,254" group="n45_rdox"/>
-    <image id="n15_rdox" name="n15" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="25,497" size="118,373" group="n17_rdox">
+    <group id="n13_rdox" name="gRightBtn" xy="609,242" size="118,254" group="n45_rdox"/>
+    <image id="n15_rdox" name="n15" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="25,250" size="118,373" group="n17_rdox">
       <relation target="n16_rdox" sidePair="bottomext-bottom"/>
     </image>
-    <list id="n16_rdox" name="leftFuncBtnList" xy="35,489" size="107,368" group="n17_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
+    <list id="n16_rdox" name="leftFuncBtnList" xy="35,242" size="107,368" group="n17_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <group id="n17_rdox" name="gLeftBtn" xy="25,489" size="118,381" group="n45_rdox"/>
-    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="79,908" size="55,78" group="n45_rdox"/>
-    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="613,908" size="55,78" group="n45_rdox" scale="-1,1"/>
-    <list id="n27_rdox" name="levelList" xy="217,942" size="317,128" group="n45_rdox" layout="row" colGap="14" defaultItem="ui://jnq181g9rdox7" align="center" autoClearItems="true">
+    <group id="n17_rdox" name="gLeftBtn" xy="25,242" size="118,381" group="n45_rdox"/>
+    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="79,661" size="55,78" group="n45_rdox"/>
+    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="613,661" size="55,78" group="n45_rdox" scale="-1,1"/>
+    <list id="n27_rdox" name="levelList" xy="217,695" size="317,128" group="n45_rdox" layout="row" colGap="14" defaultItem="ui://jnq181g9rdox7" align="center" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <image id="n30_rdox" name="n30" src="rdoxa" fileName="textures/ic_tiao1.png" xy="184,1113" size="414,31" group="n38_rdox"/>
-    <image id="n36_rdox" name="n36" src="rdoxc" fileName="textures/ic_tiao2.png" xy="184,1113" size="414,31" group="n38_rdox"/>
-    <list id="n37_rdox" name="passList" xy="131,1067" size="489,126" group="n38_rdox" layout="row" colGap="55" defaultItem="ui://jnq181g9rdoxd" autoClearItems="true">
+    <image id="n30_rdox" name="proBgImg" src="rdoxa" fileName="textures/ic_tiao1.png" xy="184,866" size="414,31" group="n38_rdox"/>
+    <image id="n36_rdox" name="proImg" src="rdoxc" fileName="textures/ic_tiao2.png" xy="184,866" size="414,31" group="n38_rdox"/>
+    <list id="n37_rdox" name="rewardList" xy="131,820" size="489,126" group="n38_rdox" layout="row" colGap="55" defaultItem="ui://jnq181g9rdoxd" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <group id="n38_rdox" name="gPass" xy="131,1067" size="489,126" group="n45_rdox"/>
-    <group id="n45_rdox" name="gContent" xy="1,300" size="749,893" advanced="true">
+    <group id="n38_rdox" name="gReward" xy="131,820" size="489,126" group="n45_rdox"/>
+    <text id="n56_rdox" name="titleLb" xy="264,187" pivot="0.5,0.5" size="213,62" group="n45_rdox" font="ui://qqeb7ivjta6eeaaa33" fontSize="46" color="#dbf1f4" align="center" strokeColor="#000000" strokeSize="5" text="1-3 墓地号"/>
+    <component id="n57_rdox" name="explainBtn" src="rdoxoy1ol7" fileName="ItemExplainBtn.xml" pkg="qqeb7ivj" xy="496,194" group="n45_rdox">
+      <relation target="n56_rdox" sidePair="left-right"/>
+    </component>
+    <group id="n45_rdox" name="gContent" xy="1,53" size="749,893" advanced="true">
       <relation target="n54_rdox" sidePair="bottom-bottom"/>
     </group>
-    <graph id="n53_rdox" name="topGra" xy="740,0" size="100,937" type="rect">
-      <relation target="" sidePair="bottomext-bottom%"/>
-    </graph>
-    <graph id="n52_rdox" name="bottomGra" xy="740,937" size="100,729" type="rect">
-      <relation target="n53_rdox" sidePair="height-height%,top-bottom"/>
-    </graph>
-    <graph id="n54_rdox" name="bottom1Gra" xy="840,937" size="100,297" type="rect">
-      <relation target="n52_rdox" sidePair="height-height%,top-top"/>
-    </graph>
-    <component id="n44_rdox" name="goBtn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="224,1300" size="304,120" group="n55_rdox"/>
-    <component id="n40_rdox" name="goChapterBtn" src="rdoxi" fileName="ItemMainGoNewChapterBtn.xml" xy="262,1430" size="227,53" group="n55_rdox"/>
-    <group id="n55_rdox" name="gBottom" xy="224,1300" size="304,183" advanced="true">
+    <component id="n44_rdox" name="goBtn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="224,967" size="304,120" group="n55_rdox"/>
+    <component id="n40_rdox" name="goChapterBtn" src="rdoxi" fileName="ItemMainGoNewChapterBtn.xml" xy="262,1097" size="227,53" group="n55_rdox"/>
+    <group id="n55_rdox" name="gBottom" xy="224,967" size="304,182" advanced="true">
       <relation target="" sidePair="bottom-bottom"/>
     </group>
+    <graph id="n53_rdox" name="topGra" xy="740,0" size="100,750" type="rect">
+      <relation target="" sidePair="bottomext-bottom%"/>
+    </graph>
+    <graph id="n52_rdox" name="bottomGra" xy="740,750" size="100,584" type="rect">
+      <relation target="n53_rdox" sidePair="height-height%,top-bottom"/>
+    </graph>
+    <graph id="n54_rdox" name="bottom1Gra" xy="840,750" size="100,238" type="rect">
+      <relation target="n52_rdox" sidePair="height-height%,top-top"/>
+    </graph>
+    <component id="n59_rdox" name="go1Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,938" size="304,120" scale="0.5,0.5">
+      <Button title="1星发车"/>
+    </component>
+    <component id="n60_rdox" name="go2Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1012" size="304,120" scale="0.5,0.5">
+      <Button title="2星发车"/>
+    </component>
+    <component id="n61_rdox" name="go3Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1090" size="304,120" scale="0.5,0.5">
+      <Button title="3星发车"/>
+    </component>
   </displayList>
 </component>

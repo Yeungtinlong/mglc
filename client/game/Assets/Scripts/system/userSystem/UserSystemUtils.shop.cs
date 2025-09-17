@@ -134,7 +134,7 @@ public static partial class UserSystemUtils
             count = 1;
         }
 
-        getRedPosition(GRedPointType.Shop).redPointNum = count;
+        getRedPosition(GRedPointType.MainShop).redPointNum = count;
     }
 
     /// <summary>

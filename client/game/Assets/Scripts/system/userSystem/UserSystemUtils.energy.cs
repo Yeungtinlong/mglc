@@ -71,7 +71,7 @@ public static partial class UserSystemUtils
         recoverCount *= tmpRecoverCount;
         recoverCount = Mathf.Min(recoverCount, maxCount - energyData.count);
 
-        updateEnergyCount(recoverCount);
+        energyData.count += recoverCount;
         
         if (energyData.count >= maxCount)
         {
@@ -81,6 +81,11 @@ public static partial class UserSystemUtils
         {
             energyData.lastRecoverTime += tmpRecoverCount * recoverTime;
         }
+        
+        // 体力变化
+        var resEvt = EventResUpdateData.create();
+        resEvt.resId = EnumResType.energy;
+        resEvt.dispatch();
     }
 
     /// <summary>

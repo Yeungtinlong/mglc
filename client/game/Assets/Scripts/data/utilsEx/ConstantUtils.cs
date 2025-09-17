@@ -33,9 +33,9 @@ public class ConstantUtils
     public static string bgmMusic = "sound/bgm.mp3";
 
     // 金币不足
-    public static string goldNotEnoughTxt => "金币不足";
+    public static string goldNotEnoughTxt => GLanguageConfig.getText("jinbibuzu");
     // 已达最大等级
-    public static string hasMaxLevelTxt => "已满级";
+    public static string hasMaxLevelTxt => GLanguageConfig.getText("yimanji");
     // 邀请有礼
     public static string inviteTxt => "邀请有礼";
     // 游戏圈

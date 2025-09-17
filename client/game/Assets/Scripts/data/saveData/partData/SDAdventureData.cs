@@ -4,8 +4,8 @@ using MemoryPack;
 public partial class SDAdventureData : BaseSaveData
 {
     // 章节数据
-    public Dictionary<int, ChapterItemData> chapterItemDict = new ();
+    public Dictionary<int, LevelItemData> levelItemDict = new ();
 
-    // 下一章节Id
-    public int nextChapterId = 1;
+    // 下一关Id(关卡Id)
+    public int nextLevelId = 1;
 }

@@ -19,6 +19,7 @@ public partial class AdventureSystem : BaseSystem<SDAdventureData>
     public override void onInitSystem()
     {
         // 系统初始化
+        AdventureSystemUtils.curLevelId = GPlayer.data.adventure.nextLevelId;
     }
 
     public override void onStartUpdate()
@@ -29,5 +30,13 @@ public partial class AdventureSystem : BaseSystem<SDAdventureData>
     public override void onUpdate(int dt)
     {
         // 更新...
+    }
+    
+    
+    // 监听章节事件
+    [BindSysEvent]
+    public void onGoChapter(EventChapterData evt)
+    {
+        AdventureSystemUtils.chapterEvt(evt);
     }
 }

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 
 public partial class UINavigationData : IShowData
 {
-
 }
 public partial class UINavigationLogic : BaseLogic
 {
@@ -37,11 +36,32 @@ public partial class UINavigationLogic : BaseLogic
         base.onShow();
         config.isCenter = true;
         config.isNotFullScreen = false;
+        
+        initTitleName();
+        initRed();
+    }
+
+    /// <summary>
+    /// 初始化按钮名称
+    /// </summary>
+    public void initTitleName()
+    {
+        model.navComp.shopBtn.title = GLanguageConfig.getText("shop");
+        model.navComp.turretBtn.title = GLanguageConfig.getText("turret");
+        model.navComp.battleBtn.title = GLanguageConfig.getText("battle");
+        model.navComp.trainBtn.title = GLanguageConfig.getText("train");
+        model.navComp.heorBtn.title = GLanguageConfig.getText("hero");
     }
     
-    // 初始化红点
+    /// <summary>
+    /// 初始化红点
+    /// </summary>
     public void initRed()
     {
-        
+        model.navComp.shopBtn.redPointComp.logic.initRed(GRedPointType.MainShop);
+        model.navComp.turretBtn.redPointComp.logic.initRed(GRedPointType.MainTurret);
+        model.navComp.battleBtn.redPointComp.logic.initRed(GRedPointType.MainBattle);
+        model.navComp.trainBtn.redPointComp.logic.initRed(GRedPointType.MainTrain);
+        model.navComp.heorBtn.redPointComp.logic.initRed(GRedPointType.MainHero);
     }
 }

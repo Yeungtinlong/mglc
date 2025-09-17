@@ -28,6 +28,8 @@ public class ItemMainLevelPass : BaseButtonModel
     public ItemMainLevelPassLogic logic => (ItemMainLevelPassLogic) _logic;
 
     public Controller stateController;
+    public FGUITextField descLb;
+    public ItemRedPoint redPointComp;
 
     public ItemMainLevelPass(string subName) : base(subName)
     {
@@ -52,6 +54,8 @@ public class ItemMainLevelPass : BaseButtonModel
             if (subName == KEYS.none)
             {
                 stateController = GetControllerAt(0);
+                descLb = (FGUITextField)GetChildAt(3);
+                redPointComp = (ItemRedPoint)GetChildAt(4);
             }
         }
         catch (Exception e)

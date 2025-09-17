@@ -29,6 +29,12 @@ public partial class LayerMainLogic : BaseLogic
         // 功能按钮
         initFuncBtnData();
         onFuncBtnBindUIEvent();
+        
+        // 章节
+        onChapterBindUIEvent();
+        
+        // 测试
+        onTestBindUIEvent();
     }
 
     public override void onRefreshData()
@@ -38,33 +44,11 @@ public partial class LayerMainLogic : BaseLogic
         // 刷新资源
         refreshResUI();
         
+        // 章节
+        refreshChapterUI();
+        
         // 功能按钮
         refreshLeftFuncBtnList();
         refreshRightFuncBtnList();
-    }
-
-    /// <summary>
-    /// 资源更新
-    /// </summary>
-    /// <param name="evt"></param>
-    [BindSysEvent]
-    public void onResUpdate(EventResUpdateData evt)
-    {
-        if (evt.resId == EnumResType.gold)
-        {
-            refreshGoldUI();
-        }
-        else if (evt.resId == EnumResType.diamond)
-        {
-            refreshDiamondUI();
-        }
-        else if (evt.resId == EnumResType.adTicket)
-        {
-            refreshAdTicketUI();
-        }
-        else if (evt.resId == EnumResType.energy)
-        {
-            model.energyComp.logic.refreshUI();
-        }
     }
 }

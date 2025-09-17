@@ -115,8 +115,10 @@ public class GFGUIControl : FGUIControl
 
 		// auto add pkg LayerMain
 		LayerMain.KEYS.registFGUI();
+		ItemMainArrow.KEYS.registFGUI();
 		ItemChapterLevelBtn.KEYS.registFGUI();
 		ItemMainLevelPass.KEYS.registFGUI();
+		ItemMainGoNewChapterBtn.KEYS.registFGUI();
 		ItemMainGoBtn.KEYS.registFGUI();
 
 		// auto add pkg UINavigation

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="55,78" pivot="0.5,0.5" extention="Button">
   <displayList>
-    <image id="n22_rdox" name="n22" src="rdoxoy1ol1" fileName="textures/icon_fanye.png" pkg="qqeb7ivj" xy="0,0"/>
+    <image id="n22_rdox" name="arrowImg" src="rdoxoy1ol1" fileName="textures/icon_fanye.png" pkg="qqeb7ivj" xy="0,0"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

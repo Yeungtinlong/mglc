@@ -1,19 +1,26 @@
+using System;
+using UnityEngine;
+
 /// <summary>
 /// 章节
 /// </summary>
-public partial class LayerMainLogic : BaseLogic
+public partial class LayerMainLogic
 {
+    public int curChapterId = 0;
+    public int minChapterId;
+    public int maxChapterId;
     public void onChapterBindUIEvent()
     {
         // 向左箭头
         model.leftArrowBtn.onClick.Set(() =>
         {
+            onChapterArrow(-1);
         });
         
         // 向右箭头
         model.rightArrowBtn.onClick.Set(() =>
         {
-            
+            onChapterArrow(1);
         });
         
         // 发车
@@ -22,7 +29,11 @@ public partial class LayerMainLogic : BaseLogic
         // 前往最新章节
         model.goChapterBtn.onClick.Set(() =>
         {
+            goChapter(0);
         });
+        
+        minChapterId = AdventureSystemUtils.minChapterId;
+        maxChapterId = AdventureSystemUtils.maxShowChapterId;
     }
     
     /// <summary>
@@ -30,13 +41,177 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshChapterUI()
     {
+        curChapterId = AdventureSystemUtils.curChapterId;
+        var curLevelId = AdventureSystemUtils.curLevelId;
+        var chapterConfig = GChapterConfig.getG(curChapterId);
+        var levelNum = AdventureSystemUtils.getLevelNum(curLevelId);
+        model.titleLb.text = curChapterId + "-" + levelNum + " " + GLanguageConfig.getText(chapterConfig.desc);
+
+        // 显示章节等级
+        showChapterLevel();
+        
+        // 显示章节关卡奖励
+        showChapterLevelReward();
+
+        // 前往最新章节
+        refreshGoNewChapter();
+        
+        refreshArrowState();
     }
     
+    /// <summary>
+    /// 显示章节等级
+    /// </summary>
+    public void showChapterLevel()
+    {
+        // 最大解锁关卡Id
+        var maxUnlockLevelId = AdventureSystemUtils.nextLevelId;
+        var chapterConfig = GChapterConfig.getG(curChapterId);
+        model.levelList.itemRenderer = (index, item) =>
+        {
+            var itemLevel = item as ItemChapterLevelBtn;
+            var level = chapterConfig.level[index];
+            itemLevel.logic.level = level;
+            
+            // 未通过
+            if (level > maxUnlockLevelId)
+            {
+                itemLevel.starShowController.selectedIndex = 0;
+                itemLevel.stateController.selectedIndex = 2;
+                return;
+            }
+            
+            if (level == maxUnlockLevelId)
+            {
+                itemLevel.starShowController.selectedIndex = 0;
+            }
+            else
+            {
+                itemLevel.starShowController.selectedIndex = 1;
+                
+                // 几星通过
+                itemLevel.starList.itemRenderer = (index, item) =>
+                {
+                    var itemStar = item as ItemStar;
+                    var itemData = AdventureSystemUtils.getLevelItemData(level);
+                    itemStar.stateController.selectedIndex = index + 1 <= itemData.star ? 1 : 0;
+                };
+                itemLevel.starList.numItems = 3;
+            }
+            
+            itemLevel.stateController.selectedIndex = level == AdventureSystemUtils.curLevelId ? 1 : 0;
+        };
+        model.levelList.numItems = chapterConfig.level.Length;
+    }
+
+    /// <summary>
+    /// 显示章节关卡奖励
+    /// </summary>
+    public void showChapterLevelReward()
+    {
+        var level = AdventureSystemUtils.curLevelId;
+        var itemData = AdventureSystemUtils.getLevelItemData(level);
+        var star = itemData == null ? 0 : itemData.star;
+        var rewardStar = itemData == null ? 0 : itemData.rewardStar;
+        model.rewardList.itemRenderer = (index, item) =>
+        {
+            var itemReward = item as ItemMainLevelPass;
+            itemReward.stateController.selectedIndex = index + 1 <= star ? 1 : 0;
+            itemReward.descLb.text = GLanguageConfig.getText("tongguan" + (index + 1));
+            itemReward.redPointComp.visible = index + 1 <= star && index + 1 > rewardStar;
+        };
+        model.rewardList.numItems = 3;
+        if (star <= 1)
+        {
+            model.proImg.width = 0;
+        }
+        else if (star <= 2)
+        {
+            model.proImg.width = model.proBgImg.width / 2F;
+        }
+        else
+        {
+            model.proImg.width = model.proBgImg.width;
+        }
+    }
+
+    /// <summary>
+    /// 前往最新章节
+    /// </summary>
+    public void refreshGoNewChapter()
+    {
+        var curChapterId = AdventureSystemUtils.curChapterId;
+        var nextChapterId = AdventureSystemUtils.nextChapterId;
+        if (this.curChapterId > nextChapterId)
+        {
+            model.goChapterBtn.visible = false;
+        }
+        else if (curChapterId == nextChapterId)
+        {
+            model.goChapterBtn.visible = AdventureSystemUtils.curLevelId < AdventureSystemUtils.nextLevelId;
+        }
+        else
+        {
+            model.goChapterBtn.visible = true;
+        }
+        model.goChapterBtn.text = GLanguageConfig.getText("qianwangzuixin");
+    }
+    
+    /// <summary>
+    /// 刷新箭头状态
+    /// </summary>
+    public void refreshArrowState()
+    {
+        model.leftArrowBtn.visible = curChapterId > minChapterId;
+        model.rightArrowBtn.visible = curChapterId < maxChapterId;
+    }
+
+    /// <summary>
+    /// 点击箭头
+    /// </summary>
+    /// <param name="dir"></param>
+    public void onChapterArrow(int dir)
+    {
+        curChapterId += dir;
+        curChapterId = Mathf.Clamp(curChapterId, minChapterId, maxChapterId);
+        var chapterConfig = GChapterConfig.getG(curChapterId);
+        int tmpLevel = 0;
+        if (curChapterId > AdventureSystemUtils.nextChapterId)
+        {
+            tmpLevel = chapterConfig.level[0];    
+        }
+        else if (curChapterId == AdventureSystemUtils.nextChapterId)
+        {
+            tmpLevel = AdventureSystemUtils.nextLevelId;
+        }
+        else
+        {
+            tmpLevel = chapterConfig.level[^1];    
+        }
+
+        goChapter(tmpLevel);
+    }
+    
+    /// <summary>
+    /// 发车
+    /// </summary>
     public void onGo()
     {
         GameC.scene.openScene(new BattleScene(), () =>
         {
             UIBattleLogic.show();
         });
+    }
+
+    /// <summary>
+    /// 前往章节(指定关卡)
+    /// </summary>
+    /// <param name="level"></param>
+    public void goChapter(int level = 0)
+    {
+        var chapterEvt = EventChapterData.create();
+        chapterEvt.type = chapterEvt.goChapterType();
+        chapterEvt.level = level;
+        chapterEvt.dispatch();
     }
 }

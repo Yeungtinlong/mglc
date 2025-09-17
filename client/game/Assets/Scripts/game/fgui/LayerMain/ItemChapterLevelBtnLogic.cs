@@ -1,13 +1,28 @@
-/** This is an automatically generated class by FairyGUI. Please do not modify it. **/
-
-using ShineEngine;
-using FairyGUI;
-using FairyGUI.Utils;
-
 public partial class ItemChapterLevelBtnLogic : ItemLogic
 {
-    public override void onShow()
+    // 关卡
+    public int level;
+    
+    public override void onBindUIEvent()
     {
-        // Ctrl.log("[ItemChapterLevelBtn] model 显示完成 ...");
+        base.onBindUIEvent();
+        
+        model.onClick.Set(() =>
+        {
+            if (level > AdventureSystemUtils.nextLevelId)
+            {
+                return;
+            }
+
+            if (level == AdventureSystemUtils.curLevelId)
+            {
+                return;
+            }
+            
+            var chapterEvt = EventChapterData.create();
+            chapterEvt.type = chapterEvt.goChapterType();
+            chapterEvt.level = level;
+            chapterEvt.dispatch();
+        });
     }
 }
