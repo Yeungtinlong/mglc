@@ -45,9 +45,6 @@
       <relation target="" sidePair="bottom-bottom"/>
       <Button title="3星发车"/>
     </component>
-    <component id="n64_rdox" name="n64" src="rdox9" fileName="UINavigation.xml" pkg="17rozxrv" xy="0,-333">
-      <relation target="" sidePair="bottom-bottom"/>
-    </component>
   </displayList>
   <transition name="entryAni">
     <item time="0" type="Alpha" target="n55_rdox" tween="true" startValue="0" endValue="1" duration="18" ease="Circ.In"/>

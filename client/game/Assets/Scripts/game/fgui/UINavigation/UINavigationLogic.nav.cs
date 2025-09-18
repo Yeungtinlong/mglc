@@ -96,5 +96,39 @@ public partial class UINavigationLogic : BaseLogic
                 LayerHeroLogic.show();
             }
         }
+
+        playNavAni();
+    }
+
+    /// <summary>
+    /// 播放导航动画
+    /// </summary>
+    public void playNavAni()
+    {
+        var selectIndex = UserSystemUtils.navSelectIndex;
+        var preSelectIndex = UserSystemUtils.preNavSelectIndex;
+
+        var tmpIndex = 1;
+        foreach (var navBtn in navBtns)
+        {
+            if (preSelectIndex == tmpIndex)
+            {
+                navBtn.selectAni.PlayReverse();
+            }
+            else if (selectIndex == tmpIndex)
+            {
+                navBtn.selectAni.Play();
+            }
+            else if (tmpIndex < selectIndex)
+            {
+                navBtn.leftShakeAni.Play();
+            }
+            else
+            {
+                navBtn.rightShakeAni.Play();
+            }
+
+            tmpIndex++;
+        }
     }
 }

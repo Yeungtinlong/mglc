@@ -1,21 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="185,185" extention="Button" designImage="ui://17rozxrvrdox7" designImageOffsetX="-281" designImageOffsetY="-1485" designImageAlpha="0">
-  <controller name="button" exported="true" pages="0,up,1,down" selected="1">
-    <remark page="1" value="选中"/>
-  </controller>
   <displayList>
-    <image id="n0_rdox" name="n0" src="rdox4" fileName="textures/icon_dxz.png" xy="7,6">
-      <gearDisplay controller="button" pages="1"/>
-    </image>
-    <loader id="n1_rdox" name="icon" xy="0,-14" size="180,180" url="ui://17rozxrvrdox6">
-      <gearXY controller="button" pages="0,1" values="5,15|0,-14"/>
-    </loader>
-    <text id="n2_rdox" name="title" xy="49,123" pivot="0.5,0.5" size="82,53" font="ui://qqeb7ivjta6eeaaa33" fontSize="39" color="#dbf1f4" align="center" strokeColor="#000000" strokeSize="5" text="战斗">
-      <gearDisplay controller="button" pages="1"/>
-    </text>
-    <component id="n6_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="114,13" visible="false">
+    <image id="n0_rdox" name="n0" src="rdox4" fileName="textures/icon_dxz.png" xy="7,6"/>
+    <loader id="n1_rdox" name="icon" xy="0,15" size="180,180" url="ui://17rozxrvrdox6"/>
+    <text id="n2_rdox" name="title" xy="49,123" pivot="0.5,0.5" size="82,53" font="ui://qqeb7ivjta6eeaaa33" fontSize="39" color="#dbf1f4" align="center" strokeColor="#000000" strokeSize="5" text="战斗"/>
+    <component id="n6_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="114,42" visible="false">
       <relation target="n1_rdox" sidePair="top-top"/>
     </component>
   </displayList>
   <Button mode="Radio"/>
+  <transition name="unselectAni"/>
+  <transition name="selectAni">
+    <item time="0" type="Alpha" target="n0_rdox" tween="true" startValue="0" endValue="1" duration="6" ease="Quart.In"/>
+    <item time="0" type="Alpha" target="n2_rdox" tween="true" startValue="0" endValue="1" duration="9" ease="Linear"/>
+    <item time="0" type="Scale" target="n2_rdox" tween="true" startValue="0.5,0.5" endValue="1,1" duration="9" ease="Quart.In"/>
+    <item time="0" type="Visible" target="n0_rdox" value="true"/>
+    <item time="0" type="Visible" target="n2_rdox" value="true"/>
+    <item time="0" type="XY" target="n1_rdox" tween="true" startValue="0,15" endValue="0,-14" duration="6" ease="Quart.In"/>
+    <item time="9" type="Visible" target="n2_rdox" value="true"/>
+  </transition>
+  <transition name="leftShakeAni">
+    <item time="0" type="Visible" target="n0_rdox" value="false"/>
+    <item time="0" type="Visible" target="n2_rdox" value="false"/>
+    <item time="0" type="XY" target="n1_rdox" tween="true" startValue="0,15" endValue="-5,15" duration="3"/>
+    <item time="3" type="XY" target="n1_rdox" tween="true" startValue="-5,15" endValue="0,15" duration="4"/>
+    <item time="7" type="Visible" target="n0_rdox" value="false"/>
+    <item time="7" type="Visible" target="n2_rdox" value="false"/>
+  </transition>
+  <transition name="rightShakeAni">
+    <item time="0" type="Rotation" target="n2_rdox" value="0"/>
+    <item time="0" type="Visible" target="n0_rdox" value="false"/>
+    <item time="0" type="XY" target="n1_rdox" tween="true" startValue="0,15" endValue="5,15" duration="4"/>
+    <item time="4" type="XY" target="n1_rdox" tween="true" startValue="5,15" endValue="0,15" duration="3"/>
+    <item time="6" type="Visible" target="n2_rdox" value="false"/>
+    <item time="7" type="Visible" target="n0_rdox" value="false"/>
+  </transition>
 </component>

@@ -24,6 +24,7 @@ public partial class UINavigationLogic : BaseLogic
         {
             var selectIndex = model.navComp.navigationController.selectedIndex;
             UserSystemUtils.navSelectIndex = selectIndex;
+            UserSystemUtils.preNavSelectIndex = model.navComp.navigationController.previsousIndex;
             onChangeNav();
         });
         

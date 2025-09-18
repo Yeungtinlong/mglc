@@ -28,6 +28,10 @@ public class ItemNavigation : BaseButtonModel
     public ItemNavigationLogic logic => (ItemNavigationLogic) _logic;
 
     public ItemRedPoint redPointComp;
+    public Transition unselectAni;
+    public Transition selectAni;
+    public Transition leftShakeAni;
+    public Transition rightShakeAni;
 
     public ItemNavigation(string subName) : base(subName)
     {
@@ -52,6 +56,10 @@ public class ItemNavigation : BaseButtonModel
             if (subName == KEYS.none)
             {
                 redPointComp = (ItemRedPoint)GetChildAt(3);
+                unselectAni = GetTransitionAt(0);
+                selectAni = GetTransitionAt(1);
+                leftShakeAni = GetTransitionAt(2);
+                rightShakeAni = GetTransitionAt(3);
             }
         }
         catch (Exception e)
