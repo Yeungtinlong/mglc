@@ -1,4 +1,3 @@
-using ShineEngine;
 using UnityEngine;
 
 public class Monster : MonoBehaviour
@@ -19,9 +18,13 @@ public class Monster : MonoBehaviour
     // 移动速度
     public float moveSpeed = 0.5F;
 
+    private SpriteRenderer _spriteRenderer;
+    
     void Start()
     {
-        
+        // 显示怪物显示层级
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+        _spriteRenderer.sortingOrder = BattleUIManager.instance.getMonsterSortLayerIndex();
     }
 
     /// <summary>

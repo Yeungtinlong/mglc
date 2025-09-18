@@ -13,6 +13,8 @@ public class BattleInStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
+        
+        BattleManager.instance.setBattleStart();
     }
 
     public override void doUpdate(int dt)

@@ -3,9 +3,6 @@ using UnityEngine;
 
 public partial class BattleUIManager
 {
-    // 战斗2场景事件
-    public Action<Battle2SceneParam> battle2SceneAction => handleBattleEvent;
-    
     /// <summary>
     /// 处理战斗事件
     /// </summary>

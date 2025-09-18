@@ -50,7 +50,7 @@ public partial class BaseUnit
     /// </summary> 
     public void onUpdate(float delay)
     {
-        if (!dynamicData.isBattleing || dynamicData.dead)
+        if (dynamicData.dead)
         {
             return;
         }

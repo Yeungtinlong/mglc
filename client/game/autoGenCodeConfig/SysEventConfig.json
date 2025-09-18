@@ -45,6 +45,10 @@
         {
             "key" : "chapter",
             "des" : "章节"
+        },
+        {
+            "key" : "battleLevelExit",
+            "des" : "关卡战斗退出"
         }
     ]
 }

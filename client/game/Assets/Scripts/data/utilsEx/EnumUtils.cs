@@ -44,7 +44,6 @@ public class EnumAttributeLinkType
     public const string other = "other";
 }
 
-
 /// <summary>
 /// 战斗模式
 /// </summary>
@@ -53,9 +52,8 @@ public class EnumBattleMode
     // 未选择
     public const int none = 0;
 
-    // 普通
-    public const int normal = 1;
-  
+    // 关卡
+    public const int level = 1;
 }
 
 /// <summary>
@@ -64,12 +62,23 @@ public class EnumBattleMode
 public static class EnumBattleState
 {
     public const int none = 0;
-    public const int ready = 1;
+    
+    // 初始化
+    public const int init = 1;
+    
+    // 加载
     public const int load = 2;
-    public const int init = 3;
-    public const int move = 4;
+    
+    // 初始化场景
+    public const int initScene = 3;
+    
+    // 开始战斗
     public const int beginBattle = 5;
+    
+    // 战斗中
     public const int battleIn = 6;
+    
+    // 
     public const int endBattle = 7;
     public const int end = 8;
     public const int inEvent = 9;
@@ -80,10 +89,9 @@ public class EnumBattleStateStr
 {
     public static SMap<int, string> desDict = new SMap<int, string>()
     {
-        {EnumBattleState.ready, "就绪"},
-        {EnumBattleState.load, "加载"},
         {EnumBattleState.init, "初始化"},
-        {EnumBattleState.move, "移动"},
+        {EnumBattleState.load, "加载"},
+        {EnumBattleState.initScene, "初始化场景"},
         {EnumBattleState.battleIn, "节点中"},
         {EnumBattleState.beginBattle, "节点开始"},
         {EnumBattleState.end, "结算"},

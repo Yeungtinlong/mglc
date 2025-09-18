@@ -56,9 +56,14 @@ public class EnumSysEvent
     /// 资源变化
     /// </summary>
     public const int resUpdate = 10010;
-    
+
     /// <summary>
     /// 章节
     /// </summary>
     public const int chapter = 10011;
+
+    /// <summary>
+    /// 关卡战斗退出
+    /// </summary>
+    public const int battleLevelExit = 10012;
 }

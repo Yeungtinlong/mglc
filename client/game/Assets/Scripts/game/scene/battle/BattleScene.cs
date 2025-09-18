@@ -13,6 +13,7 @@ public class BattleScene : BaseScene
     public override void onSceneLoad()
     {
         base.onSceneLoad();
+        UIShowUtils.initAndShow();
     }
 
     protected override void registLogics()

@@ -22,8 +22,9 @@ public class PedestalUI : MonoBehaviour
         if (BattleUIManager.instance.pedestalUIManager.pedestalDict.TryGetValue(id, out var pedestalItemData) && 
             pedestalItemData.turretType > 0)
         {
-            DYBattleData.shareData().updateScene2UIType(Scene2UIType.tips, new Scene2UIParam()
+            DYBattleData.shareData().updateScene2UIType(new Scene2UIParam()
             {
+                type = Scene2UIType.tips,
                 msg = "这是炮台详情界面"
             });
             return;

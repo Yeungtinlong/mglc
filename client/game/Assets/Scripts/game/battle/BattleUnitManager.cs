@@ -11,17 +11,6 @@ public class BattleUnitManager : IManager
     public Dictionary<int, BaseUnit> unitMap = new Dictionary<int, BaseUnit>();
     
     /// <summary>
-    /// 设置所有单位为战斗状态
-    /// </summary>
-    public void setAllUnitIsBattleing(bool isBattleing)
-    {
-        foreach (var kv in unitMap)
-        {
-            kv.Value.dynamicData.isBattleing = isBattleing;
-        }
-    }
-    
-    /// <summary>
     /// 帧刷新
     /// </summary>
     /// <param name="delay"></param>

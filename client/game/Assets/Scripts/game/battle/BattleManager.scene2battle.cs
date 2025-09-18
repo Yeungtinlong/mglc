@@ -6,13 +6,13 @@ using System;
 public partial class BattleManager
 {
     // 场景2战斗
-    public Action<Scene2BattleParam> scene2BattleAction => handleUI2Battle;
+    public Action<Scene2BattleParam> scene2BattleAction => handleScene2Battle;
     
     /// <summary>
     /// 处理场景2战斗
     /// </summary>
     /// <param name="param"></param>
-    public void handleUI2Battle(Scene2BattleParam param)
+    public void handleScene2Battle(Scene2BattleParam param)
     {
         if (param.type == Scene2BattleType.createTurret) // 建造炮台
         {
@@ -21,6 +21,26 @@ public partial class BattleManager
         else if (param.type == Scene2BattleType.pathPos) // 设置路径点
         {
             pathPos(param);
+        }
+        else if (param.type == Scene2BattleType.pauseBattle) // 暂停战斗
+        {
+            setBattlePause();
+        }
+        else if (param.type == Scene2BattleType.continueBattle) // 继续战斗
+        {
+            setBattleStart();
+        }
+        else if (param.type == Scene2BattleType.exitBattle) // 退出战斗
+        {
+            exitBattle();
+        }
+        else if (param.type == Scene2BattleType.startBattle) // 开始战斗
+        {
+            startBattle(param);
+        }
+        else if (param.type == Scene2BattleType.helperState) // 状态机状态
+        {
+            helperState(param);
         }
     }
 
@@ -46,5 +66,29 @@ public partial class BattleManager
     public void pathPos(Scene2BattleParam param)
     {
         instance.battleDataManager.pathList = param.pathList;
+    }
+
+    /// <summary>
+    /// 开始战斗
+    /// </summary>
+    /// <param name="param"></param>
+    public void startBattle(Scene2BattleParam param)
+    {
+        battleHandle = new BattleHandle();
+        BattleStateHelper stateHelper = new BattleStateHelper(battleHandle);
+        stateHelper.addStateEvent(((fromState, toState) =>
+        {
+            DYBattleData.shareData().sysState = toState;
+        }));
+        stateHelper.alterState(EnumSysBattleState.init);
+    }
+
+    /// <summary>
+    /// 切换状态机状态
+    /// </summary>
+    /// <param name="param"></param>
+    public void helperState(Scene2BattleParam param)
+    {
+        battleHandle.stateHelper.alterState(param.helperState);
     }
 }

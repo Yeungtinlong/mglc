@@ -11,6 +11,9 @@ public class PedestalUIManager : MonoBehaviour
     
     private void Start()
     {
+        var pedestalUIManager = GetComponent<PedestalUIManager>();
+        BattleUIManager.instance.pedestalUIManager = pedestalUIManager;
+        
         var pedestalArr = GetComponentsInChildren<PedestalUI>();
         for (int i = 0; i < pedestalArr.Length; i++)
         {

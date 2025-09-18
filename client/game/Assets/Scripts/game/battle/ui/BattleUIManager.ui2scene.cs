@@ -1,0 +1,84 @@
+using System;
+using UnityEngine;
+
+public partial class BattleUIManager
+{
+    // UI2场景事件
+    public Action<UI2SceneParam> ui2SceneAction => handleUIEvent;
+    
+    /// <summary>
+    /// 处理ui事件
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleUIEvent(UI2SceneParam param)
+    {
+        // 暂停战斗
+        if (param.type == UI2SceneType.pauseBattle)
+        {
+            handlePauseBattle(param);
+        }
+        else if (param.type == UI2SceneType.continueBattle) // 继续战斗
+        {
+            handleContinueBattle(param);
+        }
+        else if (param.type == UI2SceneType.exitBattle) // 退出战斗
+        {
+            handleExitBattle(param);
+        }
+        else if (param.type == UI2SceneType.startBattle) // 开始战斗
+        {
+            handleStartBattle(param);
+        }
+    }
+
+    /// <summary>
+    /// 暂停战斗
+    /// </summary>
+    public void handlePauseBattle(UI2SceneParam param)
+    {
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.pauseBattle
+        });
+    }
+
+    /// <summary>
+    /// 继续战斗
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleContinueBattle(UI2SceneParam param)
+    {
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.continueBattle
+        });
+    }
+    
+    /// <summary>
+    /// 退出战斗
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleExitBattle(UI2SceneParam param)
+    {
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.exitBattle
+        });
+        
+        destroyBattle();
+    }
+
+    /// <summary>
+    /// 开始战斗
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleStartBattle(UI2SceneParam param)
+    {
+        _stateHelper = new SceneBattleStateHelper(this);
+        
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.startBattle
+        });
+    }
+}

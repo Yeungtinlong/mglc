@@ -21,14 +21,6 @@ public class EnumSysBattleState
 }
 
 /// <summary>
-/// 战斗到UI类型
-/// </summary>
-public class Battle2UIType
-{
-    public const int none = 0;
-}
-
-/// <summary>
 /// 战斗2UI参数
 /// </summary>
 public class Battle2UIParam
@@ -37,24 +29,6 @@ public class Battle2UIParam
 
     // 基座Id
     public int pedestalId;
-}
-
-
-/// <summary>
-/// UI到战斗类型
-/// </summary>
-public class UI2BattleType
-{
-    public const int none = 0;
-
-    // 暂停
-    public const int pauseBattle = 1;
-    
-    // 继续战斗
-    public const int continueBattle = 2;
-
-    // 退出战斗
-    public const int exitBattle = 3;
 }
 
 /// <summary>
@@ -128,4 +102,17 @@ public partial class DYBattleData : BaseDynamicData
     
     // 位置
     public Dictionary<int, Vector2> posMap = new Dictionary <int, Vector2>();
+    
+    // ui相关
+    // 
+    public bool isUIBattleStart;
+
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void destroyBattle()
+    {
+        posMap.Clear();
+        isUIBattleStart = false;
+    }
 }

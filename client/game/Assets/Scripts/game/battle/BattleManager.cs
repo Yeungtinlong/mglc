@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 public partial class BattleManager
@@ -19,13 +20,13 @@ public partial class BattleManager
 
     // 发射物
     public BattleEmiterItemManager emiterItemManager;
-    
-    // 战斗是否开始
-    public bool isBattleStart;
 
     // 战斗状态
     public int battleState = BattleState.battleing;
 
+    // 战斗处理
+    public BattleHandle battleHandle;
+    
     // 是否显示日志
     public bool isShowLog = true;
     
@@ -39,14 +40,23 @@ public partial class BattleManager
         battleDataManager = new BattleDataManager();
         monsterSpawnManager = new BattleMonsterSpawnManager();
         emiterItemManager = new BattleEmiterItemManager();
+        
+        TimeDriver.instance.setInterval(onUpdate, 16);
     }
 
     /// <summary>
     /// update
     /// </summary>
-    /// <param name="delay"></param>
-    public void onUpdate(float delay)
+    /// <param name="dt"></param>
+    public void onUpdate(int dt)
     {
+        var delay = dt / 1000f;
+
+        if (battleHandle != null)
+        {
+            battleHandle.stateHelper.update(dt);
+        }
+        
         if (battleState == BattleState.battleing)
         {
             heroUnitManager?.onUpdate(delay);
@@ -55,9 +65,6 @@ public partial class BattleManager
             monsterSpawnManager?.onUpdate(delay);
             emiterItemManager?.onUpdate(delay);
         }
-
-        heroUnitManager?.setAllUnitIsBattleing(true);
-        monsterUnitManager?.setAllUnitIsBattleing(true);
     }
 
     /// <summary>
@@ -94,12 +101,15 @@ public partial class BattleManager
     /// </summary>
     public void setBattlePause()
     {
-        heroUnitManager.setAllUnitIsBattleing(false);
+        battleState = BattleState.pause;
     }
 
+    /// <summary>
+    /// 设置战斗开始
+    /// </summary>
     public void setBattleStart()
     {
-        heroUnitManager.setAllUnitIsBattleing(true);
+        battleState = BattleState.battleing;
     }
 
     /// <summary>
@@ -115,7 +125,5 @@ public partial class BattleManager
         battleDataManager.destroy();
         // 发射物
         emiterItemManager.emitDestroy();
-        // 销毁对象池对象
-        BattleObjectPool.instance.destroy();
     }
 }

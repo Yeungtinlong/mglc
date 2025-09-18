@@ -29,6 +29,7 @@ public class UIBattle : BaseModel
     public GButton pauseBtn;
     public GButton continueBtn;
     public GButton exitBtn;
+    public GGroup gContent;
     public UIBattle(string subName) : base(subName)
     {
     }
@@ -44,6 +45,7 @@ public class UIBattle : BaseModel
                 pauseBtn = (GButton)GetChildAt(0);
                 continueBtn = (GButton)GetChildAt(1);
                 exitBtn = (GButton)GetChildAt(2);
+                gContent = (GGroup)GetChildAt(3);
             }
         }
         catch (Exception e)

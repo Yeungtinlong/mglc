@@ -51,11 +51,26 @@ public class Scene2BattleType
 {
     public const int none = 0;
 
+    // 暂停战斗
+    public const int pauseBattle = 1;
+    
+    // 继续战斗
+    public const int continueBattle = 2;
+    
+    // 退出战斗
+    public const int exitBattle = 3;
+    
+    // 开始战斗
+    public const int startBattle = 5;
+
+    // 改变状态机状态
+    public const int helperState = 6;
+    
     // 创建炮台
-    public const int createTurret = 1;
+    public const int createTurret = 7;
 
     // 设置路径点
-    public const int pathPos = 2;
+    public const int pathPos = 8;
 }
 
 /// <summary>
@@ -77,6 +92,9 @@ public class Scene2BattleParam
 
     // 路径
     public List<List<PathPos>> pathList;
+
+    // 状态机状态
+    public int helperState;
 }
 
 /// <summary>

@@ -8,8 +8,5 @@ public partial class BattleUIManager
     {
         TimeDriver.instance.update();
         ThreadControl.onFrame();
-        if (Input.GetMouseButton(0))
-        {
-        }
     }
 }

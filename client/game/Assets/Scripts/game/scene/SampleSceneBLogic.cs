@@ -1,6 +1,3 @@
-using System;
-using ShineEngine;
-
 public class SampleSceneBLogic : BaseSceneLogic
 {
 

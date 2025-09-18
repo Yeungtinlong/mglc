@@ -1,0 +1,49 @@
+using System;
+
+/// <summary>
+/// ui2场景
+/// </summary>
+public partial class DYBattleData
+{
+    // UI2场景类型
+    public Action<UI2SceneParam> ui2SceneAction;
+    
+    /// <summary>
+    /// 更新场景到UI类型
+    /// </summary>
+    /// <param name="battle2UIType"></param>
+    /// <param name="param"></param>
+    public void updateScene2UIType(UI2SceneParam param)
+    {
+        ui2SceneAction?.Invoke(param);
+    }
+}
+
+/// <summary>
+/// UI2场景类型
+/// </summary>
+public class UI2SceneType
+{
+    public const int none = 0;
+
+    // 暂停
+    public const int pauseBattle = 1;
+    
+    // 继续
+    public const int continueBattle = 2;
+    
+    // 退出战斗
+    public const int exitBattle = 3;
+    
+    // 开始战斗
+    public const int startBattle = 4;
+}
+
+/// <summary>
+/// UI2场景参数
+/// </summary>
+public class UI2SceneParam
+{
+    // 类型
+    public int type;
+}

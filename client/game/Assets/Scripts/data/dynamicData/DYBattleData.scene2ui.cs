@@ -7,17 +7,15 @@ using ShineEngine;
 public partial class DYBattleData
 {
     // 战斗到UI类型
-    private int _battle2UIType = Battle2UIType.none;
     public Action<Scene2UIParam> scene2UIAction;
     
     /// <summary>
     /// 更新场景到UI类型
     /// </summary>
-    /// <param name="battle2UIType"></param>
+    /// <param name="scene2UIType"></param>
     /// <param name="param"></param>
-    public void updateScene2UIType(int battle2UIType, Scene2UIParam param)
+    public void updateScene2UIType(Scene2UIParam param)
     {
-        _battle2UIType = battle2UIType;
         scene2UIAction?.Invoke(param);
     }
 }
@@ -31,6 +29,9 @@ public class Scene2UIType
 
     // 提示
     public const int tips = 1;
+    
+    // 显示战斗UI
+    public const int showBattleUI = 2;
 }
 
 /// <summary>

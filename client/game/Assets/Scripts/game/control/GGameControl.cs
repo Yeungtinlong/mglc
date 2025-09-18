@@ -493,8 +493,7 @@ public class GGameControl : GameControl
 
         GFGUIUtils.showWithTransform((action =>
         {
-            BIShineLoginData.create(EnumBIShineLoginType.enterLayerHeroStart).sendAndDispose();
-            GameC.scene.openScene(new SampleScene(), () =>
+            GameC.scene.openScene(new BattleScene(), () =>
             {
                 try
                 {

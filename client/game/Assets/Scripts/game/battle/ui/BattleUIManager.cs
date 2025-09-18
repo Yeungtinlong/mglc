@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
@@ -6,14 +5,10 @@ using UnityEngine;
 /// <summary>
 /// 战斗UI管理器
 /// </summary>
-public partial class BattleUIManager : MonoBehaviour
+public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
 {
     // 基座
     public PedestalUIManager pedestalUIManager;
-    
-    // 对象数据(怪, 子弹等)
-    [HideInInspector]
-    public Dictionary<int, GameObject> objDict = new Dictionary<int, GameObject>();
     
     [Header("伤害瓢字")]
     // 伤害瓢字预制体
@@ -34,8 +29,20 @@ public partial class BattleUIManager : MonoBehaviour
     // 子弹预制体(测试使用)
     public GameObject bulletPrefab;
     
-    // 战斗状态
-    public int battleState = BattleState.none;
+    // 数据部分
+    // 对象数据(怪, 子弹等)
+    [HideInInspector]
+    public Dictionary<int, GameObject> objDict = new Dictionary<int, GameObject>();
+
+    // 状态机
+    private SceneBattleStateHelper _stateHelper;
+    public SceneBattleStateHelper stateHelper => _stateHelper;
+
+    // 怪物显示的层级顺序
+    public int monsterSortIndex = 32767;
+
+    // 关卡对象
+    public GameObject levelObj;
     
     public static BattleUIManager instance
     {
@@ -68,22 +75,80 @@ public partial class BattleUIManager : MonoBehaviour
             });
         }
 
-        battleState = BattleState.battleing;
+        TimeDriver.instance.setInterval(onUpdate, 16);
+        
         DYBattleData.shareData().battle2SceneAction = handleBattleEvent;
+        DYBattleData.shareData().ui2SceneAction = handleUIEvent;
+        
+        DYBattleData.shareData().updateBattleStateAction = onUpdateBattleState;
     }
 
-    private void Update()
+    public bool isVield()
     {
-        if (battleState == BattleState.battleing)
+        return true;
+    }
+
+    public void onUpdate(int delay)
+    {
+        var tmpDelay = delay / 1000F;
+
+        if (_stateHelper == null)
         {
-            onUpdate(Time.deltaTime);    
+            return;
         }
+        
+        _stateHelper.update(delay);
         
         checkMouseClick();
     }
 
-    public void onUpdate(float delay)
+    /// <summary>
+    /// 怪物层级
+    /// </summary>
+    /// <returns></returns>
+    public int getMonsterSortLayerIndex()
     {
-        BattleManager.instance.onUpdate(delay);
+        monsterSortIndex -= 1;
+        return monsterSortIndex;
+    }
+
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void destroyBattle()
+    {
+        // 状态机
+        if (_stateHelper != null)
+        {
+            _stateHelper.dispose();
+        }
+        _stateHelper = null;
+        
+        // 销毁对象池对象
+        BattleObjectPool.instance.destroy();
+        
+        // 对象数据
+        if (objDict != null)
+        {
+            foreach (var kv in objDict)
+            {
+                if (kv.Value)
+                {
+                    Object.Destroy(kv.Value);
+                }
+            }
+
+            objDict.Clear();
+        }
+        
+        // 关卡对象
+        if (levelObj != null)
+        {
+            Object.Destroy(levelObj);
+        }
+        levelObj = null;
+
+        // 动态数据
+        DYBattleData.shareData().destroyBattle();
     }
 }

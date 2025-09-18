@@ -352,12 +352,14 @@ public partial class LayerMainLogic
     /// </summary>
     public void onGo()
     {
-        TopTextInfoLogic.show("暂未开启");
-        //
-        // GameC.scene.openScene(new BattleScene(), () =>
-        // {
-        //     UIBattleLogic.show();
-        // });
+        if (DYBattleData.shareData().isUIBattleStart)
+        {
+            TopTextInfoLogic.show("战斗进行中");
+            return;
+        }
+
+        DYBattleData.shareData().isUIBattleStart = true;
+        UIBattleLogic.show();
     }
 
     /// <summary>

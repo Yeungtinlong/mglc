@@ -5,6 +5,12 @@ public partial class UINavigationData : IShowData
 }
 public partial class UINavigationLogic : BaseLogic
 {
+    public static UINavigationLogic logic
+    {
+        get;
+        set;
+    }
+
     // 导航按钮
     public readonly List<ItemNavigation> navBtns = new List<ItemNavigation>();
 
@@ -35,6 +41,7 @@ public partial class UINavigationLogic : BaseLogic
     public override void onShow()
     {
         base.onShow();
+        logic = this;
         config.isCenter = true;
         config.isNotFullScreen = false;
         
@@ -67,5 +74,21 @@ public partial class UINavigationLogic : BaseLogic
         model.navComp.battleBtn.redPointComp.logic.initRed(GRedPointType.MainBattle);
         model.navComp.trainBtn.redPointComp.logic.initRed(GRedPointType.MainTrain);
         model.navComp.heorBtn.redPointComp.logic.initRed(GRedPointType.MainHero);
+    }
+
+    /// <summary>
+    /// 隐藏导航
+    /// </summary>
+    public void hideNav()
+    {
+        model.visible = false;
+    }
+
+    /// <summary>
+    /// 显示导航
+    /// </summary>
+    public void showNav()
+    {
+        model.visible = true;
     }
 }

@@ -17,7 +17,7 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
     private void initModeStateObj(BattleHandle data)
     {
         var battleMode = DYBattleData.shareData().battleMode;
-        if (battleMode == EnumBattleMode.normal)
+        if (battleMode == EnumBattleMode.level)
         {
             addStateObject(EnumSysBattleState.init, new BattleInitStateObj(new NormalBattleModeInitStateObj()));
             addStateObject(EnumSysBattleState.move, new BattleMoveStateObj(null));

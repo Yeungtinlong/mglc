@@ -1,4 +1,5 @@
 using FairyGUI;
+using ShineEngine;
 
 
 public partial class LayerGameData : IShowData
@@ -10,5 +11,45 @@ public partial class LayerGameLogic : BaseLogic
     {
         UIConfig.lockOffsetTop = true;
         UINavigationLogic.show();
+    }
+
+    /// <summary>
+    /// 战斗开始
+    /// </summary>
+    public void battleStart()
+    {
+        model.bgGra.visible = false;
+        LayerMainLogic.logic.model.visible = false;
+        UINavigationLogic.logic.hideNav();
+    }
+
+    /// <summary>
+    /// 战斗退出
+    /// </summary>
+    public void battleExit()
+    {
+        model.bgGra.visible = true;
+        LayerMainLogic.logic.model.visible = true;
+        UINavigationLogic.logic.showNav();
+    }
+    
+    /// <summary>
+    /// 关卡模式战斗开始
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onLevelBattleStart(EventBattleLevelStartData evt)
+    {
+        battleStart();
+    }
+    
+    /// <summary>
+    /// 关卡模式战斗退出
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onLevelBattleExit(EventBattleLevelExitData evt)
+    {
+        battleExit();
     }
 }
