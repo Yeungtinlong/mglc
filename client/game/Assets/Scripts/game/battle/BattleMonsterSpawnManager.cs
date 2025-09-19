@@ -60,7 +60,7 @@ public class BattleMonsterSpawnManager
             {
                 waveParam.monterNum++;
                 
-                spawnMonster(waveConfig.levelmax, waveConfig);
+                spawnMonster(waveConfig.monster, waveConfig);
                 
                 // 出怪
                 if (waveParam.monterNum >= waveConfig.num)
