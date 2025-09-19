@@ -10,10 +10,13 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     // 基座
     public PedestalUIManager pedestalUIManager;
     
-    [Header("伤害瓢字")]
+    [Header("预制体")]
     // 伤害瓢字预制体
     [Tooltip("伤害瓢字预制体")]
     public GameObject popupTextPrefab;
+    // 血条预制体
+    [Tooltip("血条预制体")]
+    public GameObject hpBarPrefab;
     
     // 调试
     [Header("调试")]
@@ -28,6 +31,7 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     public GameObject turretGunPrefab2;
     // 子弹预制体(测试使用)
     public GameObject bulletPrefab;
+    public GameObject posCirclePrefab;
     
     // 数据部分
     // 对象数据(怪, 子弹等)
@@ -148,6 +152,9 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         }
         levelObj = null;
 
+        // 资源数据
+        assetDestroyBattle();
+        
         // 动态数据
         DYBattleData.shareData().destroyBattle();
     }

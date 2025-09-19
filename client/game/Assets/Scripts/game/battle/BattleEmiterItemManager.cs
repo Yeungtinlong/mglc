@@ -95,7 +95,19 @@ public class BattleEmiterItemManager
             }
 
             itemData.itemPos = pos;
-            DYBattleData.shareData().posMap[itemData.itemSerialId] = pos;
+            if (!DYBattleData.shareData().posMap.TryGetValue(itemData.itemSerialId, out var posData))
+            {
+                posData = new UnitPosData()
+                {
+                    pos = pos,
+                    dir = PathPosDir.NONE
+                };
+                DYBattleData.shareData().posMap[itemData.itemSerialId] = posData;
+            }
+            else
+            {
+                DYBattleData.shareData().posMap[itemData.itemSerialId].pos = pos;    
+            }
         }
         
         // 删除

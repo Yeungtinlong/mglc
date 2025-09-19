@@ -125,5 +125,7 @@ public partial class BattleManager
         battleDataManager.destroy();
         // 发射物
         emiterItemManager.emitDestroy();
+        // 生成怪物
+        monsterSpawnManager.destroyBattle();
     }
 }

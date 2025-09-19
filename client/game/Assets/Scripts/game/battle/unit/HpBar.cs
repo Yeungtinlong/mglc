@@ -1,9 +1,12 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HpBar : MonoBehaviour
 {
+    // 单位唯一标识(血条属于哪个单位的)
+    [HideInInspector]
+    public int unitSerialId;
+    
     [Header("UI绑定")]
     public Image bgImg; 
     public Image proImg;                       // 填充条 Image（type=Filled）
@@ -12,12 +15,13 @@ public class HpBar : MonoBehaviour
     public int maxHp;
     public int curHp;
 
-     
-    private void Awake()
-    {
-        
+    // 偏移
+    private float _offsetY;
+    public float offsetY  {
+        get => _offsetY;
+        set => _offsetY = value;
     }
-
+    
     /// <summary>
     /// 设置血量
     /// </summary>
@@ -52,5 +56,13 @@ public class HpBar : MonoBehaviour
             var size = new Vector2(x, sizeVec.y);
             proImg.rectTransform.sizeDelta = size ;
         }
+    }
+
+    /// <summary>
+    /// 更新怪物位置
+    /// </summary>
+    public void updatePos(Vector2 hpPos)
+    {
+        transform.position = hpPos;
     }
 }

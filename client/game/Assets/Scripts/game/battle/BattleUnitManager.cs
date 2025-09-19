@@ -102,4 +102,7 @@ public class CreateBattleUnitParam
     
     // 发射器
     public BaseEmiter[] emiterArr;
+    
+    // 移动速度 
+    public float moveSpeed;
 }

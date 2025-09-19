@@ -37,6 +37,7 @@ public class MapPathPosUI : MonoBehaviour
                 objList.Add(tmpPathPosObj);
                 
                 var pathPosComp = tmpPathPosObj.GetComponent<PathPosUI>();
+                tmpPathPos.dir = pathPosComp.dir;
                 tmpPathPosObj = pathPosComp.nextPosObj;
                 if (tmpPathPosObj == null)
                 {

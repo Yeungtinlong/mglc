@@ -99,8 +99,21 @@ public partial class BaseUnit
         }
 
         posVec += tmpDir * moveDistance;
-        
-        DYBattleData.shareData().posMap[unitSerialId] = posVec; 
+
+        if (!DYBattleData.shareData().posMap.TryGetValue(unitSerialId, out var posData))
+        {
+            posData = new UnitPosData()
+            {
+                pos = posVec,
+                dir = posParam.dir,
+            };
+            DYBattleData.shareData().posMap[unitSerialId] = posData;
+        }
+        else
+        {
+            posData.pos = posVec;
+            posData.dir = posParam.dir;
+        }
 
         // 到达目标位置, 寻找下一个目标位置
         if (isArrive)
