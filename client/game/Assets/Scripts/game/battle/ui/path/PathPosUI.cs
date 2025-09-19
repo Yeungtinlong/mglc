@@ -1,7 +1,13 @@
+using System;
 using UnityEngine;
 
 public class PathPosUI : MonoBehaviour
 {
+    // 单位方向
+    [Tooltip("单位方向")]
+    [SerializeField]
+    public PathPosDir dir;
+    
     // 下一个路径点位置
     [Tooltip("下一个路径点位置")]
     public GameObject nextPosObj;

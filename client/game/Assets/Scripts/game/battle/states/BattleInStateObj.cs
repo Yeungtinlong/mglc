@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using ShineEngine;
-
 /// <summary>
 /// 战斗状态
 /// </summary>
@@ -21,5 +18,11 @@ public class BattleInStateObj : BaseBattleStateObj
     {
         base.doUpdate(dt);
         var dyData = targetObject.dyData();
+        dyData.battleTime += dt;
+        
+        // 超时了
+        if (dyData.battleTime >= dyData.maxBattleTime)
+        {
+        }
     }
 }

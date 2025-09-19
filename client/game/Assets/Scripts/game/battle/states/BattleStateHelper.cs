@@ -19,12 +19,12 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
         var battleMode = DYBattleData.shareData().battleMode;
         if (battleMode == EnumBattleMode.level)
         {
-            addStateObject(EnumSysBattleState.init, new BattleInitStateObj(new NormalBattleModeInitStateObj()));
+            addStateObject(EnumSysBattleState.init, new BattleInitStateObj(new LevelBattleModeInitStateObj()));
             addStateObject(EnumSysBattleState.move, new BattleMoveStateObj(null));
             addStateObject(EnumSysBattleState.beginBattle, new BattleBeginStateObj(null));
             addStateObject(EnumSysBattleState.inBattle, new BattleInStateObj(null));
             addStateObject(EnumSysBattleState.inEvent, new BattleEventStateObj(null));
-            addStateObject(EnumSysBattleState.endBattle, new BattleEndStateObj(new NormalBattleModeEndStateObj()));
+            addStateObject(EnumSysBattleState.endBattle, new BattleEndStateObj(new LevelBattleModeEndStateObj()));
             addStateObject(EnumSysBattleState.finish, new BattleFinishStateObj(null));
         }
     }

@@ -1,8 +1,12 @@
-using System;
+using ShineEngine;
 using UnityEngine;
+using Object = System.Object;
 
 public partial class BattleUIManager
 {
+    // 预制体对象
+    public SMap<string, GameObject> prefabMap = new();
+    
     /// <summary>
     /// 处理战斗事件
     /// </summary>
@@ -35,32 +39,48 @@ public partial class BattleUIManager
     /// </summary>
     public void createMonster(Battle2SceneParam param)
     {
-        var tmpMonsterPrefab = monsterPrefab[0];
-        if (param.unitId == 1001)
-        {
-            tmpMonsterPrefab = monsterPrefab[0];
-        }
-        else if (param.unitId == 1002)
-        {
-            tmpMonsterPrefab = monsterPrefab[1];
-        }
-        else if (param.unitId == 1003)
-        {
-            tmpMonsterPrefab = monsterPrefab[2];
-        }
-        else if (param.unitId == 1004)
-        {
-            tmpMonsterPrefab = monsterPrefab[3];
-        }
+        var monsterConfig = GMonsterConfig.getG(param.unitId);
+        var monsterModel = monsterConfig.model;
+        var modelConfig = GModelConfig.getG(monsterModel);
 
-        var monsterObj = BattleObjectPool.instance.getFromPool(tmpMonsterPrefab);
-        var monsterComp = monsterObj.GetComponent<Monster>();
-        monsterComp.unitId = param.unitId;
-        monsterComp.unitSerialId = param.serialId;
-        monsterObj.transform.position = param.pos;
-        monsterComp.initHp(param.curHp, param.maxHp);
+        loadVersionAsset(modelConfig.model, (b, s, arg3) =>
+        {
+            if (!b || arg3 == null)
+            {
+                Ctrl.log("战斗资源加载失败", modelConfig.model);
+                return;
+            }
 
-        instance.objDict.Add(param.serialId, monsterObj);
+            // 创建血条
+            var hpObj = BattleObjectPool.instance.getFromPool(hpBarPrefab);
+            var hpBarComp = hpObj.GetComponent<HpBar>();
+            hpBarComp.unitSerialId = param.serialId;
+            hpBarComp.setHp(param.curHp, param.maxHp);
+            
+            // 创建怪物
+            var obj = arg3 as GameObject;
+            var monsterObj = BattleObjectPool.instance.getFromPool(obj);
+            var monsterComp = monsterObj.GetComponent<Monster>();
+            monsterComp.unitId = param.unitId;
+            monsterComp.unitSerialId = param.serialId;
+            monsterComp.hpBar = hpBarComp;
+            monsterObj.transform.position = param.pos;
+            
+            // 偏移
+            var monsterRenderComp = monsterObj.GetComponent<SpriteRenderer>();
+            var monsterBounds = monsterRenderComp.bounds;
+            var minY = monsterBounds.min.y;
+            var maxY = monsterBounds.max.y;
+            var offsetY = (maxY - minY) / 2;
+            hpBarComp.offsetY = offsetY;
+            monsterComp.offsetY = offsetY;
+            
+            instance.objDict.Add(param.serialId, monsterObj);
+
+            var circleObj = Instantiate(instance.posCirclePrefab);
+            circleObj.transform.position =
+                BattleManager.instance.monsterUnitManager.unitMap[param.serialId].targetParam.pos;
+        });
     }
 
     /// <summary>
@@ -109,6 +129,13 @@ public partial class BattleUIManager
 
             if (param.isDie)
             {
+                // 血条
+                if (monsterComp.hpBar.gameObject)
+                {
+                    BattleObjectPool.instance.backToPool(monsterComp.hpBar.gameObject);
+                }
+                
+                // 怪物
                 instance.objDict.Remove(param.serialId);
                 BattleObjectPool.instance.backToPool(tmpObj);
                 

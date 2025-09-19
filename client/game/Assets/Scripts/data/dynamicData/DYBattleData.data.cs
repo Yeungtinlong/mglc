@@ -1,0 +1,84 @@
+using ShineEngine;
+using UnityEngine;
+
+
+/// <summary>
+/// 战斗状态
+/// </summary>
+public class EnumSysBattleState
+{
+    public const int none = 0;
+    public const int init = 1;
+    public const int beginBattle = 2;
+    public const int inBattle = 3;
+    public const int inEvent = 4;
+    public const int endBattle = 5;
+    public const int move = 6;
+    public const int finish = 7;
+    public const int destory = 8;
+}
+
+/// <summary>
+/// 战斗2UI参数
+/// </summary>
+public class Battle2UIParam
+{
+    public int type;
+
+    // 基座Id
+    public int pedestalId;
+}
+
+/// <summary>
+/// UI2战斗参数
+/// </summary>
+public class UI2BattleParam
+{
+    public int type;
+}
+
+
+#if UNITY_EDITOR
+
+public class EnumSysBattleStateStr
+{
+    public static SMap<int, string> desDict = new SMap<int, string>()
+    {
+        { EnumSysBattleState.init, "初始化冒险" },
+        { EnumSysBattleState.beginBattle, "节点开始" },
+        { EnumSysBattleState.inBattle, "战斗" },
+        { EnumSysBattleState.inEvent, "事件" },
+        { EnumSysBattleState.endBattle, "节点完成" },
+        { EnumSysBattleState.move, "移动" },
+        { EnumSysBattleState.finish, "完成冒险" },
+    };
+}
+
+#endif
+
+/// <summary>
+/// 路径点方向
+/// </summary>
+public enum PathPosDir {
+    NONE = 0, // 无
+    UP = 1, // 上
+    DOWN = 2, // 下
+    LEFT, // 左
+    LEFT_UP, // 右上
+    LEFT_DOWN, // 左下
+    RIGHT, // 右
+    RIGHT_UP, // 右上
+    RIGHT_DOWN, // 右下
+}
+
+/// <summary>
+/// 单位位置数据
+/// </summary>
+public class UnitPosData
+{
+    // 位置
+    public Vector2 pos;
+    
+    // 方向
+    public PathPosDir dir;
+}

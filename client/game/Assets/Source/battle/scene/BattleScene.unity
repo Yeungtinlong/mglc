@@ -184,7 +184,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6.6699996
+  orthographic size: 8.335
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -261,6 +261,8 @@ MonoBehaviour:
   pedestalUIManager: {fileID: 0}
   popupTextPrefab: {fileID: 8160680655036775437, guid: cd02c41cfdd2447f987808f813ef8501,
     type: 3}
+  hpBarPrefab: {fileID: 209389561243767959, guid: f1ead199787f240119491011d906e422,
+    type: 3}
   monsterPrefab:
   - {fileID: 6773241954511148757, guid: 44983d877afa54529af3093cd7a70401, type: 3}
   - {fileID: 6773241954511148757, guid: 44983d877afa54529af3093cd7a70401, type: 3}
@@ -274,6 +276,10 @@ MonoBehaviour:
     type: 3}
   bulletPrefab: {fileID: 3678375789566367328, guid: ac3b32da870f74ffeab5344b880c3fe6,
     type: 3}
+  posCirclePrefab: {fileID: 2516859386682517728, guid: c74150a23e6284e8e9541345e18900e4,
+    type: 3}
+  monsterSortIndex: 32767
+  levelObj: {fileID: 0}
 --- !u!4 &1986375424
 Transform:
   m_ObjectHideFlags: 0

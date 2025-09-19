@@ -23,6 +23,7 @@ public partial class BattleDataManager
             posIndex = 0,
             nextIndex = pathPos.nextIndex,
             pos = getRandomPos(pathPos.bounds),
+            dir = pathPos.dir,
         };
     }
 
@@ -42,6 +43,7 @@ public partial class BattleDataManager
             posIndex = pathPos.posIndex,
             nextIndex = pathPos.nextIndex,
             pos = getRandomPos(pathPos.bounds),
+            dir = pathPos.dir,
         };
     }
     
@@ -54,6 +56,7 @@ public partial class BattleDataManager
     {
         float randomX = Random.Range(bounds.min.x, bounds.max.x);
         float randomY = Random.Range(bounds.min.y, bounds.max.y);
+        
         return new Vector2(randomX, randomY);
     }
 }

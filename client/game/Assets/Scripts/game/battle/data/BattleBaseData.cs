@@ -113,6 +113,9 @@ public class PathPos
 
     // 范围
     public Bounds bounds;
+    
+    // 朝向
+    public PathPosDir dir;
 }
 
 /// <summary>
@@ -131,6 +134,9 @@ public class PathPosParam
     
     // 具体位置
     public Vector2 pos;
+    
+    // 朝向
+    public PathPosDir dir;
 }
 
 /// <summary>
@@ -146,4 +152,25 @@ class BattleState
     
     // 暂停
     public const int pause = 2;
+}
+
+/// <summary>
+/// 波次怪物数据
+/// </summary>
+public class MonsterWaveParam
+{
+    // 波次
+    public int wave;
+    
+    // 已出怪物数
+    public int monterNum;
+
+    // 出怪频率
+    public float monsterRate;
+    
+    // 下次出怪时间
+    public float nextMonsterTime;
+    
+    // 该波次是否已结束
+    public bool isOver;
 }

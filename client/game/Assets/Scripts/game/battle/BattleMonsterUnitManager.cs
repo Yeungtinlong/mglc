@@ -29,7 +29,7 @@ public class BattleMonsterUnitManager : BattleUnitManager
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = NPCType.monster;
         unitProperty.id = unitParam.unitId;
-        unitProperty.moveSpeed = 0.1F;
+        unitProperty.moveSpeed = unitParam.moveSpeed;
         unitProperty.resourece = new UnitResource((int)pkg[GAttributeType.Hp]);
         unitProperty.pkg = pkg;
         

@@ -101,7 +101,6 @@ MonoBehaviour:
   hpBar: {fileID: 4637957197193742132}
   unitId: 0
   unitSerialId: 0
-  moveSpeed: 0.6
 --- !u!1001 &7288932546755180848
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -114,6 +113,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: hp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1667508893913218894, guid: f1ead199787f240119491011d906e422,
+        type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2063675346325314418, guid: f1ead199787f240119491011d906e422,
         type: 3}
