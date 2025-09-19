@@ -142,7 +142,6 @@ public partial class ChaState
         int i = 0;
         for (; i < skills.Count; i++)
         {
-            skills[i].setCoolDownTime(skills[i].model.skillConfig.initialCd);
         }
     }
 
@@ -154,7 +153,6 @@ public partial class ChaState
     public void addSkillCastData(SkillObj skillObj)
     {
         _canSkillList.Add(skillObj);
-        _canSkillList.Sort((o1, o2) => o1.model.skillConfig.priority - o2.model.skillConfig.priority);
     }
 
     /// <summary>
@@ -186,8 +184,7 @@ public partial class ChaState
             }
 
             if (tempSkillObj == null) continue;
-
-            if (tempSkillObj.model.skillConfig.castType != EnumBattleSkillType.auto) continue;
+            
 
             GBattleTimeLineConfig timeLineConfig = tempSkillObj.model.timeLineConfig;
             if (timeLineConfig == null)
@@ -270,31 +267,6 @@ public partial class ChaState
         }
 
         return -1;
-    }
-
-    /// <summary>
-    /// 设置主角技能自动释放
-    /// </summary>
-    public void setMainHeroSkillAutoCast()
-    {
-        if (unitType == EnumBattleUnitType.mainHero && manualSkillObj == null && dynamicData.autoCast &&
-            _canSkillList.Count > 0)
-        {
-            var tmpList = new List<SkillObj>();
-            foreach (var tmpSkillObj in _canSkillList)
-            {
-                if (tmpSkillObj.model.skillConfig.castType == EnumBattleSkillType.manual)
-                {
-                    tmpList.Add(tmpSkillObj);
-                }
-            }
-
-            if (tmpList.Count > 0)
-            {
-                int index = MathUtils.randomRange2(1, tmpList.Count) - 1;
-                manualSkillObj = tmpList[index];
-            }
-        }
     }
 
     public void addBackPointLog(SkillObj skillObj)

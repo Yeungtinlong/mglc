@@ -13,10 +13,6 @@ public class GBattleSkillConfigEx : IConfigEx
     {
         foreach (var battleSkillConfig in GBattleSkillConfig.getGDic())
         {
-            unitIdSkillDic.TryGetValue(battleSkillConfig.unitId, out var skillList);
-            skillList ??= new List<int>();
-            skillList.Add(battleSkillConfig.id);
-            unitIdSkillDic[battleSkillConfig.unitId] = skillList;
         }
     }
 

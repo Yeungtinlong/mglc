@@ -665,10 +665,6 @@ public partial class ChaState
     public double bisSkillTimeScale(SkillObj skillObj)
     {
         double scale = 1F;
-        if (skillObj.model.skillConfig.title == 1)
-        {
-        }
-
         return scale;
     }
     
