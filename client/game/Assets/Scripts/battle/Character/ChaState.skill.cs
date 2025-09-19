@@ -53,24 +53,10 @@ public partial class ChaState
 
         SkillModel mode = new SkillModel();
         mode.skillConfig = skillConfig;
-        mode.targetConfig = GBattleTargetConfig.getG(skillConfig.targetType);
         mode.timeLineConfig = GBattleTimeLineConfig.getG(skillConfig.timeLineId);
 
         // 英雄等级
         float mpRate = 1F;
-
-        // 技能消耗
-        if (skillConfig.manaCost != null && skillConfig.manaCost.Length == 2)
-        {
-            int mp = (int) (skillConfig.manaCost[0] * mpRate);
-        }
-        else if (skillConfig.manaCost != null && skillConfig.manaCost.Length == 1)
-        {
-            int mp = (int) (skillConfig.manaCost[0] * mpRate);
-        }
-        else
-        {
-        }
 
         // 技能释放条件
         GBattleConditionConfig conditionConfig = null;
