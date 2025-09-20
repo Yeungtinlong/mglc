@@ -1,0 +1,40 @@
+using UnityEngine;
+
+/// <summary>
+/// 战斗UI管理器
+/// </summary>
+public partial class BattleUIManager
+{
+    [Header("对象池")]
+    [Tooltip("血条对象池")]
+    public BattleGameObjectPool hpPool;
+    
+    [Tooltip("飘字对象池")]
+    public BattleGameObjectPool popupTextPool;
+
+    /// <summary>
+    /// 血条对象
+    /// </summary>
+    /// <returns></returns>
+    public GameObject getHpObj()
+    {
+        return hpPool.getFromPool();
+    }
+    public void backHpObj(GameObject obj)
+    {
+        hpPool.backToPool(obj);
+    }
+    
+    /// <summary>
+    /// 飘字对象
+    /// </summary>
+    /// <returns></returns>
+    public GameObject getPopupTextObj()
+    {
+        return popupTextPool.getFromPool();
+    }
+    public void backPopupTextObj(GameObject obj)
+    {
+        popupTextPool.backToPool(obj);
+    }
+}

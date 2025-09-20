@@ -52,7 +52,7 @@ public partial class BattleUIManager
             }
 
             // 创建血条
-            var hpObj = BattleObjectPool.instance.getFromPool(hpBarPrefab);
+            var hpObj = getHpObj();
             var hpBarComp = hpObj.GetComponent<HpBar>();
             hpBarComp.unitSerialId = param.serialId;
             hpBarComp.setHp(param.curHp, param.maxHp);
@@ -77,9 +77,9 @@ public partial class BattleUIManager
             
             instance.objDict.Add(param.serialId, monsterObj);
 
-            var circleObj = Instantiate(instance.posCirclePrefab);
-            circleObj.transform.position =
-                BattleManager.instance.monsterUnitManager.unitMap[param.serialId].targetParam.pos;
+            // var circleObj = Instantiate(instance.posCirclePrefab);
+            // circleObj.transform.position =
+            //     BattleManager.instance.monsterUnitManager.unitMap[param.serialId].targetParam.pos;
         });
     }
 
@@ -123,7 +123,7 @@ public partial class BattleUIManager
         {
             var monsterComp = tmpObj.GetComponent<Monster>();
             monsterComp.hpBar.changeHp(param.curHp);
-            var popupTextObj = BattleObjectPool.instance.getFromPool(instance.popupTextPrefab);
+            var popupTextObj = getPopupTextObj();
             popupTextObj.GetComponent<PopupText>().resetData((int)param.val);
             popupTextObj.transform.position = tmpObj.transform.position;
 
@@ -132,7 +132,7 @@ public partial class BattleUIManager
                 // 血条
                 if (monsterComp.hpBar.gameObject)
                 {
-                    BattleObjectPool.instance.backToPool(monsterComp.hpBar.gameObject);
+                    backHpObj(monsterComp.hpBar.gameObject);
                 }
                 
                 // 怪物

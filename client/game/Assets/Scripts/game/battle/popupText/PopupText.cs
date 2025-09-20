@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 
@@ -47,7 +46,7 @@ public class PopupText : MonoBehaviour
         _curDisappearTime -= Time.deltaTime;
         if (_curDisappearTime <= 0)
         {
-            BattleObjectPool.instance.backToPool(gameObject);
+            BattleUIManager.instance.backPopupTextObj(gameObject);
         }
     }
 }
