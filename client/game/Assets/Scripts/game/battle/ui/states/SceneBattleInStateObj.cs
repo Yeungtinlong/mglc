@@ -12,6 +12,7 @@ public class SceneBattleInStateObj : BaseUIBattleStateObj
         {
             type = Scene2UIType.showBattleUI
         });
+        MainC.audio.playMusic(ConstantUtils.bgmBattleMusic, true);
     }
 
     public override void onUpdate(int dt)

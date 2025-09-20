@@ -31,6 +31,7 @@ public class ConstantUtils
 
     // 背景音乐
     public static string bgmMusic = "sound/bgm.mp3";
+    public static string bgmBattleMusic = "sound/bgmbattle.mp3";
 
     // 金币不足
     public static string goldNotEnoughTxt => GLanguageConfig.getText("jinbibuzu");
