@@ -4,24 +4,53 @@ using UnityEngine;
 
 public class MapPathPosUI : MonoBehaviour
 {
-    // 起始位置
-    public GameObject[] startPosObj;
-    
     private void Start()
     {
-        if (startPosObj == null || startPosObj.Length == 0)
+        // 所有路径点
+        var allPathPosList = GetComponentsInChildren<PathPosUI>();
+        
+        // 入口点
+        var entryList = new SList<GameObject>();
+        
+        for (int i = 0; i < allPathPosList.Length; i++)
         {
-            Ctrl.errorLog("该场景未设置地图路径");
-            return;
+            if (allPathPosList[i].isEntryPos)
+            {
+                entryList.add(allPathPosList[i].gameObject);
+            }
+        }
+        
+        // 按路径排序
+        entryList.sort((a, b) =>
+        {
+            var aPosComp = a.GetComponent<PathPosUI>();
+            var bPosComp = b.GetComponent<PathPosUI>();
+            return aPosComp.getPathNum() - bPosComp.getPathNum();
+        });
+        
+        // 路径上的第一个点
+        var firstList = new SList<GameObject>();
+        for (int i = 0; i < entryList.Count; i++)
+        {
+            var nextPosObj = entryList[i].GetComponent<PathPosUI>().nextPosObj;
+            if (nextPosObj != null)
+            {
+                firstList.add(nextPosObj);
+            }
+            else
+            {
+                Ctrl.errorLog("地图入口{0}未配置下一个路径点", i+1);
+                return;
+            }
         }
         
         // 怪物的行走路径(多个出生点)
         List<List<PathPos>> pathList = new List<List<PathPos>>();
-        foreach (var startObj in startPosObj)
+        for (int i = 0; i < entryList.Count; i++)
         {
             var tmpPathList = new List<PathPos>();
             var objList = new List<GameObject>();
-            var tmpPathPosObj = startObj;
+            var tmpPathPosObj = entryList[i];
             var flag = true;
             var index = 0;
             while (flag)
@@ -37,22 +66,29 @@ public class MapPathPosUI : MonoBehaviour
                 objList.Add(tmpPathPosObj);
                 
                 var pathPosComp = tmpPathPosObj.GetComponent<PathPosUI>();
+                pathPosComp.posIndex = index;
                 tmpPathPos.dir = pathPosComp.dir;
-                tmpPathPosObj = pathPosComp.nextPosObj;
-                if (tmpPathPosObj == null)
+                var nextPathPosObj = pathPosComp.nextPosObj;
+                if (nextPathPosObj == null)
                 {
-                    flag = false;
-                }
-                else if (pathPosComp.isLastPos)
-                {
-                    tmpPathPos.nextIndex = objList.IndexOf(tmpPathPosObj);
                     flag = false;
                 }
                 else
                 {
-                    tmpPathPos.nextIndex = index + 1;
-                    index += 1;
+                    var nextPathPosComp = nextPathPosObj.GetComponent<PathPosUI>();
+                    // 
+                    if (index > 1 && firstList[i] == nextPathPosObj)
+                    {
+                        tmpPathPos.nextIndex = nextPathPosComp.posIndex;
+                        flag = false;
+                    }
+                    else
+                    {
+                        tmpPathPos.nextIndex = index + 1;
+                        index += 1;
+                    }
                 }
+                tmpPathPosObj = nextPathPosObj;
             }
             
             pathList.Add(tmpPathList);

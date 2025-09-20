@@ -34,7 +34,51 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
             return;
         }
 
+        // 场景路径点
+        initPathPos(obj);
+
+        // 基座
+        initPedestal(obj);
+        
         targetObject.levelObj = obj;
         overCb?.Invoke();
+    }
+    
+    /// <summary>
+    /// 初始化路径点组件
+    /// </summary>
+    /// <param name="obj"></param>
+    public void initPathPos(GameObject obj)
+    {
+        var pathPosObj = obj.transform.Find("gPathPos").gameObject;
+        if (pathPosObj == null)
+        {
+            Ctrl.errorLog("未配置路径点或者路径点父节点名字不是gPathPos");
+            return;
+        }
+        var mapPathComp = pathPosObj.GetComponent<MapPathPosUI>();
+        if (mapPathComp == null)
+        {
+            pathPosObj.AddComponent<MapPathPosUI>();
+        }    
+    }
+
+    /// <summary>
+    /// 初始化基座
+    /// </summary>
+    /// <param name="obj"></param>
+    public void initPedestal(GameObject obj)
+    {
+        var pathPosObj = obj.transform.Find("gPedestal").gameObject;
+        if (pathPosObj == null)
+        {
+            Ctrl.errorLog("未配置基座节点点或者节点名字不是gPedestal");
+            return;
+        }
+        var pedestalhComp = pathPosObj.GetComponent<PedestalUIManager>();
+        if (pedestalhComp == null)
+        {
+            pathPosObj.AddComponent<PedestalUIManager>();
+        }  
     }
 }

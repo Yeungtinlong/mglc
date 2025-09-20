@@ -65,6 +65,7 @@ public partial class BattleUIManager
             monsterComp.unitSerialId = param.serialId;
             monsterComp.hpBar = hpBarComp;
             monsterObj.transform.position = param.pos;
+            monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
             
             // 偏移
             var monsterRenderComp = monsterObj.GetComponent<SpriteRenderer>();

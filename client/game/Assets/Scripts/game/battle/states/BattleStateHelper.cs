@@ -23,9 +23,18 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
             addStateObject(EnumSysBattleState.move, new BattleMoveStateObj(null));
             addStateObject(EnumSysBattleState.beginBattle, new BattleBeginStateObj(null));
             addStateObject(EnumSysBattleState.inBattle, new BattleInStateObj(null));
-            addStateObject(EnumSysBattleState.inEvent, new BattleEventStateObj(null));
+            addStateObject(EnumSysBattleState.pauseBattle, new BattleEventStateObj(null));
             addStateObject(EnumSysBattleState.endBattle, new BattleEndStateObj(new LevelBattleModeEndStateObj()));
             addStateObject(EnumSysBattleState.finish, new BattleFinishStateObj(null));
         }
+    }
+
+    /// <summary>
+    /// 是否战斗中
+    /// </summary>
+    /// <returns></returns>
+    public bool isBattleing()
+    {
+        return curState == EnumSysBattleState.inBattle;
     }
 }

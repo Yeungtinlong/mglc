@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShineEngine;
 using UnityEngine;
 
 public class BattleGameObjectPool : MonoBehaviour
@@ -9,18 +10,22 @@ public class BattleGameObjectPool : MonoBehaviour
     // 对象池
     public Queue<GameObject> poolQueue = new();
     
+    // 池管理的所有创建的对象
+    public SList<GameObject> objList = new();
+    
     /// <summary>
     /// 对象池销毁
     /// </summary>
     public void destroy()
     {
-        foreach (var obj in poolQueue)
+        foreach (var obj in objList)
         {
             if (obj != null)
             {
                 Object.Destroy(obj);    
             }
         }
+        objList.clear();
         poolQueue.Clear();
     }
 
@@ -37,6 +42,7 @@ public class BattleGameObjectPool : MonoBehaviour
         if (poolQueue.Count <= 0)
         {
             obj = Object.Instantiate(prefab, transform, true);
+            objList.add(obj);
         }
         else
         {

@@ -37,4 +37,13 @@ public partial class BattleUIManager
     {
         popupTextPool.backToPool(obj);
     }
+
+    /// <summary>
+    /// 池对象销毁
+    /// </summary>
+    public void poolDestroyBattle()
+    {
+        hpPool.destroy();
+        popupTextPool.destroy();
+    }
 }

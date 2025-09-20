@@ -108,7 +108,7 @@ public class BattleMonsterSpawnManager
         var attrKvList = new List<AttributeKVData>();
         attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = waveConfig.hp});
         
-        var startPosParam = BattleManager.instance.getStartPosParam(0);
+        var startPosParam = BattleManager.instance.getStartPosParam(waveConfig.entry - 1);
         var startPos = new Vector3(startPosParam.pos.x, startPosParam.pos.y, 0);
         var baseUnit = BattleManager.instance.monsterUnitManager.createMonsterUnit(new CreateBattleUnitParam()
         {

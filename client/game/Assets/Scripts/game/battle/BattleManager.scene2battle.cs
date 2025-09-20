@@ -24,11 +24,11 @@ public partial class BattleManager
         }
         else if (param.type == Scene2BattleType.pauseBattle) // 暂停战斗
         {
-            setBattlePause();
+            battleHandle.stateHelper.alterState(EnumSysBattleState.pauseBattle);
         }
         else if (param.type == Scene2BattleType.continueBattle) // 继续战斗
         {
-            setBattleStart();
+            battleHandle.stateHelper.alterState(EnumSysBattleState.inBattle);
         }
         else if (param.type == Scene2BattleType.exitBattle) // 退出战斗
         {

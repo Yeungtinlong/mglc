@@ -4,9 +4,11 @@ using UnityEngine;
 public class PedestalUIManager : MonoBehaviour
 {
     // 基座数据
+    [HideInInspector]
     public Dictionary<int, PedestalItemData> pedestalDict = new Dictionary<int, PedestalItemData>();
     
     // 炮台Id
+    [HideInInspector]
     public List<int> turretIdList = new List<int>();
     
     private void Start()

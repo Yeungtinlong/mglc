@@ -11,7 +11,7 @@ public class EnumSysBattleState
     public const int init = 1;
     public const int beginBattle = 2;
     public const int inBattle = 3;
-    public const int inEvent = 4;
+    public const int pauseBattle = 4;
     public const int endBattle = 5;
     public const int move = 6;
     public const int finish = 7;
@@ -47,7 +47,7 @@ public class EnumSysBattleStateStr
         { EnumSysBattleState.init, "初始化冒险" },
         { EnumSysBattleState.beginBattle, "节点开始" },
         { EnumSysBattleState.inBattle, "战斗" },
-        { EnumSysBattleState.inEvent, "事件" },
+        { EnumSysBattleState.pauseBattle, "暂停" },
         { EnumSysBattleState.endBattle, "节点完成" },
         { EnumSysBattleState.move, "移动" },
         { EnumSysBattleState.finish, "完成冒险" },

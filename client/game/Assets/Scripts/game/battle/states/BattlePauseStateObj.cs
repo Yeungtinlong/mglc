@@ -1,7 +1,5 @@
-using ShineEngine;
-
 /// <summary>
-/// 结算状态
+/// 暂停战斗
 /// </summary>
 public class BattleEventStateObj : BaseBattleStateObj
 {

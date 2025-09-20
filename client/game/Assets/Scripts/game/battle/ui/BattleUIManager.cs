@@ -155,6 +155,9 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         // 资源数据
         assetDestroyBattle();
         
+        // 对象池资源
+        poolDestroyBattle();
+            
         // 动态数据
         DYBattleData.shareData().destroyBattle();
     }

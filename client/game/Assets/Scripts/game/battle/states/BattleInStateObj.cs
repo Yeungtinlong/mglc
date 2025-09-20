@@ -10,13 +10,18 @@ public class BattleInStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
-        
-        BattleManager.instance.setBattleStart();
     }
 
     public override void doUpdate(int dt)
     {
         base.doUpdate(dt);
+        
+        // 掉帧了？？
+        if (dt >= 1000)
+        {
+            return;
+        }
+        
         var dyData = targetObject.dyData();
         dyData.battleTime += dt;
         

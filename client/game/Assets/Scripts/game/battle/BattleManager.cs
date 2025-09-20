@@ -21,9 +21,6 @@ public partial class BattleManager
     // 发射物
     public BattleEmiterItemManager emiterItemManager;
 
-    // 战斗状态
-    public int battleState = BattleState.battleing;
-
     // 战斗处理
     public BattleHandle battleHandle;
     
@@ -57,7 +54,7 @@ public partial class BattleManager
             battleHandle.stateHelper.update(dt);
         }
         
-        if (battleState == BattleState.battleing)
+        if (isBattle())
         {
             heroUnitManager?.onUpdate(delay);
             monsterUnitManager?.onUpdate(delay);
@@ -67,6 +64,11 @@ public partial class BattleManager
         }
     }
 
+    public bool isBattle()
+    {
+        return battleHandle.stateHelper.isBattleing();    
+    }
+    
     /// <summary>
     /// 获取角色唯一标识
     /// </summary>
@@ -94,22 +96,6 @@ public partial class BattleManager
     public PathPosParam getNextPosParam(PathPosParam param)
     {
         return battleDataManager.getNextPosParam(param);
-    }
-
-    /// <summary>
-    /// 设置战斗暂停
-    /// </summary>
-    public void setBattlePause()
-    {
-        battleState = BattleState.pause;
-    }
-
-    /// <summary>
-    /// 设置战斗开始
-    /// </summary>
-    public void setBattleStart()
-    {
-        battleState = BattleState.battleing;
     }
 
     /// <summary>

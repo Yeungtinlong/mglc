@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class PathPosUI : MonoBehaviour
@@ -12,12 +11,30 @@ public class PathPosUI : MonoBehaviour
     [Tooltip("下一个路径点位置")]
     public GameObject nextPosObj;
 
-    // 是否最后一个路径点
-    [Tooltip("是否最后一个路径点")]
-    public bool isLastPos = false;
+    // 是否入口点
+    [Tooltip("是否入口点")]
+    public bool isEntryPos = false;
+    
+    // 第几条路径
+    [Tooltip("路径")]
+    [SerializeField] private int pathNum = 1;
+
+    // 是否第一个路径点(入口点的下一个点)
+    [HideInInspector]
+    public bool isFirstPos = false;
+    
+    // 路径点索引
+    [HideInInspector]
+    public int posIndex;
     
     private void Awake()
     {
         GetComponent<SpriteRenderer>().enabled = false;
+        isFirstPos = false;
+    }
+
+    public int getPathNum()
+    {
+        return pathNum;
     }
 }
