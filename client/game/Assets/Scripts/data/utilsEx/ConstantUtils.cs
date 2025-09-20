@@ -1,3 +1,5 @@
+using UnityEngine;
+
 /// <summary>
 /// 常量
 /// </summary>
@@ -33,6 +35,7 @@ public class ConstantUtils
     public static string bgmMusic = "sound/bgm.mp3";
     public static string bgmBattleMusic = "sound/bgmbattle.mp3";
 
+    #region 文本提示
     // 金币不足
     public static string goldNotEnoughTxt => GLanguageConfig.getText("jinbibuzu");
     // 已达最大等级
@@ -47,4 +50,15 @@ public class ConstantUtils
     public static string taskTxt => GLanguageConfig.getText("battlerenwu");
     // 挑战赛
     public static string challengeTxt => GLanguageConfig.getText("battletiaozhansai");
+
+    #endregion
+    
+
+    #region 动画名称索引缓存
+    
+    // 行走
+    public static readonly int walk = Animator.StringToHash("walk");
+    
+    #endregion
+    
 }

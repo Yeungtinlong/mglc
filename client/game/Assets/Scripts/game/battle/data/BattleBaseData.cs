@@ -182,10 +182,10 @@ public class MonsterWalkAniParamVal
 {
     public const int none = 0;
 
-    // 左 -> 下
+    // 右 -> 下
     public const int right_down = 1;
     
-    // 左 -> 上
+    // 右 -> 上
     public const int right_up = 2;
     
     // 上 -> 左 
@@ -193,6 +193,18 @@ public class MonsterWalkAniParamVal
     
     // 下 -> 左 
     public const int down_right = 4;
+    
+    // 左 -> 下
+    public const int left_down = 5;
+    
+    // 左 -> 上
+    public const int left_up = 6;
+    
+    // 下 -> 左
+    public const int down_left = 7;
+    
+    // 上 -> 左
+    public const int up_left = 8;
     
     // 任意 -> 下
     public const int any_down = 1000;
@@ -202,4 +214,7 @@ public class MonsterWalkAniParamVal
     
     // 任意 -> 右
     public const int any_right = 1002;
+    
+    // 任意 -> 左
+    public const int any_left = 1003;
 }

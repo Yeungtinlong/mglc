@@ -76,59 +76,55 @@ public class Monster : MonoBehaviour
     /// <param name="dir"></param>
     public void changeDir(PathPosDir dir)
     {
-        if (dir != _dir)
+        if (_dir == PathPosDir.NONE && dir == PathPosDir.DOWN)
         {
-            if (_dir == PathPosDir.NONE && dir == PathPosDir.DOWN)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.any_down);
-                _spriteRenderer.flipX = false;
-            }
-            else if (_dir == PathPosDir.NONE && dir == PathPosDir.UP)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.any_up);    
-                _spriteRenderer.flipX = false;
-            }
-            else if (_dir == PathPosDir.NONE && dir == PathPosDir.LEFT)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.any_right);    
-                _spriteRenderer.flipX = true;
-            }
-            else if (_dir == PathPosDir.NONE && dir == PathPosDir.RIGHT)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.any_right);    
-                _spriteRenderer.flipX = false;
-            }
-            else if (_dir == PathPosDir.DOWN && dir == PathPosDir.RIGHT)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.down_right);    
-                _spriteRenderer.flipX = false;
-            }
-            else if (_dir == PathPosDir.DOWN && dir == PathPosDir.LEFT)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.down_right);
-                _spriteRenderer.flipX = true;
-            }
-            else if (_dir == PathPosDir.RIGHT && dir == PathPosDir.DOWN)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.right_down);
-                _spriteRenderer.flipX = false;
-            }
-            else if (_dir == PathPosDir.LEFT && dir == PathPosDir.UP)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.right_up);
-                _spriteRenderer.flipX = false;
-            }
-            else if (_dir == PathPosDir.UP && dir == PathPosDir.RIGHT)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.up_right);
-                _spriteRenderer.flipX = false;
-            }
-            else if (_dir == PathPosDir.UP && dir == PathPosDir.LEFT)
-            {
-                _animator.SetInteger("walk", MonsterWalkAniParamVal.up_right);
-                _spriteRenderer.flipX = true;
-            }
-            _dir = dir;
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_down);
         }
+        else if (_dir == PathPosDir.NONE && dir == PathPosDir.UP)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_up);    
+        }
+        else if (_dir == PathPosDir.NONE && dir == PathPosDir.LEFT)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_left);
+        }
+        else if (_dir == PathPosDir.NONE && dir == PathPosDir.RIGHT)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_right);
+        }
+        else if (_dir == PathPosDir.DOWN && dir == PathPosDir.RIGHT)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.down_right);    
+        }
+        else if (_dir == PathPosDir.DOWN && dir == PathPosDir.LEFT)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.down_left);
+        }
+        else if (_dir == PathPosDir.RIGHT && dir == PathPosDir.DOWN)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.right_down);
+        }
+        else if (_dir == PathPosDir.RIGHT && dir == PathPosDir.UP)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.right_up);
+        }
+        else if (_dir == PathPosDir.LEFT && dir == PathPosDir.UP)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.left_up);
+        }
+        else if (_dir == PathPosDir.LEFT && dir == PathPosDir.DOWN)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.left_down);
+        }
+        else if (_dir == PathPosDir.UP && dir == PathPosDir.RIGHT)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.up_right);
+        }
+        else if (_dir == PathPosDir.UP && dir == PathPosDir.LEFT)
+        {
+            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.up_left);
+        }
+        
+        _dir = dir;
     }
 }
