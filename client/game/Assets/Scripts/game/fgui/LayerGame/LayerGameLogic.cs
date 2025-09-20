@@ -11,6 +11,8 @@ public partial class LayerGameLogic : BaseLogic
     {
         UIConfig.lockOffsetTop = true;
         UINavigationLogic.show();
+        
+        addTimeOutFunc((() => { MainC.audio.playMusic(ConstantUtils.bgmMusic, true); }), 1000);
     }
 
     /// <summary>

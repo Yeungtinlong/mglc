@@ -11,14 +11,11 @@ public partial class LayerHeroLogic : BaseLogic
 {
     private static LayerHeroLogic _logic;
     public static LayerHeroLogic logic => _logic;
-
-
+    
     public override void onShow()
     {
         base.onShow();
         _logic = this;
-        
-        addTimeOutFunc((() => { MainC.audio.playMusic(ConstantUtils.bgmMusic, true); }), 5000);
     }
 
     public override void onBindUIEvent()
