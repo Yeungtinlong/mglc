@@ -174,3 +174,32 @@ public class MonsterWaveParam
     // 该波次是否已结束
     public bool isOver;
 }
+
+/// <summary>
+/// 怪物行走动画参数值
+/// </summary>
+public class MonsterWalkAniParamVal
+{
+    public const int none = 0;
+
+    // 左 -> 下
+    public const int right_down = 1;
+    
+    // 左 -> 上
+    public const int right_up = 2;
+    
+    // 上 -> 左 
+    public const int up_right = 3;
+    
+    // 下 -> 左 
+    public const int down_right = 4;
+    
+    // 任意 -> 下
+    public const int any_down = 1000;
+    
+    // 任意 -> 上
+    public const int any_up = 1001;
+    
+    // 任意 -> 右
+    public const int any_right = 1002;
+}
