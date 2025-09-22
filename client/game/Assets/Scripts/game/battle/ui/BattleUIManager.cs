@@ -162,6 +162,6 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         DYBattleData.shareData().destroyBattle();
         
         // 先临时这么处理
-        MainC.audio.playMusic(ConstantUtils.bgmBattleMusic, true);
+        MainC.audio.playMusic(ConstantUtils.bgmMusic, true);
     }
 }

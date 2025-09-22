@@ -12,6 +12,6 @@ public partial class UserSystem
     [BindSysEvent]
     public void onHeroLevel(EventHeroLevelData evt)
     {
-        UserSystemUtils.heroLevel(evt.id);
+        UserSystemUtils.heroLevel(evt);
     }
 }
