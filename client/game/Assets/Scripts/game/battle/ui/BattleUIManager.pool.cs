@@ -18,7 +18,9 @@ public partial class BattleUIManager
     /// <returns></returns>
     public GameObject getHpObj()
     {
-        return hpPool.getFromPool();
+        var hpObj = hpPool.getFromPool();
+        hpObj.SetActive(false);
+        return hpObj;
     }
     public void backHpObj(GameObject obj)
     {

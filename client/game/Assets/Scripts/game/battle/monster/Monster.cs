@@ -15,8 +15,10 @@ public class Monster : MonoBehaviour
     // 动画
     private Animator _animator;
     
-    // 朝向
-    private PathPosDir _dir = PathPosDir.NONE;
+    // 动画过渡设置
+    [Header("动画设置")]
+    [SerializeField] private float _transitionDuration = 0.2f; // 过渡时间
+    [SerializeField] private bool _useSmoothTransition = true; // 是否使用平滑过渡
     
     // 血条
     private HpBar _hpBar;
@@ -31,6 +33,14 @@ public class Monster : MonoBehaviour
     public float offsetY  {
         get => _offsetY;
         set => _offsetY = value;
+    }
+    
+    // 朝向
+    private PathPosDir _dir = PathPosDir.NONE;
+    public PathPosDir dir
+    {
+        get => _dir;
+        set => _dir = value;
     }
     
     void Start()
@@ -76,55 +86,51 @@ public class Monster : MonoBehaviour
     /// <param name="dir"></param>
     public void changeDir(PathPosDir dir)
     {
-        if (_dir == PathPosDir.NONE && dir == PathPosDir.DOWN)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_down);
+        if (_dir == dir) {
+            return;
         }
-        else if (_dir == PathPosDir.NONE && dir == PathPosDir.UP)
+        
+        int targetAnimation = GetTargetAnimation(_dir, dir);
+        
+        if (_useSmoothTransition && _animator != null)
         {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_up);    
+            // 使用 CrossFade 进行平滑过渡
+            _animator.CrossFade(targetAnimation, 0.4f);
         }
-        else if (_dir == PathPosDir.NONE && dir == PathPosDir.LEFT)
+        else
         {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_left);
-        }
-        else if (_dir == PathPosDir.NONE && dir == PathPosDir.RIGHT)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.any_right);
-        }
-        else if (_dir == PathPosDir.DOWN && dir == PathPosDir.RIGHT)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.down_right);    
-        }
-        else if (_dir == PathPosDir.DOWN && dir == PathPosDir.LEFT)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.down_left);
-        }
-        else if (_dir == PathPosDir.RIGHT && dir == PathPosDir.DOWN)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.right_down);
-        }
-        else if (_dir == PathPosDir.RIGHT && dir == PathPosDir.UP)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.right_up);
-        }
-        else if (_dir == PathPosDir.LEFT && dir == PathPosDir.UP)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.left_up);
-        }
-        else if (_dir == PathPosDir.LEFT && dir == PathPosDir.DOWN)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.left_down);
-        }
-        else if (_dir == PathPosDir.UP && dir == PathPosDir.RIGHT)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.up_right);
-        }
-        else if (_dir == PathPosDir.UP && dir == PathPosDir.LEFT)
-        {
-            _animator.SetInteger(ConstantUtils.walk, MonsterWalkAniParamVal.up_left);
+            // 直接设置动画
+            _animator.SetInteger(ConstantUtils.walk, targetAnimation);
         }
         
         _dir = dir;
+    }
+    
+    /// <summary>
+    /// 获取目标动画
+    /// </summary>
+    private int GetTargetAnimation(PathPosDir fromDir, PathPosDir toDir)
+    {
+        if (toDir == PathPosDir.UP)
+        {
+            return ConstantUtils.walkUp;
+        }
+        
+        if (toDir == PathPosDir.DOWN)
+        {
+            return ConstantUtils.walkDown;
+        }
+        
+        if (toDir == PathPosDir.LEFT)
+        {
+            return ConstantUtils.walkLeft;
+        }
+        
+        if (toDir == PathPosDir.RIGHT)
+        {
+            return ConstantUtils.walkRight;
+        }
+        
+        return ConstantUtils.walkLeft;
     }
 }
