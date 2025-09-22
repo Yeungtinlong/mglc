@@ -17,7 +17,7 @@ public class Monster : MonoBehaviour
     
     // 动画过渡设置
     [Header("动画设置")]
-    [SerializeField] private float _transitionDuration = 0f; // 过渡时间
+    [SerializeField] private float _transitionDuration = 0.2f; // 过渡时间
     [SerializeField] private bool _useSmoothTransition = true; // 是否使用平滑过渡
     
     // 血条
@@ -95,7 +95,7 @@ public class Monster : MonoBehaviour
         if (_useSmoothTransition && _animator != null)
         {
             // 使用 CrossFade 进行平滑过渡
-            _animator.CrossFade(targetAnimation, _transitionDuration);
+            _animator.CrossFade(targetAnimation, 0F);
         }
         else
         {
