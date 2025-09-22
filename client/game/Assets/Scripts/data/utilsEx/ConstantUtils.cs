@@ -38,6 +38,8 @@ public class ConstantUtils
     #region 文本提示
     // 金币不足
     public static string goldNotEnoughTxt => GLanguageConfig.getText("jinbibuzu");
+    // 碎片不足
+    public static string pieceNotEnoughTxt => GLanguageConfig.getText("suipianbuzu");
     // 已达最大等级
     public static string hasMaxLevelTxt => GLanguageConfig.getText("yimanji");
     // 邀请有礼

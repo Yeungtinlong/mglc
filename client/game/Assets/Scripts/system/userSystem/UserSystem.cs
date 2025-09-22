@@ -39,7 +39,10 @@ public partial class UserSystem : BaseSystem<SDUserData>
         // 炮台红点
         UserSystemUtils.initTurrentRedPoint();
 
-        // 主解密阿尼红点
+        // 英雄红点
+        UserSystemUtils.initHeroRedPoint();
+        
+        // 主界面战斗红点
         UserSystemUtils.initMainRedPoint();
     }
 
@@ -91,6 +94,10 @@ public partial class UserSystem : BaseSystem<SDUserData>
         if (evt.resId == EnumResType.gold)
         {
             UserSystemUtils.initTurrentRedPoint();    
+        }
+        else if (EnumResType.isHeroPiece(evt.resId)) // 英雄
+        {
+            UserSystemUtils.initHeroRedPoint();
         }
     }
 }

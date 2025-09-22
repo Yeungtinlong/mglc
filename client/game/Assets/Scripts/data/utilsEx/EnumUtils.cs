@@ -298,8 +298,23 @@ public class EnumResType
     // 碎片
     public const int piece = 10;
 
+    public const int pieceHero1 = 101;
+    public const int pieceHero2 = 102;
+    public const int pieceHero3 = 103;
+    public const int pieceHero4 = 104;
+    public const int pieceHero5 = 105;
+    
     // 星星(仅供刷新使用)
     public const int star = 10000;
+
+    public static bool isHeroPiece(int resId)
+    {
+        return resId == pieceHero1 ||
+               resId == pieceHero2 ||
+               resId == pieceHero3 ||
+               resId == pieceHero4 ||
+               resId == pieceHero5;
+    }
 }
 
 /// <summary>
