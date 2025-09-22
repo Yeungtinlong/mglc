@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,7 +22,12 @@ public class HpBar : MonoBehaviour
         get => _offsetY;
         set => _offsetY = value;
     }
-    
+
+    private void Awake()
+    {
+        gameObject.SetActive(false);
+    }
+
     /// <summary>
     /// 设置血量
     /// </summary>
@@ -55,6 +61,11 @@ public class HpBar : MonoBehaviour
             var x = (curHp / (float)maxHp) * sizeVec.x;
             var size = new Vector2(x, sizeVec.y);
             proImg.rectTransform.sizeDelta = size ;
+        }
+
+        if (curHp < maxHp)
+        {
+            gameObject.SetActive(true);
         }
     }
 

@@ -64,6 +64,7 @@ public partial class BattleUIManager
             monsterComp.unitId = param.unitId;
             monsterComp.unitSerialId = param.serialId;
             monsterComp.hpBar = hpBarComp;
+            monsterComp.dir = PathPosDir.NONE;
             monsterObj.transform.position = param.pos;
             monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
             
