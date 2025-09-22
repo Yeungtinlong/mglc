@@ -40,6 +40,9 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         // 基座
         initPedestal(obj);
         
+        // 英雄 
+        initHero();
+        
         targetObject.levelObj = obj;
         overCb?.Invoke();
     }
@@ -80,5 +83,23 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         {
             pathPosObj.AddComponent<PedestalUIManager>();
         }  
+    }
+
+    /// <summary>
+    /// 初始化英雄
+    /// </summary>
+    public void initHero()
+    {
+        // 英雄
+        {
+            var heroItemDict = GPlayer.data.user.heroData.heroItemDict;
+            foreach (var kv in heroItemDict)
+            {
+                if (kv.Value.pos > 0 && kv.Value.level > 0)
+                {
+                    targetObject.heroUIManager.createHeroObj(kv.Value.id);
+                }
+            }    
+        }
     }
 }

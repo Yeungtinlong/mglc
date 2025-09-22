@@ -21,9 +21,12 @@ public class BattleHeroUnitManager : BattleUnitManager
         
         // 发射器
         unit.emiterArr = unitParam.emiterArr;
-        foreach (var emiter in unit.emiterArr)
+        if (unit.emiterArr != null)
         {
-            emiter.unit = unit;  
+            foreach (var emiter in unit.emiterArr)
+            {
+                emiter.unit = unit;  
+            }    
         }
         
         UnitProperty unitProperty = new UnitProperty();
@@ -33,7 +36,22 @@ public class BattleHeroUnitManager : BattleUnitManager
         unitProperty.resourece = new UnitResource((int)pkg[GAttributeType.Hp]);
         
         unit.unitProperty = unitProperty;
-
+        unit.posVec = unitParam.pos;
+        
+        // 技能
+        if (unitParam.skillIdList != null)
+        {
+            foreach (var skillId in unitParam.skillIdList)
+            {
+                unit.learnHeroSkill(new SkillLearnParam()
+                {
+                    skillId = skillId,
+                    unit = unit,
+                    firePosArr = unitParam.firePosArr,
+                });
+            }
+        }
+        
         unitMap.Add(unit.unitSerialId, unit);
         
         return unit;

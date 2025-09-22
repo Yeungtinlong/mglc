@@ -4,43 +4,30 @@ using System.Collections.Generic;
 
 public class GBattleSkillConfigEx : IConfigEx
 {
-    
-    public static Dictionary<int, List<int>> unitIdSkillDic = new ();
-
-    public static string[] tagArr = {"大招", "普攻", "支援", "强化", "光环", "属性"};
+    // 技能等级分组
+    public static Dictionary<int, List<GBattleSkillConfig>> skillLevelGroup = new ();
     
     public void onInit()
     {
-        foreach (var battleSkillConfig in GBattleSkillConfig.getGDic())
+        GBattleSkillConfig.getGDic().getSortedKeyList().forEach(skillLevelId =>
         {
-        }
+            var skillConfig = GBattleSkillConfig.getG(skillLevelId);
+            if (!skillLevelGroup.TryGetValue(skillConfig.skillid, out var tmpList))
+            {
+                tmpList = new List<GBattleSkillConfig>();
+                skillLevelGroup[skillConfig.skillid] = tmpList;
+            }
+            tmpList.Add(skillConfig);
+        });
     }
 
-
     /// <summary>
-    /// 获取该单位的技能列表
+    /// 技能配置列表
     /// </summary>
-    /// <param name="unitId"></param>
+    /// <param name="baseSkillId"></param>
     /// <returns></returns>
-    public static List<int> getSkillListByUnitId(int unitId)
+    public static List<GBattleSkillConfig> getSkillConfigList(int baseSkillId)
     {
-        unitIdSkillDic.TryGetValue(unitId, out var skillList);
-        skillList?.Sort();
-        return skillList;
-    }
-
-
-    /// <summary>
-    /// 获取标签
-    /// </summary>
-    /// <param name="tagId"></param>
-    /// <returns></returns>
-    public static string getTagStr(int tagId)
-    {
-        if (tagId < 1 || tagId > tagArr.Length)
-        {
-            return "";
-        }
-        return tagArr[tagId - 1];
+        return skillLevelGroup.TryGetValue(baseSkillId, out var tmpList) ? tmpList : new List<GBattleSkillConfig>();
     }
 }

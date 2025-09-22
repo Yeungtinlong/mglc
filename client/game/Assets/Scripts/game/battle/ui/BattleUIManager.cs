@@ -9,6 +9,9 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
 {
     // 基座
     public PedestalUIManager pedestalUIManager;
+
+    // 英雄
+    public HeroUIManager heroUIManager;
     
     [Header("预制体")]
     // 伤害瓢字预制体

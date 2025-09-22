@@ -54,4 +54,60 @@ public class BattleUnitUtils
 
         return unit;
     }
+
+    /// <summary>
+    /// 创建英雄战斗单位
+    /// </summary>
+    /// <returns></returns>
+    public static BaseUnit createHeroUnit(CreateHeroParam param)
+    {
+        int heroId = param.heroId;
+        var tmpHeroItemData = UserSystemUtils.getTmpHeroItemData(heroId);
+        
+        // 属性
+        var attrKvList = new List<AttributeKVData>();
+        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Physics, value = tmpHeroItemData.damageVal});
+        
+        // 技能Id
+        var skillIdList = new List<int>();
+        var heroConfig = GHeroConfig.getG(heroId);
+        foreach (var baseSkillId in heroConfig.skillId)
+        {
+            var skillListConfig = GBattleSkillConfigEx.getSkillConfigList(baseSkillId);
+            var skillConfig = skillListConfig[0];
+            var skillLevel = 0;
+            if (skillConfig.skillDescribe.Equals("pugong"))
+            {
+                skillLevel = tmpHeroItemData.pgLevel;
+            }
+            else if (skillConfig.skillDescribe.Equals("beidong"))
+            {
+                skillLevel = tmpHeroItemData.bdLevel;
+            }
+            else if (skillConfig.skillDescribe.Equals("dazhao"))
+            {
+                skillLevel = tmpHeroItemData.dzLevel;
+            }
+
+            if (skillLevel == 0)
+            {
+                Ctrl.errorLog("技能配置错误", baseSkillId, skillLevel);
+                break;
+            }
+            var skillId = UserSystemUtils.getSkillId(baseSkillId, skillLevel);
+            skillIdList.Add(skillId);
+        }
+        
+        // 创建一个战斗单位
+        var unit = BattleManager.instance.heroUnitManager.createHeroUnit(new CreateBattleUnitParam()
+        {
+            unitId = 0,
+            attrKvList = attrKvList,
+            skillIdList = skillIdList,
+            pos = param.pos,
+            firePosArr = param.firePosArr,
+        });
+
+        return unit;
+    }
 }

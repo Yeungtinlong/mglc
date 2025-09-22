@@ -10,7 +10,7 @@ public partial class BattleUIManager
     /// </summary>
     /// <param name="assetName"></param>
     /// <param name="overFunc"></param>
-    protected void loadVersionAsset(string assetName, Action<bool, string, object> overFunc)
+    public void loadVersionAsset(string assetName, Action<bool, string, object> overFunc)
     {
         AssetControl.loadVersionAsset(assetName,((success, errMsg, obj) =>
         {

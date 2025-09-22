@@ -45,6 +45,36 @@ public class CreateTurretParam
 }
 
 /// <summary>
+/// 创建英雄参数
+/// </summary>
+public class CreateHeroParam
+{
+    // id
+    public int heroId;
+    
+    // 英雄位置
+    public Vector2 pos;
+    
+    // 发射位置
+    public Vector2[] firePosArr;
+}
+
+/// <summary>
+/// 学习技能参数
+/// </summary>
+public class SkillLearnParam
+{
+    // 技能Id
+    public int skillId;
+    
+    // 战斗单位
+    public BaseUnit unit;
+    
+    // 发射位置
+    public Vector2[] firePosArr;
+}
+
+/// <summary>
 /// 场景2战斗类型
 /// </summary>
 public class Scene2BattleType
@@ -71,6 +101,9 @@ public class Scene2BattleType
 
     // 设置路径点
     public const int pathPos = 8;
+    
+    // 创建英雄
+    public const int createHero = 9;
 }
 
 /// <summary>
@@ -95,6 +128,12 @@ public class Scene2BattleParam
 
     // 状态机状态
     public int helperState;
+
+    // 英雄Id
+    public int heroId;
+
+    // 位置
+    public Vector2 pos;
 }
 
 /// <summary>
@@ -217,4 +256,13 @@ public class MonsterWalkAniParamVal
     
     // 任意 -> 左
     public const int any_left = 1003;
+}
+
+/// <summary>
+/// 发射器类型
+/// </summary>
+public class EnumEmiterType
+{
+    // 单发
+    public const int single = 1;
 }

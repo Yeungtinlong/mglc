@@ -105,4 +105,10 @@ public class CreateBattleUnitParam
     
     // 移动速度 
     public float moveSpeed;
+    
+    // 技能Id
+    public List<int> skillIdList;
+    
+    // 发射位置
+    public Vector2[] firePosArr;
 }

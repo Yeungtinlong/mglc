@@ -23,4 +23,22 @@ public partial class HeroItemData
 
     // 等级
     public SafeInt level;
+
+    // 上阵位置
+    public SafeInt pos;
+}
+
+/// <summary>
+/// 临时英雄数据(不持久化)
+/// </summary>
+public class TmpHeroItemData
+{
+    // 普攻技能等级
+    public int pgLevel;
+    // 被动技能等级
+    public int bdLevel;
+    // 大招技能等级
+    public int dzLevel;
+    // 伤害值
+    public int damageVal;
 }

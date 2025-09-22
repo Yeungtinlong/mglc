@@ -61,6 +61,9 @@ public partial class BaseUnit
         // buff
         buffUpdate(delay);
         
+        // 技能update
+        skillUpdate(delay);
+        
         // 发射器
         if (emiterArr != null)
         {

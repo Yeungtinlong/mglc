@@ -7,6 +7,9 @@ public static partial class UserSystemUtils
 {
     // 最大等级
     public static int heroMaxLevel => GCommonConfigEx.heroMaxLevel;
+
+    // 英雄临时数据
+    public static SMap<int, TmpHeroItemData> tmpHeroItemDict = new SMap<int, TmpHeroItemData>();
     
     /// <summary>
     /// 新用户初始化英雄数据
@@ -17,6 +20,56 @@ public static partial class UserSystemUtils
         getHeroItemData(heroId);
     }
 
+    /// <summary>
+    /// 初始化临时英雄数据
+    /// </summary>
+    public static void initTmpHeroData()
+    {
+        foreach (var kv in GPlayer.data.user.heroData.heroItemDict)
+        {
+            if (kv.Value.level > 0)
+            {
+                initTmpHeroItemData(kv.Value.id);
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 初始化临时英雄数据
+    /// </summary>
+    /// <param name="heroId"></param>
+    public static void initTmpHeroItemData(int heroId)
+    {
+        var heroItemData = getHeroItemData(heroId);
+        var level = heroItemData.level;
+        if (level < 1)
+        {
+            return ;
+        }
+
+        var heroConfig = GHeroConfig.getG(heroId);
+        var damageVal = heroConfig.physics + heroConfig.addphysics * (level - 1);
+
+        // 技能等级
+        var pgLevel = 1;
+        var bdLevel = 1;
+        var dzLevel = 1;
+        var tmpHeroItemData = GCommonConfigEx.getTmpHeroItemData(level);
+        if (tmpHeroItemData != null)
+        {
+            pgLevel = tmpHeroItemData.pgLevel;
+            bdLevel = tmpHeroItemData.bdLevel;
+            dzLevel = tmpHeroItemData.dzLevel;
+        }
+        tmpHeroItemDict.put(heroId, new TmpHeroItemData()
+        {
+            pgLevel = pgLevel,
+            bdLevel = bdLevel,
+            dzLevel = dzLevel,
+            damageVal = damageVal,
+        });
+    }
+    
     /// <summary>
     /// 获取单个英雄数据
     /// </summary>
@@ -31,6 +84,7 @@ public static partial class UserSystemUtils
             {
                 id = id,
                 level = 1,
+                pos = 0,
             };
             heroDict.heroItemDict.Add(id, heroItemData);
         }
@@ -67,7 +121,11 @@ public static partial class UserSystemUtils
         
         heroItemData.level += 1;
         
+        // 重新计算临时英雄数据
+        initTmpHeroItemData(id);
+        
         // 资源变化时会通知红点系统，所以这里不需要通知
+        
     }
 
     /// <summary>
@@ -204,5 +262,41 @@ public static partial class UserSystemUtils
     public static int getHeroIndex(int heroId)
     {
         return GCommonConfigEx.getHeroIndexByHeroId(heroId);
+    }
+
+    /// <summary>
+    /// 临时英雄数据
+    /// </summary>
+    /// <param name="heroId"></param>
+    /// <returns></returns>
+    public static TmpHeroItemData getTmpHeroItemData(int heroId)
+    {
+        if (tmpHeroItemDict.tryGetValue(heroId, out var tmpHeroItemData))
+        {
+            return tmpHeroItemData;
+        }
+
+        var heroItemData = getHeroItemData(heroId);
+        var level = heroItemData.level;
+        if (level >= 1)
+        {
+            initTmpHeroItemData(heroId);
+            if (tmpHeroItemDict.tryGetValue(heroId, out tmpHeroItemData))
+            {
+                return tmpHeroItemData;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 获取技能Id
+    /// </summary>
+    /// <param name="baseSkillId">基础技能</param>
+    /// <param name="level">等级</param>
+    /// <returns></returns>
+    public static int getSkillId(int baseSkillId, int level)
+    {
+        return baseSkillId * 100 + level;
     }
 }

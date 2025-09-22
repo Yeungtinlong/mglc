@@ -1,0 +1,88 @@
+using ShineEngine;
+using UnityEngine;
+
+public class HeroUIManager : MonoBehaviour
+{
+    // 位置1
+    [Tooltip("位置1")]
+    public GameObject heroPos1;
+    
+    // 位置2
+    [Tooltip("位置2")]
+    public GameObject heroPos2;
+    
+    // 位置3
+    [Tooltip("位置3")]
+    public GameObject heroPos3;
+
+    // 英雄对象
+    public SMap<int, GameObject> heroMap = new SMap<int, GameObject>();
+    
+    private void Awake()
+    {
+        BattleUIManager.instance.heroUIManager = this;
+    }
+
+    /// <summary>
+    /// 创建英雄
+    /// </summary>
+    /// <param name="id"></param>
+    public void createHeroObj(int heroId)
+    {
+        var heroConfig = GHeroConfig.getG(heroId);
+        var modelConfig = GModelConfig.getG(heroConfig.model);
+
+        var heroItemData = UserSystemUtils.getHeroItemData(heroId);
+        var heroPos = heroItemData.pos;
+
+        GameObject parentObj = null;
+        if (heroPos == 1)
+        {
+            parentObj = heroPos1;
+        }
+        else if (heroPos == 2)
+        {
+            parentObj = heroPos2;
+        }
+        else if (heroPos == 3)
+        {
+            parentObj = heroPos3;
+        }
+
+        if (parentObj == null)
+        {
+            return;
+        }
+        
+        BattleUIManager.instance.loadVersionAsset(modelConfig.model, (b, s, arg3) =>
+        {
+            if (!b || arg3 == null)
+            {
+                Ctrl.log("战斗资源加载失败", modelConfig.model);
+                return;
+            }
+
+            var heroPrefab = arg3 as GameObject;
+            var heroObj = Instantiate(heroPrefab, heroPos1.transform, false);
+            heroObj.transform.localScale = new Vector3(heroConfig.scale, heroConfig.scale, heroConfig.scale);
+            var heroUI = heroObj.GetComponent<HeroUI>();
+            heroUI.heroId = heroId;
+            
+            heroMap.Add(heroId, heroObj);
+
+            // 发射点
+            var firePosArr = new Vector2[1];
+            firePosArr[0] = heroUI.firePos.transform.position;
+            
+            // 通知战斗创建英雄
+            var param = new Scene2BattleParam()
+            {
+                type = Scene2BattleType.createHero,
+                heroId = heroId,
+                pos = heroObj.transform.position,
+                firePosArr = firePosArr,
+            };
+            BattleManager.instance.scene2BattleAction?.Invoke(param);
+        });
+    }
+}

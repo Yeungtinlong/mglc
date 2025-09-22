@@ -1,3 +1,4 @@
+using System;
 using ShineEngine;
 
 /// <summary>
@@ -8,7 +9,9 @@ public class GCommonConfigEx : IConfigEx
     // 英雄Id列表
     public static IntList heroIdList;
     // 英雄最大等级
-    public static int heroMaxLevel;
+    public static int heroMaxLevel = 0;
+    // 等级临时数据
+    public static SMap<int, TmpHeroItemData> tmpHeroItemDict = new();
     public void onInit()
     {
         // 英雄配置
@@ -24,8 +27,36 @@ public class GCommonConfigEx : IConfigEx
         GCommonConfigEx.heroIdList = heroIdList;
 
         // 最大等级
-        var levelList = GHeroUpConfig.getGDic().getSortedKeyList();
-        heroMaxLevel = levelList[^1];
+        var pgLevel = 1;
+        var bdLevel = 1;
+        var dzLevel = 1;
+        GHeroUpConfig.getGDic().getSortedKeyList().forEach(level =>
+        {
+            var levelConfig = GHeroUpConfig.getG(level);
+            if (levelConfig.id > 0)
+            {
+                heroMaxLevel = Math.Max(heroMaxLevel, levelConfig.id);
+                if (levelConfig.skillup == 1)
+                {
+                    pgLevel += 1;
+                }
+                else if (levelConfig.skillup == 2)
+                {
+                    bdLevel += 1;
+                }
+                else if (levelConfig.skillup == 3)
+                {
+                    dzLevel += 1;
+                }
+
+                tmpHeroItemDict[levelConfig.id] = new TmpHeroItemData()
+                {
+                    pgLevel = pgLevel,
+                    bdLevel = bdLevel,
+                    dzLevel = dzLevel,
+                };
+            }
+        });
     }
 
     /// <summary>
@@ -36,5 +67,19 @@ public class GCommonConfigEx : IConfigEx
     public static int getHeroIndexByHeroId(int heroId)
     {
         return heroIdList.indexOf(heroId);
+    }
+
+    /// <summary>
+    /// 英雄临时数据
+    /// </summary>
+    /// <param name="level"></param>
+    /// <returns></returns>
+    public static TmpHeroItemData getTmpHeroItemData(int level)
+    {
+        if (tmpHeroItemDict.tryGetValue(level, out var tmpHeroItemData))
+        {
+            return tmpHeroItemData;
+        }
+        return null;
     }
 }

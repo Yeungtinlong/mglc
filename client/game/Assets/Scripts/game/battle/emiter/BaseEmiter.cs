@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class BaseEmiter : IEmiter
 {
+    // id
+    public int id;
+    
     // 发射位置
     public Vector2 firePos;
     
@@ -14,12 +17,15 @@ public class BaseEmiter : IEmiter
 
     // 战斗单位
     public BaseUnit unit;
+
+    // 目标对象列表
+    public List<BaseUnit> targetUnitList;
     
     /// <summary>
     /// 帧更新
     /// </summary>
     /// <param name="delay"></param>
-    public void update(float delay)
+    public virtual void update(float delay)
     {
         if (nextFireTime == 0)
         {
@@ -40,6 +46,13 @@ public class BaseEmiter : IEmiter
     {
     }
 
+    /// <summary>
+    /// 重置数据
+    /// </summary>
+    public virtual void resetData()
+    {
+    }
+    
     /// <summary>
     /// 随机一个目标单位
     /// </summary>

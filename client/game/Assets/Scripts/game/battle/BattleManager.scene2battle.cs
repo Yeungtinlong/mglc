@@ -42,6 +42,10 @@ public partial class BattleManager
         {
             helperState(param);
         }
+        else if (param.type == Scene2BattleType.createHero) // 创建英雄
+        {
+            createHero(param);
+        }
     }
 
     /// <summary>
@@ -90,5 +94,19 @@ public partial class BattleManager
     public void helperState(Scene2BattleParam param)
     {
         battleHandle.stateHelper.alterState(param.helperState);
+    }
+
+    /// <summary>
+    /// 创建英雄
+    /// </summary>
+    /// <param name="param"></param>
+    public void createHero(Scene2BattleParam param)
+    {
+        BattleUnitUtils.createHeroUnit(new CreateHeroParam()
+        {
+            heroId = param.heroId,
+            pos = param.pos,
+            firePosArr = param.firePosArr,
+        });
     }
 }

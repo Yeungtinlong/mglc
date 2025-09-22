@@ -26,6 +26,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
     public override void onInitSystem()
     {
         MainC.nativeSdk.statLogin(GPlayer.data.saveUuid);
+
+        // 英雄临时数据
+        UserSystemUtils.initTmpHeroData();
         
         // 初始化红点
         UserSystemUtils.initRedPointData();

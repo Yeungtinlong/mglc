@@ -28,6 +28,20 @@ public class SceneBattleLoadStateObj : BaseUIBattleStateObj
 
         var level = AdventureSystemUtils.curLevelId;
         var levelConfig = GLevelConfig.getG(level);
+
+        // 英雄
+        {
+            var heroItemDict = GPlayer.data.user.heroData.heroItemDict;
+            foreach (var kv in heroItemDict)
+            {
+                if (kv.Value.pos > 0 && kv.Value.level > 0)
+                {
+                    var heroConfig = GHeroConfig.getG(kv.Value.id);
+                    var modelConfig = GModelConfig.getG(heroConfig.model);
+                    resSet.add(modelConfig.model);
+                }
+            }    
+        }
         
         // 战斗场景
         resSet.add(levelConfig.map);

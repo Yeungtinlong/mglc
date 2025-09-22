@@ -121,3 +121,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitId: 0
   unitSerialId: 0
+  _transitionDuration: 0.2
+  _useSmoothTransition: 1
