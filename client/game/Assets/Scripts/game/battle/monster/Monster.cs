@@ -111,11 +111,6 @@ public class Monster : MonoBehaviour
     /// </summary>
     private int GetTargetAnimation(PathPosDir fromDir, PathPosDir toDir)
     {
-        if (fromDir == PathPosDir.UP && toDir == PathPosDir.LEFT)
-        {
-            return ConstantUtils.walkUpLeft;
-        }
-        
         if (toDir == PathPosDir.UP)
         {
             return ConstantUtils.walkUp;
@@ -130,28 +125,31 @@ public class Monster : MonoBehaviour
         {
             return ConstantUtils.walkLeft;
         }
+
+        if (toDir == PathPosDir.LEFT_UP)
+        {
+            return ConstantUtils.walkLeftUp;    
+        }
+        
+        if (toDir == PathPosDir.LEFT_DOWN)
+        {
+            return ConstantUtils.walkLeftDown;
+        }
         
         if (toDir == PathPosDir.RIGHT)
         {
             return ConstantUtils.walkRight;
         }
         
+        if (toDir == PathPosDir.RIGHT_UP)
+        {
+            return ConstantUtils.walkRightUp;
+        }
+        
+        if (toDir == PathPosDir.RIGHT_DOWN)
+        {
+            return ConstantUtils.walkRightDown;
+        }
         return ConstantUtils.walkLeft;
-    }
-    
-    /// <summary>
-    /// 动画事件
-    /// </summary>
-    public void onAniEvent(string param)
-    {
-        if (string.IsNullOrEmpty(param))
-        {
-            return;
-        }
-
-        if ("upLeft".Equals(param))
-        {
-            _animator.CrossFade(ConstantUtils.walkLeft, 0);
-        }
     }
 }

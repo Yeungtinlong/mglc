@@ -60,10 +60,13 @@ public class ConstantUtils
     // 行走
     public static readonly int walk = Animator.StringToHash("walk");
     public static readonly int walkUp = Animator.StringToHash("walk_up");
-    public static readonly int walkUpLeft = Animator.StringToHash("walk_up_left");
     public static readonly int walkDown = Animator.StringToHash("walk_down");
     public static readonly int walkLeft = Animator.StringToHash("walk_left");
+    public static readonly int walkLeftUp = Animator.StringToHash("walk_left_up");
+    public static readonly int walkLeftDown = Animator.StringToHash("walk_left_down");
     public static readonly int walkRight = Animator.StringToHash("walk_right");
+    public static readonly int walkRightUp = Animator.StringToHash("walk_right_up");
+    public static readonly int walkRightDown = Animator.StringToHash("walk_right_down");
     #endregion
     
 }
