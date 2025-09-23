@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1667" pivot="0.5,0.5">
   <displayList>
-    <component id="n0_munz" name="pauseBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="18,43" group="n5_tvcp">
+    <component id="n0_munz" name="pauseBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="385,3" group="n5_tvcp" scale="0.5,0.5">
       <Button title="暂停&#xA;"/>
     </component>
-    <component id="n4_pe71" name="continueBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="18,43" group="n5_tvcp" visible="false">
+    <component id="n4_pe71" name="continueBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="385,4" group="n5_tvcp" scale="0.5,0.5" visible="false">
       <Button title="继续"/>
     </component>
-    <component id="n3_munz" name="exitBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="18,235" group="n5_tvcp">
+    <component id="n3_munz" name="exitBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="525,1" group="n5_tvcp" scale="0.5,0.5">
       <Button title="退出"/>
     </component>
-    <group id="n5_tvcp" name="gContent" xy="18,43" size="258,282" advanced="true"/>
+    <group id="n5_tvcp" name="gContent" xy="385,1" size="398,92" advanced="true"/>
   </displayList>
 </component>
