@@ -265,4 +265,6 @@ public class EnumEmiterType
 {
     // 单发
     public const int single = 1;
+    // 扇形发射
+    public const int fan = 2;
 }

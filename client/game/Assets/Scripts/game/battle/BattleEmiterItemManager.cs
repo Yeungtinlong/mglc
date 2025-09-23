@@ -30,7 +30,7 @@ public class BattleEmiterItemManager
     /// 更新发射物位置
     /// </summary>
     /// <param name="delay"></param>
-    public void updateEmitPos(float delay)
+    public void updateEmitPos1(float delay)
     {
         var removeItemList = new List<EmitItemData>();
         foreach (var kv in emitItemDict)
@@ -117,13 +117,44 @@ public class BattleEmiterItemManager
         }
     }
 
+    public void updateEmitPos(float delay)
+    {
+        foreach (var kv in emitItemDict)
+        {
+            var itemData = kv.Value;
+
+            // 发射物位置
+            Vector2 pos = itemData.itemPos;
+            pos = pos + itemData.direction * itemData.speed * delay; // 计算距离
+            
+            itemData.itemPos = pos;
+            if (!DYBattleData.shareData().posMap.TryGetValue(itemData.itemSerialId, out var posData))
+            {
+                posData = new UnitPosData()
+                {
+                    pos = pos,
+                    dir = PathPosDir.NONE
+                };
+                DYBattleData.shareData().posMap[itemData.itemSerialId] = posData;
+            }
+            else
+            {
+                DYBattleData.shareData().posMap[itemData.itemSerialId].pos = pos;    
+            }
+        }
+        
+        
+    }
+    
     /// <summary>
     /// 每帧更新
     /// </summary>
     /// <param name="delay"></param>
     public void onUpdate(float delay)
     {
-        updateEmitPos(delay);    
+        updateEmitPos(delay);
+
+        // updateEmitPos1(delay);
     }
     
     /// <summary>

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ShineEngine;
+using UnityEngine;
 
 /// <summary>
 /// 技能
@@ -86,6 +87,13 @@ public partial class BaseUnit
     { 
         if (skillObj.emiter != null)
         {
+            skillObj.emiter.targetUnitList = findTarget(skillObj);
+            if (skillObj.emiter.targetUnitList.Count == 0)
+            {
+                // 未找到攻击目标
+                Ctrl.log("技能未找到攻击目标，不释放技能");
+                return;
+            }
             skillObj.emiter.resetData();
             
             // 创建怪物对象
@@ -96,5 +104,43 @@ public partial class BaseUnit
                 skillType = skillObj.skillType,
             });
         }
+    }
+
+    /// <summary>
+    /// 寻找攻击目标
+    /// </summary>
+    public List<BaseUnit> findTarget(UnitSkillObj skillObj)
+    {
+        var targetList = new List<BaseUnit>();
+        var targetUnit = randomOneUnit();
+        if (targetUnit != null)
+        {
+            targetList.Add(targetUnit);    
+        }
+        return targetList;
+    }
+    
+    /// <summary>
+    /// 随机一个目标单位
+    /// </summary>
+    /// <returns></returns>
+    public BaseUnit randomOneUnit()
+    {
+        var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
+
+        var tmpList = new List<BaseUnit>();
+        foreach (var kv in unitMap)
+        {
+            if (kv.Value.isDie) continue;
+            
+            tmpList.Add(kv.Value);
+        }
+
+        if (tmpList.Count > 0)
+        {
+            return tmpList[Random.Range(0, tmpList.Count)];
+        }
+        
+        return null;
     }
 }

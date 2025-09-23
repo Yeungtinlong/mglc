@@ -19,4 +19,7 @@ public class EmitItemData
 
     // 飞行速度
     public float speed;
+    
+    // 飞行方向（用于扇形发射等）
+    public Vector2 direction;
 }
