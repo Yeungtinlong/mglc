@@ -21,6 +21,9 @@ public class Battle2SceneType
     public const int createMonster = 1;
     // 怪物销毁
     public const int destoryMonster = 2;
+    
+    // 播放技能动画
+    public const int playUnitSkillAni = 3;
 
     // 创建子弹
     public const int createBullet = 100;
@@ -57,4 +60,7 @@ public class Battle2SceneParam
     
     // 是否死亡
     public bool isDie;
+
+    // 技能类型
+    public int skillType;
 }

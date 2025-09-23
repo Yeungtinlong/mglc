@@ -69,6 +69,12 @@ public class EnumBattleSelectTargetSortType
 /// </summary>
 public class EnumBattleSkillType
 {
-    public const int auto = 0;//自动
-    public const int manual = 1;//玩家手动释放
+    // 普攻
+    public const int pg = 1;
+    
+    // 被动
+    public const int bd = 2;
+    
+    // 大招
+    public const int dz = 3;
 }

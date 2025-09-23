@@ -11,4 +11,7 @@ public class UnitSkillObj
     
     // 发射器
     public BaseEmiter emiter;
+
+    // 技能类型
+    public int skillType;
 }

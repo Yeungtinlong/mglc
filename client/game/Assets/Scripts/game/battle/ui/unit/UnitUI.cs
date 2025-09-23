@@ -1,0 +1,46 @@
+using UnityEngine;
+
+public class UnitUI : MonoBehaviour
+{
+    // 英雄Id
+    [HideInInspector]
+    public int heroId;
+    
+    // 所在位置
+    [HideInInspector]
+    public int pos;
+
+    // 发射点
+    public GameObject firePos;
+    
+    // 动画
+    private Animator _ani;
+    private void Awake()
+    {
+        _ani = GetComponent<Animator>();
+    }
+    
+    /// <summary>
+    /// 播放单位技能动画
+    /// </summary>
+    public void playUnitSkillAni(Battle2SceneParam param)
+    {
+        if (param.skillType == EnumBattleSkillType.pg) // 普攻
+        {
+            _ani.Play("pg");
+        }
+        else if (param.skillType == EnumBattleSkillType.bd) // 被动
+        {
+            
+        }
+        else if (param.skillType == EnumBattleSkillType.dz) // 大招
+        {
+            _ani.Play("dz");
+        }
+    }
+
+    public void onAniOverEvent()
+    {
+        _ani.Play("idle");
+    }
+}

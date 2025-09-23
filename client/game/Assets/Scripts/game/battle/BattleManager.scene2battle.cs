@@ -102,11 +102,12 @@ public partial class BattleManager
     /// <param name="param"></param>
     public void createHero(Scene2BattleParam param)
     {
-        BattleUnitUtils.createHeroUnit(new CreateHeroParam()
+        var unit = BattleUnitUtils.createHeroUnit(new CreateHeroParam()
         {
             heroId = param.heroId,
             pos = param.pos,
             firePosArr = param.firePosArr,
         });
+        param.unit = unit;
     }
 }

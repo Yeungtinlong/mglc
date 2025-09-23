@@ -60,7 +60,7 @@ public class SingleEmiter : BaseEmiter
     /// <summary>
     /// 重置数据
     /// </summary>
-    public void resetData()
+    public override void resetData()
     {
         nextFireTime = 0f;
         curNum = 0;
