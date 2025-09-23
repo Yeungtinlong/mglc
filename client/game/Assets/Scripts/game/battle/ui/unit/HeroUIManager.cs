@@ -14,9 +14,6 @@ public class HeroUIManager : MonoBehaviour
     // 位置3
     [Tooltip("位置3")]
     public GameObject heroPos3;
-
-    // 英雄对象
-    public SMap<int, GameObject> heroMap = new SMap<int, GameObject>();
     
     private void Awake()
     {
@@ -63,16 +60,14 @@ public class HeroUIManager : MonoBehaviour
             }
 
             var heroPrefab = arg3 as GameObject;
-            var heroObj = Instantiate(heroPrefab, heroPos1.transform, false);
+            var heroObj = Instantiate(heroPrefab, heroPos1.transform);
+            heroObj.transform.position = heroPos1.transform.position;
             heroObj.transform.localScale = new Vector3(heroConfig.scale, heroConfig.scale, heroConfig.scale);
-            var heroUI = heroObj.GetComponent<HeroUI>();
-            heroUI.heroId = heroId;
             
-            heroMap.Add(heroId, heroObj);
-
             // 发射点
+            var unitUI = heroObj.GetComponent<UnitUI>();
             var firePosArr = new Vector2[1];
-            firePosArr[0] = heroUI.firePos.transform.position;
+            firePosArr[0] = unitUI.firePos.transform.position;
             
             // 通知战斗创建英雄
             var param = new Scene2BattleParam()
@@ -83,6 +78,8 @@ public class HeroUIManager : MonoBehaviour
                 firePosArr = firePosArr,
             };
             BattleManager.instance.scene2BattleAction?.Invoke(param);
+            
+            BattleUIManager.instance.objDict.Add(param.unit.unitSerialId, heroObj);
         });
     }
 }

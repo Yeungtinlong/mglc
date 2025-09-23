@@ -32,6 +32,10 @@ public partial class BattleUIManager
         {
             beAtk(param);
         }
+        else if (param.type == Battle2SceneType.playUnitSkillAni)
+        {
+            playUnitSkillAni(param);
+        }
     }
 
     /// <summary>
@@ -143,6 +147,19 @@ public partial class BattleUIManager
                 
                 // 播放死亡动画
             }
+        }
+    }
+    
+    /// <summary>
+    /// 播放技能动画
+    /// </summary>
+    /// <param name="param"></param>
+    public void playUnitSkillAni(Battle2SceneParam param)
+    {
+        if (instance.objDict.TryGetValue(param.serialId, out var tmpObj))
+        {
+            var unitComp = tmpObj.GetComponent<UnitUI>();
+            unitComp.playUnitSkillAni(param);
         }
     }
 }

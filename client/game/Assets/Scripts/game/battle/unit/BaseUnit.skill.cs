@@ -26,7 +26,26 @@ public partial class BaseUnit
         var skillObj = new UnitSkillObj();
         skillObj.skillConfig = skillConfig;
         skillObj.cooldown = skillConfig.coolTime;
-        skillObj.emiter = EmiterManager.createEmiter(skillConfig.emiter);
+        if (skillConfig.emiter > 0)
+        {
+            skillObj.emiter = EmiterManager.createEmiter(skillConfig.emiter);
+            skillObj.emiter.unit = this;
+            skillObj.emiter.firePos = param.firePosArr[0];
+        }
+        
+        // 技能类型
+        if (skillConfig.skillDescribe.Equals("pugong"))
+        {
+            skillObj.skillType = EnumBattleSkillType.pg;
+        }
+        else if (skillConfig.skillDescribe.Equals("beidong"))
+        {
+            skillObj.skillType = EnumBattleSkillType.bd;
+        }
+        else if (skillConfig.skillDescribe.Equals("dazhao"))
+        {
+            skillObj.skillType = EnumBattleSkillType.dz;
+        }
         
         skillObjList.Add(skillObj);
     }
@@ -47,9 +66,14 @@ public partial class BaseUnit
             }
             if (skillObj.cooldown <= 0)
             {
-                skillObj.cooldown = skillObj.cooldown;
+                skillObj.cooldown = skillObj.skillConfig.coolTime;
 
                 skillCast(skillObj);
+            }
+
+            if (skillObj.emiter != null)
+            {
+                skillObj.emiter.update(timePass);
             }
         }
     }
@@ -63,6 +87,14 @@ public partial class BaseUnit
         if (skillObj.emiter != null)
         {
             skillObj.emiter.resetData();
+            
+            // 创建怪物对象
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.playUnitSkillAni,
+                serialId = unitSerialId,
+                skillType = skillObj.skillType,
+            });
         }
     }
 }
