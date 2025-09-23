@@ -84,7 +84,7 @@ public static partial class UserSystemUtils
             {
                 id = id,
                 level = 1,
-                pos = 0,
+                pos = 1,
             };
             heroDict.heroItemDict.Add(id, heroItemData);
         }
