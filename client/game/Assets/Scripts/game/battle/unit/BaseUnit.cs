@@ -23,6 +23,9 @@ public partial class BaseUnit
     // 发射器
     public BaseEmiter[] emiterArr;
     
+    // 单位大小 
+    public ObjShapeData shapeData;
+    
     // 是否死亡
     public bool isDie
     {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="104,127" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <loader id="n0_upue" name="iconLoader" xy="2,27" size="100,100" url="ui://6xofei9fupue1" fill="scaleFree"/>
+    <graph id="n1_upue" name="bgImg" xy="4,3" size="100,20" type="rect" lineSize="0"/>
+    <graph id="n2_upue" name="proImg" xy="4,3" size="0,20" type="rect" lineSize="0" lineColor="#ffff0000" fillColor="#ffff0000"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

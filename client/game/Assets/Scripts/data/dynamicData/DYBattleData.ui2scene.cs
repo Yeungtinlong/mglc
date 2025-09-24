@@ -37,6 +37,9 @@ public class UI2SceneType
     
     // 开始战斗
     public const int startBattle = 4;
+    
+    // 英雄技能释放
+    public const int heroCastSkill = 5;
 }
 
 /// <summary>
@@ -46,4 +49,7 @@ public class UI2SceneParam
 {
     // 类型
     public int type;
+
+    // 英雄Id
+    public int heroId;
 }

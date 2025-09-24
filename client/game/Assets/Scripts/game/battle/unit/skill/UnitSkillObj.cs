@@ -14,4 +14,49 @@ public class UnitSkillObj
 
     // 技能类型
     public int skillType;
+
+    // 自动释放
+    public bool autoCast;
+
+    // 是否手动释放了
+    public bool isManual;
+    
+    /// <summary>
+    /// 是否可释放
+    /// </summary>
+    /// <returns></returns>
+    public bool isCanCast()
+    {
+        return isPg() || // 普攻自动释放
+               isBd() || // 被动自动释放
+               (isDz() && autoCast) || // 自动释放
+               (isDz() && isManual); // 手动释放
+    }
+
+    /// <summary>
+    /// 是否普攻技能
+    /// </summary>
+    /// <returns></returns>
+    public bool isPg()
+    {
+        return skillType == EnumBattleSkillType.pg;
+    }
+    
+    /// <summary>
+    /// 是否被动技能
+    /// </summary>
+    /// <returns></returns>
+    public bool isBd()
+    {
+        return skillType == EnumBattleSkillType.bd;
+    }
+    
+    /// <summary>
+    /// 是否大招技能
+    /// </summary>
+    /// <returns></returns>
+    public bool isDz()
+    {
+        return skillType == EnumBattleSkillType.dz;
+    }
 }

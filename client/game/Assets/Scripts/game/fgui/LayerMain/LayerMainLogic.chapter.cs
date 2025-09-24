@@ -352,12 +352,20 @@ public partial class LayerMainLogic
     /// </summary>
     public void onGo()
     {
+        // 战斗进行中
         if (DYBattleData.shareData().isUIBattleStart)
         {
             TopTextInfoLogic.show("战斗进行中");
             return;
         }
 
+        // 未上阵任何英雄
+        if (UserSystemUtils.getHeroPosList().Count <= 0)
+        {
+            TopTextInfoLogic.show("未上阵英雄");
+            return;
+        }
+        
         DYBattleData.shareData().isUIBattleStart = true;
         UIBattleLogic.show();
     }

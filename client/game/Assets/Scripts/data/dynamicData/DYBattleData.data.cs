@@ -82,3 +82,12 @@ public class UnitPosData
     // 方向
     public PathPosDir dir;
 }
+
+/// <summary>
+/// 碰撞形状
+/// </summary>
+public enum ColliderShapeType
+{
+    RECT = 1, // 正方形
+    CIRCLE = 2, // 圆形
+}

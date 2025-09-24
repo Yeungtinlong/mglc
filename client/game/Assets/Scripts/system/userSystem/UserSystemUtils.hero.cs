@@ -299,4 +299,21 @@ public static partial class UserSystemUtils
     {
         return baseSkillId * 100 + level;
     }
+
+    /// <summary>
+    /// 已上阵英雄列表
+    /// </summary>
+    /// <returns></returns>
+    public static SList<HeroItemData> getHeroPosList()
+    {
+        var itemList = new SList<HeroItemData>();
+        foreach (var kv in GPlayer.data.user.heroData.heroItemDict)
+        {
+            if (kv.Value.pos > 0 && kv.Value.level > 0 && kv.Value.id > 0)
+            {
+                itemList.add(kv.Value);
+            }
+        }
+        return itemList;
+    }
 }

@@ -31,6 +31,7 @@ public partial class BaseUnit
             skillObj.emiter = EmiterManager.createEmiter(skillConfig.emiter);
             skillObj.emiter.unit = this;
             skillObj.emiter.firePos = param.firePosArr[0];
+            skillObj.emiter.bulletId = skillConfig.bullet;
         }
         
         // 技能类型
@@ -60,15 +61,33 @@ public partial class BaseUnit
         //技能冷却时间
         foreach (var skillObj in skillObjList)
         {
-            if (skillObj.cooldown > 0)
+            // 普攻
+            if (skillObj.isPg())
             {
-                skillObj.cooldown -= timePass;
+                if (skillObj.cooldown > 0)
+                {
+                    skillObj.cooldown -= timePass;
+                }    
+                if (skillObj.cooldown <= 0)
+                {
+                    skillObj.cooldown = skillObj.skillConfig.coolTime;
+                    skillCast(skillObj);
+                }
             }
-            if (skillObj.cooldown <= 0)
+            else if (skillObj.isBd()) // 被动
             {
-                skillObj.cooldown = skillObj.skillConfig.coolTime;
-
-                skillCast(skillObj);
+                // 先检查是否满足释放条件
+            }
+            else if (skillObj.isDz()) // 大招
+            {
+                // 先检查是否满足释放条件
+                
+                // 是否可释放
+                if (skillObj.isCanCast())
+                {
+                    skillCast(skillObj);
+                    skillObj.isManual = false;
+                }
             }
 
             if (skillObj.emiter != null)
@@ -86,15 +105,38 @@ public partial class BaseUnit
     { 
         if (skillObj.emiter != null)
         {
+            skillObj.emiter.targetUnitList = findTarget(skillObj);
+            if (skillObj.emiter.targetUnitList.Count == 0)
+            {
+                // 未找到攻击目标
+                Ctrl.log("技能未找到攻击目标，不释放技能");
+                return;
+            }
             skillObj.emiter.resetData();
             
-            // 创建怪物对象
+            // 播放技能动画
             DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
             {
                 type = Battle2SceneType.playUnitSkillAni,
                 serialId = unitSerialId,
                 skillType = skillObj.skillType,
             });
+        }
+    }
+
+    /// <summary>
+    /// 手动释放大招技能
+    /// </summary>
+    /// <param name="param"></param>
+    public void manualDzSkillCast(Scene2BattleParam param)
+    {
+        foreach (var skillObj in skillObjList)
+        {
+            if (skillObj.isDz())
+            {
+                skillObj.isManual = true;
+                break;
+            }
         }
     }
 }

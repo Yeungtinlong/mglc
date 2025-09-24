@@ -17,6 +17,18 @@ public class EmitItemData
     // 目标单位
     public BaseUnit targetUnit;
 
+    // 目标位置
+    public Vector2 targetPos;
+    
     // 飞行速度
     public float speed;
+    
+    // 飞行方向（用于扇形发射等）
+    public Vector2 direction;
+    
+    // 形状数据
+    public ObjShapeData shapeData;
+
+    // 是否可销毁
+    public bool canDestroy;
 }

@@ -39,6 +39,7 @@ public class BattleUnitUtils
                 {
                     fireRate = 0.2F,
                     firePos = firePos,
+                    bulletId = 1001,
                 };
                 emiterList.add(emiter);
             }
@@ -101,7 +102,7 @@ public class BattleUnitUtils
         // 创建一个战斗单位
         var unit = BattleManager.instance.heroUnitManager.createHeroUnit(new CreateBattleUnitParam()
         {
-            unitId = 0,
+            unitId = heroId,
             attrKvList = attrKvList,
             skillIdList = skillIdList,
             pos = param.pos,

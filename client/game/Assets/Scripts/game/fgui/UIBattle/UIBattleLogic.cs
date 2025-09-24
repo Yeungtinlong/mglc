@@ -66,10 +66,36 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void refreshUI()
     {
+        // 技能列表
+        refreshSkillList();
+        
         model.continueBtn.visible = false;
         hideContent();
     }
 
+    /// <summary>
+    /// 刷新技能列表
+    /// </summary>
+    public void refreshSkillList()
+    {
+        var heroList = UserSystemUtils.getHeroPosList();
+        model.skillList.itemRenderer = (index, item) =>
+        {
+            var itemSkill = item as ItemBattleSkill;
+            itemSkill.logic.heroId = heroList[index].id;
+            itemSkill.onClick.Set(() =>
+            {
+                DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+                {
+                    type = UI2SceneType.heroCastSkill,
+                    heroId = heroList[index].id,
+                });
+            });
+        };
+        model.skillList.numItems = heroList.Count;
+        model.skillList.ResizeToFit();
+    }
+    
     /// <summary>
     /// 隐藏内容
     /// </summary>

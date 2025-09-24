@@ -2,6 +2,8 @@
 <packageDescription id="6xofei9f">
   <resources>
     <component id="munz0" name="UIBattle.xml" path="/" exported="true"/>
+    <image id="upue1" name="101.png" path="/textures/"/>
+    <component id="upue2" name="ItemBattleSkill.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
