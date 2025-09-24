@@ -1,7 +1,7 @@
 using ShineEngine;
 using UnityEngine;
 
-public class HeroUIManager : MonoBehaviour
+public class UnitUIManager : MonoBehaviour
 {
     // 位置1
     [Tooltip("位置1")]
@@ -17,7 +17,7 @@ public class HeroUIManager : MonoBehaviour
     
     private void Awake()
     {
-        BattleUIManager.instance.heroUIManager = this;
+        BattleUIManager.instance.unitUIManager = this;
     }
 
     /// <summary>

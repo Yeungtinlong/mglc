@@ -34,6 +34,9 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
             return;
         }
 
+        // 窗户
+        initWindow(obj);
+        
         // 场景路径点
         initPathPos(obj);
 
@@ -45,6 +48,26 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         
         targetObject.levelObj = obj;
         overCb?.Invoke();
+    }
+
+    /// <summary>
+    /// 初始化窗户
+    /// </summary>
+    /// <param name="obj"></param>
+    public void initWindow(GameObject obj)
+    {
+        var windowObj = obj.transform.Find("gTrain/gWindow").gameObject;
+        if (windowObj == null)
+        {
+            Ctrl.errorLog("列车未配置窗口节点");
+            return;
+        }
+        
+        var windownUIManager = windowObj.GetComponent<WindowUIManager>();
+        if (windownUIManager == null)
+        {
+            windowObj.AddComponent<WindowUIManager>();
+        }   
     }
     
     /// <summary>
@@ -97,7 +120,7 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
             {
                 if (kv.Value.pos > 0 && kv.Value.level > 0)
                 {
-                    targetObject.heroUIManager.createHeroObj(kv.Value.id);
+                    targetObject.unitUIManager.createHeroObj(kv.Value.id);
                 }
             }    
         }

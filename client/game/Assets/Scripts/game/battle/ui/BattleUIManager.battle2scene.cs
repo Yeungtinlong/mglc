@@ -37,11 +37,15 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.trainMove)
         {
-            instance.bgMoveUIComp.canMove = true;
+            instance.windowUIManager.playWindowCloseAni(() =>
+            {
+                instance.bgMoveUIComp.canMove = true;  
+            });
         }
         else if (param.type == Battle2SceneType.trainStop)
         {
             instance.bgMoveUIComp.canMove = false;
+            instance.windowUIManager.playWindowOpenAni();
         }
     }
 

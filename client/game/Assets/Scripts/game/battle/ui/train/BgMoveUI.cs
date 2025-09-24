@@ -6,10 +6,6 @@ public class BgMoveUI : MonoBehaviour
     public GameObject bgImgObj1;
     [Tooltip("第二张背景图")]
     public GameObject bgImgObj2;
-    
-    // 滚动速度
-    [HideInInspector]
-    public float scrollSpeed = 1.0f;
         
     // 背景图的高度
     private float bgHeight;
@@ -61,8 +57,8 @@ public class BgMoveUI : MonoBehaviour
         if (bgImgObj1 != null && bgImgObj2 != null)
         {
             // 移动背景图
-            bgImgObj1.transform.Translate(Vector3.down * scrollSpeed * Time.deltaTime);
-            bgImgObj2.transform.Translate(Vector3.down * scrollSpeed * Time.deltaTime);
+            bgImgObj1.transform.Translate(Vector3.down * GConstant.DrivingSpeed * Time.deltaTime);
+            bgImgObj2.transform.Translate(Vector3.down * GConstant.DrivingSpeed * Time.deltaTime);
             
             // 检查bgImgObj1是否移出视野，如果是则移动到上方
             if (bgImgObj1.transform.position.y < initialPos1.y - bgHeight)

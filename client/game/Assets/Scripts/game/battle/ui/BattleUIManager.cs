@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// 战斗UI管理器
@@ -11,7 +12,7 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     public PedestalUIManager pedestalUIManager;
 
     // 英雄
-    public HeroUIManager heroUIManager;
+    [FormerlySerializedAs("heroUIManager")] public UnitUIManager unitUIManager;
     
     [Header("预制体")]
     // 伤害瓢字预制体
@@ -54,6 +55,10 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     // 背景移动组件
     [HideInInspector]
     public BgMoveUI bgMoveUIComp;
+
+    // 窗户
+    [HideInInspector]
+    public WindowUIManager windowUIManager;
     
     public static BattleUIManager instance
     {

@@ -59,6 +59,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 是否怪物波结束
     public bool isMonsterWaveOver;
+
+    // 入口
+    public SList<int> entryIdList;
     
     /// <summary>
     /// 销毁战斗
@@ -67,5 +70,10 @@ public partial class DYBattleData : BaseDynamicData
     {
         posMap.Clear();
         isUIBattleStart = false;
+        if (entryIdList != null)
+        {
+            entryIdList.clear();
+        }
+        entryIdList = null;
     }
 }

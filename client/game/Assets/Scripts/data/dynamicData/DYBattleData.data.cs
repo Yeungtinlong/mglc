@@ -91,3 +91,12 @@ public enum ColliderShapeType
     RECT = 1, // 正方形
     CIRCLE = 2, // 圆形
 }
+
+/// <summary>
+/// 方向
+/// </summary>
+public enum Dir
+{
+    LEFT = 1, // 左
+    RIGHT = 2, // 右
+}

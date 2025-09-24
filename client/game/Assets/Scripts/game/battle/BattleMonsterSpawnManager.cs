@@ -35,6 +35,7 @@ public class BattleMonsterSpawnManager
         platformConfig = platformConfigList[platformIndex];
         platformTime = platformConfig.stoptime;
         travelTime = 0;
+        DYBattleData.shareData().entryIdList = getEntryIdList();
     }
     
     /// <summary>
@@ -85,6 +86,7 @@ public class BattleMonsterSpawnManager
                 platformTime = platformConfig.stoptime;
                 monsterTime = 0;
                 
+                DYBattleData.shareData().entryIdList = getEntryIdList();
                 // 停车
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
@@ -229,6 +231,21 @@ public class BattleMonsterSpawnManager
         });
     }
 
+    /// <summary>
+    /// 获取入口Id
+    /// </summary>
+    /// <returns></returns>
+    public SList<int> getEntryIdList()
+    {
+        var entryIdList = new SList<int>();
+        foreach (var waveId in platformConfig.waveid)
+        {
+            var waveConfig = GLevelWaveConfig.getG(waveId);
+            entryIdList.Add(waveConfig.entry);
+        }
+        return entryIdList;
+    }
+    
     /// <summary>
     /// 销毁战斗
     /// </summary>
