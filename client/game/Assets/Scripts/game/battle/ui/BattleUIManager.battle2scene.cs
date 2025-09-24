@@ -1,6 +1,5 @@
 using ShineEngine;
 using UnityEngine;
-using Object = System.Object;
 
 public partial class BattleUIManager
 {
@@ -68,24 +67,29 @@ public partial class BattleUIManager
             monsterComp.unitId = param.unitId;
             monsterComp.unitSerialId = param.serialId;
             monsterComp.hpBar = hpBarComp;
-            monsterComp.dir = PathPosDir.NONE;
+            monsterComp.resetData();
             monsterObj.transform.position = param.pos;
             monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
             
-            // 偏移
-            var monsterRenderComp = monsterObj.GetComponent<SpriteRenderer>();
-            var monsterBounds = monsterRenderComp.bounds;
-            var minY = monsterBounds.min.y;
-            var maxY = monsterBounds.max.y;
-            var offsetY = (maxY - minY) / 2;
-            hpBarComp.offsetY = offsetY;
-            monsterComp.offsetY = offsetY;
-            
             instance.objDict.Add(param.serialId, monsterObj);
 
-            // var circleObj = Instantiate(instance.posCirclePrefab);
-            // circleObj.transform.position =
-            //     BattleManager.instance.monsterUnitManager.unitMap[param.serialId].targetParam.pos;
+            var shapeComp = monsterObj.GetComponent<ShapeUI>();
+            // 设置怪物形状
+            var battleParam = new Scene2BattleParam()
+            {
+                type = Scene2BattleType.setUnitShape,
+                serialId = param.serialId,
+                npcType = NPCType.monster,
+                shapeData = new ObjShapeData()
+                {
+                    shapeType = shapeComp.shapeType,
+                    radius = shapeComp.radius,
+                    size = new Vector2(shapeComp.width * monsterConfig.scale, shapeComp.height * monsterConfig.scale),
+                }
+            };
+            BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
+            
+            monsterComp.offsetY = shapeComp.height * monsterConfig.scale / 2;
         });
     }
 
@@ -95,15 +99,41 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void createBullet(Battle2SceneParam param)
     {
-        if (BattleManager.instance.emiterItemManager.emitItemDict.TryGetValue(param.serialId, out var itemData))
+        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
+        loadVersionAsset(bulletConfig.effect, (b, s, arg3) =>
         {
-            GameObject obj = BattleObjectPool.instance.getFromPool(instance.bulletPrefab);
-            obj.transform.position = itemData.itemPos;
-            var bulletComp = obj.GetComponent<Bullet>();
-            bulletComp.serialId = param.serialId;
+            if (!b || arg3 == null)
+            {
+                Ctrl.log("战斗资源加载失败", bulletConfig.effect);
+                return;
+            }
             
-            instance.objDict.Add(param.serialId, obj);
-        }
+            var bulletPrefab = arg3 as GameObject;
+            if (BattleManager.instance.emiterItemManager.emitItemDict.TryGetValue(param.serialId, out var itemData))
+            {
+                GameObject obj = BattleObjectPool.instance.getFromPool(bulletPrefab);
+                obj.transform.position = itemData.itemPos;
+                var bulletComp = obj.GetComponent<Bullet>();
+                bulletComp.serialId = param.serialId;
+            
+                instance.objDict.Add(param.serialId, obj);
+            
+                // 设置子弹形状
+                var shapeComp = obj.GetComponent<ShapeUI>();
+                var battleParam = new Scene2BattleParam()
+                {
+                    type = Scene2BattleType.setBulletShape,
+                    serialId = param.serialId,
+                    shapeData = new ObjShapeData()
+                    {
+                        shapeType = shapeComp.shapeType,
+                        radius = shapeComp.radius,
+                        size = new Vector2(shapeComp.width, shapeComp.height),
+                    }
+                };
+                BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
+            }
+        });
     }
     
     /// <summary>

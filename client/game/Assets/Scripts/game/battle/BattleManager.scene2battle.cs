@@ -46,6 +46,18 @@ public partial class BattleManager
         {
             createHero(param);
         }
+        else if (param.type == Scene2BattleType.setUnitShape) // 设置单位形状
+        {
+            setUnitShape(param);
+        }
+        else if (param.type == Scene2BattleType.setBulletShape) // 设置子弹形状
+        {
+            setBulletShape(param);
+        }
+        else if (param.type == Scene2BattleType.heroCastSkill) // 英雄释放技能
+        {
+            heroCastSkill(param);
+        }
     }
 
     /// <summary>
@@ -109,5 +121,56 @@ public partial class BattleManager
             firePosArr = param.firePosArr,
         });
         param.unit = unit;
+    }
+
+    /// <summary>
+    /// 设置怪物形状
+    /// </summary>
+    /// <param name="param"></param>
+    public void setUnitShape(Scene2BattleParam param)
+    {
+        BaseUnit unit = null;
+        if (param.npcType == NPCType.hero)
+        {
+            unit = instance.heroUnitManager.getUnitBySerialId(param.serialId);
+        }
+        else if (param.npcType == NPCType.monster)
+        {
+            unit = instance.monsterUnitManager.getUnitBySerialId(param.serialId);
+        }
+
+        if (unit == null)
+        {
+            return;
+        }
+
+        unit.shapeData = param.shapeData;
+    }
+
+    /// <summary>
+    /// 设置子弹形状
+    /// </summary>
+    /// <param name="param"></param>
+    public void setBulletShape(Scene2BattleParam param)
+    {
+        if (instance.emiterItemManager.emitItemDict.TryGetValue(param.serialId, out var itemData))
+        {
+            itemData.shapeData = param.shapeData;
+        }
+    }
+    
+    /// <summary>
+    /// 英雄技能释放
+    /// </summary>
+    /// <param name="param"></param>
+    public void heroCastSkill(Scene2BattleParam param)
+    {
+        if (instance.heroUnitManager.heroUnitSerialIdMap.TryGetValue(param.heroId, out var serialId))
+        {
+            if (instance.heroUnitManager.unitMap.TryGetValue(serialId, out var unit))
+            {
+                unit.manualDzSkillCast(param);
+            }
+        }
     }
 }

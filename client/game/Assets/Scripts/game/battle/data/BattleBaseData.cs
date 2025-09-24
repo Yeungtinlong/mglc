@@ -104,6 +104,15 @@ public class Scene2BattleType
     
     // 创建英雄
     public const int createHero = 9;
+    
+    // 单位形状
+    public const int setUnitShape = 10;
+    
+    // 子弹形状
+    public const int setBulletShape = 11;
+    
+    // 英雄释放技能
+    public const int heroCastSkill = 12;
 }
 
 /// <summary>
@@ -134,6 +143,15 @@ public class Scene2BattleParam
 
     // 位置
     public Vector2 pos;
+
+    // 唯一标识
+    public int serialId;
+
+    // 形状
+    public ObjShapeData shapeData;
+
+    // npc类型
+    public int npcType;
 }
 
 /// <summary>
@@ -267,4 +285,43 @@ public class EnumEmiterType
     public const int single = 1;
     // 扇形发射
     public const int fan = 2;
+}
+
+/// <summary>
+/// 形状数据
+/// </summary>
+public class ObjShapeData
+{
+    // 默认数据
+    private static ObjShapeData _defaultData = new ObjShapeData()
+    {
+        shapeType = ColliderShapeType.CIRCLE,
+        radius = 0.2f
+    };
+    public static ObjShapeData defaultShapeData => _defaultData;
+    
+    // 形状
+    public ColliderShapeType shapeType;
+    // 圆形半径
+    public float radius;
+    // 长方形宽高
+    public Vector2 size;
+
+    /// <summary>
+    /// 是否圆形
+    /// </summary>
+    /// <returns></returns>
+    public bool isCircle()
+    {
+        return shapeType == ColliderShapeType.CIRCLE;
+    }
+    
+    /// <summary>
+    /// 是否长方形
+    /// </summary>
+    /// <returns></returns>
+    public bool isRect()
+    {
+        return shapeType == ColliderShapeType.RECT;
+    }
 }

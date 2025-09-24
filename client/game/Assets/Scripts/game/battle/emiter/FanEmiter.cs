@@ -98,6 +98,7 @@ public class FanEmiter : BaseEmiter
             {
                 type = Battle2SceneType.createBullet,
                 serialId = itemData.itemSerialId,
+                bulletId = bulletId,
             });
         }
     }
@@ -130,13 +131,5 @@ public class FanEmiter : BaseEmiter
         nextWaveTime = 0f;
         isEmitting = false;
         targetDir = targetUnitList[0].posVec - firePos;
-    }
-    
-    /// <summary>
-    /// 检查是否完成所有发射
-    /// </summary>
-    public bool isComplete()
-    {
-        return currentWave >= totalWaves;
     }
 }

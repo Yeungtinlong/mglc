@@ -35,6 +35,7 @@ public class GunEmiter : BaseEmiter
         {
             type = Battle2SceneType.createBullet,
             serialId = itemData.itemSerialId,
+            bulletId = bulletId,
         });
     }
 }

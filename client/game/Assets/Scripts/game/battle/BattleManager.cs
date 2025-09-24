@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 
@@ -56,6 +57,7 @@ public partial class BattleManager
         
         if (isBattle())
         {
+            if (dt >= 3000) return;
             heroUnitManager?.onUpdate(delay);
             monsterUnitManager?.onUpdate(delay);
             battleDataManager?.onUpdate(delay);    
@@ -98,6 +100,15 @@ public partial class BattleManager
         return battleDataManager.getNextPosParam(param);
     }
 
+    /// <summary>
+    /// 所谓怪单位
+    /// </summary>
+    /// <returns></returns>
+    public Dictionary<int, BaseUnit> getAllMonsterUnit()
+    {
+        return monsterUnitManager.unitMap;
+    }
+    
     /// <summary>
     /// 退出战斗
     /// </summary>

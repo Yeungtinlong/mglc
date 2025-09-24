@@ -1,8 +1,13 @@
+using System.Collections.Generic;
+
 /// <summary>
 /// 英雄战斗单位
 /// </summary>
 public class BattleHeroUnitManager : BattleUnitManager
 {
+    // 英雄Id 和 唯一标识
+    public Dictionary<int, int> heroUnitSerialIdMap = new ();
+    
     /// <summary>
     /// 创建一个英雄单位
     /// </summary>
@@ -54,6 +59,14 @@ public class BattleHeroUnitManager : BattleUnitManager
         
         unitMap.Add(unit.unitSerialId, unit);
         
+        heroUnitSerialIdMap.Add(unitParam.unitId, unit.unitSerialId);
+        
         return unit;
+    }
+
+    public override void clear()
+    {
+        base.clear();
+        heroUnitSerialIdMap.Clear();
     }
 }

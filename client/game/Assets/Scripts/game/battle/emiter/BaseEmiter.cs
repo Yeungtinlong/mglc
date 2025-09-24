@@ -20,6 +20,9 @@ public class BaseEmiter : IEmiter
 
     // 目标对象列表
     public List<BaseUnit> targetUnitList;
+
+    // 子弹Id
+    public int bulletId;
     
     /// <summary>
     /// 帧更新

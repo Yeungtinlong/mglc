@@ -63,4 +63,7 @@ public class Battle2SceneParam
 
     // 技能类型
     public int skillType;
+
+    // 子弹Id
+    public int bulletId;
 }

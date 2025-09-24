@@ -23,7 +23,7 @@ public class EmiterManager
         var emiter = new FanEmiter();
         emiter.fanAngle = emiterConfig.angle; // 使用配置中的角度
         emiter.bulletsPerWave = emiterConfig.num; // 每波5发
-        emiter.totalWaves = emiterConfig.wave; // 总共8波
+        // emiter.totalWaves = emiterConfig.wave; // 总共8波
         emiter.waveInterval = emiterConfig.coolTime; // 波间间隔0.1秒
         return emiter;
     }

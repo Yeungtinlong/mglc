@@ -29,6 +29,10 @@ public partial class BattleUIManager
         {
             handleStartBattle(param);
         }
+        else if (param.type == UI2SceneType.heroCastSkill) // 英雄技能释放
+        {
+            handleHeroCastSkill(param);
+        }
     }
 
     /// <summary>
@@ -79,6 +83,19 @@ public partial class BattleUIManager
         BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
         {
             type = Scene2BattleType.startBattle
+        });
+    }
+
+    /// <summary>
+    /// 英雄释放技能
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleHeroCastSkill(UI2SceneParam param)
+    {
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.heroCastSkill,
+            heroId = param.heroId,
         });
     }
 }

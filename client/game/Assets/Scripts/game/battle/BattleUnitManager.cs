@@ -64,12 +64,27 @@ public class BattleUnitManager : IManager
         }
         return true;
     }
+
+    /// <summary>
+    /// 获取战斗单位
+    /// </summary>
+    /// <param name="serialId"></param>
+    /// <returns></returns>
+    public BaseUnit getUnitBySerialId(int serialId)
+    {
+        if (unitMap.TryGetValue(serialId, out var unit))
+        {
+            return unit;
+        }
+
+        return null;
+    }
     
     /// <summary>
     /// 销毁单位
     /// </summary>
     /// <param name="slot"></param>
-    public void clear()
+    public virtual void clear()
     {
         foreach (var kv in unitMap)
         {
@@ -78,6 +93,7 @@ public class BattleUnitManager : IManager
         
         unitMap.Clear();
     }
+    
 }
 
 /// <summary>

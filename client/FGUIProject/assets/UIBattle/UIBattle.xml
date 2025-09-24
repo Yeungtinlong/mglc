@@ -10,6 +10,12 @@
     <component id="n3_munz" name="exitBtn" src="munz1" fileName="TestBtn.xml" pkg="qqeb7ivj" xy="525,1" group="n5_tvcp" scale="0.5,0.5">
       <Button title="退出"/>
     </component>
-    <group id="n5_tvcp" name="gContent" xy="385,1" size="398,92" advanced="true"/>
+    <list id="n6_upue" name="skillList" xy="624,1036" size="100,467" group="n5_tvcp" overflow="scroll" lineGap="41" defaultItem="ui://6xofei9fupue2" autoClearItems="true">
+      <relation target="" sidePair="bottom-bottom"/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <group id="n5_tvcp" name="gContent" xy="385,1" size="398,1502" advanced="true"/>
   </displayList>
 </component>

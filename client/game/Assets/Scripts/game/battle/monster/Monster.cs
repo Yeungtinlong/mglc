@@ -152,4 +152,16 @@ public class Monster : MonoBehaviour
         }
         return ConstantUtils.walkLeft;
     }
+
+    /// <summary>
+    /// 重置数据
+    /// </summary>
+    public void resetData()
+    {
+        _dir = PathPosDir.NONE;
+        if (_spriteRenderer != null)
+        {
+            _spriteRenderer.flipX = false;    
+        }
+    }
 }
