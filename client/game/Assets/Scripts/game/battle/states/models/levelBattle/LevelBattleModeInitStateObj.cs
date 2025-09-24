@@ -5,8 +5,11 @@ public class LevelBattleModeInitStateObj : BaseBattleModelObj
 {
     public override void doEnter()
     {
+        var battleData = DYBattleData.shareData();
         var level = AdventureSystemUtils.curLevelId;
-        DYBattleData.shareData().level = level;
-        BattleManager.instance.monsterSpawnManager.initWaveData(GLevelWaveConfigEx.levelWaveMap[level]);
+        battleData.level = level;
+
+        var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
+        BattleManager.instance.monsterSpawnManager.initPlatformData(platformList);
     }
 }

@@ -16,5 +16,6 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.battleTime = 0;
         dyBattleData.isSpeed = false;
         dyBattleData.soulBallNum = 10;
+        dyBattleData.isMonsterWaveOver = false;
     }
 }

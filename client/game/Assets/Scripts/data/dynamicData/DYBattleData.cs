@@ -57,6 +57,9 @@ public partial class DYBattleData : BaseDynamicData
     // 等级
     public int level;
 
+    // 是否怪物波结束
+    public bool isMonsterWaveOver;
+    
     /// <summary>
     /// 销毁战斗
     /// </summary>

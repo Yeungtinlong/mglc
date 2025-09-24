@@ -24,7 +24,13 @@ public class Battle2SceneType
     
     // 播放技能动画
     public const int playUnitSkillAni = 3;
-
+    
+    // 发车
+    public const int trainMove = 4;
+    
+    // 停车
+    public const int trainStop = 5;
+    
     // 创建子弹
     public const int createBullet = 100;
     // 销毁子弹

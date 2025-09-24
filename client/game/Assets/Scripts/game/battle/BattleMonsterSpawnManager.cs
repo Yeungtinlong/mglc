@@ -7,17 +7,34 @@ using UnityEngine;
 /// </summary>
 public class BattleMonsterSpawnManager
 {
-    // 波次配置(销毁战斗千万不能clear)
-    public SList<GLevelWaveConfig> waveConfigList;
-
+    // 站台配置(销毁战斗千万不能clear)
+    public SList<GLevelPlatformConfig> platformConfigList;
+    // 站台配置
+    public GLevelPlatformConfig platformConfig;
+    // 站台索引
+    public int platformIndex;
+    // 最大站台索引
+    public int maxPlatformIndex;
+    // 站台时间
+    public float platformTime;
+    // 行驶时间
+    public float travelTime;
+    // 出怪时间
+    public float monsterTime;
     public SMap<int, MonsterWaveParam> monsterWaveMap = new();
+    
     /// <summary>
-    /// 初始化波次数据
+    /// 初始化站台数据
     /// </summary>
     /// <param name="waveList"></param>
-    public void initWaveData(SList<GLevelWaveConfig> waveList)
+    public void initPlatformData(SList<GLevelPlatformConfig> waveList)
     {
-        waveConfigList = waveList;
+        platformConfigList = waveList;
+        platformIndex = 0;
+        maxPlatformIndex = platformConfigList.size() - 1;
+        platformConfig = platformConfigList[platformIndex];
+        platformTime = platformConfig.stoptime;
+        travelTime = 0;
     }
     
     /// <summary>
@@ -26,26 +43,79 @@ public class BattleMonsterSpawnManager
     /// <param name="delay"></param>
     public void onUpdate(float delay)
     {
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            // spawnMonster();
-        }
-
-        var battleTime = DYBattleData.shareData().battleTime / 1000F;
-        if (waveConfigList == null)
+        if (platformConfigList == null)
         {
             Ctrl.log("怪物波次未设置，无法出怪");
             return;
         }
         
-        waveConfigList.forEach(waveConfig =>
+        // 停站时间
+        var tmpPlatformTime = platformTime;
+        if (tmpPlatformTime > 0) 
         {
+            platformTime -= delay;
+            if (platformTime > 0) // 可以出怪
+            {
+                spawnWaveMonster(delay);
+            }
+            else
+            {
+                platformTime = 0;
+                travelTime = platformConfig.traveltime;
+                
+                // 发车
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.trainMove,
+                });
+            }
+        }
+        else if (travelTime > 0) // 开始行驶
+        {
+            travelTime -= delay;
+            if (travelTime > 0) // 行驶中
+            {
+                // 不做任何处理?
+            }
+            else if (platformIndex < maxPlatformIndex) // 行驶结束
+            {
+                travelTime = 0;
+                platformIndex += 1;
+                platformConfig = platformConfigList[platformIndex];
+                platformTime = platformConfig.stoptime;
+                monsterTime = 0;
+                
+                // 停车
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.trainStop,
+                });
+            }
+        }
+    }
+
+    /// <summary>
+    /// 出波次怪
+    /// </summary>
+    /// <param name="delay"></param>
+    public void spawnWaveMonster(float delay)
+    {
+        monsterTime += delay;
+        foreach (var waveId in platformConfig.waveid)
+        {
+            var waveConfig = GLevelWaveConfig.getG(waveId);
+            if (waveConfig == null)
+            {
+                Ctrl.errorLog("怪物波次配置异常", waveId);
+                continue;
+            }
+            
             var startTime = waveConfig.starttime;
             
             // 波次时间未到
-            if (startTime > battleTime)
+            if (startTime > monsterTime)
             {
-                return;
+                continue;
             }
 
             var waveParam = getMonsterWaveParam(waveConfig);
@@ -53,10 +123,10 @@ public class BattleMonsterSpawnManager
             // 该波次已结束
             if (waveParam.isOver)
             {
-                return;
+                continue;
             }
 
-            if (battleTime >= waveParam.nextMonsterTime)
+            if (monsterTime >= waveParam.nextMonsterTime)
             {
                 waveParam.monterNum++;
                 
@@ -66,13 +136,41 @@ public class BattleMonsterSpawnManager
                 if (waveParam.monterNum >= waveConfig.num)
                 {
                     waveParam.isOver = true;
+                    
+                    if (platformIndex == maxPlatformIndex)
+                    {
+                        checkMonsterWaveIsOver();
+                    }
                     return;
                 }
                 waveParam.nextMonsterTime += waveParam.monsterRate;
             }
-        });
+        }
     }
 
+    /// <summary>
+    /// 检查是否所有波次都结束
+    /// </summary>
+    public void checkMonsterWaveIsOver()
+    {
+        var flag = true;
+        foreach (var waveId in platformConfig.waveid)
+        {
+            var waveConfig = GLevelWaveConfig.getG(waveId);
+            var waveParam = getMonsterWaveParam(waveConfig);
+            if (!waveParam.isOver)
+            {
+                flag = false;
+                break;
+            }
+        }
+
+        if (flag)
+        {
+            DYBattleData.shareData().isMonsterWaveOver = true;
+        }
+    }
+    
     /// <summary>
     /// 该波怪数据
     /// </summary>
@@ -136,8 +234,8 @@ public class BattleMonsterSpawnManager
     /// </summary>
     public void destroyBattle()
     {
-        waveConfigList = null;
-
+        platformConfigList = null;
+        platformConfig = null;
         if (monsterWaveMap != null)
         {
             monsterWaveMap.clear();
