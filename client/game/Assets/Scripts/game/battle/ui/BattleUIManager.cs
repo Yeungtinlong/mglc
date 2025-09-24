@@ -50,6 +50,10 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
 
     // 关卡对象
     public GameObject levelObj;
+
+    // 背景移动组件
+    [HideInInspector]
+    public BgMoveUI bgMoveUIComp;
     
     public static BattleUIManager instance
     {

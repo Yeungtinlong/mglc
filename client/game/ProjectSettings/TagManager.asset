@@ -15,7 +15,7 @@ TagManager:
   - unit
   - hpBar
   - popupText
-  - 
+  - battleBg
   - 
   - 
   - 
@@ -49,6 +49,9 @@ TagManager:
     locked: 0
   - name: animHolder
     uniqueID: 2801001609
+    locked: 0
+  - name: battleBg
+    uniqueID: 397856469
     locked: 0
   - name: unit
     uniqueID: 224129337

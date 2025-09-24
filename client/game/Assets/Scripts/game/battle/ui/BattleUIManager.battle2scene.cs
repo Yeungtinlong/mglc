@@ -35,6 +35,14 @@ public partial class BattleUIManager
         {
             playUnitSkillAni(param);
         }
+        else if (param.type == Battle2SceneType.trainMove)
+        {
+            instance.bgMoveUIComp.canMove = true;
+        }
+        else if (param.type == Battle2SceneType.trainStop)
+        {
+            instance.bgMoveUIComp.canMove = false;
+        }
     }
 
     /// <summary>
