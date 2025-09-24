@@ -21,10 +21,11 @@ public class EmiterManager
     {
         var emiterConfig = GBattleEmiterConfig.getG(id);
         var emiter = new FanEmiter();
-        emiter.fanAngle = emiterConfig.angle; // 使用配置中的角度
+        emiter.fanAngle = emiterConfig.angle; // 角度
         emiter.bulletsPerWave = emiterConfig.num; // 每波5发
-        // emiter.totalWaves = emiterConfig.wave; // 总共8波
-        emiter.waveInterval = emiterConfig.coolTime; // 波间间隔0.1秒
+        emiter.totalWaves = emiterConfig.wavenum; // 总共8波
+        emiter.currentWave = emiterConfig.wavenum; // 当前波数
+        emiter.waveInterval = emiterConfig.coolTime; // 波间隔0.1秒
         return emiter;
     }
     

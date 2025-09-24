@@ -7,22 +7,22 @@ using UnityEngine;
 public class FanEmiter : BaseEmiter
 {
     // 扇形角度（度）
-    public float fanAngle = 60f;
+    public float fanAngle;
     
     // 每波子弹数量
-    public int bulletsPerWave = 5;
+    public int bulletsPerWave;
     
     // 总波数
-    public int totalWaves = 8;
+    public int totalWaves;
     
     // 波间间隔时间
-    public float waveInterval = 0.1f;
+    public float waveInterval;
     
     // 当前波数
-    public int currentWave = 0;
+    public int currentWave;
     
     // 下次波次发射时间
-    public float nextWaveTime = 0f;
+    public float nextWaveTime;
     
     // 是否正在发射
     public bool isEmitting = false;
