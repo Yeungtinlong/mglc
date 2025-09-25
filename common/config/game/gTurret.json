@@ -51,7 +51,7 @@
         "cs",
         "cs",
         "cs",
-        "",
+        "cs",
         ""
     ],
     [
@@ -69,7 +69,7 @@
         "int",
         "int",
         "int",
-        "",
+        "int[]",
         ""
     ],
     [
@@ -85,9 +85,9 @@
         "range",
         "rangeshow",
         "airground",
-        "",
-        "",
-        "",
+        "untargetable",
+        " prioritytarget",
+        "skillId",
         ""
     ],
     [
