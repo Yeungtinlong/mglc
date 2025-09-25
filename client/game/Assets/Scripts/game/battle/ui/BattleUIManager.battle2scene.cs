@@ -209,10 +209,17 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void playUnitSkillAni(Battle2SceneParam param)
     {
-        if (instance.objDict.TryGetValue(param.serialId, out var tmpObj))
+        if (param.npcType == NPCType.hero)
         {
-            var unitComp = tmpObj.GetComponent<UnitUI>();
-            unitComp.playUnitSkillAni(param);
+            if (instance.objDict.TryGetValue(param.serialId, out var tmpObj))
+            {
+                var unitComp = tmpObj.GetComponent<UnitUI>();
+                unitComp.playUnitSkillAni(param);
+            }
+        }
+        else if (param.npcType == NPCType.turret)
+        {
+            instance.pedestalUIManager.playUnitSkillAni(param);
         }
     }
 }

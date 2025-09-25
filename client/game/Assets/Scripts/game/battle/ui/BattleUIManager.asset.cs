@@ -3,6 +3,7 @@ using ShineEngine;
 
 public partial class BattleUIManager
 {
+    // 战斗加载的资源
     public SSet<string> assetSet = new SSet<string>();
     
     /// <summary>
@@ -25,6 +26,7 @@ public partial class BattleUIManager
                 {
                     AssetControl.unLoadVersionAsset(assetName);
                 }
+                assetSet.add(assetName);
                 overFunc.Invoke(success, errMsg, obj);
             }
         }));

@@ -106,30 +106,14 @@ public class NPCType
 {
     public const int none = 0;
 
-    /// <summary>
-    /// 英雄
-    /// </summary>
+    // 英雄
     public const int hero = 1;
-
-    /// <summary>
-    /// 怪物
-    /// </summary>
+    
+    // 怪物
     public const int monster = 2;
-
-    /// <summary>
-    /// 增益陷阱
-    /// </summary>
-    public const int addbuff = 3;
-
-    /// <summary>
-    /// 减益陷阱
-    /// </summary>
-    public const int defbuff = 4;
-
-    /// <summary>
-    /// 宠物
-    /// </summary>
-    public const int pet = 5;
+    
+    // 炮台
+    public const int turret = 3;
 }
 
 /// <summary>

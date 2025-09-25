@@ -174,6 +174,12 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         // 对象池资源
         poolDestroyBattle();
             
+        // 炮台
+        if (pedestalUIManager != null)
+        {
+            pedestalUIManager.destroyBattle();    
+        }
+        
         // 动态数据
         DYBattleData.shareData().destroyBattle();
         

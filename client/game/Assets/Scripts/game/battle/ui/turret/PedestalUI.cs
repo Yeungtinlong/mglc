@@ -1,4 +1,5 @@
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 /// <summary>
 /// 炮塔基座
@@ -16,10 +17,13 @@ public class PedestalUI : MonoBehaviour
     // 开火点
     [Tooltip("开火点")]
     public Transform[] firePosArr;
+
+    // 动画
+    private Animator _ani;
     
     private void OnMouseDown()
     {
-        if (BattleUIManager.instance.pedestalUIManager.pedestalDict.TryGetValue(id, out var pedestalItemData) && 
+        if (BattleUIManager.instance.pedestalUIManager.pedestalUIDict.tryGetValue(id, out var pedestalItemData) && 
             pedestalItemData.turretType > 0)
         {
             DYBattleData.shareData().updateScene2UIType(new Scene2UIParam()
@@ -30,10 +34,58 @@ public class PedestalUI : MonoBehaviour
             return;
         }
         
+        // 创建一个炮台
         BattleUIManager.instance.pedestalUIManager.createTurretObj(new CreateTurretParam()
         {
             id = id,
-            turretType = TurretType.Gun,
+            turretType = randomTurrentType(),
         });
+        
+        // 销毁基座
+        Destroy(gameObject);
+    }
+
+    // 随机一个炮台
+    public int randomTurrentType()
+    {
+        var typeArr = new [] {TurretType.kbjqr};
+        return typeArr[Random.Range(0, typeArr.Length)];
+    }
+    
+    /// <summary>
+    /// 播放单位技能动画
+    /// </summary>
+    public void playUnitSkillAni()
+    {
+        checkAni();
+        _ani.Play("atk_down");
+    }
+    
+    /// <summary>
+    /// 播放休闲状态
+    /// </summary>
+    public void playIdleAni()
+    {
+        checkAni();
+        _ani.Play("idle_down");
+    }
+
+    /// <summary>
+    /// 攻击动画播放结束
+    /// </summary>
+    public void onAniOverEvent()
+    {
+        playIdleAni();
+    }
+    
+    /// <summary>
+    /// 检查动画
+    /// </summary>
+    public void checkAni()
+    {
+        if (_ani == null)
+        {
+            _ani = GetComponent<Animator>();
+        }
     }
 }

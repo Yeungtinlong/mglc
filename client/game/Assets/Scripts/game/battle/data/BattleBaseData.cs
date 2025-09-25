@@ -13,8 +13,17 @@ public class TurretType
     // 空
     public const int none = 0;
     
+    // 宝箱鬼
+    public const int bxg = 1;
+        
+    // 恐怖机器人
+    public const int kbjqr = 2;
+    
+    // 鬼新娘
+    public const int gxn = 3;
+    
     // 机枪
-    public const int Gun = 1;
+    public const int TestGun = 1000;
 }
 
 /// <summary>
@@ -42,6 +51,9 @@ public class CreateTurretParam
 
     // 发射位置
     public Vector2[] firePosArr;
+    
+    // 炮台位置
+    public Vector2 pos;
 }
 
 /// <summary>

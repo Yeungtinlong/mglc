@@ -62,6 +62,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 入口
     public SList<int> entryIdList;
+
+    // 炮塔Id
+    public SList<int> turretIdList = new ();
     
     /// <summary>
     /// 销毁战斗
@@ -75,5 +78,6 @@ public partial class DYBattleData : BaseDynamicData
             entryIdList.clear();
         }
         entryIdList = null;
+        turretIdList.clear();
     }
 }
