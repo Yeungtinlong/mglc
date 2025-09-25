@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 636287106}
   - component: {fileID: 636287105}
   - component: {fileID: 636287108}
+  - component: {fileID: 636287109}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -229,6 +230,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   designWidthPx: 750
   pixelsPerUnit: 100
+--- !u!114 &636287109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 636287104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 550287b43e924c52be565e44040ecac6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1413020739
 GameObject:
   m_ObjectHideFlags: 0
@@ -447,7 +460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pedestalUIManager: {fileID: 0}
-  heroUIManager: {fileID: 0}
+  unitUIManager: {fileID: 0}
   popupTextPrefab: {fileID: 8160680655036775437, guid: cd02c41cfdd2447f987808f813ef8501,
     type: 3}
   hpBarPrefab: {fileID: 6910308260287452438, guid: d60a953aa06bd43c590648c287c1ee41,
@@ -469,6 +482,9 @@ MonoBehaviour:
     type: 3}
   monsterSortIndex: 32767
   levelObj: {fileID: 0}
+  bgMoveUIComp: {fileID: 0}
+  windowUIManager: {fileID: 0}
+  cameraMoveUI: {fileID: 0}
   hpPool: {fileID: 1618156301}
   popupTextPool: {fileID: 1413020742}
 --- !u!4 &1986375424

@@ -40,12 +40,14 @@ public partial class BattleUIManager
             instance.windowUIManager.playWindowCloseAni(() =>
             {
                 instance.bgMoveUIComp.canMove = true;  
+                instance.cameraMoveUI.trainMove();
             });
         }
         else if (param.type == Battle2SceneType.trainStop)
         {
             instance.bgMoveUIComp.canMove = false;
             instance.windowUIManager.playWindowOpenAni();
+            instance.cameraMoveUI.trainStop();
         }
     }
 
