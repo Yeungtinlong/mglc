@@ -351,7 +351,7 @@ Transform:
   m_GameObject: {fileID: 5972568181793829792}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.022, y: -2.12, z: 0}
+  m_LocalPosition: {x: 0.022, y: -2.215, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1126,6 +1126,11 @@ PrefabInstance:
       propertyPath: m_FlipY
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5566709494337765219, guid: d9187fb17e7a945ecb45b5519f2e117a,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7318862686165161465, guid: d9187fb17e7a945ecb45b5519f2e117a,
         type: 3}
       propertyPath: m_Name
@@ -1764,6 +1769,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_FlipY
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5566709494337765219, guid: d9187fb17e7a945ecb45b5519f2e117a,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7318862686165161465, guid: d9187fb17e7a945ecb45b5519f2e117a,
         type: 3}
@@ -3375,6 +3385,11 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5566709494337765219, guid: d9187fb17e7a945ecb45b5519f2e117a,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7318862686165161465, guid: d9187fb17e7a945ecb45b5519f2e117a,
         type: 3}
       propertyPath: m_Name
@@ -3477,6 +3492,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_FlipX
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5566709494337765219, guid: d9187fb17e7a945ecb45b5519f2e117a,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7318862686165161465, guid: d9187fb17e7a945ecb45b5519f2e117a,
         type: 3}
@@ -4041,6 +4061,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5566709494337765219, guid: d9187fb17e7a945ecb45b5519f2e117a,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7318862686165161465, guid: d9187fb17e7a945ecb45b5519f2e117a,
         type: 3}
