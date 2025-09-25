@@ -55,4 +55,28 @@ public class BaseEmiter : IEmiter
     public virtual void resetData()
     {
     }
+    
+    /// <summary>
+    /// 随机一个目标单位
+    /// </summary>
+    /// <returns></returns>
+    public BaseUnit randomOneUnit()
+    {
+        var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
+
+        var tmpList = new List<BaseUnit>();
+        foreach (var kv in unitMap)
+        {
+            if (kv.Value.isDie) continue;
+            
+            tmpList.Add(kv.Value);
+        }
+
+        if (tmpList.Count > 0)
+        {
+            return tmpList[Random.Range(0, tmpList.Count)];
+        }
+        
+        return null;
+    }
 }
