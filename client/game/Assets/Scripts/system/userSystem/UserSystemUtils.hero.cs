@@ -17,7 +17,16 @@ public static partial class UserSystemUtils
     public static void initNewHeroData()
     {
         var heroId = getDefaultHeroId();
-        getHeroItemData(heroId);
+        var heroItemData = getHeroItemData(heroId);
+        heroItemData.pos = 1;
+        
+        heroId = 2;
+        heroItemData = getHeroItemData(heroId);
+        heroItemData.pos = 2;
+        
+        heroId = 3;
+        heroItemData = getHeroItemData(heroId);
+        heroItemData.pos = 3;
     }
 
     /// <summary>
@@ -84,7 +93,7 @@ public static partial class UserSystemUtils
             {
                 id = id,
                 level = 1,
-                pos = 1,
+                pos = 0,
             };
             heroDict.heroItemDict.Add(id, heroItemData);
         }

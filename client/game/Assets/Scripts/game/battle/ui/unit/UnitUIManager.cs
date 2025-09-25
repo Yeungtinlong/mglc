@@ -60,8 +60,8 @@ public class UnitUIManager : MonoBehaviour
             }
 
             var heroPrefab = arg3 as GameObject;
-            var heroObj = Instantiate(heroPrefab, heroPos1.transform);
-            heroObj.transform.position = heroPos1.transform.position;
+            var heroObj = Instantiate(heroPrefab, parentObj.transform);
+            heroObj.transform.position = parentObj.transform.position;
             heroObj.transform.localScale = new Vector3(heroConfig.scale, heroConfig.scale, heroConfig.scale);
             
             // 发射点
