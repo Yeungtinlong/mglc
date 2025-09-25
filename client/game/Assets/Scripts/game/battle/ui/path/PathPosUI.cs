@@ -19,6 +19,9 @@ public class PathPosUI : MonoBehaviour
     [Tooltip("路径")]
     [SerializeField] private int pathNum = 1;
 
+    [Tooltip("是否可被攻击")]
+    public bool canBeAtk = true;
+    
     // 是否第一个路径点(入口点的下一个点)
     [HideInInspector]
     public bool isFirstPos = false;

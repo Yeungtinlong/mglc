@@ -20,12 +20,15 @@ public class PathPosUIEditor : Editor
         // 绘制 isEntryPos 字段
         EditorGUILayout.PropertyField(serializedObject.FindProperty("isEntryPos"));
         
+        // 是否可被攻击
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("canBeAtk"));
+        
         // 根据 isEntryPos 的值决定是否显示 pathNum 字段
         if (pathPosUI.isEntryPos)
         {
             EditorGUILayout.PropertyField(serializedObject.FindProperty("pathNum"));
         }
-        
+
         serializedObject.ApplyModifiedProperties();
     }
 }

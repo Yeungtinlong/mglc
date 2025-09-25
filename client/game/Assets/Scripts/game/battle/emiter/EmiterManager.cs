@@ -9,6 +9,7 @@ public class EmiterManager
         var emiterConfig = GBattleEmiterConfig.getG(id);
         var emiter = new SingleEmiter();
         emiter.num = emiterConfig.num;
+        emiter.curNum = emiter.num;
         emiter.fireRate = emiterConfig.coolTime;
         return emiter;
     }
