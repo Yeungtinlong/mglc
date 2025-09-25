@@ -31,10 +31,17 @@ public class SingleEmiter : BaseEmiter
             Ctrl.log("发射器未设置所属对象");
             return;
         }
+
+        if (targetUnitList.Count == 0)
+        {
+            Ctrl.log("发射器未找到目标对象");
+            return;
+        }
         
-        var targetUnit = randomOneUnit();
+        var targetUnit = targetUnitList[0];
         if (targetUnit == null)
         {
+            Ctrl.log("发射器未找到目标对象");
             return;
         }
 

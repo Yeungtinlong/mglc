@@ -173,6 +173,9 @@ public class PathPos
     
     // 朝向
     public PathPosDir dir;
+
+    // 是否可被攻击
+    public bool canBeAtk;
 }
 
 /// <summary>
@@ -194,6 +197,9 @@ public class PathPosParam
     
     // 朝向
     public PathPosDir dir;
+
+    // 是否可被攻击
+    public bool canBeAtk;
 }
 
 /// <summary>

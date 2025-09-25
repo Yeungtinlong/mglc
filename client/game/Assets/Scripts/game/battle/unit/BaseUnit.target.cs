@@ -39,7 +39,10 @@ public partial class BaseUnit
         var tmpList = new List<BaseUnit>();
         foreach (var kv in BattleManager.instance.getAllMonsterUnit())
         {
-            if (kv.Value.isDie) continue;
+            if (kv.Value.isDie || !kv.Value.canBeAtk)
+            {
+                continue;
+            }
             
             tmpList.Add(kv.Value);
         }

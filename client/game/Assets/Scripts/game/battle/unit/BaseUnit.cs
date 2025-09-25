@@ -25,6 +25,9 @@ public partial class BaseUnit
     
     // 单位大小 
     public ObjShapeData shapeData;
+
+    // 是否可被攻击
+    public bool canBeAtk;
     
     // 是否死亡
     public bool isDie
@@ -126,6 +129,7 @@ public partial class BaseUnit
         {
             posParam = targetParam;
             posVec = targetParam.pos;
+            canBeAtk = posParam.canBeAtk;
             targetParam = BattleManager.instance.getNextPosParam(posParam);
         }
     }
