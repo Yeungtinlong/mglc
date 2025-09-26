@@ -37,15 +37,15 @@
     ],
     [
         "1",
-        "battle/prefabs/bullet.prefab",
+        "prefabs/bullet/bullet.prefab",
         "0.2",
         "25",
         ""
     ],
     [
         "2",
-        "battle/prefabs/bullet.prefab",
-        "0.2",
+        "prefabs/bullet/bullet01.prefab",
+        "0.5",
         "20",
         ""
     ]
