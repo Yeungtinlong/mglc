@@ -22,13 +22,23 @@ public class CameraMoveUI : MonoBehaviour
     }
 
     /// <summary>
+    /// 重置视口大小
+    /// </summary>
+    public void resetData()
+    {
+        _isMoving = false;
+        _targetOrthographicSize = _originalOrthographicSize;
+        _camera.orthographicSize = _originalOrthographicSize;
+    }
+    
+    /// <summary>
     /// 火车移动
     /// </summary>
     public void trainMove()
     {
         if (_camera != null)
         {
-            _targetOrthographicSize = _originalOrthographicSize * 0.9f;
+            _targetOrthographicSize = _originalOrthographicSize * 0.9f / ConstantUtils.cameraBattleRate;
             _isMoving = true;
         }
     }

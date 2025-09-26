@@ -31,6 +31,9 @@ public class ConstantUtils
     public static string immunitySilence = "immunitySilence";
     public static string immunityInhibition = "immunityInhibition";
 
+    // 战斗相机比率
+    public static float cameraBattleRate = 1.12443F;
+    
     // 背景音乐
     public static string bgmMusic = "sound/bgm.mp3";
     public static string bgmBattleMusic = "sound/bgmbattle.mp3";

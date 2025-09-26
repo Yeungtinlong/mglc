@@ -28,6 +28,6 @@ public class CameraWidthFitter : MonoBehaviour
         lastHeight = Screen.height;
         if (camera.aspect <= 0f) return;
         float targetWorldWidth = designWidthPx / pixelsPerUnit;
-        camera.orthographicSize = targetWorldWidth / (2f * camera.aspect);
+        camera.orthographicSize = targetWorldWidth / (2f * camera.aspect) * ConstantUtils.cameraBattleRate;
     }
 }

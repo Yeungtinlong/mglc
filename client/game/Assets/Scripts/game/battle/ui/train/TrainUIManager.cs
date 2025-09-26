@@ -2,6 +2,10 @@ using UnityEngine;
 
 public partial class TrainUIManager : MonoBehaviour
 {
+    // 站台
+    [HideInInspector]
+    public StationUI stationUI;
+    
     private void Start()
     {
         BattleUIManager.instance.trainUIManager = this;
@@ -11,5 +15,8 @@ public partial class TrainUIManager : MonoBehaviour
 
         // 窗户
         windowStart();
+
+        // 站台
+        stationStart();
     }
 }

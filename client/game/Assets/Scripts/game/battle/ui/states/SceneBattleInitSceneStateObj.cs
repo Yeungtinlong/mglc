@@ -34,6 +34,9 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
             return;
         }
 
+        // 重置相机视口大小
+        BattleUIManager.instance.cameraMoveUI.resetData();
+        
         // 窗户
         initTrain(obj);
         

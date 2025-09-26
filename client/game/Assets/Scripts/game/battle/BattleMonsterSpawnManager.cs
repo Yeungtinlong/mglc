@@ -35,6 +35,7 @@ public class BattleMonsterSpawnManager
         platformConfig = platformConfigList[platformIndex];
         platformTime = platformConfig.stoptime;
         travelTime = 0;
+        monsterTime = 0;
         DYBattleData.shareData().entryIdList = getEntryIdList();
     }
     

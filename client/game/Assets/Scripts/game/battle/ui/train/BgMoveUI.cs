@@ -2,18 +2,19 @@ using UnityEngine;
 
 public class BgMoveUI : MonoBehaviour
 {
-    [Tooltip("第一张背景图")]
+     [Tooltip("第一张背景图")]
     public GameObject bgImgObj1;
     [Tooltip("第二张背景图")]
     public GameObject bgImgObj2;
+    [Tooltip("第三张背景图")]
+    public GameObject bgImgObj3;
         
     // 背景图的高度
     private float bgHeight;
     
-    // 背景图的初始位置
-    private Vector3 initialPos1;
-    private Vector3 initialPos2;
-
+    // 最大DeltaTime值，防止跳帧时移动距离过大
+    private const float MAX_DELTA_TIME = 0.05f; // 限制在50ms内
+    
     // 是否可移动
     private bool _canMove = false;
     public bool canMove
@@ -27,21 +28,14 @@ public class BgMoveUI : MonoBehaviour
         canMove = false;
         BattleUIManager.instance.bgMoveUIComp = this;
         
-        if (bgImgObj1 != null && bgImgObj2 != null)
+        if (bgImgObj1 != null && bgImgObj2 != null && bgImgObj3 != null)
         {
-            // 获取背景图的高度（假设两个背景图大小相同）
+            // 获取背景图的高度（假设所有背景图大小相同）
             SpriteRenderer bgRenderer = bgImgObj1.GetComponent<SpriteRenderer>();
             if (bgRenderer != null)
             {
                 bgHeight = bgRenderer.bounds.size.y;
             }
-            
-            // 设置初始位置：bgImgObj1在下面，bgImgObj2在上面
-            initialPos1 = bgImgObj1.transform.position;
-            initialPos2 = bgImgObj1.transform.position + new Vector3(0, bgHeight, 0);
-            
-            bgImgObj1.transform.position = initialPos1;
-            bgImgObj2.transform.position = initialPos2;
         }
     }
 
@@ -49,28 +43,38 @@ public class BgMoveUI : MonoBehaviour
     {
         if (!canMove) return;
 
-        if (Time.deltaTime > 1)
-        {
-            return;
-        }
+        float deltaTime = Mathf.Min(Time.deltaTime, MAX_DELTA_TIME);
         
-        if (bgImgObj1 != null && bgImgObj2 != null)
+        if (bgImgObj1 != null && bgImgObj2 != null && bgImgObj3 != null)
         {
             // 移动背景图
-            bgImgObj1.transform.Translate(Vector3.down * GConstant.DrivingSpeed * Time.deltaTime);
-            bgImgObj2.transform.Translate(Vector3.down * GConstant.DrivingSpeed * Time.deltaTime);
+            Vector3 moveVector = Vector3.down * GConstant.DrivingSpeed * deltaTime;
+            bgImgObj1.transform.position += moveVector;
+            bgImgObj2.transform.position += moveVector;
+            bgImgObj3.transform.position += moveVector;
             
-            // 检查bgImgObj1是否移出视野，如果是则移动到上方
-            if (bgImgObj1.transform.position.y < initialPos1.y - bgHeight)
-            {
-                bgImgObj1.transform.position = bgImgObj2.transform.position + new Vector3(0, bgHeight, 0);
-            }
+            // 检查并重置位置
+            CheckAndResetPosition(bgImgObj1);
+            CheckAndResetPosition(bgImgObj2);
+            CheckAndResetPosition(bgImgObj3);
+        }
+    }
+    
+    // 检查背景图是否需要重置位置
+    private void CheckAndResetPosition(GameObject bg)
+    {
+        // 当背景图的顶部位置低于0时（完全移出视野），将其移动到最上方
+        if (bg.transform.position.y <= -bgHeight)
+        {
+            // 找到当前最高的背景图位置
+            float highestY = Mathf.Max(
+                bgImgObj1.transform.position.y,
+                bgImgObj2.transform.transform.position.y,
+                bgImgObj3.transform.position.y
+            );
             
-            // 检查bgImgObj2是否移出视野，如果是则移动到上方
-            if (bgImgObj2.transform.position.y < initialPos1.y - bgHeight)
-            {
-                bgImgObj2.transform.position = bgImgObj1.transform.position + new Vector3(0, bgHeight, 0);
-            }
+            // 将当前背景图放置在最高背景图的上方
+            bg.transform.position = new Vector3(0, highestY + bgHeight, 0);
         }
     }
 }

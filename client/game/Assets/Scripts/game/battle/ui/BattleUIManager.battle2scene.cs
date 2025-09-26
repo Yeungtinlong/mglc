@@ -42,6 +42,7 @@ public partial class BattleUIManager
                 instance.trainUIManager.playWheelStart();
                 TimeDriver.instance.setTimeOut(() =>
                 {
+                    instance.trainUIManager.stationMove();
                     instance.bgMoveUIComp.canMove = true;  
                     instance.cameraMoveUI.trainMove();    
                 }, 500);
@@ -49,7 +50,7 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.trainStop)
         {
-           
+            instance.trainUIManager.stationPosReset();
             instance.bgMoveUIComp.canMove = false;
             instance.trainUIManager.playWindowOpenAni();
             instance.cameraMoveUI.trainStop();
