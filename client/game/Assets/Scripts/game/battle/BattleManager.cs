@@ -114,6 +114,12 @@ public partial class BattleManager
     /// </summary>
     public void exitBattle()
     {
+        if (battleHandle != null)
+        {
+            battleHandle.dispose();
+            battleHandle = null;
+        }
+        
         // 英雄单位
         heroUnitManager.clear();
         // 怪物单位
