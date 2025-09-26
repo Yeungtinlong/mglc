@@ -23,6 +23,8 @@
     <component id="rdoxj" name="ItemMainGoBtn.xml" path="/"/>
     <image id="rdoxm" name="主界面1334.png" path="/textures/"/>
     <component id="rdoxn" name="ItemMainContent.xml" path="/"/>
+    <component id="upueo" name="ItemMainChapterIcon.xml" path="/"/>
+    <image id="upuep" name="bg_suozi.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

@@ -120,6 +120,7 @@ public partial class BaseUnit
                 type = Battle2SceneType.playUnitSkillAni,
                 serialId = unitSerialId,
                 skillType = skillObj.skillType,
+                npcType = npcType,
             });
         }
     }

@@ -72,4 +72,7 @@ public class Battle2SceneParam
 
     // 子弹Id
     public int bulletId;
+
+    // npc类型
+    public int npcType;
 }

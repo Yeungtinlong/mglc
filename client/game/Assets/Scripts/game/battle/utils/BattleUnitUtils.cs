@@ -11,12 +11,46 @@ public class BattleUnitUtils
     /// <returns></returns>
     public static BaseUnit createTurretBattleUnit(CreateTurretParam param)
     {
-        if (param.turretType == TurretType.Gun)
+        if (param.turretType == TurretType.TestGun)
         {
             return createGunBattleUnit(param);
         }
+        
+        return newTurretBattleUnit(param);
+    }
+    
+    /// <summary>
+    /// 创建炮塔战斗单位
+    /// </summary>
+    /// <param name="param"></param>
+    /// <returns></returns>
+    public static BaseUnit newTurretBattleUnit(CreateTurretParam param)
+    {
+        var attrKvList = new List<AttributeKVData>();
+        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Physics, value = 20});
+        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = 100});
 
-        return null;
+        var turretConfig = GTurretConfig.getG(param.turretType);
+        var skillIdList = new List<int>();
+        foreach (var baseSkillId in turretConfig.skillId)
+        {
+            var skillLevel = 1;
+            var skillId = UserSystemUtils.getSkillId(baseSkillId, skillLevel);
+            skillIdList.Add(skillId);
+        }
+        
+        // 创建一个战斗单位
+        var unit = BattleManager.instance.heroUnitManager.createHeroUnit(new CreateBattleUnitParam()
+        {
+            unitId = param.turretType,
+            attrKvList = attrKvList,
+            npcType = NPCType.turret,
+            skillIdList = skillIdList,
+            firePosArr = param.firePosArr,
+            pos = param.pos,
+        });
+
+        return unit;
     }
     
     /// <summary>
@@ -107,6 +141,7 @@ public class BattleUnitUtils
             skillIdList = skillIdList,
             pos = param.pos,
             firePosArr = param.firePosArr,
+            npcType = NPCType.hero,
         });
 
         return unit;

@@ -155,9 +155,6 @@ public partial class DamageManager : IManager
                 if (attackerChaState != null)
                 {
                     ChaState attackerChaStateTemp = attackerChaState;
-                    if (attackerChaState.npcType == NPCType.pet)
-                    {
-                    }
                     
                     for (int i = 0; i < attackerChaStateTemp.buffs.Count; i++)
                     {

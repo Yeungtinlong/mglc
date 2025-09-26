@@ -62,6 +62,9 @@ public partial class LayerMainLogic
         // 显示章节等级
         showChapterLevel();
         
+        // 章节图标
+        refreshChapterIconUI();
+        
         // 显示章节关卡奖励
         showChapterLevelReward();
 
@@ -130,6 +133,15 @@ public partial class LayerMainLogic
         model.contentComp.levelList.numItems = chapterConfig.level.Length;
     }
 
+    /// <summary>
+    /// 刷新章节图标UI
+    /// </summary>
+    public void refreshChapterIconUI()
+    {
+        model.contentComp.chapterIconComp.stateController.selectedIndex =
+            curChapterId > AdventureSystemUtils.nextChapterId ? 0 : 1;
+    }
+    
     /// <summary>
     /// 显示章节关卡奖励
     /// </summary>

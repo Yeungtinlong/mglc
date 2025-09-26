@@ -38,7 +38,6 @@ public partial class DamageManager : IManager
             if (targetType == NPCType.hero) // 承伤
             {
                 heroId = defenderChaState.property.id;
-                isPetTrigger = attackerChaState.npcType == NPCType.pet;
                 if (isPetTrigger)
                 {
                     if (battleSkillId > 0)
@@ -70,7 +69,6 @@ public partial class DamageManager : IManager
             else
             {
                 heroId = attackerChaState.property.id;
-                isPetTrigger = attackerChaState.npcType == NPCType.pet;
                 if (isPetTrigger)
                 {
                     heroId = attackerChaState.petParentId;
@@ -104,7 +102,6 @@ public partial class DamageManager : IManager
         else if (targetType == NPCType.hero)
         {
             heroId = defenderChaState.property.id;
-            isPetTrigger = attackerChaState.npcType == NPCType.pet;
             if (isPetTrigger)
             {
                 if (battleSkillId > 0)

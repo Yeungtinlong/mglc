@@ -42,6 +42,9 @@ public partial class BaseUnit
 
     // 属性包
     public AttributePackage pkg => unitProperty.pkg;
+
+    // npc类型
+    public int npcType => unitProperty.npcType;
     
     /// <summary>
     /// 构造函数

@@ -35,7 +35,7 @@ public class BattleHeroUnitManager : BattleUnitManager
         }
         
         UnitProperty unitProperty = new UnitProperty();
-        unitProperty.npcType = NPCType.hero;
+        unitProperty.npcType = unitParam.npcType;
         unitProperty.id = unitParam.unitId;
         unitProperty.pkg = pkg;
         unitProperty.resourece = new UnitResource((int)pkg[GAttributeType.Hp]);
@@ -58,8 +58,12 @@ public class BattleHeroUnitManager : BattleUnitManager
         }
         
         unitMap.Add(unit.unitSerialId, unit);
-        
-        heroUnitSerialIdMap.Add(unitParam.unitId, unit.unitSerialId);
+
+        // 英雄Id和唯一标识对应关系
+        if (NPCType.hero == unitParam.npcType)
+        {
+            heroUnitSerialIdMap.Add(unitParam.unitId, unit.unitSerialId);    
+        }
         
         return unit;
     }

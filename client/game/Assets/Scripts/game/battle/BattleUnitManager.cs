@@ -127,4 +127,7 @@ public class CreateBattleUnitParam
     
     // 发射位置
     public Vector2[] firePosArr;
+
+    // npc类型
+    public int npcType;
 }
