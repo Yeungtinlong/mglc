@@ -137,6 +137,7 @@ public partial class BattleUIManager
             {
                 GameObject obj = BattleObjectPool.instance.getFromPool(bulletPrefab);
                 obj.transform.position = itemData.itemPos;
+                obj.transform.localScale = new Vector3(bulletConfig.scale, bulletConfig.scale, bulletConfig.scale);
                 var bulletComp = obj.GetComponent<Bullet>();
                 bulletComp.serialId = param.serialId;
             
