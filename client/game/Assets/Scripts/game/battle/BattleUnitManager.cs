@@ -79,6 +79,18 @@ public class BattleUnitManager : IManager
 
         return null;
     }
+
+    /// <summary>
+    /// 移除单位
+    /// </summary>
+    /// <param name="unit"></param>
+    public void removeUnit(BaseUnit unit)
+    {
+        if (unit != null)
+        {
+            unitMap.Remove(unit.unitSerialId);
+        }
+    }
     
     /// <summary>
     /// 销毁单位

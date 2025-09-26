@@ -24,6 +24,9 @@ public partial class BattleManager
 
     // 战斗处理
     public BattleHandle battleHandle;
+
+    // 战斗单位
+    public BaseUnitPoolMgr unitPoolMgr;
     
     // 是否显示日志
     public bool isShowLog = true;
@@ -42,6 +45,7 @@ public partial class BattleManager
         battleDataManager = new BattleDataManager();
         monsterSpawnManager = new BattleMonsterSpawnManager();
         emiterItemManager = new BattleEmiterItemManager();
+        unitPoolMgr = new BaseUnitPoolMgr();
         
         TimeDriver.instance.setInterval(onUpdate, 16);
 
@@ -131,6 +135,14 @@ public partial class BattleManager
     /// </summary>
     public void exitBattle()
     {
+        destoryBattle();
+    }
+
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void destoryBattle()
+    {
         if (battleHandle != null)
         {
             battleHandle.dispose();
@@ -147,5 +159,7 @@ public partial class BattleManager
         emiterItemManager.emitDestroy();
         // 生成怪物
         monsterSpawnManager.destroyBattle();
+        // 单位
+        unitPoolMgr.destoryBattle();
     }
 }

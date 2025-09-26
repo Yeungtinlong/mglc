@@ -1,6 +1,7 @@
+using ShineEngine;
 using UnityEngine;
 
-public partial class BaseUnit
+public partial class BaseUnit : IPoolObject
 {
     // 单位唯一标识
     public int unitSerialId;
@@ -144,5 +145,34 @@ public partial class BaseUnit
     {
         buffObjList.Clear();
         needRemoveBuffObjList.Clear();
+        
+        skillObjList.Clear();
+    }
+
+    public void clear()
+    {
+    }
+
+    /// <summary>
+    /// 重置数据
+    /// </summary>
+    public void resetData()
+    {
+        unitSerialId = 0;
+        unitProperty = null;
+        dynamicData = null;
+        posParam = null;
+        posVec = Vector2.zero;
+        targetParam = null;
+        emiterArr = null;
+        shapeData = null;
+        canBeAtk = false;
+        
+        // buff
+        buffObjList.Clear();
+        needRemoveBuffObjList.Clear();
+        
+        // 技能
+        skillObjList.Clear();
     }
 }
