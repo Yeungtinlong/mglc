@@ -55,7 +55,7 @@ public partial class BattleManager
             battleHandle.stateHelper.update(dt);
         }
         
-        if (isBattle())
+        if (battleHandle != null && battleHandle.stateHelper != null && isBattle())
         {
             if (dt >= 3000) return;
             heroUnitManager?.onUpdate(delay);
