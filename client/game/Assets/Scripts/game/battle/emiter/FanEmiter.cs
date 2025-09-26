@@ -87,7 +87,7 @@ public class FanEmiter : BaseEmiter
                 itemPos = firePos,
                 sourceUnit = unit,
                 targetUnit = null, // 扇形发射不需要目标
-                speed = 30f,
+                speed = moveSpeed,
                 direction = bulletDirection // 添加方向信息
             };
             

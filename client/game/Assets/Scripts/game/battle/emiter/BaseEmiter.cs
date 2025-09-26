@@ -23,6 +23,9 @@ public class BaseEmiter : IEmiter
 
     // 子弹Id
     public int bulletId;
+
+    // 移动速度
+    public float moveSpeed;
     
     /// <summary>
     /// 帧更新

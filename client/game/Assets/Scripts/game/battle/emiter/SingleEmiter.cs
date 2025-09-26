@@ -52,7 +52,7 @@ public class SingleEmiter : BaseEmiter
             itemPos = startPos,
             sourceUnit = unit,
             targetUnit = targetUnit,
-            speed = 10F,
+            speed = moveSpeed,
         };
         BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
         

@@ -32,6 +32,7 @@ public partial class BaseUnit
             skillObj.emiter.unit = this;
             skillObj.emiter.firePos = param.firePosArr[0];
             skillObj.emiter.bulletId = skillConfig.bullet;
+            skillObj.emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
         }
         
         // 技能类型
