@@ -30,7 +30,11 @@ public partial class BattleManager
     
     public static BattleManager _instance = new BattleManager();
     public static BattleManager instance => _instance;
-    
+
+    public float screenLeft;
+    public float screenRight;
+    public float screenTop;
+    public float screenBottom;
     public BattleManager()
     {
         heroUnitManager = new BattleHeroUnitManager();
@@ -40,8 +44,21 @@ public partial class BattleManager
         emiterItemManager = new BattleEmiterItemManager();
         
         TimeDriver.instance.setInterval(onUpdate, 16);
+
+        initScreenData();
     }
 
+    /// <summary>
+    /// 初始化屏幕数据
+    /// </summary>
+    public void initScreenData()
+    {
+        screenLeft = Camera.main.ScreenToWorldPoint(Vector3.zero).x;
+        screenRight = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, 0, 0)).x;
+        screenTop = Camera.main.ScreenToWorldPoint(new Vector3(0, Screen.height, 0)).y;
+        screenBottom = Camera.main.ScreenToWorldPoint(Vector3.zero).y;
+    }
+    
     /// <summary>
     /// update
     /// </summary>

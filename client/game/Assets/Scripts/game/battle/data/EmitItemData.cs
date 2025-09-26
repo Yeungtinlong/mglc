@@ -31,4 +31,9 @@ public class EmitItemData
 
     // 是否可销毁
     public bool canDestroy;
+
+    // 子弹的最大存活时间
+    public float maxLifeTime;
+    // 已存活时间
+    public float curLifeTime;
 }

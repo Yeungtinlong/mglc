@@ -16,6 +16,8 @@ public partial class BattleEmiterItemManager
         {
             itemData.targetPos = itemData.targetUnit.posVec;
         }
+        itemData.maxLifeTime = ConstantUtils.bulletMaxTime;
+        itemData.curLifeTime = 0;
         emitItemDict.Add(itemData.itemSerialId, itemData);
     }
 
@@ -29,97 +31,6 @@ public partial class BattleEmiterItemManager
             emitItemDict.Remove(itemData.itemSerialId);    
         }
     }
-    
-    /// <summary>
-    /// 更新发射物位置
-    /// </summary>
-    /// <param name="delay"></param>
-    public void updateEmitPos1(float delay)
-    {
-        var removeItemList = new List<EmitItemData>();
-        foreach (var kv in emitItemDict)
-        {
-            var itemData = kv.Value;
-            if (itemData.targetUnit == null)
-            {
-                continue;
-            }
-
-            // 发射物位置
-            Vector2 pos = itemData.itemPos;
-            
-            // 目标位置
-            var targetPos = itemData.targetUnit.posVec;
-            
-            var tmpDir = targetPos - pos;
-            var distance = tmpDir.magnitude; // 计算距离
-            float moveDistance = itemData.speed * Time.deltaTime;
-            if (distance <= moveDistance)
-            {
-                if (BattleManager.instance.isShowLog)
-                {
-                    Ctrl.log("销毁发射物, 到达攻击目标");        
-                }
-                
-                pos = targetPos;
-                removeItemList.Add(itemData);
-
-                var tmpHp = itemData.targetUnit.hp;
-                // 产生伤害
-                var dhpResultData = BattleDamageUtils.getAttributeDPH(new DPHBattleDamageParam()
-                {
-                    atkPkg = itemData.sourceUnit.pkg,
-                    defPkg = itemData.targetUnit.pkg,
-                });
-
-                var damageVal = -(int)dhpResultData.damageVal;
-                itemData.targetUnit.changeHp(damageVal);
-                
-                // 被攻击
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.beAtk,
-                    serialId = itemData.targetUnit.unitSerialId,
-                    curHp = itemData.targetUnit.hp,
-                    val = damageVal,
-                    isDie = tmpHp > 0 && itemData.targetUnit.isDie,
-                });
-                
-                // 销毁子弹
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.destroyBullet,
-                    serialId = itemData.itemSerialId,
-                });
-            }
-            else
-            {
-                var dir = tmpDir.normalized;
-                pos += dir * moveDistance;
-            }
-
-            itemData.itemPos = pos;
-            if (!DYBattleData.shareData().posMap.TryGetValue(itemData.itemSerialId, out var posData))
-            {
-                posData = new UnitPosData()
-                {
-                    pos = pos,
-                    dir = PathPosDir.NONE
-                };
-                DYBattleData.shareData().posMap[itemData.itemSerialId] = posData;
-            }
-            else
-            {
-                DYBattleData.shareData().posMap[itemData.itemSerialId].pos = pos;    
-            }
-        }
-        
-        // 删除
-        foreach (var itemData in removeItemList)
-        {
-            removeEmitItemData(itemData);
-        }
-    }
 
     /// <summary>
     /// 帧更新子弹位置
@@ -129,6 +40,13 @@ public partial class BattleEmiterItemManager
     {
         foreach (var kv in emitItemDict)
         {
+            kv.Value.curLifeTime += delay;
+            
+            if (kv.Value.canDestroy)
+            {
+                continue;
+            }
+            
             var itemData = kv.Value;
             if (itemData.targetUnit != null)
             {
@@ -146,6 +64,12 @@ public partial class BattleEmiterItemManager
                 // 处理子弹运行方向是否发生碰撞
                 handleDirection(itemData);
             }
+            
+            // 子弹是否超过最大时间
+            checkLifeTime(kv.Value);
+
+            // 检测是否超过屏幕
+            checkScreenBounds(kv.Value);
         }
         
         // 是否有可销毁的子弹
@@ -167,6 +91,37 @@ public partial class BattleEmiterItemManager
         foreach (var tmpData in removeList)
         {
             removeEmitItemData(tmpData);
+        }
+    }
+
+    /// <summary>
+    /// 检测是否超过最大时间
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void checkLifeTime(EmitItemData itemData)
+    {
+        if (itemData.curLifeTime > itemData.maxLifeTime)
+        {
+            itemData.canDestroy = true;
+        }
+    }
+
+    /// <summary>
+    /// 检测是否超出屏幕
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void checkScreenBounds(EmitItemData itemData)
+    {
+        float screenLeft = BattleManager.instance.screenLeft;
+        float screenRight = BattleManager.instance.screenRight;
+        float screenTop = BattleManager.instance.screenTop;
+        float screenBottom = BattleManager.instance.screenBottom;
+        
+        Vector2 bulletPos = itemData.itemPos;
+        if (bulletPos.x < screenLeft || bulletPos.x > screenRight || 
+            bulletPos.y < screenBottom || bulletPos.y > screenTop)
+        {
+            itemData.canDestroy = true;
         }
     }
     

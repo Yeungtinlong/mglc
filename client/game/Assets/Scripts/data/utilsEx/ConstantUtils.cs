@@ -33,6 +33,9 @@ public class ConstantUtils
 
     // 战斗相机比率
     public static float cameraBattleRate = 1.12443F;
+
+    // 子弹最大存活时间
+    public static float bulletMaxTime = 10F;
     
     // 背景音乐
     public static string bgmMusic = "sound/bgm.mp3";
