@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="749,747">
+  <controller name="stateController" pages="0,lock,1,unlock" selected="0">
+    <remark page="0" value="未解锁"/>
+    <remark page="1" value="解锁"/>
+  </controller>
+  <displayList>
+    <image id="n21_rdox" name="iconLoader" src="rdox3" fileName="textures/bg_chetou.png" xy="0,0" size="749,747" alpha="0.8">
+      <gearLook controller="stateController" pages="0" values="0.8,0,0,0" default="1,0,0,0"/>
+    </image>
+    <image id="n22_upue" name="n22" src="upuep" fileName="textures/bg_suozi.png" xy="160,435">
+      <gearDisplay controller="stateController" pages="0"/>
+    </image>
+  </displayList>
+</component>

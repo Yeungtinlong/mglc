@@ -27,6 +27,7 @@ public class ItemMainContent : BaseItemModel
     }
     public ItemMainContentLogic logic => (ItemMainContentLogic) _logic;
 
+    public ItemMainChapterIcon chapterIconComp;
     public GButton rankBtn;
     public GList rightFuncBtnList;
     public GGroup gRightBtn;
@@ -69,6 +70,7 @@ public class ItemMainContent : BaseItemModel
         {
             if (subName == KEYS.none)
             {
+                chapterIconComp = (ItemMainChapterIcon)GetChildAt(0);
                 rankBtn = (GButton)GetChildAt(1);
                 rightFuncBtnList = (GList)GetChildAt(3);
                 gRightBtn = (GGroup)GetChildAt(4);
