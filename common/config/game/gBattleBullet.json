@@ -39,21 +39,21 @@
         "1",
         "prefabs/bullet/bullet.prefab",
         "0.2",
-        "25",
+        "10",
         ""
     ],
     [
         "2",
         "prefabs/bullet/bullet01.prefab",
         "0.4",
-        "15",
+        "8",
         ""
     ],
     [
         "3",
         "prefabs/bullet/bullet.prefab",
         "0.2",
-        "1",
+        "5",
         ""
     ]
 ]
