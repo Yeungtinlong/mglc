@@ -189,6 +189,7 @@ public partial class BaseUnit : IPoolObject
         shapeData = null;
         isEntry = false;
         rageState = 0;
+        canDestroy = false;
         // buff
         buffObjList.Clear();
         needRemoveBuffObjList.Clear();
