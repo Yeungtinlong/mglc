@@ -12,7 +12,8 @@ public partial class Monster
     public void playRageAni(UnitPosData posData)
     {
         _ragePosData = posData;
-        _animator.CrossFade(ConstantUtils.rageLeft, 0F);
+        int targetAnimation = getRageTargetAnimation(posData.dir);
+        _animator.CrossFade(targetAnimation, 0F);
     }
     
     /// <summary>
@@ -20,11 +21,56 @@ public partial class Monster
     /// </summary>
     public void onRageOverEvent()
     {
+        rageState = 2;
         DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
         {
             type = UI2SceneType.rageOver,
             serialId = unitSerialId,
         });
         playRunAni(_ragePosData);
+    }
+    
+    private int getRageTargetAnimation(PathPosDir toDir)
+    {
+        if (toDir == PathPosDir.UP)
+        {
+            return ConstantUtils.rageRight;
+        }
+        
+        if (toDir == PathPosDir.DOWN)
+        {
+            return ConstantUtils.rageLeft;
+        }
+        
+        if (toDir == PathPosDir.LEFT)
+        {
+            return ConstantUtils.rageLeft;
+        }
+
+        if (toDir == PathPosDir.LEFT_UP)
+        {
+            return ConstantUtils.rageLeft;    
+        }
+        
+        if (toDir == PathPosDir.LEFT_DOWN)
+        {
+            return ConstantUtils.rageLeft;
+        }
+        
+        if (toDir == PathPosDir.RIGHT)
+        {
+            return ConstantUtils.rageRight;
+        }
+        
+        if (toDir == PathPosDir.RIGHT_UP)
+        {
+            return ConstantUtils.rageRight;
+        }
+        
+        if (toDir == PathPosDir.RIGHT_DOWN)
+        {
+            return ConstantUtils.rageRight;
+        }
+        return ConstantUtils.rageLeft;
     }
 }
