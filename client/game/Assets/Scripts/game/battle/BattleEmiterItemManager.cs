@@ -234,14 +234,19 @@ public partial class BattleEmiterItemManager
         });
         var damageVal = -(int)dhpResultData.damageVal;
         itemData.targetUnit.changeHp(damageVal);
+        var isDie = tmpHp > 0 && itemData.targetUnit.isDie;
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
             type = Battle2SceneType.beAtk,
             serialId = itemData.targetUnit.unitSerialId,
             curHp = itemData.targetUnit.hp,
             val = damageVal,
-            isDie = tmpHp > 0 && itemData.targetUnit.isDie,
+            isDie = isDie,
         });
+        if (isDie)
+        {
+            itemData.targetUnit.canDestroy = true;
+        }
     }
     
     /// <summary>

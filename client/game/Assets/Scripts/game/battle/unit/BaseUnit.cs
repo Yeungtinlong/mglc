@@ -1,6 +1,7 @@
+using ShineEngine;
 using UnityEngine;
 
-public partial class BaseUnit
+public partial class BaseUnit : IPoolObject
 {
     // 单位唯一标识
     public int unitSerialId;
@@ -26,8 +27,11 @@ public partial class BaseUnit
     // 单位大小 
     public ObjShapeData shapeData;
 
-    // 是否可被攻击
-    public bool canBeAtk;
+    // 是否已进入列车
+    public bool isEntry;
+
+    // 是否可销毁
+    public bool canDestroy;
     
     // 是否死亡
     public bool isDie
@@ -61,6 +65,7 @@ public partial class BaseUnit
     {
         if (dynamicData.dead)
         {
+            
             return;
         }
         
@@ -132,7 +137,7 @@ public partial class BaseUnit
         {
             posParam = targetParam;
             posVec = targetParam.pos;
-            canBeAtk = posParam.canBeAtk;
+            isEntry = posParam.isEntry;
             targetParam = BattleManager.instance.getNextPosParam(posParam);
         }
     }
@@ -144,5 +149,34 @@ public partial class BaseUnit
     {
         buffObjList.Clear();
         needRemoveBuffObjList.Clear();
+        
+        skillObjList.Clear();
+    }
+
+    public void clear()
+    {
+    }
+
+    /// <summary>
+    /// 重置数据
+    /// </summary>
+    public void resetData()
+    {
+        unitSerialId = 0;
+        unitProperty = null;
+        dynamicData = null;
+        posParam = null;
+        posVec = Vector2.zero;
+        targetParam = null;
+        emiterArr = null;
+        shapeData = null;
+        isEntry = false;
+        
+        // buff
+        buffObjList.Clear();
+        needRemoveBuffObjList.Clear();
+        
+        // 技能
+        skillObjList.Clear();
     }
 }

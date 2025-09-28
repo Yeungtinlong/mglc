@@ -52,6 +52,9 @@ public partial class DYBattleData : BaseDynamicData
     // ui相关
     // 
     public bool isUIBattleStart;
+
+    // 怒气值
+    public int rageVal;
     
     // 战斗参数
     // 等级

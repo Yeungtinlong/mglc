@@ -88,7 +88,8 @@ public class FanEmiter : BaseEmiter
                 sourceUnit = unit,
                 targetUnit = null, // 扇形发射不需要目标
                 speed = moveSpeed,
-                direction = bulletDirection // 添加方向信息
+                direction = bulletDirection, // 添加方向信息
+                damageType = damageType, // 伤害类型
             };
             
             BattleManager.instance.emiterItemManager.addEmitItemData(itemData);

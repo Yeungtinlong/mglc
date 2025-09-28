@@ -22,7 +22,8 @@ public class BattleHeroUnitManager : BattleUnitManager
             }
         }
         
-        BaseUnit unit = new BaseUnit();
+        BaseUnit unit = BattleManager.instance.unitPoolMgr.getBaseUnit();
+        unit.dynamicData = new DynamicUnitData();
         
         // 发射器
         unit.emiterArr = unitParam.emiterArr;
