@@ -68,6 +68,7 @@ public partial class BaseUnit
     /// <param name="delay"></param>
     public void skillUpdate(float delay)
     {
+        return;
         var timePass = delay;
         //技能冷却时间
         foreach (var skillObj in skillObjList)

@@ -76,9 +76,11 @@ public class ConstantUtils
     
     // 惊吓
     public static readonly int rageLeft = Animator.StringToHash("rage_left");
+    public static readonly int rageRight = Animator.StringToHash("rage_right");
     
     // 奔跑
     public static readonly int runLeft = Animator.StringToHash("run_left");
+    public static readonly int runRight = Animator.StringToHash("run_right");
     #endregion
     
 }

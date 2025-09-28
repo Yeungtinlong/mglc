@@ -42,6 +42,9 @@ public partial class Monster : MonoBehaviour
         get => _dir;
         set => _dir = value;
     }
+
+    // 是否惊吓 0未惊吓 1惊吓中 2已惊吓
+    public int rageState = 0;
     
     void Start()
     {
@@ -78,11 +81,22 @@ public partial class Monster : MonoBehaviour
 
             if (posData.isRage)
             {
+                rageState = 1;
                 playRageAni(posData);
             }
             else
             {
-                changeDir(posData.dir);    
+                if (rageState == 0)
+                {
+                    changeDir(posData.dir);   
+                }
+                else if (rageState == 1)
+                {
+                }
+                else if (rageState == 2)
+                {
+                    changeRunDir(posData.dir);    
+                }
             }
         }
     }

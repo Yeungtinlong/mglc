@@ -140,6 +140,7 @@ public partial class BaseUnit : IPoolObject
         else
         {
             posData.pos = posVec;
+            posData.dir = posParam.dir;
             posData.isRage = isTmpRage;
         }
 
