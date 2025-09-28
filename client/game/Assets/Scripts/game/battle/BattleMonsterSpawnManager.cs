@@ -21,6 +21,9 @@ public class BattleMonsterSpawnManager
     public float travelTime;
     // 出怪时间
     public float monsterTime;
+    // 是否触发准备进站
+    public bool isPrepareEntryStation;
+    // 怪物波次数据
     public SMap<int, MonsterWaveParam> monsterWaveMap = new();
     
     /// <summary>
@@ -36,6 +39,7 @@ public class BattleMonsterSpawnManager
         platformTime = platformConfig.stoptime;
         travelTime = 0;
         monsterTime = 0;
+        isPrepareEntryStation = false;
         DYBattleData.shareData().entryIdList = getEntryIdList();
     }
     
@@ -64,7 +68,7 @@ public class BattleMonsterSpawnManager
             {
                 platformTime = 0;
                 travelTime = platformConfig.traveltime;
-                
+                isPrepareEntryStation = false;
                 // 发车
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
@@ -78,6 +82,15 @@ public class BattleMonsterSpawnManager
             if (travelTime > 0) // 行驶中
             {
                 // 不做任何处理?
+                if (travelTime <= 3F && !isPrepareEntryStation)
+                {
+                    isPrepareEntryStation = true;
+                    // 停车
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.trainPrepareEnterStation,
+                    });
+                }
             }
             else if (platformIndex < maxPlatformIndex) // 行驶结束
             {

@@ -32,7 +32,7 @@ public class ConstantUtils
     public static string immunityInhibition = "immunityInhibition";
 
     // 战斗相机比率
-    public static float cameraBattleRate = 1.12443F;
+    public static float cameraBattleRate = 1.11579F;
 
     // 子弹最大存活时间
     public static float bulletMaxTime = 10F;

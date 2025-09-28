@@ -30,6 +30,9 @@ public class Battle2SceneType
     
     // 停车
     public const int trainStop = 5;
+
+    // 准备进站
+    public const int trainPrepareEnterStation = 6;
     
     // 创建子弹
     public const int createBullet = 100;
