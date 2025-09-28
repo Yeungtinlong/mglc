@@ -43,6 +43,9 @@ public class UI2SceneType
     
     // 惊吓完成
     public const int rageOver = 6;
+    
+    // 火车完全停下
+    public const int trainStopOver = 7;
 }
 
 /// <summary>

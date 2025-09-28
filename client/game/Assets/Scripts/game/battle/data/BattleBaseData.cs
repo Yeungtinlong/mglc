@@ -128,6 +128,9 @@ public class Scene2BattleType
     
     // 惊吓完成
     public const int rageOver = 13;
+    
+    // 火车完全停下
+    public const int trainStopOver = 14;
 }
 
 /// <summary>

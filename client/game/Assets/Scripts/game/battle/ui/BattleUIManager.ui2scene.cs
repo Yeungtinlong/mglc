@@ -37,6 +37,10 @@ public partial class BattleUIManager
         {
             handleRageOver(param);
         }
+        else if (param.type == UI2SceneType.trainStopOver) // 火车完全停下
+        {
+            handleTrainStopOver(param);
+        }
     }
 
     /// <summary>
@@ -113,6 +117,18 @@ public partial class BattleUIManager
         {
             type = Scene2BattleType.rageOver,
             serialId = param.serialId,
+        });
+    }
+    
+    /// <summary>
+    /// 火车完全停下
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleTrainStopOver(UI2SceneParam param)
+    {
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.trainStopOver,
         });
     }
 }

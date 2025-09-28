@@ -34,6 +34,11 @@ public class ConstantUtils
     // 战斗相机比率
     public static float cameraBattleRate = 1.11579F;
 
+    // 相机进站时间
+    public static float cameraEnterStationTime = 2.5F;
+    
+    public static float cameraStationLeaveTime = 1.5F;
+    
     // 子弹最大存活时间
     public static float bulletMaxTime = 10F;
     

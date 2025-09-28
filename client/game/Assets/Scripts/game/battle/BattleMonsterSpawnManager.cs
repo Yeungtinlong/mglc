@@ -23,6 +23,8 @@ public class BattleMonsterSpawnManager
     public float monsterTime;
     // 是否触发准备进站
     public bool isPrepareEntryStation;
+    // 是否可以出怪
+    public bool canSpawnMonster;
     // 怪物波次数据
     public SMap<int, MonsterWaveParam> monsterWaveMap = new();
     
@@ -37,6 +39,7 @@ public class BattleMonsterSpawnManager
         maxPlatformIndex = platformConfigList.size() - 1;
         platformConfig = platformConfigList[platformIndex];
         platformTime = platformConfig.stoptime;
+        canSpawnMonster = true;
         travelTime = 0;
         monsterTime = 0;
         isPrepareEntryStation = false;
@@ -59,6 +62,12 @@ public class BattleMonsterSpawnManager
         var tmpPlatformTime = platformTime;
         if (tmpPlatformTime > 0) 
         {
+            // 需要等UI通知
+            if (!canSpawnMonster)
+            {
+                return;
+            }
+            
             platformTime -= delay;
             if (platformTime > 0) // 可以出怪
             {
@@ -81,7 +90,6 @@ public class BattleMonsterSpawnManager
             travelTime -= delay;
             if (travelTime > 0) // 行驶中
             {
-                // 不做任何处理?
                 if (travelTime <= 3F && !isPrepareEntryStation)
                 {
                     isPrepareEntryStation = true;
@@ -98,6 +106,7 @@ public class BattleMonsterSpawnManager
                 platformIndex += 1;
                 platformConfig = platformConfigList[platformIndex];
                 platformTime = platformConfig.stoptime;
+                canSpawnMonster = false;
                 monsterTime = 0;
                 
                 DYBattleData.shareData().entryIdList = getEntryIdList();

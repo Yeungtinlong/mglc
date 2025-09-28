@@ -33,4 +33,20 @@ public partial class TrainUIManager
     {
         stationObj1.GetComponent<StationUI>().stationPosReset();
     }
+
+    /// <summary>
+    /// 移动站台到顶部
+    /// </summary>
+    public void setStationToTop()
+    {
+        stationObj1.GetComponent<StationUI>().setStationToTop();
+    }
+    
+    /// <summary>
+    /// 火车进站了(站台开始移动)
+    /// </summary>
+    public void trainEnterStation()
+    {
+        stationObj1.GetComponent<StationUI>().trainEnterStation();
+    }
 }

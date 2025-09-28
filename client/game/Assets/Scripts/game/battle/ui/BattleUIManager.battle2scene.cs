@@ -50,21 +50,31 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.trainStop)
         {
-            instance.trainUIManager.stationPosReset();
-            instance.bgMoveUIComp.canMove = false;
-            instance.trainUIManager.playWindowOpenAni();
-            
-            TimeDriver.instance.setTimeOut(() =>
-            {
-                instance.trainUIManager.playWheelStop();
-            }, 500);
         }
         else if (param.type == Battle2SceneType.trainPrepareEnterStation)
         {
-            instance.cameraMoveUI.trainStop();
+            instance.trainUIManager.setStationToTop();
+            instance.cameraMoveUI.trainStop(() =>
+            {
+                instance.trainUIManager.trainEnterStation();
+            });
         }
     }
 
+    /// <summary>
+    /// 火车停下
+    /// </summary>
+    public void trainStop()
+    {
+        instance.bgMoveUIComp.canMove = false;
+        instance.trainUIManager.playWindowOpenAni();
+            
+        TimeDriver.instance.setTimeOut(() =>
+        {
+            instance.trainUIManager.playWheelStop();
+        }, 500);
+    }
+    
     /// <summary>
     /// 创建一个怪
     /// </summary>

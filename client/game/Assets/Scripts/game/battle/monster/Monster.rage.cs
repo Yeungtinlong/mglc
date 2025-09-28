@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 public partial class Monster

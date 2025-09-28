@@ -62,6 +62,10 @@ public partial class BattleManager
         {
             rageOver(param);
         }
+        else if (param.type == Scene2BattleType.trainStopOver) // 火车完全停下
+        {
+            trainStopOver(param);
+        }
     }
 
     /// <summary>
@@ -189,5 +193,15 @@ public partial class BattleManager
         {
             unit.rageState = 2;
         }
+    }
+    
+    /// <summary>
+    /// 火车完全停下
+    /// </summary>
+    /// <param name="param"></param>
+    public void trainStopOver(Scene2BattleParam param)
+    {
+        // 可以出怪了
+        instance.monsterSpawnManager.canSpawnMonster = true;
     }
 }

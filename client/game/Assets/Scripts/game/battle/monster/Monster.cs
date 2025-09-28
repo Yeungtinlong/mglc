@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 public partial class Monster : MonoBehaviour
@@ -79,7 +80,7 @@ public partial class Monster : MonoBehaviour
                 hpBar.updatePos(new Vector2(tmpPos.x, tmpPos.y + offsetY * 1.15F));
             }
 
-            if (posData.isRage)
+            if (posData.isRage && rageState == 0)
             {
                 rageState = 1;
                 playRageAni(posData);
@@ -180,6 +181,8 @@ public partial class Monster : MonoBehaviour
     public void resetData()
     {
         _dir = PathPosDir.NONE;
+        rageState = 0;
+        _ragePosData = null;
         if (_spriteRenderer != null)
         {
             _spriteRenderer.flipX = false;    
