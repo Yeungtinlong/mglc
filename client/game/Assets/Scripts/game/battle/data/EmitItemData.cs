@@ -36,4 +36,7 @@ public class EmitItemData
     public float maxLifeTime;
     // 已存活时间
     public float curLifeTime;
+    
+    // 伤害类型 1普攻 2被动 3大招
+    public int damageType = BattleDamageType.none;
 }

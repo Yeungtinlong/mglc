@@ -243,12 +243,9 @@ public partial class BattleEmiterItemManager
             val = damageVal,
             isDie = isDie,
         });
-
-        // 死亡
         if (isDie)
         {
-            BattleManager.instance.monsterUnitManager.removeUnit(itemData.targetUnit);
-            BattleManager.instance.unitPoolMgr.backToPool(itemData.targetUnit);
+            itemData.targetUnit.canDestroy = true;
         }
     }
     

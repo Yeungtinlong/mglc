@@ -26,7 +26,7 @@ public class BattleMonsterUnitManager : BattleUnitManager
         unit.posParam = unitParam.posParam;
         unit.posVec = unitParam.posParam.pos;
         unit.targetParam = unitParam.targetPosParam;
-        unit.canBeAtk = unitParam.posParam.canBeAtk;
+        unit.isEntry = unitParam.posParam.isEntry;
         
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = NPCType.monster;

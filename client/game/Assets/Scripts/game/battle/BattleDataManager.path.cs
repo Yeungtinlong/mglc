@@ -24,7 +24,7 @@ public partial class BattleDataManager
             nextIndex = pathPos.nextIndex,
             pos = getRandomPos(pathPos.bounds),
             dir = pathPos.dir,
-            canBeAtk = pathPos.canBeAtk,
+            isEntry = pathPos.isEntry,
         };
     }
 
@@ -45,7 +45,7 @@ public partial class BattleDataManager
             nextIndex = pathPos.nextIndex,
             pos = getRandomPos(pathPos.bounds),
             dir = pathPos.dir,
-            canBeAtk = pathPos.canBeAtk,
+            isEntry = pathPos.isEntry,
         };
     }
     

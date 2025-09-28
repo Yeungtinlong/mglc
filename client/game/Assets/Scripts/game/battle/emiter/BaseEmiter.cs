@@ -26,6 +26,9 @@ public class BaseEmiter : IEmiter
 
     // 移动速度
     public float moveSpeed;
+
+    // 伤害类型 1普攻 2被动 3大招
+    public int damageType = BattleDamageType.none;
     
     /// <summary>
     /// 帧更新

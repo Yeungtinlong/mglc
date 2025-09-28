@@ -27,8 +27,11 @@ public partial class BaseUnit : IPoolObject
     // 单位大小 
     public ObjShapeData shapeData;
 
-    // 是否可被攻击
-    public bool canBeAtk;
+    // 是否已进入列车
+    public bool isEntry;
+
+    // 是否可销毁
+    public bool canDestroy;
     
     // 是否死亡
     public bool isDie
@@ -62,6 +65,7 @@ public partial class BaseUnit : IPoolObject
     {
         if (dynamicData.dead)
         {
+            
             return;
         }
         
@@ -133,7 +137,7 @@ public partial class BaseUnit : IPoolObject
         {
             posParam = targetParam;
             posVec = targetParam.pos;
-            canBeAtk = posParam.canBeAtk;
+            isEntry = posParam.isEntry;
             targetParam = BattleManager.instance.getNextPosParam(posParam);
         }
     }
@@ -166,7 +170,7 @@ public partial class BaseUnit : IPoolObject
         targetParam = null;
         emiterArr = null;
         shapeData = null;
-        canBeAtk = false;
+        isEntry = false;
         
         // buff
         buffObjList.Clear();

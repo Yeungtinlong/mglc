@@ -186,8 +186,8 @@ public class PathPos
     // 朝向
     public PathPosDir dir;
 
-    // 是否可被攻击
-    public bool canBeAtk;
+    // 是否已进入列车
+    public bool isEntry;
 }
 
 /// <summary>
@@ -210,8 +210,8 @@ public class PathPosParam
     // 朝向
     public PathPosDir dir;
 
-    // 是否可被攻击
-    public bool canBeAtk;
+    // 是否已进入列车
+    public bool isEntry;
 }
 
 /// <summary>
@@ -342,4 +342,21 @@ public class ObjShapeData
     {
         return shapeType == ColliderShapeType.RECT;
     }
+}
+
+/// <summary>
+/// 战斗伤害类型
+/// </summary>
+public class BattleDamageType
+{
+    public const int none = 0;
+    
+    // 普攻
+    public const int pg = 0;
+    
+    // 被动
+    public const int bd = 0;
+    
+    // 大招
+    public const int dz = 0;
 }

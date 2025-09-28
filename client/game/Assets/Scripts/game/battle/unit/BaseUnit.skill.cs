@@ -34,19 +34,29 @@ public partial class BaseUnit
             skillObj.emiter.bulletId = skillConfig.bullet;
             skillObj.emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
         }
+
+        var damageType = BattleDamageType.none;
         
         // 技能类型
         if (skillConfig.skillDescribe.Equals("pugong"))
         {
             skillObj.skillType = EnumBattleSkillType.pg;
+            damageType = BattleDamageType.pg;
         }
         else if (skillConfig.skillDescribe.Equals("beidong"))
         {
             skillObj.skillType = EnumBattleSkillType.bd;
+            damageType = BattleDamageType.bd;
         }
         else if (skillConfig.skillDescribe.Equals("dazhao"))
         {
             skillObj.skillType = EnumBattleSkillType.dz;
+            damageType = BattleDamageType.dz;
+        }
+
+        if (skillObj.emiter != null)
+        {
+            skillObj.emiter.damageType = damageType;
         }
         
         skillObjList.Add(skillObj);

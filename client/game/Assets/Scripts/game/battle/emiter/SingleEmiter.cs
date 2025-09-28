@@ -53,6 +53,7 @@ public class SingleEmiter : BaseEmiter
             sourceUnit = unit,
             targetUnit = targetUnit,
             speed = moveSpeed,
+            damageType = damageType,
         };
         BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
         

@@ -9,6 +9,9 @@ public class BattleUnitManager : IManager
 {
     // 角色
     public Dictionary<int, BaseUnit> unitMap = new Dictionary<int, BaseUnit>();
+
+    // 可销毁的单位
+    public SList<BaseUnit> removeList = new SList<BaseUnit>();
     
     /// <summary>
     /// 帧刷新
@@ -16,9 +19,23 @@ public class BattleUnitManager : IManager
     /// <param name="delay"></param>
     public void onUpdate(float delay)
     {
+        removeList.clear();
         foreach (var kv in unitMap)
         {
-            kv.Value.onUpdate(delay);
+            if (kv.Value.canDestroy)
+            {
+                removeList.add(kv.Value);
+            }
+            else
+            {
+                kv.Value.onUpdate(delay);    
+            }
+        }
+        
+        foreach (var tmpUnit in removeList)
+        {
+            unitMap.Remove(tmpUnit.unitSerialId);
+            BattleManager.instance.unitPoolMgr.backToPool(tmpUnit);
         }
     }
     
