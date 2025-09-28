@@ -125,6 +125,9 @@ public class Scene2BattleType
     
     // 英雄释放技能
     public const int heroCastSkill = 12;
+    
+    // 惊吓完成
+    public const int rageOver = 13;
 }
 
 /// <summary>

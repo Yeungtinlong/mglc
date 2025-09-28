@@ -33,6 +33,10 @@ public partial class BattleUIManager
         {
             handleHeroCastSkill(param);
         }
+        else if (param.type == UI2SceneType.rageOver) // 惊吓完成
+        {
+            handleRageOver(param);
+        }
     }
 
     /// <summary>
@@ -96,6 +100,19 @@ public partial class BattleUIManager
         {
             type = Scene2BattleType.heroCastSkill,
             heroId = param.heroId,
+        });
+    }
+
+    /// <summary>
+    /// 惊吓完成
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleRageOver(UI2SceneParam param)
+    {
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.rageOver,
+            serialId = param.serialId,
         });
     }
 }

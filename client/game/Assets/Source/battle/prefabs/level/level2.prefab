@@ -1731,6 +1731,11 @@ PrefabInstance:
       propertyPath: nextPosObj
       value: 
       objectReference: {fileID: 4018444695645415224}
+    - target: {fileID: 2327308292506067483, guid: af7e963f782fb414c8e2d175d52fadeb,
+        type: 3}
+      propertyPath: isEntryTrain
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4106582057337219205, guid: af7e963f782fb414c8e2d175d52fadeb,
         type: 3}
       propertyPath: m_Name
@@ -1866,6 +1871,11 @@ PrefabInstance:
       propertyPath: nextPosObj
       value: 
       objectReference: {fileID: 6836292204261807461}
+    - target: {fileID: 2327308292506067483, guid: af7e963f782fb414c8e2d175d52fadeb,
+        type: 3}
+      propertyPath: isEntryTrain
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4106582057337219205, guid: af7e963f782fb414c8e2d175d52fadeb,
         type: 3}
       propertyPath: m_Name
@@ -2001,6 +2011,11 @@ PrefabInstance:
       propertyPath: nextPosObj
       value: 
       objectReference: {fileID: 276968909636257195}
+    - target: {fileID: 2327308292506067483, guid: af7e963f782fb414c8e2d175d52fadeb,
+        type: 3}
+      propertyPath: isEntryTrain
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4106582057337219205, guid: af7e963f782fb414c8e2d175d52fadeb,
         type: 3}
       propertyPath: m_Name
@@ -3337,6 +3352,11 @@ PrefabInstance:
       propertyPath: nextPosObj
       value: 
       objectReference: {fileID: 4198898198954637740}
+    - target: {fileID: 2327308292506067483, guid: af7e963f782fb414c8e2d175d52fadeb,
+        type: 3}
+      propertyPath: isEntryTrain
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4106582057337219205, guid: af7e963f782fb414c8e2d175d52fadeb,
         type: 3}
       propertyPath: m_Name
@@ -3472,6 +3492,11 @@ PrefabInstance:
       propertyPath: nextPosObj
       value: 
       objectReference: {fileID: 1759740512923659605}
+    - target: {fileID: 2327308292506067483, guid: af7e963f782fb414c8e2d175d52fadeb,
+        type: 3}
+      propertyPath: isEntryTrain
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4106582057337219205, guid: af7e963f782fb414c8e2d175d52fadeb,
         type: 3}
       propertyPath: m_Name
@@ -4138,6 +4163,11 @@ PrefabInstance:
       propertyPath: nextPosObj
       value: 
       objectReference: {fileID: 1179964558128897115}
+    - target: {fileID: 2327308292506067483, guid: af7e963f782fb414c8e2d175d52fadeb,
+        type: 3}
+      propertyPath: isEntryTrain
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4106582057337219205, guid: af7e963f782fb414c8e2d175d52fadeb,
         type: 3}
       propertyPath: m_Name
@@ -4389,6 +4419,11 @@ PrefabInstance:
       propertyPath: nextPosObj
       value: 
       objectReference: {fileID: 3492934019656193301}
+    - target: {fileID: 2327308292506067483, guid: af7e963f782fb414c8e2d175d52fadeb,
+        type: 3}
+      propertyPath: isEntryTrain
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4106582057337219205, guid: af7e963f782fb414c8e2d175d52fadeb,
         type: 3}
       propertyPath: m_Name

@@ -20,7 +20,7 @@ public class PathPosUI : MonoBehaviour
     [Tooltip("路径")]
     [SerializeField] private int pathNum = 1;
 
-    [FormerlySerializedAs("canBeAtk")] [Tooltip("是否已进入列车")]
+    [Tooltip("是否已进入列车")]
     public bool isEntryTrain = true;
     
     // 是否第一个路径点(入口点的下一个点)

@@ -58,6 +58,10 @@ public partial class BattleManager
         {
             heroCastSkill(param);
         }
+        else if (param.type == Scene2BattleType.rageOver) // 惊吓完成
+        {
+            rageOver(param);
+        }
     }
 
     /// <summary>
@@ -172,6 +176,18 @@ public partial class BattleManager
             {
                 unit.manualDzSkillCast(param);
             }
+        }
+    }
+
+    /// <summary>
+    /// 惊吓完成
+    /// </summary>
+    /// <param name="param"></param>
+    public void rageOver(Scene2BattleParam param)
+    {
+        if (instance.monsterUnitManager.unitMap.TryGetValue(param.serialId, out var unit))
+        {
+            unit.rageState = 2;
         }
     }
 }

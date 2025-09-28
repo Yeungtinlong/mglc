@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Monster : MonoBehaviour
+public partial class Monster : MonoBehaviour
 {
     // 单位Id
     [HideInInspector]
@@ -75,8 +75,15 @@ public class Monster : MonoBehaviour
             {
                 hpBar.updatePos(new Vector2(tmpPos.x, tmpPos.y + offsetY * 1.15F));
             }
-            
-            changeDir(posData.dir);
+
+            if (posData.isRage)
+            {
+                playRageAni(posData);
+            }
+            else
+            {
+                changeDir(posData.dir);    
+            }
         }
     }
 

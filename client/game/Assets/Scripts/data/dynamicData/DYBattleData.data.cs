@@ -81,6 +81,9 @@ public class UnitPosData
     
     // 方向
     public PathPosDir dir;
+    
+    // 是否惊吓
+    public bool isRage;
 }
 
 /// <summary>

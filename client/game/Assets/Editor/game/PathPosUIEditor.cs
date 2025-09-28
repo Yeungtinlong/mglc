@@ -21,7 +21,7 @@ public class PathPosUIEditor : Editor
         EditorGUILayout.PropertyField(serializedObject.FindProperty("isEntryPos"));
         
         // 是否可被攻击
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("canBeAtk"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("isEntryTrain"));
         
         // 根据 isEntryPos 的值决定是否显示 pathNum 字段
         if (pathPosUI.isEntryPos)

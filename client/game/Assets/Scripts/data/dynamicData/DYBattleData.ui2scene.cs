@@ -40,6 +40,9 @@ public class UI2SceneType
     
     // 英雄技能释放
     public const int heroCastSkill = 5;
+    
+    // 惊吓完成
+    public const int rageOver = 6;
 }
 
 /// <summary>
@@ -52,4 +55,7 @@ public class UI2SceneParam
 
     // 英雄Id
     public int heroId;
+
+    // 唯一标识
+    public int serialId;
 }

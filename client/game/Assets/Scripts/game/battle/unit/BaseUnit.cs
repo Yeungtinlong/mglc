@@ -30,6 +30,9 @@ public partial class BaseUnit : IPoolObject
     // 是否已进入列车
     public bool isEntry;
 
+    // 是否被惊吓过 0未被惊吓 1惊吓中 2惊吓结束
+    public int rageState = 0;
+    
     // 是否可销毁
     public bool canDestroy;
     
@@ -100,6 +103,12 @@ public partial class BaseUnit : IPoolObject
         {
             return;
         }
+
+        // 惊吓中不移动位置
+        if (rageState == 1)
+        {
+            return;
+        }
         
         var tmpVec = targetParam.pos - posVec;
         var tmpDir = tmpVec.normalized;
@@ -117,21 +126,29 @@ public partial class BaseUnit : IPoolObject
 
         posVec += tmpDir * moveDistance;
 
+        var isTmpRage = rageState == 0 && posParam.isEntry;
         if (!DYBattleData.shareData().posMap.TryGetValue(unitSerialId, out var posData))
         {
             posData = new UnitPosData()
             {
                 pos = posVec,
                 dir = posParam.dir,
+                isRage = isTmpRage,
             };
             DYBattleData.shareData().posMap[unitSerialId] = posData;
         }
         else
         {
             posData.pos = posVec;
-            posData.dir = posParam.dir;
+            posData.isRage = isTmpRage;
         }
 
+        // 惊吓中
+        if (isTmpRage)
+        {
+            rageState = 1;
+        }
+        
         // 到达目标位置, 寻找下一个目标位置
         if (isArrive)
         {
@@ -171,7 +188,7 @@ public partial class BaseUnit : IPoolObject
         emiterArr = null;
         shapeData = null;
         isEntry = false;
-        
+        rageState = 0;
         // buff
         buffObjList.Clear();
         needRemoveBuffObjList.Clear();

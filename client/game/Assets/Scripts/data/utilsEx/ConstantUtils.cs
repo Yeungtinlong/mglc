@@ -73,6 +73,12 @@ public class ConstantUtils
     public static readonly int walkRight = Animator.StringToHash("walk_right");
     public static readonly int walkRightUp = Animator.StringToHash("walk_right_up");
     public static readonly int walkRightDown = Animator.StringToHash("walk_right_down");
+    
+    // 惊吓
+    public static readonly int rageLeft = Animator.StringToHash("rage_left");
+    
+    // 奔跑
+    public static readonly int runLeft = Animator.StringToHash("run_left");
     #endregion
     
 }
