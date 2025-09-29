@@ -79,7 +79,7 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
     /// <param name="obj"></param>
     public void initPathPos(GameObject obj)
     {
-        var pathPosObj = obj.transform.Find("gPathPos").gameObject;
+        var pathPosObj = obj.transform.Find("gTrain/gCarriage/gPathPos").gameObject;
         if (pathPosObj == null)
         {
             Ctrl.errorLog("未配置路径点或者路径点父节点名字不是gPathPos");
@@ -98,7 +98,7 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
     /// <param name="obj"></param>
     public void initPedestal(GameObject obj)
     {
-        var pathPosObj = obj.transform.Find("gPedestal").gameObject;
+        var pathPosObj = obj.transform.Find("gTrain/gCarriage/gPedestal").gameObject;
         if (pathPosObj == null)
         {
             Ctrl.errorLog("未配置基座节点点或者节点名字不是gPedestal");

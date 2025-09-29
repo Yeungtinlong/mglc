@@ -16,7 +16,7 @@ public partial class TrainUIManager
     /// </summary>
     private void ladderStart()
     {
-        windowParentObj = transform.Find("gLadder").gameObject;
+        windowParentObj = transform.Find("gCarriage/gLadder").gameObject;
         var ladderArr = windowParentObj.GetComponentsInChildren<LadderUI>();
         for (int i = 0; i < ladderArr.Length; i++)
         {

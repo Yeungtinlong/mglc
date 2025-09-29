@@ -12,7 +12,7 @@ public partial class TrainUIManager
     
     private void wheelStart()
     {
-        wheelObj = transform.Find("l1").gameObject;
+        wheelObj = transform.Find("gCarriage/wheel").gameObject;
         wheelAni = wheelObj.GetComponent<Animator>();
         wheelAni.enabled = false;
     }

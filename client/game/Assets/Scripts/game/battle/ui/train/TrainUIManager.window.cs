@@ -16,7 +16,7 @@ public partial class TrainUIManager
     /// </summary>
     private void windowStart()
     {
-        windowParentObj = transform.Find("gWindow").gameObject;
+        windowParentObj = transform.Find("gCarriage/gWindow").gameObject;
         var windowArr = windowParentObj.GetComponentsInChildren<TrainWindownUI>();
         for (int i = 0; i < windowArr.Length; i++)
         {
