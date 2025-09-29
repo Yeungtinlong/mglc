@@ -18,5 +18,8 @@ public partial class TrainUIManager : MonoBehaviour
 
         // 站台
         stationStart();
+
+        // 梯子
+        ladderStart();
     }
 }

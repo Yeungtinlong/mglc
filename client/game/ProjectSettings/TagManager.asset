@@ -62,3 +62,6 @@ TagManager:
   - name: popupText
     uniqueID: 2914038797
     locked: 0
+  - name: rageText
+    uniqueID: 3014893867
+    locked: 0

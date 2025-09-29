@@ -29,6 +29,10 @@ public partial class Monster
             serialId = unitSerialId,
         });
         playRunAni(_ragePosData);
+        if (rageTextUIComp != null)
+        {
+            rageTextUIComp.hide();    
+        }
     }
     
     private int getRageTargetAnimation(PathPosDir toDir)

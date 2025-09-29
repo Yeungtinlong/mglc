@@ -1,5 +1,7 @@
+using System;
 using ShineEngine;
 using UnityEngine;
+using Random = System.Random;
 
 public partial class BattleUIManager
 {
@@ -37,6 +39,7 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.trainMove)
         {
+            instance.trainUIManager.playLadderCompCloseAni();
             instance.trainUIManager.playWindowCloseAni(() =>
             {
                 instance.trainUIManager.playWheelStart();
@@ -68,7 +71,7 @@ public partial class BattleUIManager
     {
         instance.bgMoveUIComp.canMove = false;
         instance.trainUIManager.playWindowOpenAni();
-            
+        instance.trainUIManager.playLadderOpenAni();
         TimeDriver.instance.setTimeOut(() =>
         {
             instance.trainUIManager.playWheelStop();
@@ -97,6 +100,15 @@ public partial class BattleUIManager
             var hpBarComp = hpObj.GetComponent<HpBar>();
             hpBarComp.unitSerialId = param.serialId;
             hpBarComp.setHp(param.curHp, param.maxHp);
+
+            // 惊吓
+            RageTextUI rageTextUIComp = null;
+            if (MathUtils.randomRange2(1, 100) <= GConstant.talkProbability)
+            {
+                var rageTextObj = getRageTextObj();
+                rageTextUIComp = rageTextObj.GetComponent<RageTextUI>();
+                rageTextUIComp.setText(monsterConfig.talk[MathUtils.randomRange(0, monsterConfig.talk.Length - 1)]);
+            }
             
             // 创建怪物
             var obj = arg3 as GameObject;
@@ -105,6 +117,7 @@ public partial class BattleUIManager
             monsterComp.unitId = param.unitId;
             monsterComp.unitSerialId = param.serialId;
             monsterComp.hpBar = hpBarComp;
+            monsterComp.rageTextUIComp = rageTextUIComp;
             monsterComp.resetData();
             monsterObj.transform.position = param.pos;
             monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);

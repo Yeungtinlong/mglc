@@ -43,6 +43,14 @@ public partial class Monster : MonoBehaviour
         get => _dir;
         set => _dir = value;
     }
+    
+    // 惊吓气泡
+    private RageTextUI _rageTextUIComp;
+    public RageTextUI rageTextUIComp
+    {
+        get => _rageTextUIComp;
+        set => _rageTextUIComp = value;
+    }
 
     // 是否惊吓 0未惊吓 1惊吓中 2已惊吓
     public int rageState = 0;
@@ -84,6 +92,10 @@ public partial class Monster : MonoBehaviour
             {
                 rageState = 1;
                 playRageAni(posData);
+                if (rageTextUIComp != null)
+                {
+                    rageTextUIComp.show(new Vector2(tmpPos.x, tmpPos.y + offsetY * 2.4F));
+                }
             }
             else
             {

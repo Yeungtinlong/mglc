@@ -11,7 +11,10 @@ public partial class BattleUIManager
     
     [Tooltip("飘字对象池")]
     public BattleGameObjectPool popupTextPool;
-
+    
+    [Tooltip("惊吓对象池")]
+    public BattleGameObjectPool rageTextPool;
+    
     /// <summary>
     /// 血条对象
     /// </summary>
@@ -41,11 +44,27 @@ public partial class BattleUIManager
     }
 
     /// <summary>
+    /// 惊吓对象
+    /// </summary>
+    /// <returns></returns>
+    public GameObject getRageTextObj()
+    {
+        var rageTextObj = rageTextPool.getFromPool();
+        rageTextObj.SetActive(false);
+        return rageTextObj;
+    }
+    public void backRageTextObj(GameObject obj)
+    {
+        rageTextPool.backToPool(obj);
+    }
+    
+    /// <summary>
     /// 池对象销毁
     /// </summary>
     public void poolDestroyBattle()
     {
         hpPool.destroy();
         popupTextPool.destroy();
+        rageTextPool.destroy();
     }
 }
