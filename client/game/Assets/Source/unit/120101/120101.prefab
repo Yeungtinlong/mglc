@@ -74,8 +74,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 224129337
-  m_SortingLayer: 4
-  m_SortingOrder: 0
+  m_SortingLayer: 5
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 69775222ce6874245b7b8909e6b46aba, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -124,6 +124,7 @@ MonoBehaviour:
   unitSerialId: 0
   _transitionDuration: 0.2
   _useSmoothTransition: 1
+  rageState: 0
 --- !u!114 &5693137037588626513
 MonoBehaviour:
   m_ObjectHideFlags: 0
