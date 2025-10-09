@@ -122,6 +122,7 @@ public class GFGUIControl : FGUIControl
 		ItemMainGoNewChapterBtn.KEYS.registFGUI();
 		ItemMainGoBtn.KEYS.registFGUI();
 		ItemMainContent.KEYS.registFGUI();
+		BoardLevelPerfectTip.KEYS.registFGUI();
 		ItemMainChapterIcon.KEYS.registFGUI();
 
 		// auto add pkg UINavigation

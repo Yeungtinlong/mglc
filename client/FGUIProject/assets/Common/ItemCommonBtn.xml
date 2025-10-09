@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,82" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <loader id="n4_sztf" name="icon" xy="0,0" size="200,82" url="ui://qqeb7ivjsztfoy1ol8"/>
+    <text id="n5_sztf" name="title" xy="37,20" pivot="0.5,0.5" size="124,42" font="ui://qqeb7ivjta6eeaaa33" fontSize="30" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="继续挑战"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

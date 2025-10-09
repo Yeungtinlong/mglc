@@ -26,12 +26,7 @@ public partial class LayerMainLogic
         model.goBtn.onClick.Set(onGo);
         
         // 前往最新章节
-        model.goChapterBtn.onClick.Set(() =>
-        {
-            hideChapterAniItem();
-            goChapter(0);
-            playChapterAni();
-        });
+        model.goChapterBtn.onClick.Set(goNewChapterBtn);
         
         minChapterId = AdventureSystemUtils.minChapterId;
         maxChapterId = AdventureSystemUtils.maxShowChapterId;
@@ -378,10 +373,26 @@ public partial class LayerMainLogic
             return;
         }
         
+        // 是否三星通关
+        var itemData = AdventureSystemUtils.getLevelItemData(AdventureSystemUtils.curLevelId);
+        if (itemData.star == 3)
+        {
+            BoardLevelPerfectTipLogic.show();
+            return;
+        }
+        
+        startBattle();
+    }
+
+    /// <summary>
+    /// 开始战斗
+    /// </summary>
+    public void startBattle()
+    {
         DYBattleData.shareData().isUIBattleStart = true;
         UIBattleLogic.show();
     }
-
+    
     /// <summary>
     /// 前往章节(指定关卡)
     /// </summary>
@@ -392,5 +403,15 @@ public partial class LayerMainLogic
         chapterEvt.type = chapterEvt.goChapterType();
         chapterEvt.level = level;
         chapterEvt.dispatch();
+    }
+
+    /// <summary>
+    /// 前往最新章节
+    /// </summary>
+    public void goNewChapterBtn()
+    {
+        hideChapterAniItem();
+        goChapter(0);
+        playChapterAni();
     }
 }

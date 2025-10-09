@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="660,450" designImage="ui://jnq181g9sztfr" designImageOffsetX="-46" designImageOffsetY="-433">
+  <displayList>
+    <image id="n1_sztf" name="n1" src="sztfoy1ola" fileName="textures/bg_2j_diban.png" pkg="qqeb7ivj" xy="15,78" size="628,363"/>
+    <image id="n0_sztf" name="n0" src="sztfoy1olb" fileName="textures/bg_2j_dibant.png" pkg="qqeb7ivj" xy="21,13"/>
+    <text id="n2_sztf" name="titleLb" xy="296,26" pivot="0.5,0.5" size="72,46" font="ui://qqeb7ivjta6eeaaa33" fontSize="34" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="提示"/>
+    <text id="n3_sztf" name="descLb" xy="93,206" pivot="0.5,0.5" size="469,42" font="ui://qqeb7ivjta6eeaaa33" fontSize="30" color="#ffffff" align="center" strokeColor="#000000" strokeSize="4" text="已经完美通关，是否挑战最新关卡?"/>
+    <component id="n4_sztf" name="continueBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="106,318"/>
+    <component id="n6_sztf" name="goBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="352,318">
+      <Button title="前往最新" icon="ui://qqeb7ivjsztfoy1ol9"/>
+    </component>
+  </displayList>
+</component>

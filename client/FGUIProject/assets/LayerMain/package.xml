@@ -25,6 +25,8 @@
     <component id="rdoxn" name="ItemMainContent.xml" path="/"/>
     <component id="upueo" name="ItemMainChapterIcon.xml" path="/"/>
     <image id="upuep" name="bg_suozi.png" path="/textures/"/>
+    <component id="sztfq" name="BoardLevelPerfectTip.xml" path="/" exported="true"/>
+    <image id="sztfr" name="二级弹窗字号-1334.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
