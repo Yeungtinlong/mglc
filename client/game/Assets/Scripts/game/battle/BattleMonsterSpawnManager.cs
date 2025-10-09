@@ -299,7 +299,7 @@ public class BattleMonsterSpawnManager
         var entryCountMap = new SMap<int, int>();
         // 已完成预生成的入口数
         var entryOverCount = 0;
-        var maxEntryOverCount = BattleManager.instance.battleDataManager.getMaxPreEntryCount();
+        var maxEntryOverCount = platformConfig.waveid.Length;
         while (count <= maxCount)
         {
             preMonsterTime += delay;
