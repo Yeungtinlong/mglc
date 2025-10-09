@@ -4,14 +4,35 @@ using UnityEngine;
 
 public class MapPathPosUI : MonoBehaviour
 {
-    private void Start()
+    /// <summary>
+    /// 初始化路径点数据
+    /// </summary>
+    public void initPathData()
+    {
+        var param = new Scene2BattleParam()
+        {
+            type = Scene2BattleType.pathPos,
+        };
+        
+        // 路径列表
+        var pathList = getPathList();
+        param.pathList = pathList;
+        
+        // 设置怪物行走路径点
+        BattleManager.instance.scene2BattleAction?.Invoke(param);
+    }
+    
+    /// <summary>
+    /// 获取路径
+    /// </summary>
+    /// <returns></returns>
+    public List<List<PathPos>> getPathList()
     {
         // 所有路径点
         var allPathPosList = GetComponentsInChildren<PathPosUI>();
         
         // 入口点
         var entryList = new SList<GameObject>();
-        
         for (int i = 0; i < allPathPosList.Length; i++)
         {
             if (allPathPosList[i].isEntryPos)
@@ -40,7 +61,7 @@ public class MapPathPosUI : MonoBehaviour
             else
             {
                 Ctrl.errorLog("地图入口{0}未配置下一个路径点", i+1);
-                return;
+                return null;
             }
         }
         
@@ -94,12 +115,7 @@ public class MapPathPosUI : MonoBehaviour
             
             pathList.Add(tmpPathList);
         }
-        
-        // 设置怪物行走路径点
-        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
-        {
-            type = Scene2BattleType.pathPos,
-            pathList = pathList,
-        });
+
+        return pathList;
     }
 }

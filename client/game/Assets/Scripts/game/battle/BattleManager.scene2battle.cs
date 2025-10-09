@@ -66,6 +66,10 @@ public partial class BattleManager
         {
             trainStopOver(param);
         }
+        else if (param.type == Scene2BattleType.monsterSpawnPos) // 怪物生成点
+        {
+            monsterSpawnPos(param);
+        }
     }
 
     /// <summary>
@@ -201,7 +205,19 @@ public partial class BattleManager
     /// <param name="param"></param>
     public void trainStopOver(Scene2BattleParam param)
     {
+        instance.monsterUnitManager.setMonsterCanMove();
+        
         // 可以出怪了
         instance.monsterSpawnManager.canSpawnMonster = true;
+    }
+    
+    /// <summary>
+    /// 怪物生成点
+    /// </summary>
+    /// <param name="param"></param>
+    public void monsterSpawnPos(Scene2BattleParam param)
+    {
+        instance.battleDataManager.preMonsterSpawnPosMap = param.preMonsterSpawnMap;
+        instance.battleDataManager.monsterSpawnPosMap = param.monsterSpawnMap;
     }
 }

@@ -11,6 +11,10 @@ public partial class Monster : MonoBehaviour
     [HideInInspector]
     public int unitSerialId;
 
+    // 预生成怪位置点Id
+    [HideInInspector] 
+    public int preMonsterPosId;
+    
     private SpriteRenderer _spriteRenderer;
 
     // 动画
@@ -73,6 +77,24 @@ public partial class Monster : MonoBehaviour
     public void updatePos()
     {
         if (unitSerialId < 0) return;
+
+        var baseUnit = BattleManager.instance.getMonsterUnitBySerialId(unitSerialId);
+        if (baseUnit == null)
+        {
+            return;
+        }
+
+        // 在站台上
+        if (!baseUnit.isCanMove && preMonsterPosId > 0)
+        {
+            var posObj = BattleUIManager.instance.trainUIManager.idObjMap[preMonsterPosId];
+            if (posObj != null)
+            {
+                changeDir(PathPosDir.RIGHT);
+                transform.position = posObj.transform.position;
+                return;
+            }
+        }
         
         if (DYBattleData.shareData().posMap.TryGetValue(unitSerialId, out var posData))
         {

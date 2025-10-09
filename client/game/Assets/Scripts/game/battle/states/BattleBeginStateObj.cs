@@ -15,6 +15,15 @@ public class BattleBeginStateObj : BaseBattleStateObj
         base.doEnter();
         showLog("[系统战斗状态] 准备开始战斗 ", targetObject.dyData().serialID);
         targetObject.dyData().beginBattleTime = 0;
+        
+        var battleData = DYBattleData.shareData();
+        var level = AdventureSystemUtils.curLevelId;
+        battleData.level = level;
+
+        var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
+        BattleManager.instance.monsterSpawnManager.initPlatformData(platformList);
+        
+        targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 
     public override void doUpdate(int dt)

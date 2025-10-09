@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -8,23 +9,66 @@ public partial class BattleDataManager
 {
     // 路径点数据
     public List<List<PathPos>> pathList = new ();
+
+    // 预生成怪物位置点数据
+    public SMap<int, SList<MonsterSpawnPos>> preMonsterSpawnPosMap = new ();
+    
+    // 生成怪物位置点数据
+    public SMap<int, SList<MonsterSpawnPos>> monsterSpawnPosMap = new ();
+
+    /// <summary>
+    /// 最大预生成怪数量
+    /// </summary>
+    /// <param name="entry"></param>
+    /// <returns></returns>
+    public int getMaxPreMonsterSpawnCount(int entry)
+    {
+        if (!preMonsterSpawnPosMap.contains(entry))
+        {
+            return 0;
+        }
+        return preMonsterSpawnPosMap[entry].Count;
+    }
+
+    /// <summary>
+    /// 预生成怪入口数
+    /// </summary>
+    /// <returns></returns>
+    public int getMaxPreEntryCount()
+    {
+        return preMonsterSpawnPosMap.Count;
+    }
+    
+    /// <summary>
+    /// 怪物生成点
+    /// </summary>
+    /// <param name="entry"></param>
+    /// <returns></returns>
+    public SList<MonsterSpawnPos> monsterSpawnPosList(int entry)
+    {
+        return monsterSpawnPosMap[entry];
+    }
     
     /// <summary>
     /// 获取起始位置点
     /// </summary>
-    /// <param name="startIndex"></param>
+    /// <param name="startIndex">第几条路径(-1)</param>
+    /// <param name="isPreMonster">是否预生成怪</param>
     /// <returns></returns>
-    public PathPosParam getStartPosParam(int startIndex)
+    public PathPosParam getStartPosParam(int startIndex, int prePosIndex = -1)
     {
-        var pathPos = pathList[startIndex][0];
+        var spawnPosData = prePosIndex >= 0 ? 
+            preMonsterSpawnPosMap[startIndex + 1].get(prePosIndex) : 
+            monsterSpawnPosMap[startIndex + 1].get(0);
         return new PathPosParam()
         {
             startIndex = startIndex,
             posIndex = 0,
-            nextIndex = pathPos.nextIndex,
-            pos = getRandomPos(pathPos.bounds),
-            dir = pathPos.dir,
-            isEntry = pathPos.isEntry,
+            nextIndex = 0,
+            pos = spawnPosData.pos,
+            dir = spawnPosData.dir,
+            isEntry = false,
+            preMonsterPosId = spawnPosData.preMonsterPosId,
         };
     }
 

@@ -25,6 +25,7 @@ public class BattleMonsterSpawnManager
     public bool isPrepareEntryStation;
     // 是否可以出怪
     public bool canSpawnMonster;
+    
     // 怪物波次数据
     public SMap<int, MonsterWaveParam> monsterWaveMap = new();
     
@@ -44,6 +45,9 @@ public class BattleMonsterSpawnManager
         monsterTime = 0;
         isPrepareEntryStation = false;
         DYBattleData.shareData().entryIdList = getEntryIdList();
+        
+        // 预生成怪
+        preMonsterSpawn(platformIndex);
     }
     
     /// <summary>
@@ -98,6 +102,8 @@ public class BattleMonsterSpawnManager
                     {
                         type = Battle2SceneType.trainPrepareEnterStation,
                     });
+                    
+                    preMonsterSpawn(platformIndex + 1);
                 }
             }
             else if (platformIndex < maxPlatformIndex) // 行驶结束
@@ -153,8 +159,14 @@ public class BattleMonsterSpawnManager
 
             if (monsterTime >= waveParam.nextMonsterTime)
             {
-                waveParam.monterNum++;
+                if (waveParam.curMonsterNum <= waveParam.monterNum && waveParam.monterNum > 0)
+                {
+                    waveParam.curMonsterNum += 1; 
+                    continue;
+                }
                 
+                waveParam.curMonsterNum += 1;
+                waveParam.monterNum += 1; 
                 spawnMonster(waveConfig.monster, waveConfig);
                 
                 // 出怪
@@ -223,7 +235,7 @@ public class BattleMonsterSpawnManager
     /// <summary>
     /// 生成怪物
     /// </summary>
-    public void spawnMonster(int monsterId, GLevelWaveConfig waveConfig)
+    public void spawnMonster(int monsterId, GLevelWaveConfig waveConfig, int prePosIndex = -1)
     {
         var unitId = monsterId;
 
@@ -231,7 +243,7 @@ public class BattleMonsterSpawnManager
         var attrKvList = new List<AttributeKVData>();
         attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = waveConfig.hp});
         
-        var startPosParam = BattleManager.instance.getStartPosParam(waveConfig.entry - 1);
+        var startPosParam = BattleManager.instance.getStartPosParam(waveConfig.entry - 1, prePosIndex);
         var startPos = new Vector3(startPosParam.pos.x, startPosParam.pos.y, 0);
         var baseUnit = BattleManager.instance.monsterUnitManager.createMonsterUnit(new CreateBattleUnitParam()
         {
@@ -241,6 +253,7 @@ public class BattleMonsterSpawnManager
             attrKvList = attrKvList,
             moveSpeed = monsterConfig.speed,
         });
+        baseUnit.isCanMove = prePosIndex == -1;
         
         // 创建怪物对象
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
@@ -251,6 +264,7 @@ public class BattleMonsterSpawnManager
             pos = startPos,
             maxHp = baseUnit.maxHp,
             curHp = baseUnit.hp,
+            preMonsterPosId = startPosParam.preMonsterPosId,
         });
     }
 
@@ -267,6 +281,79 @@ public class BattleMonsterSpawnManager
             entryIdList.Add(waveConfig.entry);
         }
         return entryIdList;
+    }
+
+    /// <summary>
+    /// 预生成怪物
+    /// </summary>
+    /// <param name="platformIndex"></param>
+    public void preMonsterSpawn(int platformIndex)
+    {
+        float delay = 0.016F;
+        var preMonsterTime = 0F;
+        var platformConfig = platformConfigList[platformIndex];
+        var maxCount = 10000;
+        var count = 0;
+
+        // 每个入口生成怪物数
+        var entryCountMap = new SMap<int, int>();
+        // 已完成预生成的入口数
+        var entryOverCount = 0;
+        var maxEntryOverCount = BattleManager.instance.battleDataManager.getMaxPreEntryCount();
+        while (count <= maxCount)
+        {
+            preMonsterTime += delay;
+
+            if (entryOverCount >= maxEntryOverCount)
+            {
+                break;
+            }
+            
+            foreach (var waveId in platformConfig.waveid)
+            {
+                var waveConfig = GLevelWaveConfig.getG(waveId);
+                if (waveConfig == null)
+                {
+                    Ctrl.errorLog("怪物波次配置异常", waveId);
+                    continue;
+                }
+
+                if (!entryCountMap.tryGetValue(waveConfig.entry, out var spawnCount))
+                {
+                    entryCountMap[waveConfig.entry] = 0;
+                    spawnCount = 0;
+                }
+                var maxSpawnCount = BattleManager.instance.battleDataManager.getMaxPreMonsterSpawnCount(waveConfig.entry);
+                if (spawnCount >= maxSpawnCount)
+                {
+                    entryOverCount++;
+                    continue;
+                }
+                
+                var waveParam = getMonsterWaveParam(waveConfig);
+                if (preMonsterTime >= waveParam.nextMonsterTime)
+                {
+                    waveParam.monterNum += 1;
+                    spawnMonster(waveConfig.monster, waveConfig, spawnCount);
+                    waveParam.nextMonsterTime += waveParam.monsterRate;
+                    entryCountMap[waveConfig.entry] = spawnCount + 1;
+                }
+            }
+            count += 1;
+        }
+
+        foreach (var waveId in platformConfig.waveid)
+        {
+            var waveConfig = GLevelWaveConfig.getG(waveId);
+            var waveParam = getMonsterWaveParam(waveConfig);
+            waveParam.nextMonsterTime = waveParam.monsterRate * (waveParam.monterNum + 1);
+        }
+
+        // 默认第1战预生成的怪是可以移动的
+        if (platformIndex == 0)
+        {
+            BattleManager.instance.monsterUnitManager.setMonsterCanMove();    
+        }
     }
     
     /// <summary>

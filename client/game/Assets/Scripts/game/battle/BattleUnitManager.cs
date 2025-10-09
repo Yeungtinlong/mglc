@@ -159,4 +159,7 @@ public class CreateBattleUnitParam
 
     // npc类型
     public int npcType;
+
+    // 第几站
+    public int platform;
 }

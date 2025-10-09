@@ -35,6 +35,9 @@ public partial class BaseUnit : IPoolObject
     
     // 是否可销毁
     public bool canDestroy;
+
+    // 列车进站前不可移动
+    public bool isCanMove;
     
     // 是否死亡
     public bool isDie
@@ -104,6 +107,11 @@ public partial class BaseUnit : IPoolObject
             return;
         }
 
+        if (!isCanMove)
+        {
+            return;
+        }
+        
         // 惊吓中不移动位置
         if (rageState == 1)
         {

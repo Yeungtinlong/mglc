@@ -116,6 +116,7 @@ public partial class BattleUIManager
             var monsterComp = monsterObj.GetComponent<Monster>();
             monsterComp.unitId = param.unitId;
             monsterComp.unitSerialId = param.serialId;
+            monsterComp.preMonsterPosId = param.preMonsterPosId;
             monsterComp.hpBar = hpBarComp;
             monsterComp.rageTextUIComp = rageTextUIComp;
             monsterComp.resetData();
@@ -223,6 +224,11 @@ public partial class BattleUIManager
                     backHpObj(monsterComp.hpBar.gameObject);
                 }
                 
+                // 惊吓
+                if (monsterComp.rageTextUIComp)
+                {
+                    monsterComp.rageTextUIComp.hide();
+                }
                 // 怪物
                 instance.objDict.Remove(param.serialId);
                 BattleObjectPool.instance.backToPool(tmpObj);

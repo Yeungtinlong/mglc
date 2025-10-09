@@ -28,6 +28,7 @@ public class BattleMonsterUnitManager : BattleUnitManager
         unit.targetParam = unitParam.targetPosParam;
         unit.isEntry = unitParam.posParam.isEntry;
         unit.rageState = 0;
+        unit.isCanMove = false;
         
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = NPCType.monster;
@@ -41,5 +42,16 @@ public class BattleMonsterUnitManager : BattleUnitManager
         unitMap.Add(unit.unitSerialId, unit);
         
         return unit;
+    }
+
+    /// <summary>
+    /// 设置怪物可移动
+    /// </summary>
+    public void setMonsterCanMove()
+    {
+        foreach (var kv in unitMap)
+        {
+            kv.Value.isCanMove = true;
+        }
     }
 }

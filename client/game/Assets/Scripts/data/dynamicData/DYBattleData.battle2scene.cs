@@ -78,4 +78,7 @@ public class Battle2SceneParam
 
     // npc类型
     public int npcType;
+    
+    // 预生成怪物位置点Id
+    public int preMonsterPosId;
 }

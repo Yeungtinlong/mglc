@@ -104,11 +104,12 @@ public partial class BattleManager
     /// <summary>
     /// 获取起始位置点
     /// </summary>
-    /// <param name="startIndex"></param>
+    /// <param name="pathNum"></param>
+    /// <param name="prePosIndex"></param>
     /// <returns></returns>
-    public PathPosParam getStartPosParam(int startIndex)
+    public PathPosParam getStartPosParam(int pathNum, int prePosIndex = -1)
     {
-        return battleDataManager.getStartPosParam(startIndex);
+        return battleDataManager.getStartPosParam(pathNum, prePosIndex);
     }
     
     /// <summary>
@@ -122,12 +123,22 @@ public partial class BattleManager
     }
 
     /// <summary>
-    /// 所谓怪单位
+    /// 所有怪单位
     /// </summary>
     /// <returns></returns>
     public Dictionary<int, BaseUnit> getAllMonsterUnit()
     {
         return monsterUnitManager.unitMap;
+    }
+    
+    /// <summary>
+    /// 获取怪单位
+    /// </summary>
+    /// <param name="serialId"></param>
+    /// <returns></returns>
+    public BaseUnit getMonsterUnitBySerialId(int serialId)
+    {
+        return monsterUnitManager.getUnitBySerialId(serialId);
     }
     
     /// <summary>

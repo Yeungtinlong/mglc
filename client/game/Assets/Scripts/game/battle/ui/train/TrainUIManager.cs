@@ -16,10 +16,16 @@ public partial class TrainUIManager : MonoBehaviour
         // 窗户
         windowStart();
 
-        // 站台
-        stationStart();
-
         // 梯子
         ladderStart();
+    }
+
+    /// <summary>
+    /// 初始化列车数据
+    /// </summary>
+    public void initTrainData()
+    {
+        // 站台数据
+        initStationData();
     }
 }

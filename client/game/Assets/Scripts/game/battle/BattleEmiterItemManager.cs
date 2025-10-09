@@ -177,7 +177,7 @@ public partial class BattleEmiterItemManager
         foreach (var pair in unitMap)
         {
             var target = pair.Value;
-            if (target == null || target.isDie) continue;
+            if (target == null || target.isDie || !target.isEntry) continue;
             
             // 自身源单位不判定
             if (itemData.sourceUnit != null && target.unitSerialId == itemData.sourceUnit.unitSerialId)
@@ -245,6 +245,7 @@ public partial class BattleEmiterItemManager
         });
         if (isDie)
         {
+            itemData.targetUnit.isEntry = false;
             itemData.targetUnit.canDestroy = true;
         }
     }

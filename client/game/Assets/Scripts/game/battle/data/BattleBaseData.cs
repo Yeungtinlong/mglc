@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShineEngine;
 using UnityEngine;
 
 public class BattleBaseData
@@ -131,6 +132,9 @@ public class Scene2BattleType
     
     // 火车完全停下
     public const int trainStopOver = 14;
+    
+    // 怪物生成点
+    public const int monsterSpawnPos = 15;
 }
 
 /// <summary>
@@ -170,6 +174,12 @@ public class Scene2BattleParam
 
     // npc类型
     public int npcType;
+
+    // 怪物预生成点
+    public SMap<int, SList<MonsterSpawnPos>> preMonsterSpawnMap;
+    
+    // 怪物生成点
+    public SMap<int, SList<MonsterSpawnPos>> monsterSpawnMap;
 }
 
 /// <summary>
@@ -197,6 +207,24 @@ public class PathPos
 }
 
 /// <summary>
+/// 怪物生成位置数据
+/// </summary>
+public class MonsterSpawnPos
+{
+    // 位置
+    public Vector2 pos;
+    
+    // 朝向
+    public PathPosDir dir;
+
+    // 是否预生成
+    public bool isPreSpawn;
+
+    // 预生成怪物位置点Id
+    public int preMonsterPosId;
+}
+
+/// <summary>
 /// 路径点参数
 /// </summary>
 public class PathPosParam
@@ -218,6 +246,9 @@ public class PathPosParam
 
     // 是否已进入列车
     public bool isEntry;
+
+    // 预生成怪物位置点Id
+    public int preMonsterPosId;
 }
 
 /// <summary>
@@ -254,6 +285,12 @@ public class MonsterWaveParam
     
     // 该波次是否已结束
     public bool isOver;
+
+    // 当前怪物数(预出怪逻辑使用)
+    public int curMonsterNum;
+
+    // 预生成怪是否完成
+    public bool isPreSpawnOver;
 }
 
 /// <summary>

@@ -68,7 +68,7 @@ public partial class BaseUnit
         var tmpList = new List<BaseUnit>();
         foreach (var kv in unitMap)
         {
-            if (kv.Value.isDie) continue;
+            if (kv.Value.isDie || !kv.Value.isEntry) continue;
             
             tmpList.Add(kv.Value);
         }

@@ -16,7 +16,7 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
             BattleManager.instance.scene2BattleAction.Invoke(new Scene2BattleParam()
             {
                 type = Scene2BattleType.helperState,
-                helperState = EnumSysBattleState.inBattle,
+                helperState = EnumSysBattleState.beginBattle,
             });
         });
     }
@@ -69,8 +69,9 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         var trainnUIManager = trainObj.GetComponent<TrainUIManager>();
         if (trainnUIManager == null)
         {
-            trainObj.AddComponent<TrainUIManager>();
+            trainnUIManager = trainObj.AddComponent<TrainUIManager>();
         }   
+        trainnUIManager.initTrainData();
     }
     
     /// <summary>
@@ -88,8 +89,10 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         var mapPathComp = pathPosObj.GetComponent<MapPathPosUI>();
         if (mapPathComp == null)
         {
-            pathPosObj.AddComponent<MapPathPosUI>();
-        }    
+            mapPathComp = pathPosObj.AddComponent<MapPathPosUI>();
+        }
+        
+        mapPathComp.initPathData();
     }
 
     /// <summary>
