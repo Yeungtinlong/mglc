@@ -3009,6 +3009,11 @@ PrefabInstance:
       propertyPath: pathNum
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1293625497018938857, guid: e3f4d090ff3cb43699119dcb19b8516d,
+        type: 3}
+      propertyPath: isPreMonsterSpawn
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2919132270611162323, guid: e3f4d090ff3cb43699119dcb19b8516d,
         type: 3}
       propertyPath: m_Name
@@ -3203,6 +3208,11 @@ PrefabInstance:
         type: 3}
       propertyPath: dir
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1293625497018938857, guid: e3f4d090ff3cb43699119dcb19b8516d,
+        type: 3}
+      propertyPath: isPreMonsterSpawn
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2919132270611162323, guid: e3f4d090ff3cb43699119dcb19b8516d,
         type: 3}
@@ -5517,6 +5527,11 @@ PrefabInstance:
         type: 3}
       propertyPath: pathNum
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1293625497018938857, guid: e3f4d090ff3cb43699119dcb19b8516d,
+        type: 3}
+      propertyPath: isPreMonsterSpawn
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2919132270611162323, guid: e3f4d090ff3cb43699119dcb19b8516d,
         type: 3}
