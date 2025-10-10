@@ -103,3 +103,15 @@ public enum Dir
     LEFT = 1, // 左
     RIGHT = 2, // 右
 }
+
+/// <summary>
+/// 伤害统计
+/// </summary>
+public class BattleDamageStatItem
+{
+    // npcId
+    public int npcId;
+    
+    // 伤害值
+    public float val;
+}

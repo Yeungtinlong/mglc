@@ -43,6 +43,23 @@
     <image id="sztfoy1ola" name="bg_2j_diban.png" path="/textures/" exported="true" scale="9grid" scale9grid="69,54,138,108"/>
     <image id="sztfoy1olb" name="bg_2j_dibant.png" path="/textures/" exported="true"/>
     <component id="sztfs" name="ItemCommonBtn.xml" path="/" exported="true"/>
+    <image id="sztfoy1olc" name="bg_jianglid.png" path="/textures/" exported="true" scale="9grid" scale9grid="10,7,10,14"/>
+    <image id="sztfoy1old" name="bg_pahangd.png" path="/textures/" exported="true" scale="9grid" scale9grid="12,9,11,18"/>
+    <image id="sztfoy1ole" name="bg_jixd.png" path="/textures/" exported="true"/>
+    <image id="sztfoy1olf" name="icon_shezhi.png" path="/textures/" exported="true"/>
+    <image id="sztfoy1olg" name="icon_zhuye.png" path="/textures/" exported="true"/>
+    <component id="sztfoy1olh" name="ItemIconBtn.xml" path="/" exported="true"/>
+    <image id="sztfoy1oli" name="icon_1.png" path="/textures/" exported="true"/>
+    <image id="sztfoy1olj" name="icon_2.png" path="/textures/" exported="true"/>
+    <image id="sztfoy1olk" name="icon_3.png" path="/textures/" exported="true"/>
+    <image id="keruoy1oll" name="ic_txd.png" path="/textures/" exported="true"/>
+    <image id="keruoy1olm" name="ic_txnxq.png" path="/textures/" exported="true"/>
+    <image id="keruoy1oln" name="icon_mvp.png" path="/textures/" exported="true"/>
+    <image id="keruoy1olo" name="1_hui.png" path="/textures/"/>
+    <image id="keruoy1olp" name="暂停界面-1334.png" path="/textures/"/>
+    <image id="keruoy1olq" name="1-1.png" path="/textures/"/>
+    <image id="keruoy1olr" name="1.png" path="/textures/"/>
+    <component id="keruoy1ols" name="ItemReward.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

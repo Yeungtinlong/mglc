@@ -63,7 +63,8 @@ public class ConstantUtils
     public static string taskTxt => GLanguageConfig.getText("battlerenwu");
     // 挑战赛
     public static string challengeTxt => GLanguageConfig.getText("battletiaozhansai");
-
+    // 未开启
+    public static string funcNoOpen => "功能未开启";
     #endregion
     
 

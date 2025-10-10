@@ -56,6 +56,9 @@ public partial class BaseUnit : IPoolObject
     // npc类型
     public int npcType => unitProperty.npcType;
     
+    // 伤害npcId
+    public int damageNpcId => unitProperty.damageNpcId;
+    
     /// <summary>
     /// 构造函数
     /// </summary>

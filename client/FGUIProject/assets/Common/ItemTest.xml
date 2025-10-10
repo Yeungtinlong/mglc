@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1667" pivot="0.5,0.5" extention="Button" designImage="ui://qqeb7ivjgaj6oy1okc">
+<component size="750,1667" pivot="0.5,0.5" extention="Button" designImage="ui://qqeb7ivjkeruoy1olp">
   <displayList>
     <image id="n4_rdox" name="n4" src="gaj6oy1okp" fileName="textures/ic_db.png" xy="609,359" size="118,264"/>
     <component id="n5_rdox" name="n5" src="rdoxoy1ol7" fileName="ItemExplainBtn.xml" xy="497,313"/>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="506,97">
+  <controller name="rankController" pages="0,rank1,1,rank2,2,rank3" selected="0"/>
+  <displayList>
+    <image id="n10_sztf" name="n10" src="sztfoy1old" fileName="textures/bg_pahangd.png" pkg="qqeb7ivj" xy="31,26" size="475,71"/>
+    <image id="n11_sztf" name="n11" src="sztfoy1oli" fileName="textures/icon_1.png" pkg="qqeb7ivj" xy="4,0">
+      <gearDisplay controller="rankController" pages="0"/>
+    </image>
+    <image id="n12_sztf" name="n12" src="sztfoy1olj" fileName="textures/icon_2.png" pkg="qqeb7ivj" xy="0,0">
+      <gearDisplay controller="rankController" pages="1"/>
+    </image>
+    <image id="n13_sztf" name="n13" src="sztfoy1olk" fileName="textures/icon_3.png" pkg="qqeb7ivj" xy="0,0">
+      <gearDisplay controller="rankController" pages="2"/>
+    </image>
+    <text id="n14_keru" name="nameLb" xy="177,30" size="78,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#bddbda" align="center" text="1.聂小倩"/>
+    <image id="n19_keru" name="n19" src="keru9" fileName="textures/ic_t2.png" xy="117,56"/>
+    <image id="n20_keru" name="proImg" src="keru8" fileName="textures/ic_t1.png" xy="117,56" fillMethod="hz" fillAmount=""/>
+    <image id="n15_keru" name="n15" src="keruoy1oll" fileName="textures/ic_txd.png" pkg="qqeb7ivj" xy="108,28"/>
+    <loader id="n16_keru" name="iconLoader" xy="107,29" size="66,66" url="ui://qqeb7ivjkeruoy1olm" clearOnPublish="true"/>
+    <image id="n17_keru" name="n17" src="keruoy1oln" fileName="textures/icon_mvp.png" pkg="qqeb7ivj" xy="257,28">
+      <gearDisplay controller="rankController" pages="0"/>
+      <relation target="n14_keru" sidePair="left-right"/>
+    </image>
+    <text id="n21_keru" name="val1Lb" xy="303,54" pivot="0.5,0.5" size="64,25" font="ui://qqeb7ivjta6eeaaa33" fontSize="17" color="#e0d8cf" align="center" text="228822"/>
+    <text id="n18_keru" name="val2Lb" xy="429,30" pivot="1,0" size="68,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#e0d8cf" align="center" text="45.6%"/>
+  </displayList>
+</component>

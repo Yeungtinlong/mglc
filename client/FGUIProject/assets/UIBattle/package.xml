@@ -4,6 +4,14 @@
     <component id="munz0" name="UIBattle.xml" path="/" exported="true"/>
     <image id="upue1" name="101.png" path="/textures/"/>
     <component id="upue2" name="ItemBattleSkill.xml" path="/"/>
+    <component id="sztf3" name="BoardBattlePause.xml" path="/" exported="true"/>
+    <image id="sztf4" name="暂停界面-1334.png" path="/textures/"/>
+    <image id="sztf5" name="ic_zt.png" path="/textures/"/>
+    <image id="sztf6" name="ic_shph.png" path="/textures/"/>
+    <image id="sztf7" name="bg_fjx.png" path="/textures/"/>
+    <image id="keru8" name="ic_t1.png" path="/textures/"/>
+    <image id="keru9" name="ic_t2.png" path="/textures/"/>
+    <component id="kerua" name="ItemBattleDamageRank.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

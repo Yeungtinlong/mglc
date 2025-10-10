@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
@@ -248,6 +249,38 @@ public partial class BattleEmiterItemManager
             itemData.targetUnit.isEntry = false;
             itemData.targetUnit.canDestroy = true;
         }
+
+        var tmpDamageVal = MathF.Abs(damageVal);
+        if (tmpDamageVal > 0)
+        {
+            updateDamageStat(itemData.sourceUnit, tmpDamageVal);
+        }
+    }
+    
+    /// <summary>
+    /// 伤害统计
+    /// </summary>
+    /// <param name="sourceUnit"></param>
+    /// <param name="damageVal"></param>
+    public void updateDamageStat(BaseUnit sourceUnit, float damageVal)
+    {
+        if (sourceUnit == null || sourceUnit.damageNpcId == 0 ||
+            (sourceUnit.npcType != NPCType.hero && sourceUnit.npcType != NPCType.turret))
+        {
+            return;
+        }
+
+        var npcId = sourceUnit.damageNpcId;
+        if (!DYBattleData.shareData().statMap.tryGetValue(npcId, out var statItem))
+        {
+            statItem = new BattleDamageStatItem()
+            {
+                npcId = npcId,
+                val = 0
+            };
+        }
+        statItem.val += damageVal;
+        DYBattleData.shareData().statMap[npcId] = statItem;
     }
     
     /// <summary>

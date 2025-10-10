@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="96,96" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <loader id="n6_keru" name="bgLoader" xy="0,0" size="200,200" scale="0.48,0.48" url="ui://qqeb7ivjkeruoy1olo"/>
+    <loader id="n8_keru" name="iconLoader" xy="12,12" size="144,144" scale="0.5,0.5" url="ui://qqeb7ivjkeruoy1olq"/>
+    <text id="n9_keru" name="numLb" xy="61,63" pivot="1,0" size="31,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="99"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

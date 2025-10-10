@@ -68,6 +68,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 炮塔Id
     public SList<int> turretIdList = new ();
+
+    // 伤害统计
+    public SMap<int, BattleDamageStatItem> statMap = new();
     
     /// <summary>
     /// 销毁战斗
@@ -82,5 +85,6 @@ public partial class DYBattleData : BaseDynamicData
         }
         entryIdList = null;
         turretIdList.clear();
+        statMap.clear();
     }
 }

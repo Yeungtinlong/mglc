@@ -103,6 +103,7 @@ public class GFGUIControl : FGUIControl
 		ItemEffectObj.KEYS.registFGUI();
 		ItemRes.KEYS.registFGUI();
 		ItemResAdd.KEYS.registFGUI();
+		ItemReward.KEYS.registFGUI();
 		ItemFuncBtn.KEYS.registFGUI();
 		ItemResEnergyAdd.KEYS.registFGUI();
 		ItemStar.KEYS.registFGUI();
@@ -111,7 +112,9 @@ public class GFGUIControl : FGUIControl
 		LayerHero.KEYS.registFGUI();
 
 		// auto add pkg UIBattle
+		ItemBattleDamageRank.KEYS.registFGUI();
 		UIBattle.KEYS.registFGUI();
+		BoardBattlePause.KEYS.registFGUI();
 		ItemBattleSkill.KEYS.registFGUI();
 
 		// auto add pkg LayerMain

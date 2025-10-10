@@ -6,6 +6,8 @@ public partial class UIBattleData : IShowData
 }
 public partial class UIBattleLogic : BaseLogic
 {
+    public static UIBattleLogic logic;
+    
     public override void onShow()
     {
         base.onShow();
@@ -14,6 +16,8 @@ public partial class UIBattleLogic : BaseLogic
         EventBattleLevelStartData.create().dispatch(() => {});
         // 战斗场景2UI
         DYBattleData.shareData().scene2UIAction = handleScene2UI;
+
+        logic = this;
     }
 
     public override void onBindUIEvent()
@@ -23,12 +27,7 @@ public partial class UIBattleLogic : BaseLogic
         // 退出游戏
         model.exitBtn.onClick.Set(() =>
         {
-            DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-            {
-                type = UI2SceneType.exitBattle
-            });
-            EventBattleLevelExitData.create().dispatch();
-            UIBattleLogic.dispose();
+            exitBattle();
         });
 
         // 暂停
@@ -40,17 +39,14 @@ public partial class UIBattleLogic : BaseLogic
             {
                 type = UI2SceneType.pauseBattle
             });
+
+            BoardBattlePauseLogic.show();
         });
         
-        // 继续
+        // 继续游戏
         model.continueBtn.onClick.Set(() =>
         {
-            model.continueBtn.visible = false;
-            model.pauseBtn.visible = true;
-            DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-            {
-                type = UI2SceneType.continueBattle
-            });
+            continueBattle();
         });
     }
 
@@ -112,9 +108,36 @@ public partial class UIBattleLogic : BaseLogic
         model.gContent.visible = true;
     }
 
+    /// <summary>
+    /// 退出游戏
+    /// </summary>
+    public void exitBattle()
+    {
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.exitBattle
+        });
+        EventBattleLevelExitData.create().dispatch();
+        UIBattleLogic.dispose();
+    }
+
+    /// <summary>
+    /// 继续游戏
+    /// </summary>
+    public void continueBattle()
+    {
+        model.continueBtn.visible = false;
+        model.pauseBtn.visible = true;
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.continueBattle
+        });
+    }
+    
     public override void onDispose()
     {
         base.onDispose();
         DYBattleData.shareData().scene2UIAction = null;
+        logic = null;
     }
 }
