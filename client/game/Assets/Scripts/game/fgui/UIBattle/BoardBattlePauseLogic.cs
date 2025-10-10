@@ -81,12 +81,13 @@ public partial class BoardBattlePauseLogic : BaseLogic
             {
                 var heroConfig = GHeroConfig.getG(id);
                 itemRank.nameLb.text = (index + 1) + "." + GLanguageConfig.getText(heroConfig.name);
+                itemRank.iconLoader.url = GModelConfig.getG(heroConfig.model).icon;
             }
             else if (npcType == NPCType.turret)
             {
                 var turretConfig = GTurretConfig.getG(id);
                 itemRank.nameLb.text = (index + 1) + "." + GLanguageConfig.getText(turretConfig.name);
-                itemRank.iconLoader.url = turretConfig.icon;
+                itemRank.iconLoader.url = GModelConfig.getG(turretConfig.model).icon;
             }
             
             itemRank.val1Lb.text = ((int) damageVal).ToString();

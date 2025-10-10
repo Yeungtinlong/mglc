@@ -85,6 +85,7 @@ public class BattleUnitUtils
             unitId = 0,
             attrKvList = attrKvList,
             emiterArr = emiterList.toArray(),
+            npcType = NPCType.turret,
         });
 
         return unit;
