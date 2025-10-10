@@ -375,7 +375,7 @@ public partial class LayerMainLogic
         
         // 是否三星通关
         var itemData = AdventureSystemUtils.getLevelItemData(AdventureSystemUtils.curLevelId);
-        if (itemData.star == 3)
+        if (itemData != null && itemData.star == 3)
         {
             BoardLevelPerfectTipLogic.show();
             return;
