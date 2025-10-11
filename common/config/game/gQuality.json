@@ -44,7 +44,7 @@
         "1",
         "FishQualityType1",
         "白",
-        "",
+        "icon/quality/1_hui.png",
         "1",
         ""
     ],
@@ -52,7 +52,7 @@
         "2",
         "FishQualityType2",
         "绿",
-        "",
+        "icon/quality/2_lv.png",
         "2",
         ""
     ],
@@ -60,7 +60,7 @@
         "3",
         "FishQualityType3",
         "蓝",
-        "",
+        "icon/quality/3_lan.png",
         "3",
         ""
     ],
@@ -68,7 +68,7 @@
         "4",
         "FishQualityType4",
         "紫",
-        "",
+        "icon/quality/4_zi.png",
         "4",
         ""
     ],
@@ -76,7 +76,7 @@
         "5",
         "FishQualityType5",
         "金",
-        "",
+        "icon/quality/5_cheng.png",
         "5",
         ""
     ],
@@ -84,7 +84,7 @@
         "6",
         "FishQualityType6",
         "橙",
-        "",
+        "icon/quality/6_hong.png",
         "6",
         ""
     ],
@@ -92,7 +92,7 @@
         "7",
         "FishQualityType7",
         "红",
-        "",
+        "icon/quality/7_huang.png",
         "7",
         ""
     ],
@@ -100,7 +100,7 @@
         "8",
         "FishQualityType8",
         "红1",
-        "",
+        "icon/quality/8_qing.png",
         "8",
         ""
     ],
@@ -108,7 +108,7 @@
         "9",
         "FishQualityType9",
         "红2",
-        "",
+        "icon/quality/9_xingguang.png",
         "9",
         ""
     ],
@@ -116,7 +116,7 @@
         "10",
         "FishQualityType10",
         "红3",
-        "",
+        "icon/quality/10_qicai.png",
         "10",
         ""
     ]
