@@ -29,6 +29,7 @@ public class BattleMonsterUnitManager : BattleUnitManager
         unit.isEntry = unitParam.posParam.isEntry;
         unit.rageState = 0;
         unit.isCanMove = false;
+        unit.monsterData = new MonsterUnitData();
         
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = NPCType.monster;

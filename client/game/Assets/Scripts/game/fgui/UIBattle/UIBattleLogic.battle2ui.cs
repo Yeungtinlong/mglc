@@ -1,31 +1,27 @@
-using ShineEngine;
-
 public partial class UIBattleLogic : BaseLogic
 {
     /// <summary>
     /// 战斗到UI
     /// </summary>
     /// <param name="param"></param>
-    public void handleScene2UI(Scene2UIParam param)
+    public void handleBattle2UI(Battle2UIParam param)
     {
-        if (param.type == Scene2UIType.none)
+        if (param.type == Battle2UIType.none)
         {
-            handleNone(param);
         }
-        else if (param.type == Scene2UIType.showBattleUI)
+        else if (param.type == Battle2UIType.refreshExp)
         {
-            showContent();
+            handleRefreshExp(param);
         }
     }
 
     /// <summary>
-    /// 无操作
+    /// 刷新经验值
     /// </summary>
     /// <param name="param"></param>
-    public void handleNone(Scene2UIParam param)
+    public void handleRefreshExp(Battle2UIParam param)
     {
-        TopTextInfoLogic.show("被点击了。。。");
+        AdventureSystemUtils.updateBattleExpData(param.exp);
+        refreshExp();
     }
-    
-    
 }

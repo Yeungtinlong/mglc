@@ -71,6 +71,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 伤害统计
     public SMap<int, BattleDamageStatItem> statMap = new();
+
+    // 经验数据
+    public BattleExpData expData;
     
     /// <summary>
     /// 销毁战斗

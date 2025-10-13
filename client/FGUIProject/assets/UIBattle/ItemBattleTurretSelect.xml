@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="66,70">
+  <displayList>
+    <image id="n18_keru" name="n18" src="kerum" fileName="textures/bg_tai1.png" xy="0,0"/>
+    <image id="n19_keru" name="n19" src="kerur" fileName="textures/bg_tai2.png" xy="0,0"/>
+    <text id="n20_keru" name="numLb" xy="40,38" pivot="0.5,0.5" size="17,32" font="ui://qqeb7ivjta6eeaaa33" fontSize="22" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="1"/>
+  </displayList>
+</component>

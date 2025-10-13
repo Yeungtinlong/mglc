@@ -248,6 +248,15 @@ public partial class BattleEmiterItemManager
         {
             itemData.targetUnit.isEntry = false;
             itemData.targetUnit.canDestroy = true;
+
+            if (itemData.targetUnit.isMonster)
+            {
+                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                {
+                    type = Battle2UIType.refreshExp,
+                    exp = itemData.targetUnit.exp,
+                });
+            }
         }
 
         var tmpDamageVal = MathF.Abs(damageVal);

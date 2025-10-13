@@ -3,7 +3,6 @@
   <resources>
     <component id="munz0" name="UIBattle.xml" path="/" exported="true"/>
     <image id="upue1" name="101.png" path="/textures/"/>
-    <component id="upue2" name="ItemBattleSkill.xml" path="/"/>
     <component id="sztf3" name="BoardBattlePause.xml" path="/" exported="true"/>
     <image id="sztf4" name="暂停界面-1334.png" path="/textures/"/>
     <image id="sztf5" name="ic_zt.png" path="/textures/"/>
@@ -12,6 +11,44 @@
     <image id="keru8" name="ic_t1.png" path="/textures/"/>
     <image id="keru9" name="ic_t2.png" path="/textures/"/>
     <component id="kerua" name="ItemBattleDamageRank.xml" path="/"/>
+    <image id="kerub" name="关卡界面-1667.png" path="/textures/"/>
+    <image id="keruc" name="icon_jingyan1.png" path="/textures/" disableTrim="true"/>
+    <image id="kerud" name="icon_jingyan2.png" path="/textures/"/>
+    <image id="kerue" name="icon_zanting.png" path="/textures/"/>
+    <image id="keruf" name="bg_ren.png" path="/textures/"/>
+    <image id="kerug" name="bg_renshutiao1.png" path="/textures/"/>
+    <image id="keruh" name="bg_renshutiao2.png" path="/textures/"/>
+    <image id="kerui" name="bg_zuobiaotiao1.png" path="/textures/" scale="9grid" scale9grid="15,13,30,4"/>
+    <image id="keruj" name="bg_zuobiaotiao2.png" path="/textures/" scale="9grid" scale9grid="15,7,30,14"/>
+    <image id="keruk" name="icon_zuobiao.png" path="/textures/"/>
+    <image id="kerul" name="icon_boss.png" path="/textures/"/>
+    <image id="kerum" name="bg_tai1.png" path="/textures/"/>
+    <image id="kerun" name="icon_zx1.5.png" path="/textures/"/>
+    <image id="keruo" name="icon_zx1.5k.png" path="/textures/"/>
+    <image id="kerup" name="icon_zxdiren.png" path="/textures/"/>
+    <image id="keruq" name="icon_zxpaihang.png" path="/textures/"/>
+    <image id="kerur" name="bg_tai2.png" path="/textures/"/>
+    <component id="kerus" name="ItemBattleTurretSelect.xml" path="/"/>
+    <image id="kerut" name="icon_yx2.png" path="/textures/"/>
+    <image id="keruu" name="icon_yx3.png" path="/textures/"/>
+    <image id="keruv" name="icon_yx5.png" path="/textures/"/>
+    <image id="keruw" name="100201_1.png" path="/textures/"/>
+    <image id="kerux" name="100101_1.png" path="/textures/"/>
+    <component id="keruy" name="ItemBattleSkill.xml" path="/"/>
+    <component id="keru10" name="ItemBattleSpeedBtn.xml" path="/"/>
+    <component id="keru12" name="ItemBattleStatBtn.xml" path="/"/>
+    <component id="keru13" name="ItemBattleFuncBtn72x76.xml" path="/"/>
+    <image id="keru14" name="icon_zidongg.png" path="/textures/"/>
+    <image id="keru15" name="icon_zidongk.png" path="/textures/"/>
+    <component id="keru16" name="ItemBattleAuto.xml" path="/"/>
+    <component id="keru17" name="ItemBattlePauseBtn.xml" path="/"/>
+    <image id="keru18" name="icon_xdi.png" path="/textures/"/>
+    <image id="keru19" name="icon_xnew.png" path="/textures/"/>
+    <component id="keru1a" name="ItemBattleNewMonster.xml" path="/"/>
+    <image id="keru1b" name="icon_x!.png" path="/textures/"/>
+    <component id="keru1c" name="ItemBattleExp.xml" path="/"/>
+    <image id="nej21d" name="关卡界面-1334.png" path="/textures/"/>
+    <component id="nej21e" name="ItemBattleContent.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

@@ -26,11 +26,7 @@ public class UIBattle : BaseModel
     }
     public UIBattleLogic logic => (UIBattleLogic) _logic;
 
-    public GButton pauseBtn;
-    public GButton continueBtn;
-    public GButton exitBtn;
-    public GList skillList;
-    public GGroup gContent;
+    public ItemBattleContent contentComp;
     public UIBattle(string subName) : base(subName)
     {
     }
@@ -43,11 +39,7 @@ public class UIBattle : BaseModel
         {
             if (subName == KEYS.none)
             {
-                pauseBtn = (GButton)GetChildAt(0);
-                continueBtn = (GButton)GetChildAt(1);
-                exitBtn = (GButton)GetChildAt(2);
-                skillList = (GList)GetChildAt(3);
-                gContent = (GGroup)GetChildAt(4);
+                contentComp = (ItemBattleContent)GetChildAt(0);
             }
         }
         catch (Exception e)

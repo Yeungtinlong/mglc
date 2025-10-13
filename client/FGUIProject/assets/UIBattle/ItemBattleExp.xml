@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="552,36">
+  <displayList>
+    <image id="n7_keru" name="n7" src="kerud" fileName="textures/icon_jingyan2.png" xy="38,6"/>
+    <image id="n8_keru" name="proImg" src="keruc" fileName="textures/icon_jingyan1.png" xy="38,6" fillMethod="hz"/>
+    <text id="n9_keru" name="levelLb" xy="0,0" pivot="1,0" size="35,36" font="ui://qqeb7ivjta6eeaaa33" fontSize="26" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="25"/>
+  </displayList>
+</component>

@@ -53,7 +53,7 @@ public class CameraMoveUI : MonoBehaviour
             _cameraPositionTween?.Kill();
             
             // 计算目标尺寸
-            float targetSize = _originalOrthographicSize * 0.9f / ConstantUtils.cameraBattleRate;
+            float targetSize = _originalOrthographicSize * 1.05F / ConstantUtils.cameraBattleRate;
             
             // 使用 DOTween 进行尺寸动画
             _cameraSizeTween = _camera.DOOrthoSize(targetSize, ConstantUtils.cameraStationLeaveTime);

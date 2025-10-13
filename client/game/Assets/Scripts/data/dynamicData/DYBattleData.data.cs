@@ -19,17 +19,6 @@ public class EnumSysBattleState
 }
 
 /// <summary>
-/// 战斗2UI参数
-/// </summary>
-public class Battle2UIParam
-{
-    public int type;
-
-    // 基座Id
-    public int pedestalId;
-}
-
-/// <summary>
 /// UI2战斗参数
 /// </summary>
 public class UI2BattleParam
@@ -114,4 +103,19 @@ public class BattleDamageStatItem
     
     // 伤害值
     public float val;
+}
+
+/// <summary>
+/// 战斗经验值数据
+/// </summary>
+public class BattleExpData
+{
+    // 等级
+    public int level = 1;
+    
+    // 经验值
+    public float exp;
+
+    // 是否最大等级
+    public bool isMaxLevel;
 }

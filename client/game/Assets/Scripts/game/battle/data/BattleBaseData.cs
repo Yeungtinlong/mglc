@@ -282,6 +282,11 @@ public class MonsterWaveParam
     
     // 下次出怪时间
     public float nextMonsterTime;
+
+    // 灵魂球数
+    public int baseSoulNum;
+    // 灵魂球数组
+    public int[] soulNumArr;
     
     // 该波次是否已结束
     public bool isOver;

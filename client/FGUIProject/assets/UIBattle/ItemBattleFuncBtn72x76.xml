@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="72,76" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <loader id="n32_keru" name="icon" xy="0,0" size="72,76" url="ui://6xofei9fkerup"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

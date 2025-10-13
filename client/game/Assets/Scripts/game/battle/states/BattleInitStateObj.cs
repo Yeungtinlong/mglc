@@ -18,5 +18,6 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.soulBallNum = 10;
         dyBattleData.isMonsterWaveOver = false;
         dyBattleData.rageVal = 0;
+        dyBattleData.expData = new BattleExpData();
     }
 }

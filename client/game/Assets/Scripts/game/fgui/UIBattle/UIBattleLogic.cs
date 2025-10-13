@@ -12,41 +12,32 @@ public partial class UIBattleLogic : BaseLogic
     {
         base.onShow();
         
+        config.isCenter = true;
+        config.isNotFullScreen = false;
+        
         // 开始战斗
         EventBattleLevelStartData.create().dispatch(() => {});
         // 战斗场景2UI
         DYBattleData.shareData().scene2UIAction = handleScene2UI;
-
+        // 战斗2UI
+        DYBattleData.shareData().battle2UIAction = handleBattle2UI;
+        
         logic = this;
     }
 
     public override void onBindUIEvent()
     {
         base.onBindUIEvent();
-        
-        // 退出游戏
-        model.exitBtn.onClick.Set(() =>
-        {
-            exitBattle();
-        });
 
         // 暂停
-        model.pauseBtn.onClick.Set(() =>
+        model.contentComp.pauseBtn.onClick.Set(() =>
         {
-            model.continueBtn.visible = true;
-            model.pauseBtn.visible = false;
             DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
             {
                 type = UI2SceneType.pauseBattle
             });
 
             BoardBattlePauseLogic.show();
-        });
-        
-        // 继续游戏
-        model.continueBtn.onClick.Set(() =>
-        {
-            continueBattle();
         });
     }
 
@@ -65,7 +56,6 @@ public partial class UIBattleLogic : BaseLogic
         // 技能列表
         refreshSkillList();
         
-        model.continueBtn.visible = false;
         hideContent();
     }
 
@@ -75,7 +65,7 @@ public partial class UIBattleLogic : BaseLogic
     public void refreshSkillList()
     {
         var heroList = UserSystemUtils.getHeroPosList();
-        model.skillList.itemRenderer = (index, item) =>
+        model.contentComp.skillList.itemRenderer = (index, item) =>
         {
             var itemSkill = item as ItemBattleSkill;
             itemSkill.logic.heroId = heroList[index].id;
@@ -88,8 +78,8 @@ public partial class UIBattleLogic : BaseLogic
                 });
             });
         };
-        model.skillList.numItems = heroList.Count;
-        model.skillList.ResizeToFit();
+        model.contentComp.skillList.numItems = heroList.Count;
+        model.contentComp.skillList.ResizeToFit();
     }
     
     /// <summary>
@@ -97,7 +87,7 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void hideContent()
     {
-        model.gContent.visible = false;
+        model.contentComp.visible = false;
     }
 
     /// <summary>
@@ -105,7 +95,9 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void showContent()
     {
-        model.gContent.visible = true;
+        model.contentComp.visible = true;
+        
+        refreshExp();
     }
 
     /// <summary>
@@ -126,8 +118,7 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void continueBattle()
     {
-        model.continueBtn.visible = false;
-        model.pauseBtn.visible = true;
+        model.contentComp.pauseBtn.visible = true;
         DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
         {
             type = UI2SceneType.continueBattle

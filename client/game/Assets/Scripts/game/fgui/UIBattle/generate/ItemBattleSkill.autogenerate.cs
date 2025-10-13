@@ -6,7 +6,7 @@ using FairyGUI.Utils;
 using UnityEngine;
 using ShineEngine;
 
-public class ItemBattleSkill : BaseButtonModel
+public class ItemBattleSkill : BaseItemModel
 {
 
     public class KEYS
@@ -14,7 +14,7 @@ public class ItemBattleSkill : BaseButtonModel
         public const string none = "none";
         public static SMap < string, string > uuidDict = new SMap<string, string>(1)
         {
-            { "none", "ui://6xofei9fupue2" }
+            { "none", "ui://6xofei9fkeruy" }
         };
         public static void registFGUI()
         {
@@ -28,8 +28,7 @@ public class ItemBattleSkill : BaseButtonModel
     public ItemBattleSkillLogic logic => (ItemBattleSkillLogic) _logic;
 
     public FGUILoader iconLoader;
-    public GGraph bgImg;
-    public GGraph proImg;
+    public GImage proImg;
 
     public ItemBattleSkill(string subName) : base(subName)
     {
@@ -53,9 +52,8 @@ public class ItemBattleSkill : BaseButtonModel
         {
             if (subName == KEYS.none)
             {
-                iconLoader = (FGUILoader)GetChildAt(0);
-                bgImg = (GGraph)GetChildAt(1);
-                proImg = (GGraph)GetChildAt(2);
+                iconLoader = (FGUILoader)GetChildAt(1);
+                proImg = (GImage)GetChildAt(3);
             }
         }
         catch (Exception e)

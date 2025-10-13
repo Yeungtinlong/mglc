@@ -38,6 +38,9 @@ public partial class BaseUnit : IPoolObject
 
     // 列车进站前不可移动
     public bool isCanMove;
+
+    // 怪物数据
+    public MonsterUnitData monsterData;
     
     // 是否死亡
     public bool isDie
@@ -58,6 +61,10 @@ public partial class BaseUnit : IPoolObject
     
     // 伤害npcId
     public int damageNpcId => unitProperty.damageNpcId;
+
+    public bool isMonster => npcType == NPCType.monster;
+    
+    public float exp => isMonster ? monsterData.exp : 0;
     
     /// <summary>
     /// 构造函数
@@ -202,6 +209,7 @@ public partial class BaseUnit : IPoolObject
         isEntry = false;
         rageState = 0;
         canDestroy = false;
+        monsterData = null;
         // buff
         buffObjList.Clear();
         needRemoveBuffObjList.Clear();

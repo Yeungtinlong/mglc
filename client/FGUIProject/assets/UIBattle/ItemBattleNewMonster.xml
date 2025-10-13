@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="110,136">
+  <displayList>
+    <image id="n36_keru" name="n36" src="keru18" fileName="textures/icon_xdi.png" xy="0,26"/>
+    <image id="n37_keru" name="n37" src="keru19" fileName="textures/icon_xnew.png" xy="8,0"/>
+    <image id="n38_keru" name="n38" src="keru1b" fileName="textures/icon_x!.png" xy="84,83"/>
+  </displayList>
+</component>

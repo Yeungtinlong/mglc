@@ -164,10 +164,13 @@ public class BattleMonsterSpawnManager
                     waveParam.curMonsterNum += 1; 
                     continue;
                 }
-                
-                waveParam.curMonsterNum += 1;
-                waveParam.monterNum += 1; 
-                spawnMonster(waveConfig.monster, waveConfig);
+
+                if (waveParam.monterNum < waveConfig.num)
+                {
+                    waveParam.curMonsterNum += 1;
+                    waveParam.monterNum += 1; 
+                    spawnMonster(waveConfig.monster, waveConfig);    
+                }
                 
                 // 出怪
                 if (waveParam.monterNum >= waveConfig.num)
@@ -211,7 +214,7 @@ public class BattleMonsterSpawnManager
     /// <summary>
     /// 该波怪数据
     /// </summary>
-    /// <param name="wave">波次</param>
+    /// <param name="waveConfig">波次</param>
     /// <returns></returns>
     public MonsterWaveParam getMonsterWaveParam(GLevelWaveConfig waveConfig)
     {
@@ -226,6 +229,8 @@ public class BattleMonsterSpawnManager
                 monsterRate = rate,
                 nextMonsterTime = waveConfig.starttime + rate,
                 isOver = false,
+                baseSoulNum = waveConfig.soul / waveConfig.num,
+                soulNumArr = getSoulNumArr(waveConfig),
             };
             monsterWaveMap.Add(wave, param);
         }
@@ -233,10 +238,46 @@ public class BattleMonsterSpawnManager
     }
     
     /// <summary>
+    /// 灵魂球随机分给怪物
+    /// </summary>
+    /// <param name="waveConfig"></param>
+    /// <returns></returns>
+    public int[] getSoulNumArr(GLevelWaveConfig waveConfig)
+    {
+        int soulNum = waveConfig.soul % waveConfig.num;
+        var arr = new int[waveConfig.num];
+
+        // 创建一个索引列表，用于随机选择
+        var indices = new List<int>();
+        for (int i = 0; i < waveConfig.num; i++)
+        {
+            indices.Add(i);
+        }
+    
+        // 随机分配soulNum个灵魂球
+        var random = new System.Random();
+        for (int i = 0; i < soulNum && indices.Count > 0; i++)
+        {
+            // 随机选择一个索引
+            int randomIndex = random.Next(indices.Count);
+            int selectedIndex = indices[randomIndex];
+        
+            // 将对应位置的值设为1
+            arr[selectedIndex] = 1;
+        
+            // 从可选索引中移除已选的索引
+            indices.RemoveAt(randomIndex);
+        }
+        
+        return arr;
+    }
+    
+    /// <summary>
     /// 生成怪物
     /// </summary>
     public void spawnMonster(int monsterId, GLevelWaveConfig waveConfig, int prePosIndex = -1)
     {
+        var waveParam = getMonsterWaveParam(waveConfig);
         var unitId = monsterId;
 
         var monsterConfig = GMonsterConfig.getG(monsterId);
@@ -253,7 +294,10 @@ public class BattleMonsterSpawnManager
             attrKvList = attrKvList,
             moveSpeed = monsterConfig.speed,
         });
+        
         baseUnit.isCanMove = prePosIndex == -1;
+        baseUnit.monsterData.soul = waveParam.baseSoulNum + waveParam.soulNumArr[waveParam.monterNum - 1];
+        baseUnit.monsterData.exp = waveConfig.exp / (float)waveConfig.num; 
         
         // 创建怪物对象
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
@@ -331,7 +375,7 @@ public class BattleMonsterSpawnManager
                 }
                 
                 var waveParam = getMonsterWaveParam(waveConfig);
-                if (preMonsterTime >= waveParam.nextMonsterTime)
+                if (preMonsterTime >= waveParam.nextMonsterTime && waveParam.monterNum < waveConfig.num)
                 {
                     waveParam.monterNum += 1;
                     spawnMonster(waveConfig.monster, waveConfig, spawnCount);
