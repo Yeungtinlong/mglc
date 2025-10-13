@@ -63,4 +63,11 @@ public partial class BattleMonsterUnitManager : BattleUnitManager
             kv.Value.isCanMove = true;
         }
     }
+
+    public override void clear()
+    {
+        base.clear();
+
+        entryClear();
+    }
 }
