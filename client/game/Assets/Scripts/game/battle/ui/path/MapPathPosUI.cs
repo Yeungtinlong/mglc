@@ -89,7 +89,8 @@ public class MapPathPosUI : MonoBehaviour
                 var pathPosComp = tmpPathPosObj.GetComponent<PathPosUI>();
                 pathPosComp.posIndex = index;
                 tmpPathPos.dir = pathPosComp.dir;
-                tmpPathPos.isEntry = pathPosComp.isEntryTrain;
+                tmpPathPos.isEntryPos = pathPosComp.isEntryPos;
+                tmpPathPos.isEntryTrain = pathPosComp.isEntryTrain;
                 var nextPathPosObj = pathPosComp.nextPosObj;
                 if (nextPathPosObj == null)
                 {

@@ -2,6 +2,9 @@ public class UnitProperty
 {
     // 移动速度
     public float moveSpeed;
+    
+    // 站台移动速度
+    public float stationMoveSpeed;
 
     // 角色Id
     public int id;

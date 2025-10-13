@@ -293,11 +293,13 @@ public class BattleMonsterSpawnManager
             targetPosParam = BattleManager.instance.getNextPosParam(startPosParam),
             attrKvList = attrKvList,
             moveSpeed = monsterConfig.speed,
+            stationMoveSpeed = monsterConfig.speed1,
         });
         
         baseUnit.isCanMove = prePosIndex == -1;
         baseUnit.monsterData.soul = waveParam.baseSoulNum + waveParam.soulNumArr[waveParam.monterNum - 1];
-        baseUnit.monsterData.exp = waveConfig.exp / (float)waveConfig.num; 
+        baseUnit.monsterData.exp = waveConfig.exp / (float)waveConfig.num;
+        baseUnit.monsterData.waitEnterTrainTime = waveConfig.speed;
         
         // 创建怪物对象
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()

@@ -17,7 +17,7 @@ public class BattleUnitManager : IManager
     /// 帧刷新
     /// </summary>
     /// <param name="delay"></param>
-    public void onUpdate(float delay)
+    public virtual void onUpdate(float delay)
     {
         removeList.clear();
         foreach (var kv in unitMap)
@@ -150,6 +150,9 @@ public class CreateBattleUnitParam
     
     // 移动速度 
     public float moveSpeed;
+
+    // 站台移动速度
+    public float stationMoveSpeed;
     
     // 技能Id
     public List<int> skillIdList;

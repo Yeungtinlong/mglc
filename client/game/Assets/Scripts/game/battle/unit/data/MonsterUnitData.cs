@@ -5,4 +5,13 @@ public class MonsterUnitData
     
     // 怪物经验值 
     public float exp;
+
+    // 是否到达入口位置
+    public bool isArriveEntryPos;
+    
+    // 是否等待进入列车
+    public bool isWaitEnterTrain;
+
+    // 等待进入列车时间(排队时间)
+    public float waitEnterTrainTime;
 }

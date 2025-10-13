@@ -121,6 +121,12 @@ public partial class BaseUnit : IPoolObject
         {
             return;
         }
+
+        // 如果是怪物，是否在排队进入列车中
+        if (monsterData != null && monsterData.isWaitEnterTrain)
+        {
+            return;
+        }
         
         // 惊吓中不移动位置
         if (rageState == 1)
@@ -134,8 +140,14 @@ public partial class BaseUnit : IPoolObject
         // 是否到达目标位置
         var isArrive = false;
         
-        // 移动距离
-        var moveDistance = unitProperty.moveSpeed * delay;
+        // 移动速度
+        float moveSpeed = unitProperty.moveSpeed;
+        if (isMonster && monsterData != null && !monsterData.isArriveEntryPos)
+        {
+            moveSpeed = unitProperty.stationMoveSpeed;
+        }
+        
+        var moveDistance = moveSpeed * delay;
         if (tmpVec.magnitude <= moveDistance)
         {
             moveDistance = tmpVec.magnitude;
@@ -144,7 +156,7 @@ public partial class BaseUnit : IPoolObject
 
         posVec += tmpDir * moveDistance;
 
-        var isTmpRage = rageState == 0 && posParam.isEntry;
+        var isTmpRage = rageState == 0 && posParam.isEntryTrain;
         if (!DYBattleData.shareData().posMap.TryGetValue(unitSerialId, out var posData))
         {
             posData = new UnitPosData()
@@ -171,9 +183,15 @@ public partial class BaseUnit : IPoolObject
         // 到达目标位置, 寻找下一个目标位置
         if (isArrive)
         {
+            if (targetParam.isEntryPos && monsterData != null)
+            {
+                monsterData.isArriveEntryPos = true;
+                monsterData.isWaitEnterTrain = true;
+                BattleManager.instance.monsterUnitManager.waitEnterTrain(unitSerialId);
+            }
             posParam = targetParam;
             posVec = targetParam.pos;
-            isEntry = posParam.isEntry;
+            isEntry = posParam.isEntryTrain;
             targetParam = BattleManager.instance.getNextPosParam(posParam);
         }
     }

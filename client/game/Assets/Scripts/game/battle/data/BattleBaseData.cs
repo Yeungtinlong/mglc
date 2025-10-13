@@ -202,8 +202,11 @@ public class PathPos
     // 朝向
     public PathPosDir dir;
 
+    // 是否入口点
+    public bool isEntryPos;
+    
     // 是否已进入列车
-    public bool isEntry;
+    public bool isEntryTrain;
 }
 
 /// <summary>
@@ -244,8 +247,11 @@ public class PathPosParam
     // 朝向
     public PathPosDir dir;
 
+    // 是否入口点
+    public bool isEntryPos;
+    
     // 是否已进入列车
-    public bool isEntry;
+    public bool isEntryTrain;
 
     // 预生成怪物位置点Id
     public int preMonsterPosId;

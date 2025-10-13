@@ -3,8 +3,15 @@ using UnityEngine;
 /// <summary>
 /// 怪物战斗单位
 /// </summary>
-public class BattleMonsterUnitManager : BattleUnitManager
+public partial class BattleMonsterUnitManager : BattleUnitManager
 {
+    public override void onUpdate(float delay)
+    {
+        base.onUpdate(delay);
+
+        entryUpdate(delay);
+    }
+
     /// <summary>
     /// 创建怪物单位
     /// </summary>
@@ -26,7 +33,7 @@ public class BattleMonsterUnitManager : BattleUnitManager
         unit.posParam = unitParam.posParam;
         unit.posVec = unitParam.posParam.pos;
         unit.targetParam = unitParam.targetPosParam;
-        unit.isEntry = unitParam.posParam.isEntry;
+        unit.isEntry = unitParam.posParam.isEntryTrain;
         unit.rageState = 0;
         unit.isCanMove = false;
         unit.monsterData = new MonsterUnitData();
@@ -35,6 +42,7 @@ public class BattleMonsterUnitManager : BattleUnitManager
         unitProperty.npcType = NPCType.monster;
         unitProperty.id = unitParam.unitId;
         unitProperty.moveSpeed = unitParam.moveSpeed;
+        unitProperty.stationMoveSpeed = unitParam.stationMoveSpeed;
         unitProperty.resourece = new UnitResource((int)pkg[GAttributeType.Hp]);
         unitProperty.pkg = pkg;
         

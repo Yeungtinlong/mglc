@@ -53,13 +53,20 @@ public partial class BattleDataManager
     /// 获取起始位置点
     /// </summary>
     /// <param name="startIndex">第几条路径(-1)</param>
-    /// <param name="isPreMonster">是否预生成怪</param>
+    /// <param name="prePosIndex">预生成的第几个怪</param>
     /// <returns></returns>
     public PathPosParam getStartPosParam(int startIndex, int prePosIndex = -1)
     {
-        var spawnPosData = prePosIndex >= 0 ? 
-            preMonsterSpawnPosMap[startIndex + 1].get(prePosIndex) : 
-            monsterSpawnPosMap[startIndex + 1].get(0);
+        MonsterSpawnPos spawnPosData = null;
+        if (prePosIndex >= 0)
+        {
+            spawnPosData = preMonsterSpawnPosMap[startIndex + 1].get(prePosIndex);
+        }
+        else
+        {
+            var tmpList = monsterSpawnPosMap[startIndex + 1];
+            spawnPosData = tmpList[MathUtils.randomRange2(0, tmpList.Count - 1)];
+        }
         return new PathPosParam()
         {
             startIndex = startIndex,
@@ -67,7 +74,7 @@ public partial class BattleDataManager
             nextIndex = 0,
             pos = spawnPosData.pos,
             dir = spawnPosData.dir,
-            isEntry = false,
+            isEntryTrain = false,
             preMonsterPosId = spawnPosData.preMonsterPosId,
         };
     }
@@ -89,7 +96,8 @@ public partial class BattleDataManager
             nextIndex = pathPos.nextIndex,
             pos = getRandomPos(pathPos.bounds),
             dir = pathPos.dir,
-            isEntry = pathPos.isEntry,
+            isEntryTrain = pathPos.isEntryTrain,
+            isEntryPos = pathPos.isEntryPos,
         };
     }
     
