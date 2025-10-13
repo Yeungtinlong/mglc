@@ -21,6 +21,8 @@ public class BattleMonsterSpawnManager
     public float travelTime;
     // 出怪时间
     public float monsterTime;
+    // 预生成怪时间
+    public float preMonsterTime;
     // 是否触发准备进站
     public bool isPrepareEntryStation;
     // 是否可以出怪
@@ -48,6 +50,7 @@ public class BattleMonsterSpawnManager
         
         // 预生成怪
         preMonsterSpawn(platformIndex);
+        monsterTime = preMonsterTime;
     }
     
     /// <summary>
@@ -102,7 +105,6 @@ public class BattleMonsterSpawnManager
                     {
                         type = Battle2SceneType.trainPrepareEnterStation,
                     });
-                    
                     preMonsterSpawn(platformIndex + 1);
                 }
             }
@@ -113,7 +115,7 @@ public class BattleMonsterSpawnManager
                 platformConfig = platformConfigList[platformIndex];
                 platformTime = platformConfig.stoptime;
                 canSpawnMonster = false;
-                monsterTime = 0;
+                monsterTime = preMonsterTime;
                 
                 DYBattleData.shareData().entryIdList = getEntryIdList();
                 // 停车
@@ -336,17 +338,39 @@ public class BattleMonsterSpawnManager
     public void preMonsterSpawn(int platformIndex)
     {
         float delay = 0.016F;
-        var preMonsterTime = 0F;
         var platformConfig = platformConfigList[platformIndex];
+
+        // 入口生成怪物数据
+        var entrySpawnMap = new SMap<int, TmpPreSpawnMonsterEntryData>();
+        // 这个站台最多怪物数
+        var platformMaxMonsterNum = 0;
+        foreach (var waveId in platformConfig.waveid)
+        {
+            var tmpWaveConfig = GLevelWaveConfig.getG(waveId);
+            platformMaxMonsterNum += tmpWaveConfig.num;
+
+            if (!entrySpawnMap.tryGetValue(tmpWaveConfig.entry, out var entrySpawnData))
+            {
+                entrySpawnData = new TmpPreSpawnMonsterEntryData()
+                {
+                    spawnCount = 0,
+                    isOver = false,
+                };
+                entrySpawnMap[tmpWaveConfig.entry] = entrySpawnData;
+            }
+        }
+
+        var entryOverCount = 0;
+        var maxEntryOverCount = entrySpawnMap.Count;
+
+        // 已生成怪物数
+        var spawnMonsterNum = 0;
+        
+        preMonsterTime = 0F;
+        
         var maxCount = 10000;
         var count = 0;
-
-        // 每个入口生成怪物数
-        var entryCountMap = new SMap<int, int>();
-        // 已完成预生成的入口数
-        var entryOverCount = 0;
-        var maxEntryOverCount = platformConfig.waveid.Length;
-        while (count <= maxCount)
+        while (spawnMonsterNum < platformMaxMonsterNum)
         {
             preMonsterTime += delay;
 
@@ -364,14 +388,15 @@ public class BattleMonsterSpawnManager
                     continue;
                 }
 
-                if (!entryCountMap.tryGetValue(waveConfig.entry, out var spawnCount))
+                entrySpawnMap.tryGetValue(waveConfig.entry, out var entrySpawnData);
+                if (entrySpawnData.isOver)
                 {
-                    entryCountMap[waveConfig.entry] = 0;
-                    spawnCount = 0;
+                    continue;
                 }
                 var maxSpawnCount = BattleManager.instance.battleDataManager.getMaxPreMonsterSpawnCount(waveConfig.entry);
-                if (spawnCount >= maxSpawnCount)
+                if (entrySpawnData.spawnCount >= maxSpawnCount && !entrySpawnData.isOver)
                 {
+                    entrySpawnData.isOver = true;
                     entryOverCount++;
                     continue;
                 }
@@ -380,12 +405,20 @@ public class BattleMonsterSpawnManager
                 if (preMonsterTime >= waveParam.nextMonsterTime && waveParam.monterNum < waveConfig.num)
                 {
                     waveParam.monterNum += 1;
-                    spawnMonster(waveConfig.monster, waveConfig, spawnCount);
+                    spawnMonster(waveConfig.monster, waveConfig, entrySpawnData.spawnCount);
+                    spawnMonsterNum += 1;
                     waveParam.nextMonsterTime += waveParam.monsterRate;
-                    entryCountMap[waveConfig.entry] = spawnCount + 1;
+                    entrySpawnData.spawnCount += + 1;
                 }
             }
+
+            monsterTime = preMonsterTime;
             count += 1;
+            if (count >= maxCount)
+            {
+                Ctrl.errorLog("预生成怪物错误, 死循环了");
+                break;
+            }
         }
 
         foreach (var waveId in platformConfig.waveid)
@@ -395,7 +428,7 @@ public class BattleMonsterSpawnManager
             waveParam.nextMonsterTime = waveParam.monsterRate * (waveParam.monterNum + 1);
         }
 
-        // 默认第1战预生成的怪是可以移动的
+        // 默认第1站预生成的怪是可以移动的
         if (platformIndex == 0)
         {
             BattleManager.instance.monsterUnitManager.setMonsterCanMove();    
@@ -414,4 +447,13 @@ public class BattleMonsterSpawnManager
             monsterWaveMap.clear();
         }
     }
+}
+
+public class TmpPreSpawnMonsterEntryData
+{
+    // 是否已完成
+    public bool isOver;
+
+    // 生成怪物数量
+    public int spawnCount;
 }

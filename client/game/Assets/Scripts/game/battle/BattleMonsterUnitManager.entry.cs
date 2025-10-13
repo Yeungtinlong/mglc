@@ -21,6 +21,11 @@ public partial class BattleMonsterUnitManager : BattleUnitManager
         }
 
         var unit = getUnitBySerialId(unitSerialIdList[0]);
+        if (unit == null || unit.monsterData == null)
+        {
+            return;
+        }
+        
         var maxTime = unit.monsterData.waitEnterTrainTime <= 0 ? 1F : unit.monsterData.waitEnterTrainTime;
         if (lastEntryTime < maxTime)
         {
@@ -48,5 +53,11 @@ public partial class BattleMonsterUnitManager : BattleUnitManager
     public void waitEnterTrain(int unitSerialId)
     {
         unitSerialIdList.add(unitSerialId);
+    }
+
+    public void entryClear()
+    {
+        lastEntryTime = 0F;
+        unitSerialIdList.clear();
     }
 }
