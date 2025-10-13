@@ -103,7 +103,7 @@ public partial class BattleUIManager
 
             // 惊吓
             RageTextUI rageTextUIComp = null;
-            if (MathUtils.randomRange2(1, 100) <= GConstant.talkProbability)
+            if (MathUtils.randomRange2(1, 100) <= GConstant.talkProbability && monsterConfig.talk.Length > 0)
             {
                 var rageTextObj = getRageTextObj();
                 rageTextUIComp = rageTextObj.GetComponent<RageTextUI>();
