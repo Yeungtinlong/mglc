@@ -46,9 +46,6 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     private SceneBattleStateHelper _stateHelper;
     public SceneBattleStateHelper stateHelper => _stateHelper;
 
-    // 怪物显示的层级顺序
-    public int monsterSortIndex = 32767;
-
     // 关卡对象
     public GameObject levelObj;
 
@@ -120,16 +117,6 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         _stateHelper.update(delay);
         
         checkMouseClick();
-    }
-
-    /// <summary>
-    /// 怪物层级
-    /// </summary>
-    /// <returns></returns>
-    public int getMonsterSortLayerIndex()
-    {
-        monsterSortIndex -= 1;
-        return monsterSortIndex;
     }
 
     /// <summary>

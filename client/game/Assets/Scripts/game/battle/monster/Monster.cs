@@ -90,7 +90,7 @@ public partial class Monster : MonoBehaviour
             var posObj = BattleUIManager.instance.trainUIManager.idObjMap[preMonsterPosId];
             if (posObj != null)
             {
-                changeDir(PathPosDir.RIGHT);
+                playIdleAni();
                 transform.position = posObj.transform.position;
                 return;
             }
@@ -209,6 +209,15 @@ public partial class Monster : MonoBehaviour
         return ConstantUtils.walkLeft;
     }
 
+    /// <summary>
+    /// 休闲动画
+    /// </summary>
+    public void playIdleAni()
+    {
+        int targetAnimation = ConstantUtils.idleRight;
+        _animator.CrossFade(targetAnimation, 0F);
+    }
+    
     /// <summary>
     /// 重置数据
     /// </summary>

@@ -31,7 +31,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.4434967
+        time: 0.25
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -40,7 +40,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.8333334
+        time: 0.375
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -60,21 +60,21 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 21300000, guid: a969870bcf0dd6d4daec21cef331cbf7, type: 3}
-    - time: 0.16666667
-      value: {fileID: 21300000, guid: 6c3c8457a90459244b050b3c5d294c35, type: 3}
-    - time: 0.33333334
-      value: {fileID: 21300000, guid: 27ce93448444de54cb8674aa2090effb, type: 3}
+      value: {fileID: 21300000, guid: f656ff52700a8c1438186d3c30873cf0, type: 3}
+    - time: 0.125
+      value: {fileID: 21300000, guid: 73551119bf0c2eb43b22aa4a38f445b5, type: 3}
+    - time: 0.25
+      value: {fileID: 21300000, guid: 905ef71cbf6cde246a97e09c6b0a7262, type: 3}
+    - time: 0.375
+      value: {fileID: 21300000, guid: 4f7d309c9744f544fb65bc8b33f775e4, type: 3}
     - time: 0.5
-      value: {fileID: 21300000, guid: 6375a7c329268514e88dca90ce133e68, type: 3}
-    - time: 0.6666667
-      value: {fileID: 21300000, guid: 318008bda59b39e4bb5f19e3b0cc62ae, type: 3}
+      value: {fileID: 21300000, guid: b78b73aa3955fd945917cd8f17ed6160, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 6
+  m_SampleRate: 8
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -100,17 +100,17 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 21300000, guid: a969870bcf0dd6d4daec21cef331cbf7, type: 3}
-    - {fileID: 21300000, guid: 6c3c8457a90459244b050b3c5d294c35, type: 3}
-    - {fileID: 21300000, guid: 27ce93448444de54cb8674aa2090effb, type: 3}
-    - {fileID: 21300000, guid: 6375a7c329268514e88dca90ce133e68, type: 3}
-    - {fileID: 21300000, guid: 318008bda59b39e4bb5f19e3b0cc62ae, type: 3}
+    - {fileID: 21300000, guid: f656ff52700a8c1438186d3c30873cf0, type: 3}
+    - {fileID: 21300000, guid: 73551119bf0c2eb43b22aa4a38f445b5, type: 3}
+    - {fileID: 21300000, guid: 905ef71cbf6cde246a97e09c6b0a7262, type: 3}
+    - {fileID: 21300000, guid: 4f7d309c9744f544fb65bc8b33f775e4, type: 3}
+    - {fileID: 21300000, guid: b78b73aa3955fd945917cd8f17ed6160, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.8333334
+    m_StopTime: 0.625
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -140,7 +140,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.4434967
+        time: 0.25
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -149,7 +149,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.8333334
+        time: 0.375
         value: 0
         inSlope: Infinity
         outSlope: Infinity

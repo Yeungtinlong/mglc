@@ -87,6 +87,10 @@ public class ConstantUtils
     // 奔跑
     public static readonly int runLeft = Animator.StringToHash("run_left");
     public static readonly int runRight = Animator.StringToHash("run_right");
+    
+    // 休闲
+    public static readonly int idleLeft = Animator.StringToHash("idle_left");
+    public static readonly int idleRight = Animator.StringToHash("idle_right");
     #endregion
     
 }

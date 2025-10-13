@@ -8,4 +8,7 @@ public partial class SDAdventureData : BaseSaveData
 
     // 下一关Id(关卡Id)
     public int nextLevelId = 1;
+
+    // 怪物Id
+    public List<int> monsterIdList = new();
 }

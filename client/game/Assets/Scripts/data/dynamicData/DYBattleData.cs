@@ -74,6 +74,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 经验数据
     public BattleExpData expData;
+
+    // 新怪物Id
+    public SList<int> newMonsterIdList = new();
     
     /// <summary>
     /// 销毁战斗
@@ -89,5 +92,6 @@ public partial class DYBattleData : BaseDynamicData
         entryIdList = null;
         turretIdList.clear();
         statMap.clear();
+        newMonsterIdList.clear();
     }
 }
