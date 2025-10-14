@@ -9,4 +9,5 @@
       <relation target="n8_nej2" sidePair="top-bottom"/>
     </image>
   </displayList>
+  <relation target="n8_nej2" sidePair="bottomext-bottom"/>
 </component>

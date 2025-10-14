@@ -65,5 +65,6 @@ public partial class BoardMonsterLogic : BaseLogic
             }
         };
         model.monsterList.numItems = monsterIdList.Count;
+        model.monsterList.ResizeToFit();
     }
 }
