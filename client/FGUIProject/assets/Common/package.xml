@@ -60,6 +60,7 @@
     <image id="keruoy1olq" name="1-1.png" path="/textures/"/>
     <image id="keruoy1olr" name="1.png" path="/textures/"/>
     <component id="keruoy1ols" name="ItemReward.xml" path="/" exported="true"/>
+    <image id="nej2oy1olt" name="bg_fytnl2.png" path="/textures/" exported="true" scale="9grid" scale9grid="5,5,10,10"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

@@ -39,6 +39,12 @@ public partial class UIBattleLogic : BaseLogic
 
             BoardBattlePauseLogic.show();
         });
+        
+        // 伤害统计
+        model.contentComp.statBtn.onClick.Set(() =>
+        {
+            model.contentComp.statComp.logic.refreshUI(model.contentComp.statBtn);
+        });
     }
 
     public override void onRefreshData()

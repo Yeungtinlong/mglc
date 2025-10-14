@@ -49,6 +49,13 @@
     <component id="keru1c" name="ItemBattleExp.xml" path="/"/>
     <image id="nej21d" name="关卡界面-1334.png" path="/textures/"/>
     <component id="nej21e" name="ItemBattleContent.xml" path="/"/>
+    <image id="nej21f" name="伤害-1667.png" path="/textures/"/>
+    <component id="nej21g" name="ItemBattleStat.xml" path="/"/>
+    <image id="nej21h" name="icon_shanghait1.png" path="/textures/"/>
+    <image id="nej21i" name="icon_shanghait2.png" path="/textures/"/>
+    <image id="nej21j" name="bg_shanghaitjd.png" path="/textures/" scale="9grid" scale9grid="80,29,160,12"/>
+    <image id="nej21k" name="bg_shh.png" path="/textures/"/>
+    <component id="nej21l" name="ItemBattleStatUnit.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

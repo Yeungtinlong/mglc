@@ -42,6 +42,7 @@ public class ItemBattleContent : BaseItemModel
     public GGroup gBottomRight;
     public ItemBattleExp expComp;
     public GGroup gBottom;
+    public ItemBattleStat statComp;
 
     public ItemBattleContent(string subName) : base(subName)
     {
@@ -80,6 +81,7 @@ public class ItemBattleContent : BaseItemModel
                 gBottomRight = (GGroup)GetChildAt(19);
                 expComp = (ItemBattleExp)GetChildAt(20);
                 gBottom = (GGroup)GetChildAt(21);
+                statComp = (ItemBattleStat)GetChildAt(22);
             }
         }
         catch (Exception e)

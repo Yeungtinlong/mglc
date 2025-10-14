@@ -45,7 +45,7 @@ public partial class BoardBattlePauseLogic : BaseLogic
     /// </summary>
     public void refreshUI()
     {
-        var rankList = getDamageDataList();
+        var rankList = AdventureSystemUtils.getDamageDataList();
         var totalVal = 0F;
         for (int i = 0; i < rankList.Count; i++)
         {
@@ -103,31 +103,5 @@ public partial class BoardBattlePauseLogic : BaseLogic
             }
         };
         model.rankList.numItems = rankList.Count;
-    }
-
-    /// <summary>
-    /// 伤害数据
-    /// </summary>
-    /// <returns></returns>
-    public SList<BattleDamageStatItem> getDamageDataList()
-    {
-        SList<BattleDamageStatItem> itemList = new SList<BattleDamageStatItem>();
-        
-        DYBattleData.shareData().statMap.forEachValue(statItem =>
-        {
-            if (statItem.val > 0)
-            {
-                itemList.add(statItem);    
-            }
-        });
-
-        if (itemList.Count == 0)
-        {
-            return itemList;
-        }
-
-        itemList.sort((o1, o2) => (int)(o2.val - o1.val));
-        
-        return itemList;
     }
 }

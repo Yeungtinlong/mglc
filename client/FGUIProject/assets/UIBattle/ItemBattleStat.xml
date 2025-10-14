@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="327,477" pivot="0,1" anchor="true" designImage="ui://6xofei9fnej21f" designImageOffsetX="-106" designImageOffsetY="-938">
+  <displayList>
+    <component id="n14_nej2" name="maskBtn" src="s66zoy1oka" fileName="ItemNullBtn.xml" pkg="qqeb7ivj" xy="-336,-763" size="1000,2000"/>
+    <image id="n9_nej2" name="n9" src="nej21j" fileName="textures/bg_shanghaitjd.png" xy="4,2" size="320,427">
+      <relation target="n13_nej2" sidePair="bottomext-bottom"/>
+    </image>
+    <image id="n10_nej2" name="n10" src="nej21j" fileName="textures/bg_shanghaitjd.png" xy="4,477" scale="1,-1">
+      <relation target="n9_nej2" sidePair="top-bottom"/>
+    </image>
+    <text id="n12_nej2" name="n12" xy="118,13" pivot="0.5,0.5" size="104,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#dcd15b" align="center" text="伤害统计"/>
+    <image id="n15_nej2" name="n15" src="nej21k" fileName="textures/bg_shh.png" xy="39,55"/>
+    <list id="n13_nej2" name="rankList" xy="14,82" size="301,368" lineGap="8" defaultItem="ui://6xofei9fnej21l" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+  <relation target="n10_nej2" sidePair="bottomext-bottom"/>
+</component>
