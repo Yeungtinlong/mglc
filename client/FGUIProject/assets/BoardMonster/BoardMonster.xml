@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="607,920" designImage="ui://kc8a0uasnej21" designImageOffsetX="-67" designImageOffsetY="-199">
   <displayList>
-    <image id="n0_nej2" name="n0" src="nej22" fileName="textures/bg_benguangw1.png" xy="1,21" size="596,688"/>
+    <image id="n0_nej2" name="n0" src="nej22" fileName="textures/bg_benguangw1.png" xy="1,21" size="596,688">
+      <relation target="n11_nej2" sidePair="bottomext-bottom"/>
+    </image>
     <image id="n1_nej2" name="n1" src="nej23" fileName="textures/bg_benguangw2.png" xy="9,709">
       <relation target="n0_nej2" sidePair="top-bottom"/>
     </image>
