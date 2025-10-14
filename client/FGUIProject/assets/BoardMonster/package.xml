@@ -9,6 +9,8 @@
     <image id="nej25" name="bg_bggwx.png" path="/textures/"/>
     <image id="nej26" name="上班族.png" path="/textures/"/>
     <component id="nej27" name="ItemMonsterInfo.xml" path="/"/>
+    <image id="oexv8" name="bg_hongbian.png" path="/textures/" scale9grid="733,416,15,832"/>
+    <image id="oexv9" name="ic_jingyg.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
