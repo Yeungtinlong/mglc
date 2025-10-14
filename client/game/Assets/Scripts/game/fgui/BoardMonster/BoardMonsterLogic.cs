@@ -32,21 +32,7 @@ public partial class BoardMonsterLogic : BaseLogic
         model.titleLb.text = GLanguageConfig.getText("benguanguaiwu");
         
         var level = AdventureSystemUtils.curLevelId;
-        var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
-
-        var monsterIdList = new SList<int>();
-        foreach (var platformConfig in platformList)
-        {
-            foreach (var waveId in platformConfig.waveid)
-            {
-                var waveConfig = GLevelWaveConfig.getG(waveId);
-                if (!monsterIdList.contains(waveConfig.monster))
-                {
-                    monsterIdList.add(waveConfig.monster);
-                }
-            }
-        }
-        
+        var monsterIdList = AdventureSystemUtils.getMonsterIdList(level);
         model.monsterList.itemRenderer = (index, item) =>
         {
             var monsterConfig = GMonsterConfig.getG(monsterIdList[index]);

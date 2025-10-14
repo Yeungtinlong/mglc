@@ -21,5 +21,6 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.expData = new BattleExpData();
         dyBattleData.monsterNum = 0;
         dyBattleData.maxMonsterNum = AdventureSystemUtils.getMaxMonsterNum();
+        DYBattleData.shareData().newMonsterIdList = AdventureSystemUtils.getNewMonsterIdList();
     }
 }

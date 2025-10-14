@@ -4,7 +4,7 @@
     <component id="n10_keru" name="pauseBtn" src="keru17" fileName="ItemBattlePauseBtn.xml" xy="41,10"/>
     <component id="n51_oexv" name="soulComp" src="oexvoy1olz" fileName="ItemRes1.xml" pkg="qqeb7ivj" xy="477,10"/>
     <component id="n52_oexv" name="adComp" src="oexvoy1olz" fileName="ItemRes1.xml" pkg="qqeb7ivj" xy="606,10"/>
-    <list id="n39_keru" name="monsterList" xy="27,252" size="126,512" overflow="scroll" lineGap="-12" defaultItem="ui://6xofei9fkeru1a" autoClearItems="true">
+    <list id="n39_keru" name="monsterList" xy="27,252" size="126,512" lineGap="-12" defaultItem="ui://6xofei9fkeru1a" autoClearItems="true">
       <item/>
       <item/>
       <item/>

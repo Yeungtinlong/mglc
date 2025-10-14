@@ -117,6 +117,9 @@ public partial class UIBattleLogic : BaseLogic
         
         // 刷新资源
         refreshRes();
+        
+        // 刷新新怪物
+        refreshNewMonster();
     }
 
     /// <summary>
