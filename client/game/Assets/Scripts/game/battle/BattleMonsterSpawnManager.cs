@@ -357,10 +357,12 @@ public class BattleMonsterSpawnManager
                 entrySpawnData = new TmpPreSpawnMonsterEntryData()
                 {
                     spawnCount = 0,
+                    maxCount = 0,
                     isOver = false,
                 };
                 entrySpawnMap[tmpWaveConfig.entry] = entrySpawnData;
             }
+            entrySpawnData.maxCount += tmpWaveConfig.num;
         }
 
         var entryOverCount = 0;
@@ -397,7 +399,8 @@ public class BattleMonsterSpawnManager
                     continue;
                 }
                 var maxSpawnCount = BattleManager.instance.battleDataManager.getMaxPreMonsterSpawnCount(waveConfig.entry);
-                if (entrySpawnData.spawnCount >= maxSpawnCount && !entrySpawnData.isOver)
+                if ((entrySpawnData.spawnCount >= maxSpawnCount ||
+                     entrySpawnData.spawnCount >= entrySpawnData.maxCount) && !entrySpawnData.isOver)
                 {
                     entrySpawnData.isOver = true;
                     entryOverCount++;
@@ -411,7 +414,7 @@ public class BattleMonsterSpawnManager
                     spawnMonster(waveConfig.monster, waveConfig, entrySpawnData.spawnCount);
                     spawnMonsterNum += 1;
                     waveParam.nextMonsterTime += waveParam.monsterRate;
-                    entrySpawnData.spawnCount += + 1;
+                    entrySpawnData.spawnCount += 1;
                 }
             }
 
@@ -459,4 +462,7 @@ public class TmpPreSpawnMonsterEntryData
 
     // 生成怪物数量
     public int spawnCount;
+
+    // 最大数量
+    public int maxCount;
 }

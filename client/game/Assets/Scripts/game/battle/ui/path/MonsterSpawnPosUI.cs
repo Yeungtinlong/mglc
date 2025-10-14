@@ -26,5 +26,7 @@ public class MonsterSpawnPosUI : MonoBehaviour
     private void Awake()
     {
         initPos = transform.position;
+        
+        GetComponent<SpriteRenderer>().enabled = false;
     }
 }
