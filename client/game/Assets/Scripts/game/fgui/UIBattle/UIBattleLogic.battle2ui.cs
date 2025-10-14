@@ -13,6 +13,10 @@ public partial class UIBattleLogic : BaseLogic
         {
             handleRefreshExp(param);
         }
+        else if (param.type == Battle2UIType.refreshMonsterNum)
+        {
+            handleRefreshMonsterNum(param);
+        }
     }
 
     /// <summary>
@@ -23,5 +27,14 @@ public partial class UIBattleLogic : BaseLogic
     {
         AdventureSystemUtils.updateBattleExpData(param.exp);
         refreshExp();
+    }
+
+    /// <summary>
+    /// 刷新怪物数量
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleRefreshMonsterNum(Battle2UIParam param)
+    {
+        refreshMonsterNumPro();
     }
 }

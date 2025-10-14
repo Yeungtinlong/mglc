@@ -191,7 +191,19 @@ public partial class BaseUnit : IPoolObject
             }
             posParam = targetParam;
             posVec = targetParam.pos;
-            isEntry = posParam.isEntryTrain;
+            if (!isEntry)
+            {
+                isEntry = posParam.isEntryTrain;
+                if (isEntry)
+                {
+                    DYBattleData.shareData().monsterNum += 1;
+                    DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                    {
+                        type = Battle2UIType.refreshMonsterNum,
+                    });
+                }
+            }
+            
             targetParam = BattleManager.instance.getNextPosParam(posParam);
         }
     }

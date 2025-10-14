@@ -15,9 +15,11 @@ public class BattleInitStateObj : BaseBattleStateObj
         
         dyBattleData.battleTime = 0;
         dyBattleData.isSpeed = false;
-        dyBattleData.soulBallNum = 10;
+        dyBattleData.soulBallNum = GConstant.InitialSoul;
         dyBattleData.isMonsterWaveOver = false;
         dyBattleData.rageVal = 0;
         dyBattleData.expData = new BattleExpData();
+        dyBattleData.monsterNum = 0;
+        dyBattleData.maxMonsterNum = AdventureSystemUtils.getMaxMonsterNum();
     }
 }

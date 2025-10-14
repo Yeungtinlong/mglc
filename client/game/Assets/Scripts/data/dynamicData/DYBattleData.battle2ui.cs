@@ -28,6 +28,9 @@ public class Battle2UIType
 
     // 刷新经验值
     public const int refreshExp = 1;
+
+    // 刷新怪物
+    public const int refreshMonsterNum = 2;
 }
 
 /// <summary>

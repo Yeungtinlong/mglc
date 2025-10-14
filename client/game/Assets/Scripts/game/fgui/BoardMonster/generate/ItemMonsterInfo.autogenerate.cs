@@ -29,8 +29,9 @@ public class ItemMonsterInfo : BaseItemModel
 
     public FGUILoader iconLoader;
     public FGUITextField nameLb;
-    public FGUITextField typeLb;
     public FGUITextField descLb;
+    public FGUITextField typeLb;
+    public GGroup gType;
 
     public ItemMonsterInfo(string subName) : base(subName)
     {
@@ -56,8 +57,9 @@ public class ItemMonsterInfo : BaseItemModel
             {
                 iconLoader = (FGUILoader)GetChildAt(0);
                 nameLb = (FGUITextField)GetChildAt(1);
-                typeLb = (FGUITextField)GetChildAt(2);
-                descLb = (FGUITextField)GetChildAt(3);
+                descLb = (FGUITextField)GetChildAt(2);
+                typeLb = (FGUITextField)GetChildAt(5);
+                gType = (GGroup)GetChildAt(6);
             }
         }
         catch (Exception e)

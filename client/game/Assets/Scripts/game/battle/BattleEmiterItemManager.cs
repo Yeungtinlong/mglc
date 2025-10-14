@@ -251,10 +251,23 @@ public partial class BattleEmiterItemManager
 
             if (itemData.targetUnit.isMonster)
             {
+                DYBattleData.shareData().monsterNum -= 1;
+                if (DYBattleData.shareData().monsterNum < 0)
+                {
+                    DYBattleData.shareData().monsterNum = 0;
+                }
+                
+                // 刷新经验
                 DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
                 {
                     type = Battle2UIType.refreshExp,
                     exp = itemData.targetUnit.exp,
+                });
+                
+                // 刷新怪物数量
+                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                {
+                    type = Battle2UIType.refreshMonsterNum,
                 });
             }
         }

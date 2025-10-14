@@ -251,4 +251,14 @@ public static partial class AdventureSystemUtils
         
         return itemList;
     }
+
+     /// <summary>
+     /// 最大怪物数量
+     /// </summary>
+     /// <returns></returns>
+    public static int getMaxMonsterNum()
+    {
+        var levelConfig = GLevelConfig.getG(curLevelId);
+        return levelConfig.monstermax;
+    }
 }

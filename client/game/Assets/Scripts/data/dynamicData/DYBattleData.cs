@@ -77,6 +77,11 @@ public partial class DYBattleData : BaseDynamicData
 
     // 新怪物Id
     public SList<int> newMonsterIdList = new();
+
+    // 怪物数量
+    public int monsterNum;
+    // 最大怪物数量
+    public int maxMonsterNum;
     
     /// <summary>
     /// 销毁战斗
@@ -93,5 +98,6 @@ public partial class DYBattleData : BaseDynamicData
         turretIdList.clear();
         statMap.clear();
         newMonsterIdList.clear();
+        monsterNum = 0;
     }
 }
