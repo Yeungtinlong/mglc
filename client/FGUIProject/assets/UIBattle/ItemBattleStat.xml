@@ -8,7 +8,7 @@
     <image id="n10_nej2" name="n10" src="nej21j" fileName="textures/bg_shanghaitjd.png" xy="4,477" scale="1,-1">
       <relation target="n9_nej2" sidePair="top-bottom"/>
     </image>
-    <text id="n12_nej2" name="n12" xy="118,13" pivot="0.5,0.5" size="104,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#dcd15b" align="center" text="伤害统计"/>
+    <text id="n12_nej2" name="titleLb" xy="118,13" pivot="0.5,0.5" size="104,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#dcd15b" align="center" text="伤害统计"/>
     <image id="n15_nej2" name="n15" src="nej21k" fileName="textures/bg_shh.png" xy="39,55"/>
     <list id="n13_nej2" name="rankList" xy="14,82" size="301,368" lineGap="8" defaultItem="ui://6xofei9fnej21l" autoClearItems="true">
       <item/>

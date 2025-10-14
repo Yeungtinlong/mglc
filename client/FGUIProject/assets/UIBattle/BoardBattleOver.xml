@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="495,371" designImage="ui://6xofei9fnej21n" designImageOffsetX="-129" designImageOffsetY="-486">
+  <displayList>
+    <image id="n1_nej2" name="n1" src="nej21p" fileName="textures/bg_jibao.png" xy="1,0"/>
+    <text id="n6_nej2" name="titleLb" xy="134,43" pivot="0.5,0.5" size="226,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#f01700" align="center" strokeColor="#000000" strokeSize="3" text="列车被挤爆了"/>
+    <image id="n3_nej2" name="n3" src="keruh" fileName="textures/bg_renshutiao2.png" xy="122,121"/>
+    <image id="n4_nej2" name="n4" src="kerug" fileName="textures/bg_renshutiao1.png" xy="122,121"/>
+    <image id="n2_nej2" name="n2" src="nej21q" fileName="textures/ic_jibaoren.png" xy="58,88"/>
+    <text id="n5_nej2" name="numLb" xy="196,122" pivot="0.5,0.5" size="102,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="100/100"/>
+  </displayList>
+</component>

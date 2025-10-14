@@ -28,6 +28,7 @@ public class ItemBattleStat : BaseItemModel
     public ItemBattleStatLogic logic => (ItemBattleStatLogic) _logic;
 
     public GComponent maskBtn;
+    public FGUITextField titleLb;
     public GList rankList;
 
     public ItemBattleStat(string subName) : base(subName)
@@ -53,6 +54,7 @@ public class ItemBattleStat : BaseItemModel
             if (subName == KEYS.none)
             {
                 maskBtn = (GComponent)GetChildAt(0);
+                titleLb = (FGUITextField)GetChildAt(3);
                 rankList = (GList)GetChildAt(5);
             }
         }

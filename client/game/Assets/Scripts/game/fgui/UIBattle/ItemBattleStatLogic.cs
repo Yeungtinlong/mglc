@@ -22,6 +22,7 @@ public partial class ItemBattleStatLogic : ItemLogic
     public void refreshUI(GButton statBtn)
     {
         model.visible = true;
+        model.titleLb.text = GLanguageConfig.getText("shanghaitongji");
         
         var rankList = AdventureSystemUtils.getDamageDataList();
         var totalVal = 0F;

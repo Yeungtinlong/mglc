@@ -56,6 +56,11 @@
     <image id="nej21j" name="bg_shanghaitjd.png" path="/textures/" scale="9grid" scale9grid="80,29,160,12"/>
     <image id="nej21k" name="bg_shh.png" path="/textures/"/>
     <component id="nej21l" name="ItemBattleStatUnit.xml" path="/"/>
+    <component id="nej21m" name="BoardBattleOver.xml" path="/" exported="true"/>
+    <image id="nej21n" name="列车挤爆字号-1334.png" path="/textures/"/>
+    <image id="nej21o" name="bg_hongd.png" path="/textures/"/>
+    <image id="nej21p" name="bg_jibao.png" path="/textures/"/>
+    <image id="nej21q" name="ic_jibaoren.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
