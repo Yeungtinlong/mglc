@@ -338,6 +338,8 @@ public class BattleMonsterSpawnManager
     /// <param name="platformIndex"></param>
     public void preMonsterSpawn(int platformIndex)
     {
+        BattleManager.instance.battleDataManager.initPreMonsterSpawnPosIndex();
+        
         float delay = 0.016F;
         var platformConfig = platformConfigList[platformIndex];
 

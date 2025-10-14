@@ -12,6 +12,8 @@ public partial class BattleDataManager
 
     // 预生成怪物位置点数据
     public SMap<int, SList<MonsterSpawnPos>> preMonsterSpawnPosMap = new ();
+    // 预生成怪位置点索引数据
+    public SMap<int, SList<int>> preMonsterSpawnPosIndexMap = new ();
     
     // 生成怪物位置点数据
     public SMap<int, SList<MonsterSpawnPos>> monsterSpawnPosMap = new ();
@@ -57,14 +59,18 @@ public partial class BattleDataManager
     /// <returns></returns>
     public PathPosParam getStartPosParam(int startIndex, int prePosIndex = -1)
     {
+        var entryId = startIndex + 1;
         MonsterSpawnPos spawnPosData = null;
         if (prePosIndex >= 0)
         {
-            spawnPosData = preMonsterSpawnPosMap[startIndex + 1].get(prePosIndex);
+            var indexList = preMonsterSpawnPosIndexMap[entryId];
+            var posIndex = indexList[MathUtils.randomRange(0, indexList.Count)];
+            indexList.removeObj(posIndex);
+            spawnPosData = preMonsterSpawnPosMap[entryId].get(posIndex);
         }
         else
         {
-            var tmpList = monsterSpawnPosMap[startIndex + 1];
+            var tmpList = monsterSpawnPosMap[entryId];
             spawnPosData = tmpList[MathUtils.randomRange2(0, tmpList.Count - 1)];
         }
         return new PathPosParam()
@@ -112,5 +118,25 @@ public partial class BattleDataManager
         float randomY = Random.Range(bounds.min.y, bounds.max.y);
         
         return new Vector2(randomX, randomY);
+    }
+
+    /// <summary>
+    /// 初始化预生成怪位置索引(预生成怪的时候需要调用一次)
+    /// </summary>
+    public void initPreMonsterSpawnPosIndex()
+    {
+        SMap<int, SList<int>> tmpMap = new ();
+        
+        preMonsterSpawnPosMap.forEach((entry,posList) =>
+        {
+            var tmpList = new SList<int>();
+            for (int i = 0; i < posList.Count; i++)
+            {
+                tmpList.add(i);
+            }
+            tmpMap[entry] = tmpList;
+        });
+
+        preMonsterSpawnPosIndexMap = tmpMap;
     }
 }
