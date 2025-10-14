@@ -63,6 +63,9 @@
     <image id="nej2oy1olt" name="bg_fytnl2.png" path="/textures/" exported="true" scale="9grid" scale9grid="5,5,10,10"/>
     <image id="nej2oy1olu" name="icon_x.png" path="/textures/"/>
     <component id="nej2oy1olv" name="CloseBtn.xml" path="/" exported="true"/>
+    <image id="oexvoy1olw" name="icon_dikuang.png" path="/textures/" exported="true"/>
+    <image id="oexvoy1oly" name="6.png" path="/textures/" exported="true"/>
+    <component id="oexvoy1olz" name="ItemRes1.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

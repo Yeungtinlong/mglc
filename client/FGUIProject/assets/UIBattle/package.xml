@@ -61,6 +61,9 @@
     <image id="nej21o" name="bg_hongd.png" path="/textures/"/>
     <image id="nej21p" name="bg_jibao.png" path="/textures/"/>
     <image id="nej21q" name="ic_jibaoren.png" path="/textures/"/>
+    <image id="oexv1r" name="防御塔能力-1334.png" path="/textures/"/>
+    <image id="oexv1s" name="bg_renx.png" path="/textures/"/>
+    <component id="oexv1t" name="ItemBattleStar.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
