@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="303,66">
+  <displayList>
+    <image id="n6_nej2" name="n6" src="nej21i" fileName="textures/icon_shanghait2.png" xy="50,28"/>
+    <image id="n5_nej2" name="proImg" src="nej21h" fileName="textures/icon_shanghait1.png" xy="50,28" fillMethod="hz"/>
+    <image id="n2_nej2" name="n2" src="keruoy1oll" fileName="textures/ic_txd.png" pkg="qqeb7ivj" xy="0,0"/>
+    <loader id="n3_nej2" name="iconLoader" xy="3,0" size="66,66" url="ui://qqeb7ivjkeruoy1olm" clearOnPublish="true"/>
+    <text id="n4_nej2" name="nameLb" xy="63,4" size="74,26" font="ui://qqeb7ivjta6eeaaa33" fontSize="18" color="#bddbda" align="center" text="1.聂小倩"/>
+    <text id="n7_nej2" name="val1Lb" xy="160,26" pivot="0.5,0.5" size="61,24" font="ui://qqeb7ivjta6eeaaa33" fontSize="16" color="#e0d8cf" align="center" text="228822"/>
+    <text id="n8_nej2" name="val2Lb" xy="235,1" pivot="1,0" size="68,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#e0d8cf" align="center" text="45.6%"/>
+  </displayList>
+</component>

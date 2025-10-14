@@ -118,6 +118,9 @@ public class GFGUIControl : FGUIControl
 		ItemBattleSkill.KEYS.registFGUI();
 		UIBattle.KEYS.registFGUI();
 		ItemBattleContent.KEYS.registFGUI();
+		ItemBattleStat.KEYS.registFGUI();
+		ItemBattleStatUnit.KEYS.registFGUI();
+		BoardBattleOver.KEYS.registFGUI();
 		BoardBattlePause.KEYS.registFGUI();
 
 		// auto add pkg LayerMain
