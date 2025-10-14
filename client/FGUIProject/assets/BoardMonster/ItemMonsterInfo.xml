@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="534,112">
+  <displayList>
+    <loader id="n10_nej2" name="iconLoader" xy="0,0" size="410,400" scale="0.28,0.28" url="ui://kc8a0uasnej26" clearOnPublish="true"/>
+    <text id="n6_nej2" name="nameLb" xy="98,10" pivot="0.5,0.5" size="79,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#59432c" align="center" text="上班族"/>
+    <text id="n7_nej2" name="typeLb" xy="196,12" pivot="0.5,0.5" size="67,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#f2f7cb" align="center" strokeColor="#6f4012" strokeSize="2" text="精英怪"/>
+    <text id="n8_nej2" name="descLb" xy="99,50" size="435,56" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#846838" leading="1" autoSize="height" text="据地者精英单位。专据地者精英单位。专据地者精英单位。"/>
+    <image id="n9_nej2" name="n9" src="nej25" fileName="textures/bg_bggwx.png" xy="59,104">
+      <relation target="n8_nej2" sidePair="top-bottom"/>
+    </image>
+  </displayList>
+</component>

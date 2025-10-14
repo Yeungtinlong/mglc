@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="607,920" designImage="ui://kc8a0uasnej21" designImageOffsetX="-67" designImageOffsetY="-199">
+  <displayList>
+    <image id="n0_nej2" name="n0" src="nej22" fileName="textures/bg_benguangw1.png" xy="1,21" size="596,688"/>
+    <image id="n1_nej2" name="n1" src="nej23" fileName="textures/bg_benguangw2.png" xy="9,709">
+      <relation target="n0_nej2" sidePair="top-bottom"/>
+    </image>
+    <component id="n2_nej2" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="539,4"/>
+    <image id="n3_nej2" name="n3" src="nej24" fileName="textures/bg_bggw.png" xy="49,78"/>
+    <image id="n4_nej2" name="n4" src="nej24" fileName="textures/bg_bggw.png" xy="567,78" scale="-1,1"/>
+    <text id="n5_nej2" name="titleLb" xy="240,73" pivot="0.5,0.5" size="136,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#392e22" align="center" text="本关怪物"/>
+    <list id="n11_nej2" name="monsterList" xy="38,129" size="532,693" overflow="scroll" lineGap="4" defaultItem="ui://kc8a0uasnej27" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>
