@@ -302,6 +302,7 @@ public class BattleMonsterSpawnManager
         baseUnit.monsterData.soul = waveParam.baseSoulNum + waveParam.soulNumArr[waveParam.monterNum - 1];
         baseUnit.monsterData.exp = waveConfig.exp / (float)waveConfig.num;
         baseUnit.monsterData.waitEnterTrainTime = waveConfig.speed;
+        baseUnit.monsterData.entryId = waveConfig.entry;
         
         // 创建怪物对象
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()

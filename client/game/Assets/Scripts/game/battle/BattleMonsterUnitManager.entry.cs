@@ -1,63 +1,67 @@
 using ShineEngine;
 
 /// <summary>
-/// 怪物战斗单位
+/// 等待进入列车
 /// </summary>
 public partial class BattleMonsterUnitManager : BattleUnitManager
 {
-    // 上个怪物进入时间 
-    public float lastEntryTime = 0F;
-
-    // 等待进入列车的怪物列表
-    public SList<int> unitSerialIdList = new SList<int>();
+    public SMap<int, BattleMonsterWaitData> entryMap = new ();
     
     public void entryUpdate(float delay)
     {
-        lastEntryTime += delay;
-        
-        if (unitSerialIdList.Count == 0)
+        if (entryMap.Count == 0)
         {
             return;
         }
 
-        var unit = getUnitBySerialId(unitSerialIdList[0]);
-        if (unit == null || unit.monsterData == null)
+        foreach (var waitData in entryMap)
         {
-            return;
-        }
+            var unitSerialIdList = waitData.unitSerialIdList;
+            waitData.lastTime += delay;
+            
+            if (unitSerialIdList.Count == 0)
+            {
+                continue;
+            }
+            
+            var unit = getUnitBySerialId(unitSerialIdList[0]);
+            if (unit == null || unit.monsterData == null)
+            {
+                continue;
+            }
         
-        var maxTime = unit.monsterData.waitEnterTrainTime <= 0 ? 1F : unit.monsterData.waitEnterTrainTime;
-        if (lastEntryTime < maxTime)
-        {
-            return;
-        }
-        unit.monsterData.isWaitEnterTrain = false;
-        unitSerialIdList.remove(0);
+            var maxTime = unit.monsterData.waitEnterTrainTime <= 0 ? 1F : unit.monsterData.waitEnterTrainTime;
+            if (waitData.lastTime < maxTime)
+            {
+                continue;
+            }
+            unit.monsterData.isWaitEnterTrain = false;
+            unitSerialIdList.remove(0);
         
-        setLastEntryTime(0);
-    }
-
-    /// <summary>
-    /// 设置上个怪物进入时间 
-    /// </summary>
-    /// <param name="time"></param>
-    public void setLastEntryTime(float time)
-    {
-        lastEntryTime = time;
+            waitData.lastTime = 0;
+        }
     }
 
     /// <summary>
     /// 等待进入列车
     /// </summary>
     /// <param name="unitSerialId"></param>
-    public void waitEnterTrain(int unitSerialId)
+    public void waitEnterTrain(int entryId, int unitSerialId)
     {
-        unitSerialIdList.add(unitSerialId);
+        if (!entryMap.tryGetValue(entryId, out var waitData))
+        {
+            waitData = new BattleMonsterWaitData()
+            {
+                lastTime = 0,
+                unitSerialIdList = new SList<int>()
+            };
+            entryMap[entryId] = waitData;
+        }
+        waitData.unitSerialIdList.Add(unitSerialId);
     }
 
     public void entryClear()
     {
-        lastEntryTime = 0F;
-        unitSerialIdList.clear();
+        entryMap.clear();
     }
 }

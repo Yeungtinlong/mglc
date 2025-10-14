@@ -187,7 +187,7 @@ public partial class BaseUnit : IPoolObject
             {
                 monsterData.isArriveEntryPos = true;
                 monsterData.isWaitEnterTrain = true;
-                BattleManager.instance.monsterUnitManager.waitEnterTrain(unitSerialId);
+                BattleManager.instance.monsterUnitManager.waitEnterTrain(monsterData.entryId, unitSerialId);
             }
             posParam = targetParam;
             posVec = targetParam.pos;

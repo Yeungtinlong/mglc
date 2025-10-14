@@ -414,3 +414,15 @@ public class BattleDamageType
     // 大招
     public const int dz = 0;
 }
+
+/// <summary>
+/// 怪物等待进入列车数据
+/// </summary>
+public class BattleMonsterWaitData
+{
+    // 上次进入时间
+    public float lastTime;
+
+    // 单位标识Id
+    public SList<int> unitSerialIdList;
+}

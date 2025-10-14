@@ -14,4 +14,7 @@ public class MonsterUnitData
 
     // 等待进入列车时间(排队时间)
     public float waitEnterTrainTime;
+
+    // 入口Id
+    public int entryId;
 }
