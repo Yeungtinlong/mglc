@@ -107,7 +107,7 @@
         "0.3",
         "0.2",
         "monstertype1,monstertag1",
-        "monsterdesc1",
+        "monsterdesc2",
         "",
         "talk2_1,talk2_2,talk2_3,talk2_4,talk2_5",
         "醉汉"
@@ -123,7 +123,7 @@
         "0.5",
         "0.4",
         "monstertype1",
-        "monsterdesc1",
+        "monsterdesc3",
         "",
         "talk3_1,talk3_2,talk3_3,talk3_4,talk3_5",
         "滑板少女"
@@ -139,7 +139,7 @@
         "0.35",
         "0.25",
         "monstertype1",
-        "monsterdesc1",
+        "monsterdesc4",
         "",
         "talk4_1,talk4_2,talk4_3,talk4_4,talk4_5",
         "杀马特"
@@ -203,7 +203,7 @@
         "0.55",
         "0.45",
         "monstertype2",
-        "monsterdesc1",
+        "monsterdesc8",
         "",
         "talk8_1,talk8_2,talk8_3",
         "流浪狗"
