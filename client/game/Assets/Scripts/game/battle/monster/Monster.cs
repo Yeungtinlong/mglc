@@ -58,6 +58,9 @@ public partial class Monster : MonoBehaviour
 
     // 是否惊吓 0未惊吓 1惊吓中 2已惊吓
     public int rageState = 0;
+
+    // 等待排队状态标识
+    private bool waitTrainFlag;
     
     void Start()
     {
@@ -94,6 +97,19 @@ public partial class Monster : MonoBehaviour
                 transform.position = posObj.transform.position;
                 return;
             }
+        }
+        
+        if (baseUnit.monsterData.isWaitEnterTrain)
+        {
+            waitTrainFlag = true;
+            playIdleAni();
+            return;
+        }
+
+        if (waitTrainFlag && !baseUnit.monsterData.isWaitEnterTrain)
+        {
+            waitTrainFlag = false;
+            _dir = PathPosDir.NONE;
         }
         
         if (DYBattleData.shareData().posMap.TryGetValue(unitSerialId, out var posData))
@@ -226,6 +242,7 @@ public partial class Monster : MonoBehaviour
         _dir = PathPosDir.NONE;
         rageState = 0;
         _ragePosData = null;
+        waitTrainFlag = false;
         if (_spriteRenderer != null)
         {
             _spriteRenderer.flipX = false;    
