@@ -45,6 +45,12 @@ public partial class UIBattleLogic : BaseLogic
         {
             model.contentComp.statComp.logic.refreshUI(model.contentComp.statBtn);
         });
+        
+        // 怪物
+        model.contentComp.monsterBtn.onClick.Set(() =>
+        {
+            BoardMonsterLogic.show();
+        });
     }
 
     public override void onRefreshData()

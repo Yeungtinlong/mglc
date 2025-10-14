@@ -3,6 +3,7 @@
   <displayList>
     <image id="n4_rdox" name="n4" src="gaj6oy1okp" fileName="textures/ic_db.png" xy="609,359" size="118,264"/>
     <component id="n5_rdox" name="n5" src="rdoxoy1ol7" fileName="ItemExplainBtn.xml" xy="497,313"/>
+    <component id="n6_nej2" name="n6" src="nej2oy1olv" fileName="CloseBtn.xml" xy="661,47"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

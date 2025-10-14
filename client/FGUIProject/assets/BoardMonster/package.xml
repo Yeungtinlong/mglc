@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="kc8a0uas">
+  <resources>
+    <component id="nej20" name="BoardMonster.xml" path="/" exported="true"/>
+    <image id="nej21" name="本关怪物字号-1334.png" path="/textures/"/>
+    <image id="nej22" name="bg_benguangw1.png" path="/textures/" scale="9grid" scale9grid="149,210,298,17"/>
+    <image id="nej23" name="bg_benguangw2.png" path="/textures/"/>
+    <image id="nej24" name="bg_bggw.png" path="/textures/"/>
+    <image id="nej25" name="bg_bggwx.png" path="/textures/"/>
+    <image id="nej26" name="上班族.png" path="/textures/"/>
+    <component id="nej27" name="ItemMonsterInfo.xml" path="/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>
