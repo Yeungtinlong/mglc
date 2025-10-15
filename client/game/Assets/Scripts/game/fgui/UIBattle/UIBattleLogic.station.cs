@@ -32,18 +32,18 @@ public partial class UIBattleLogic : BaseLogic
         var tmpTime = 0F;
         for (int i = 0; i < platformList.Count; i++)
         {
-            if (platformList[i].boss == 1)
+            var platformConfig = platformList[i];
+            if (platformConfig.boss == 1)
             {
-                var platformConfig = platformList[i];
-                
                 var itemBoss = ItemBattleBossIcon.create();
                 itemBoss.SetPivot(0.5f, 0.5f, true);
                 model.contentComp.stationComp.AddChild(itemBoss);
                 
                 itemBoss.position = new Vector2(tmpTime / maxTime * model.contentComp.stationComp.posGra.x, 
                     -model.contentComp.stationComp.posGra.y + itemBoss.height / 2);
-                tmpTime += platformConfig.traveltime + ConstantUtils.trainPrepareEnterStationTime + ConstantUtils.trainEnterStationTime;
+                
             }
+            tmpTime += platformConfig.traveltime + ConstantUtils.trainPrepareEnterStationTime + ConstantUtils.trainEnterStationTime;
         }
     }
     
