@@ -7,46 +7,32 @@ using UnityEngine;
 /// </summary>
 public class BattleMonsterSpawnManager
 {
-    // 站台配置(销毁战斗千万不能clear)
-    public SList<GLevelPlatformConfig> platformConfigList;
-    // 站台配置
-    public GLevelPlatformConfig platformConfig;
-    // 站台索引
-    public int platformIndex;
-    // 最大站台索引
-    public int maxPlatformIndex;
-    // 站台时间
-    public float platformTime;
-    // 行驶时间
-    public float travelTime;
     // 出怪时间
     public float monsterTime;
     // 预生成怪时间
     public float preMonsterTime;
-    // 是否触发准备进站
-    public bool isPrepareEntryStation;
     // 是否可以出怪
     public bool canSpawnMonster;
+    
+    // 站台列表
+    public SList<GLevelPlatformConfig> platformConfigList => BattleManager.instance.platformManager.platformConfigList;
+    // 站台索引
+    public int platformIndex => BattleManager.instance.platformManager.platformIndex;
+    // 站台配置
+    public GLevelPlatformConfig platformConfig => BattleManager.instance.platformManager.platformConfig;
+    // 最大站台索引
+    public int maxPlatformIndex => BattleManager.instance.platformManager.maxPlatformIndex;
     
     // 怪物波次数据
     public SMap<int, MonsterWaveParam> monsterWaveMap = new();
     
     /// <summary>
-    /// 初始化站台数据
+    /// 初始化怪物生成数据
     /// </summary>
     /// <param name="waveList"></param>
-    public void initPlatformData(SList<GLevelPlatformConfig> waveList)
+    public void initMonsterSpawnData(SList<GLevelPlatformConfig> waveList)
     {
-        platformConfigList = waveList;
-        platformIndex = 0;
-        maxPlatformIndex = platformConfigList.size() - 1;
-        platformConfig = platformConfigList[platformIndex];
-        platformTime = platformConfig.stoptime;
         canSpawnMonster = true;
-        travelTime = 0;
-        monsterTime = 0;
-        isPrepareEntryStation = false;
-        DYBattleData.shareData().entryIdList = getEntryIdList();
         
         // 预生成怪
         preMonsterSpawn(platformIndex);
@@ -59,72 +45,12 @@ public class BattleMonsterSpawnManager
     /// <param name="delay"></param>
     public void onUpdate(float delay)
     {
-        if (platformConfigList == null)
+        if (!canSpawnMonster)
         {
-            Ctrl.log("怪物波次未设置，无法出怪");
             return;
         }
         
-        // 停站时间
-        var tmpPlatformTime = platformTime;
-        if (tmpPlatformTime > 0) 
-        {
-            // 需要等UI通知
-            if (!canSpawnMonster)
-            {
-                return;
-            }
-            
-            platformTime -= delay;
-            if (platformTime > 0) // 可以出怪
-            {
-                spawnWaveMonster(delay);
-            }
-            else
-            {
-                platformTime = 0;
-                travelTime = platformConfig.traveltime;
-                isPrepareEntryStation = false;
-                // 发车
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.trainMove,
-                });
-            }
-        }
-        else if (travelTime > 0) // 开始行驶
-        {
-            travelTime -= delay;
-            if (travelTime > 0) // 行驶中
-            {
-                if (travelTime <= 3F && !isPrepareEntryStation)
-                {
-                    isPrepareEntryStation = true;
-                    // 停车
-                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                    {
-                        type = Battle2SceneType.trainPrepareEnterStation,
-                    });
-                    preMonsterSpawn(platformIndex + 1);
-                }
-            }
-            else if (platformIndex < maxPlatformIndex) // 行驶结束
-            {
-                travelTime = 0;
-                platformIndex += 1;
-                platformConfig = platformConfigList[platformIndex];
-                platformTime = platformConfig.stoptime;
-                canSpawnMonster = false;
-                monsterTime = preMonsterTime;
-                
-                DYBattleData.shareData().entryIdList = getEntryIdList();
-                // 停车
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.trainStop,
-                });
-            }
-        }
+        spawnWaveMonster(delay);
     }
 
     /// <summary>
@@ -341,7 +267,7 @@ public class BattleMonsterSpawnManager
         BattleManager.instance.battleDataManager.initPreMonsterSpawnPosIndex();
         
         float delay = 0.016F;
-        var platformConfig = platformConfigList[platformIndex];
+        var platformConfig = BattleManager.instance.platformManager.platformConfigList[platformIndex];
 
         // 入口生成怪物数据
         var entrySpawnMap = new SMap<int, TmpPreSpawnMonsterEntryData>();
@@ -440,14 +366,20 @@ public class BattleMonsterSpawnManager
             BattleManager.instance.monsterUnitManager.setMonsterCanMove();    
         }
     }
+
+    /// <summary>
+    /// 是否可以出怪
+    /// </summary>
+    public void setCanSpawnMonster(bool canSpawn)
+    {
+        canSpawnMonster = canSpawn;
+    }
     
     /// <summary>
     /// 销毁战斗
     /// </summary>
     public void destroyBattle()
     {
-        platformConfigList = null;
-        platformConfig = null;
         if (monsterWaveMap != null)
         {
             monsterWaveMap.clear();

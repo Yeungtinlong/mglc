@@ -38,7 +38,18 @@ public class ConstantUtils
     public static float cameraEnterStationTime = 2.5F;
     
     public static float cameraStationLeaveTime = 1.5F;
+
+    // 列车关窗/开窗时间
+    public static float trainWindowTime = 1.333F;
     
+    // 列车行驶前时间(UI效果使用的)
+    public static float trainBeforeMoveTime = 0.5F;
+    // 准备进站时间(调整相机位置)
+    public static float trainPrepareEnterStationTime = 2.5F;
+    // 进站时间
+    public static float trainEnterStationTime = 12F;
+    // 列车进站前时间, 开窗之后的时间，轮子动画停止(UI效果使用的)
+    public static float trainBeforeEnterStationTime = 0.5F;
     // 子弹最大存活时间
     public static float bulletMaxTime = 10F;
     

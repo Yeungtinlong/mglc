@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="583,31">
+  <displayList>
+    <image id="n14_keru" name="bgImg" src="keruj" fileName="textures/bg_zuobiaotiao2.png" xy="-8,1" size="600,29"/>
+    <image id="n15_keru" name="proImg" src="kerui" fileName="textures/bg_zuobiaotiao1.png" xy="-8,1" size="600,29"/>
+    <image id="n16_keru" name="posImg" src="keruk" fileName="textures/icon_zuobiao.png" xy="590,7" pivot="0.5,0.5" anchor="true"/>
+    <graph id="n18_oexv" name="posGra" xy="590,15" size="1,1"/>
+  </displayList>
+</component>

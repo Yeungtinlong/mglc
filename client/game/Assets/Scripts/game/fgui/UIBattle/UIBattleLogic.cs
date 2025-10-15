@@ -23,6 +23,8 @@ public partial class UIBattleLogic : BaseLogic
         DYBattleData.shareData().battle2UIAction = handleBattle2UI;
         
         logic = this;
+
+        addIntervalFunc(onUpdate, 16);
     }
 
     public override void onBindUIEvent()
@@ -120,6 +122,9 @@ public partial class UIBattleLogic : BaseLogic
         
         // 刷新新怪物
         refreshNewMonster();
+
+        // 刷新站台UI
+        refreshStationUI();
     }
 
     /// <summary>
@@ -145,6 +150,11 @@ public partial class UIBattleLogic : BaseLogic
         {
             type = UI2SceneType.continueBattle
         });
+    }
+
+    public void onUpdate(int delay)
+    {
+        stationUpdate(delay);    
     }
     
     public override void onDispose()

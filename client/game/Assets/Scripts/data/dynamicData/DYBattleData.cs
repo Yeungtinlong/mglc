@@ -48,6 +48,10 @@ public partial class DYBattleData : BaseDynamicData
     
     // 位置
     public Dictionary<int, UnitPosData> posMap = new Dictionary <int, UnitPosData>();
+
+    // 站台Y位置
+    public float stationPosY;
+    public float initStationPosY;
     
     // ui相关
     // 
@@ -82,6 +86,10 @@ public partial class DYBattleData : BaseDynamicData
     public int monsterNum;
     // 最大怪物数量
     public int maxMonsterNum;
+
+    // 列车移动时间 
+    public float trainTravelTime;
+    public float totalTrainTravelTime;
     
     /// <summary>
     /// 销毁战斗

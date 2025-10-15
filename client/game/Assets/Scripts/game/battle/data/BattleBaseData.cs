@@ -426,3 +426,27 @@ public class BattleMonsterWaitData
     // 单位标识Id
     public SList<int> unitSerialIdList;
 }
+
+/// <summary>
+/// 火车状态
+/// </summary>
+public class BattleTrainState
+{
+    public const int none = 0;
+    // 站台
+    public const int station = 1;
+    // 关窗
+    public const int closeWindow = 2;
+    // 行驶前(延迟行驶, UI效果用的)
+    public const int beforeMove = 3;
+    // 行驶中
+    public const int move = 4;
+    // 准备进站
+    public const int prepareEnterStation = 5;
+    // 进站
+    public const int enterStation = 6;
+    // 开窗
+    public const int openWindow = 7;
+    // 进站前(延迟进站, UI效果用的)
+    public const int beforeStation = 8;
+}

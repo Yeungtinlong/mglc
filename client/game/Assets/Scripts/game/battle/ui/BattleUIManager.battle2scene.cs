@@ -1,7 +1,5 @@
-using System;
 using ShineEngine;
 using UnityEngine;
-using Random = System.Random;
 
 public partial class BattleUIManager
 {
@@ -39,28 +37,31 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.trainMove)
         {
-            instance.trainUIManager.playLadderCompCloseAni();
-            instance.trainUIManager.playWindowCloseAni(() =>
-            {
-                instance.trainUIManager.playWheelStart();
-                TimeDriver.instance.setTimeOut(() =>
-                {
-                    instance.trainUIManager.stationMove();
-                    instance.bgMoveUIComp.canMove = true;  
-                    instance.cameraMoveUI.trainMove();    
-                }, 500);
-            });
+            instance.bgMoveUIComp.canMove = true;  
+            instance.cameraMoveUI.trainMove();    
         }
         else if (param.type == Battle2SceneType.trainStop)
         {
+            trainStop();
         }
         else if (param.type == Battle2SceneType.trainPrepareEnterStation)
         {
-            instance.trainUIManager.setStationToTop();
-            instance.cameraMoveUI.trainStop(() =>
-            {
-                instance.trainUIManager.trainEnterStation();
-            });
+            instance.cameraMoveUI.trainStop();
+        }
+        else if (param.type == Battle2SceneType.trainCloseWindow) // 关窗
+        {
+            instance.trainUIManager.playLadderCompCloseAni();
+            instance.trainUIManager.playWindowCloseAni();
+        }
+        else if (param.type == Battle2SceneType.trainWheelAniStart) // 车轮启动
+        {
+            instance.trainUIManager.playWheelStart();
+        }
+        else if (param.type == Battle2SceneType.trainOpenWindow) // 开窗
+        {
+            instance.bgMoveUIComp.canMove = false;
+            instance.trainUIManager.playWindowOpenAni();
+            instance.trainUIManager.playLadderOpenAni();
         }
     }
 
@@ -69,13 +70,7 @@ public partial class BattleUIManager
     /// </summary>
     public void trainStop()
     {
-        instance.bgMoveUIComp.canMove = false;
-        instance.trainUIManager.playWindowOpenAni();
-        instance.trainUIManager.playLadderOpenAni();
-        TimeDriver.instance.setTimeOut(() =>
-        {
-            instance.trainUIManager.playWheelStop();
-        }, 500);
+        instance.trainUIManager.playWheelStop();
     }
     
     /// <summary>
