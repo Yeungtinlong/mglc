@@ -64,6 +64,8 @@
     <image id="oexv1r" name="防御塔能力-1334.png" path="/textures/"/>
     <image id="oexv1s" name="bg_renx.png" path="/textures/"/>
     <component id="oexv1t" name="ItemBattleStar.xml" path="/"/>
+    <component id="oexv1u" name="ItemBattleStation.xml" path="/"/>
+    <component id="oexv1v" name="ItemBattleBossIcon.xml" path="/" exported="true"/>
   </resources>
   <publish name=""/>
 </packageDescription>

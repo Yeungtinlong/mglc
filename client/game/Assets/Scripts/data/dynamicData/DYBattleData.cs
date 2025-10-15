@@ -86,6 +86,10 @@ public partial class DYBattleData : BaseDynamicData
     public int monsterNum;
     // 最大怪物数量
     public int maxMonsterNum;
+
+    // 列车移动时间 
+    public float trainTravelTime;
+    public float totalTrainTravelTime;
     
     /// <summary>
     /// 销毁战斗

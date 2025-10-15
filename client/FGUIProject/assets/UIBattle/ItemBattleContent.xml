@@ -17,11 +17,7 @@
       <item/>
       <item/>
     </list>
-    <image id="n14_keru" name="n14" src="keruj" fileName="textures/bg_zuobiaotiao2.png" xy="69,78" size="600,29" group="n45_nej2"/>
-    <image id="n15_keru" name="n15" src="kerui" fileName="textures/bg_zuobiaotiao1.png" xy="69,78" size="600,29" group="n45_nej2"/>
-    <image id="n16_keru" name="n16" src="keruk" fileName="textures/icon_zuobiao.png" xy="312,60" group="n45_nej2"/>
-    <image id="n17_keru" name="n17" src="kerul" fileName="textures/icon_boss.png" xy="385,64" group="n45_nej2"/>
-    <group id="n45_nej2" name="gStation" xy="69,60" size="600,49" advanced="true"/>
+    <component id="n14_keru" name="stationComp" src="oexv1u" fileName="ItemBattleStation.xml" xy="79,75"/>
     <image id="n12_keru" name="n12" src="keruh" fileName="textures/bg_renshutiao2.png" xy="256,121" group="n44_nej2"/>
     <image id="n13_keru" name="monsterProImg" src="kerug" fileName="textures/bg_renshutiao1.png" xy="256,121" group="n44_nej2" fillMethod="hz"/>
     <image id="n11_keru" name="n11" src="nej21q" fileName="textures/ic_jibaoren.png" xy="242,112" group="n44_nej2" scale="0.6,0.6"/>

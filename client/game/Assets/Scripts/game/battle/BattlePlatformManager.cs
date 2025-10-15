@@ -10,12 +10,6 @@ public class BattlePlatformManager
     public int platformIndex;
     // 最大站台索引
     public int maxPlatformIndex;
-    // 站台时间
-    public float platformTime;
-    // 行驶时间
-    public float travelTime;
-    // 总行驶时间
-    public float totalTraveTime;
     // 火车状态
     public int trainState = BattleTrainState.none;
     // 状态持续时间
@@ -31,12 +25,12 @@ public class BattlePlatformManager
         platformIndex = 0;
         maxPlatformIndex = platformConfigList.size() - 1;
         platformConfig = platformConfigList[platformIndex];
-        platformTime = platformConfig.stoptime;
-        travelTime = 0;
-        totalTraveTime = 0;
+        
         trainState = BattleTrainState.station;
         stateTime = platformConfig.stoptime;
         DYBattleData.shareData().entryIdList = getEntryIdList();
+        DYBattleData.shareData().trainTravelTime = 0;
+        DYBattleData.shareData().totalTrainTravelTime = getTotalTravelTime();
     }
     
     /// <summary>
@@ -99,10 +93,7 @@ public class BattlePlatformManager
                 {
                     platformIndex += 1;
                     platformConfig = platformConfigList[platformIndex];
-                    platformTime = platformConfig.stoptime;
-                
                     DYBattleData.shareData().entryIdList = getEntryIdList();
-                    
                     BattleManager.instance.monsterSpawnManager.preMonsterSpawn(platformIndex);
                 }
             }
@@ -125,6 +116,8 @@ public class BattlePlatformManager
             {
                 trainState = BattleTrainState.beforeStation;
                 stateTime = ConstantUtils.trainBeforeEnterStationTime;
+                
+                fixTravelTime();
             }
             else if (trainState == BattleTrainState.beforeStation) // 进站前 -> 进站
             {
@@ -137,45 +130,21 @@ public class BattlePlatformManager
                 BattleManager.instance.monsterUnitManager.setMonsterCanMove();
             }
         }
+        else if (trainState == BattleTrainState.prepareEnterStation) // 准备进站中
+        {
+            DYBattleData.shareData().trainTravelTime += delay;
+        }
         else if (trainState == BattleTrainState.move) // 行驶中
         {
+            DYBattleData.shareData().trainTravelTime += delay;
         }
         else if (trainState == BattleTrainState.enterStation) // 进站中
         {
+            DYBattleData.shareData().trainTravelTime += delay;
         }
         else if (trainState == BattleTrainState.station) // 站台中
         {
             BattleManager.instance.monsterSpawnManager.setCanSpawnMonster(true);
-        }
-        
-        // 停站时间
-        var tmpPlatformTime = platformTime;
-        if (tmpPlatformTime > 0) 
-        {
-            platformTime -= delay;
-            if (platformTime > 0)
-            {
-            }
-            else
-            {
-                
-                platformTime = 0;
-                travelTime = platformConfig.traveltime;
-            }
-        }
-        else if (travelTime > 0) // 开始行驶
-        {
-            travelTime -= delay;
-            if (travelTime > 0) // 行驶中
-            {
-            }
-            else if (platformIndex < maxPlatformIndex) // 行驶结束
-            {
-                travelTime = 0;
-                platformIndex += 1;
-                platformConfig = platformConfigList[platformIndex];
-                platformTime = platformConfig.stoptime;
-            }
         }
     }
     
@@ -192,6 +161,47 @@ public class BattlePlatformManager
             entryIdList.Add(waveConfig.entry);
         }
         return entryIdList;
+    }
+
+    /// <summary>
+    /// 获取总的行驶时间
+    /// </summary>
+    /// <returns></returns>
+    public float getTotalTravelTime()
+    {
+        var tmpTime = 0f;
+
+        for (int i = 0; i < platformConfigList.Count; i++)
+        {
+            var platformConfig = platformConfigList[i];
+            tmpTime += platformConfig.traveltime + ConstantUtils.trainPrepareEnterStationTime + ConstantUtils.trainEnterStationTime;
+        }
+        
+        return tmpTime;
+    }
+
+    /// <summary>
+    /// 修正列车行驶时间
+    /// </summary>
+    public void fixTravelTime()
+    {
+        if (platformIndex >= maxPlatformIndex)
+        {
+            DYBattleData.shareData().trainTravelTime = DYBattleData.shareData().totalTrainTravelTime;
+            return;
+        }
+        
+        var tmpTime = 0f;
+        for (int i = 0; i < platformConfigList.Count; i++)
+        {
+            if (i >= platformIndex)
+            {
+                break;
+            }
+            var platformConfig = platformConfigList[i];
+            tmpTime += platformConfig.traveltime + ConstantUtils.trainPrepareEnterStationTime + ConstantUtils.trainEnterStationTime;
+        }
+        DYBattleData.shareData().trainTravelTime = tmpTime;
     }
     
     /// <summary>

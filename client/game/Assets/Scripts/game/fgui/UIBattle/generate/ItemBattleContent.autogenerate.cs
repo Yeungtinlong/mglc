@@ -32,7 +32,7 @@ public class ItemBattleContent : BaseItemModel
     public ItemRes1 adComp;
     public GList monsterList;
     public GList turretList;
-    public GGroup gStation;
+    public ItemBattleStation stationComp;
     public GImage monsterProImg;
     public FGUITextField monsterNumLb;
     public GComponent star1Comp;
@@ -77,23 +77,23 @@ public class ItemBattleContent : BaseItemModel
                 adComp = (ItemRes1)GetChildAt(2);
                 monsterList = (GList)GetChildAt(3);
                 turretList = (GList)GetChildAt(4);
-                gStation = (GGroup)GetChildAt(9);
-                monsterProImg = (GImage)GetChildAt(11);
-                monsterNumLb = (FGUITextField)GetChildAt(13);
-                star1Comp = (GComponent)GetChildAt(14);
-                star2Comp = (GComponent)GetChildAt(15);
-                star3Comp = (GComponent)GetChildAt(16);
-                gMonster = (GGroup)GetChildAt(17);
-                autoBtn = (GButton)GetChildAt(18);
-                skillList = (GList)GetChildAt(19);
-                gBottomLeft = (GGroup)GetChildAt(20);
-                monsterBtn = (GButton)GetChildAt(21);
-                statBtn = (GButton)GetChildAt(22);
-                speedBtn = (GButton)GetChildAt(23);
-                gBottomRight = (GGroup)GetChildAt(24);
-                expComp = (ItemBattleExp)GetChildAt(25);
-                gBottom = (GGroup)GetChildAt(26);
-                statComp = (ItemBattleStat)GetChildAt(27);
+                stationComp = (ItemBattleStation)GetChildAt(5);
+                monsterProImg = (GImage)GetChildAt(7);
+                monsterNumLb = (FGUITextField)GetChildAt(9);
+                star1Comp = (GComponent)GetChildAt(10);
+                star2Comp = (GComponent)GetChildAt(11);
+                star3Comp = (GComponent)GetChildAt(12);
+                gMonster = (GGroup)GetChildAt(13);
+                autoBtn = (GButton)GetChildAt(14);
+                skillList = (GList)GetChildAt(15);
+                gBottomLeft = (GGroup)GetChildAt(16);
+                monsterBtn = (GButton)GetChildAt(17);
+                statBtn = (GButton)GetChildAt(18);
+                speedBtn = (GButton)GetChildAt(19);
+                gBottomRight = (GGroup)GetChildAt(20);
+                expComp = (ItemBattleExp)GetChildAt(21);
+                gBottom = (GGroup)GetChildAt(22);
+                statComp = (ItemBattleStat)GetChildAt(23);
             }
         }
         catch (Exception e)
