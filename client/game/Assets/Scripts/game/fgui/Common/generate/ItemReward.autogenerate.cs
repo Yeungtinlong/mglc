@@ -12,13 +12,16 @@ public class ItemReward : BaseButtonModel
     public class KEYS
     {
         public const string none = "none";
-        public static SMap < string, string > uuidDict = new SMap<string, string>(1)
+        public const string style1 = "style1";
+        public static SMap < string, string > uuidDict = new SMap<string, string>(2)
         {
-            { "none", "ui://qqeb7ivjkeruoy1ols" }
+            { "none", "ui://qqeb7ivjkeruoy1ols" },
+            { "style1", "ui://qqeb7ivjoexvoy1om3" }
         };
         public static void registFGUI()
         {
             UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemReward(KEYS.none));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style1], () => new ItemReward(KEYS.style1));
         }
     }
     public static string URL(string subModelName = KEYS.none)
@@ -52,6 +55,12 @@ public class ItemReward : BaseButtonModel
         try
         {
             if (subName == KEYS.none)
+            {
+                bgLoader = (FGUILoader)GetChildAt(0);
+                iconLoader = (FGUILoader)GetChildAt(1);
+                numLb = (FGUITextField)GetChildAt(2);
+            }
+            else if (subName == KEYS.style1)
             {
                 bgLoader = (FGUILoader)GetChildAt(0);
                 iconLoader = (FGUILoader)GetChildAt(1);

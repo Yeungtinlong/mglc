@@ -157,6 +157,8 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg BoardMonster
 		BoardMonster.KEYS.registFGUI();
 		ItemMonsterInfo.KEYS.registFGUI();
+		BoardLevelMonsterInfo.KEYS.registFGUI();
+		ItemLevelMonsterInfo.KEYS.registFGUI();
 
 		// auto add end
     }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="580,583" designImage="ui://kc8a0uasoexvb" designImageOffsetX="-85" designImageOffsetY="-466">
+  <displayList>
+    <image id="n2_oexv" name="n2" src="oexve" fileName="textures/bg_3j_diban.png" pkg="qqeb7ivj" xy="6,11" size="567,565"/>
+    <image id="n0_oexv" name="n0" src="oexvf" fileName="textures/bg_3j_dibant.png" pkg="qqeb7ivj" xy="4,8"/>
+    <component id="n1_oexv" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="513,-2"/>
+    <text id="n22_oexv" name="titleLb" xy="226,18" pivot="0.5,0.5" size="130,56" font="ui://qqeb7ivjta6eeaaa33" fontSize="42" color="#c6a996" align="center" strokeColor="#000000" strokeSize="3" text="墓地号"/>
+    <image id="n5_oexv" name="n5" src="oexvc" fileName="textures/bg_2j_xiaodb.png" xy="46,100"/>
+    <image id="n6_oexv" name="n6" src="oexvoy1om1" fileName="textures/bg_3j_xiaod.png" pkg="qqeb7ivj" xy="46,130" size="495,197"/>
+    <image id="n7_oexv" name="n7" src="oexvd" fileName="textures/bg_3j_dian.png" xy="60,110"/>
+    <text id="n9_oexv" name="monsterDescLb" xy="83,99" pivot="0.5,0.5" size="96,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" align="center" text="本关怪物"/>
+    <list id="n17_oexv" name="monsterList" xy="65,155" size="473,166" layout="row" overflow="scroll" scroll="horizontal" colGap="20" defaultItem="ui://kc8a0uasoexvi" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <image id="n11_oexv" name="n11" src="oexvc" fileName="textures/bg_2j_xiaodb.png" xy="46,372"/>
+    <image id="n10_oexv" name="n10" src="oexvoy1om1" fileName="textures/bg_3j_xiaod.png" pkg="qqeb7ivj" xy="46,402" size="495,141"/>
+    <image id="n12_oexv" name="n12" src="oexvd" fileName="textures/bg_3j_dian.png" xy="60,382"/>
+    <text id="n13_oexv" name="rewardDescLb" xy="83,372" pivot="0.5,0.5" size="96,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" align="center" text="本关掉落"/>
+    <list id="n21_oexv" name="rewardList" xy="64,421" size="468,107" layout="row" overflow="scroll" scroll="horizontal" colGap="30" defaultItem="ui://qqeb7ivjoexvoy1om3">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

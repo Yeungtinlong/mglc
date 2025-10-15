@@ -11,6 +11,13 @@
     <component id="nej27" name="ItemMonsterInfo.xml" path="/"/>
     <image id="oexv8" name="bg_hongbian.png" path="/textures/" scale9grid="733,416,15,832"/>
     <image id="oexv9" name="ic_jingyg.png" path="/textures/"/>
+    <component id="oexva" name="BoardLevelMonsterInfo.xml" path="/" exported="true"/>
+    <image id="oexvb" name="三级界面-1667.png" path="/textures/"/>
+    <image id="oexvc" name="bg_2j_xiaodb.png" path="/textures/"/>
+    <image id="oexvd" name="bg_3j_dian.png" path="/textures/"/>
+    <image id="oexvg" name="bg_3j_kuang.png" path="/textures/"/>
+    <image id="oexvh" name="bg_3j_xiaod.png" path="/textures/"/>
+    <component id="oexvi" name="ItemLevelMonsterInfo.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

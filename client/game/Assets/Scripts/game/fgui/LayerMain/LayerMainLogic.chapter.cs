@@ -28,6 +28,16 @@ public partial class LayerMainLogic
         // 前往最新章节
         model.goChapterBtn.onClick.Set(goNewChapterBtn);
         
+        // 说明
+        model.contentComp.explainBtn.onClick.Set(() =>
+        {
+            BoardLevelMonsterInfoLogic.show(new BoardLevelMonsterInfoData()
+            {
+                chapter = AdventureSystemUtils.curChapterId,
+                level = AdventureSystemUtils.curLevelId,
+            });
+        });
+        
         minChapterId = AdventureSystemUtils.minChapterId;
         maxChapterId = AdventureSystemUtils.maxShowChapterId;
     }

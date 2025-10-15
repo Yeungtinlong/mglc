@@ -66,6 +66,11 @@
     <image id="oexvoy1olw" name="icon_dikuang.png" path="/textures/" exported="true"/>
     <image id="oexvoy1oly" name="6.png" path="/textures/" exported="true"/>
     <component id="oexvoy1olz" name="ItemRes1.xml" path="/" exported="true"/>
+    <image id="oexve" name="bg_3j_diban.png" path="/textures/" exported="true" scale="9grid" scale9grid="57,45,114,90"/>
+    <image id="oexvf" name="bg_3j_dibant.png" path="/textures/" exported="true"/>
+    <image id="oexvoy1om1" name="bg_3j_xiaod.png" path="/textures/" exported="true" scale="9grid" scale9grid="2,2,4,4"/>
+    <image id="oexvoy1om2" name="三级界面字号-1667.png" path="/textures/"/>
+    <component id="oexvoy1om3" name="ItemReward@style1.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
