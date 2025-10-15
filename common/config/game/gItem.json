@@ -56,7 +56,7 @@
         "item1",
         "itemdes1",
         "2",
-        "",
+        "icon/item/1-1.png",
         "icon/item/1.png",
         "金币"
     ],
@@ -66,7 +66,7 @@
         "item2",
         "itemdes2",
         "5",
-        "",
+        "icon/item/2-1.png",
         "icon/item/2.png",
         "钻石"
     ],
@@ -76,7 +76,7 @@
         "item3",
         "itemdes3",
         "4",
-        "",
+        "icon/item/3-1.png",
         "icon/item/3.png",
         "免广卷"
     ],
@@ -86,7 +86,7 @@
         "item4",
         "itemdes4",
         "1",
-        "",
+        "icon/item/4-1.png",
         "icon/item/4.png",
         "车票"
     ],
@@ -96,8 +96,8 @@
         "item5",
         "itemdes5",
         "3",
-        "",
-        "",
+        "icon/item/5-1.png",
+        "icon/item/5.png",
         "齿轮"
     ],
     [
@@ -106,7 +106,7 @@
         "item10",
         "itemdes10",
         "5",
-        "",
+        "icon/item/10.png",
         "",
         "英雄碎片"
     ],
@@ -116,7 +116,7 @@
         "item101",
         "itemdes101",
         "4",
-        "",
+        "icon/item/101.png",
         "",
         "聂小倩"
     ],
@@ -126,7 +126,7 @@
         "item102",
         "itemdes102",
         "4",
-        "",
+        "icon/item/102.png",
         "",
         "鬼脸"
     ],
@@ -136,7 +136,7 @@
         "item103",
         "itemdes103",
         "4",
-        "",
+        "icon/item/103.png",
         "",
         "死神"
     ],
@@ -146,7 +146,7 @@
         "item104",
         "itemdes104",
         "5",
-        "",
+        "icon/item/104.png",
         "",
         "午夜泰迪"
     ],
@@ -156,7 +156,7 @@
         "item105",
         "itemdes105",
         "5",
-        "",
+        "icon/item/105.png",
         "",
         "九尾妖狐"
     ]
