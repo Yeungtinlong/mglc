@@ -33,6 +33,15 @@ public class Battle2SceneType
 
     // 准备进站
     public const int trainPrepareEnterStation = 6;
+
+    // 关窗
+    public const int trainCloseWindow = 7;
+    
+    // 车轮动画
+    public const int trainWheelAniStart = 8;
+    
+    // 开窗
+    public const int trainOpenWindow = 9;
     
     // 创建子弹
     public const int createBullet = 100;

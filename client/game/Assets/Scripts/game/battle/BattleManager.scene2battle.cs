@@ -205,10 +205,6 @@ public partial class BattleManager
     /// <param name="param"></param>
     public void trainStopOver(Scene2BattleParam param)
     {
-        instance.monsterUnitManager.setMonsterCanMove();
-        
-        // 可以出怪了
-        instance.monsterSpawnManager.canSpawnMonster = true;
     }
     
     /// <summary>

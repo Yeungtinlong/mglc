@@ -21,7 +21,8 @@ public class BattleBeginStateObj : BaseBattleStateObj
         battleData.level = level;
 
         var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
-        BattleManager.instance.monsterSpawnManager.initPlatformData(platformList);
+        BattleManager.instance.platformManager.initPlatformData(platformList);
+        BattleManager.instance.monsterSpawnManager.initMonsterSpawnData(platformList);
         
         targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
     }

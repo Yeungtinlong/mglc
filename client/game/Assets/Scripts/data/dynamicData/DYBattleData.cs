@@ -48,6 +48,10 @@ public partial class DYBattleData : BaseDynamicData
     
     // 位置
     public Dictionary<int, UnitPosData> posMap = new Dictionary <int, UnitPosData>();
+
+    // 站台Y位置
+    public float stationPosY;
+    public float initStationPosY;
     
     // ui相关
     // 

@@ -22,6 +22,12 @@ public partial class BattleManager
     // 发射物
     public BattleEmiterItemManager emiterItemManager;
 
+    // 站台
+    public BattlePlatformManager platformManager;
+
+    // 站台
+    public BattleTrainStationManager stationManager;
+    
     // 战斗处理
     public BattleHandle battleHandle;
 
@@ -45,6 +51,8 @@ public partial class BattleManager
         battleDataManager = new BattleDataManager();
         monsterSpawnManager = new BattleMonsterSpawnManager();
         emiterItemManager = new BattleEmiterItemManager();
+        platformManager = new BattlePlatformManager();
+        stationManager = new BattleTrainStationManager();
         unitPoolMgr = new BaseUnitPoolMgr();
         
         TimeDriver.instance.setInterval(onUpdate, 16);
@@ -84,6 +92,8 @@ public partial class BattleManager
             battleDataManager?.onUpdate(delay);    
             monsterSpawnManager?.onUpdate(delay);
             emiterItemManager?.onUpdate(delay);
+            platformManager?.onUpdate(delay);
+            stationManager?.onUpdate(delay);
         }
     }
 
