@@ -125,6 +125,9 @@ public partial class UIBattleLogic : BaseLogic
 
         // 刷新站台UI
         refreshStationUI();
+        
+        // 怪物过多警告位置
+        model.contentComp.warnComp.logic.initPos(model.contentComp.warnPosGra.position);
     }
 
     /// <summary>
@@ -154,7 +157,9 @@ public partial class UIBattleLogic : BaseLogic
 
     public void onUpdate(int delay)
     {
-        stationUpdate(delay);    
+        stationUpdate(delay);
+
+        model.contentComp.warnComp.logic.onUpdate(delay);
     }
     
     public override void onDispose()

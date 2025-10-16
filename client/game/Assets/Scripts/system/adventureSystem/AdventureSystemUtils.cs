@@ -261,4 +261,13 @@ public static partial class AdventureSystemUtils
         var levelConfig = GLevelConfig.getG(curLevelId);
         return levelConfig.monstermax;
     }
+
+     /// <summary>
+     /// 警告怪物数量
+     /// </summary>
+     /// <returns></returns>
+    public static int getWarnMonsterNum()
+    {
+        return DYBattleData.shareData().warnMonsterNum;
+    }
 }

@@ -26,6 +26,7 @@ public class UIBattle : BaseModel
     }
     public UIBattleLogic logic => (UIBattleLogic) _logic;
 
+    public ItemBattleRed redComp;
     public ItemBattleContent contentComp;
     public UIBattle(string subName) : base(subName)
     {
@@ -39,7 +40,8 @@ public class UIBattle : BaseModel
         {
             if (subName == KEYS.none)
             {
-                contentComp = (ItemBattleContent)GetChildAt(0);
+                redComp = (ItemBattleRed)GetChildAt(0);
+                contentComp = (ItemBattleContent)GetChildAt(1);
             }
         }
         catch (Exception e)

@@ -9,6 +9,17 @@ public partial class UIBattleLogic : BaseLogic
         var maxMonsterNum = DYBattleData.shareData().maxMonsterNum;
         model.contentComp.monsterProImg.fillAmount = monsterNum / (float)maxMonsterNum;
         model.contentComp.monsterNumLb.text = $"{monsterNum}/{maxMonsterNum}";
+
+        if (monsterNum >= 5)
+        {
+            model.redComp.visible = true;
+            model.redComp.t0.Play(-1, 0, () => { });
+        }
+        else
+        {
+            model.redComp.t0.Stop();
+            model.redComp.visible = false;
+        }
     }
 
     /// <summary>

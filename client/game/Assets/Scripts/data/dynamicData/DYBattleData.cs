@@ -84,6 +84,8 @@ public partial class DYBattleData : BaseDynamicData
 
     // 怪物数量
     public int monsterNum;
+    // 警告怪物数量
+    public int warnMonsterNum;
     // 最大怪物数量
     public int maxMonsterNum;
 

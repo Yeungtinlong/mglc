@@ -64,7 +64,7 @@ public class BgMoveUI : MonoBehaviour
     private void CheckAndResetPosition(GameObject bg)
     {
         // 当背景图的顶部位置低于0时（完全移出视野），将其移动到最上方
-        if (bg.transform.position.y <= -bgHeight)
+        if (bg.transform.position.y <= -bgHeight - 1F)
         {
             // 找到当前最高的背景图位置
             float highestY = Mathf.Max(

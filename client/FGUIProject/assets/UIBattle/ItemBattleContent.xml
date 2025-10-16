@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" designImage="ui://6xofei9foexv1r">
+<component size="750,1334" designImage="ui://6xofei9foexv1y">
   <displayList>
     <component id="n10_keru" name="pauseBtn" src="keru17" fileName="ItemBattlePauseBtn.xml" xy="41,10"/>
     <component id="n51_oexv" name="soulComp" src="oexvoy1olz" fileName="ItemRes1.xml" pkg="qqeb7ivj" xy="477,10"/>
@@ -44,5 +44,9 @@
       <relation target="" sidePair="bottom-bottom"/>
     </group>
     <component id="n46_nej2" name="statComp" src="nej21g" fileName="ItemBattleStat.xml" xy="114,879" visible="false"/>
+    <component id="n56_oexv" name="warnComp" src="oexv1z" fileName="ItemBattleWarn.xml" xy="375,666" touchable="false"/>
+    <graph id="n59_oexv" name="warnPosGra" xy="374,666" size="1,1">
+      <relation target="" sidePair="middle-middle"/>
+    </graph>
   </displayList>
 </component>

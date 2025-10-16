@@ -49,6 +49,8 @@ public class ItemBattleContent : BaseItemModel
     public ItemBattleExp expComp;
     public GGroup gBottom;
     public ItemBattleStat statComp;
+    public ItemBattleWarn warnComp;
+    public GGraph warnPosGra;
 
     public ItemBattleContent(string subName) : base(subName)
     {
@@ -94,6 +96,8 @@ public class ItemBattleContent : BaseItemModel
                 expComp = (ItemBattleExp)GetChildAt(21);
                 gBottom = (GGroup)GetChildAt(22);
                 statComp = (ItemBattleStat)GetChildAt(23);
+                warnComp = (ItemBattleWarn)GetChildAt(24);
+                warnPosGra = (GGraph)GetChildAt(25);
             }
         }
         catch (Exception e)
