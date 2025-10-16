@@ -31,6 +31,9 @@ public class Battle2UIType
 
     // 刷新怪物
     public const int refreshMonsterNum = 2;
+
+    // 刷新站台Boss
+    public const int refreshStationBoss = 3;
 }
 
 /// <summary>

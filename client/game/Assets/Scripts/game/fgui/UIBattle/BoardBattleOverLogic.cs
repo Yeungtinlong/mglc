@@ -15,9 +15,9 @@ public partial class BoardBattleOverLogic : BaseLogic
     /// </summary>
     public void refreshUI()
     {
-        var levelConfig = GLevelConfig.getG(AdventureSystemUtils.curLevelId);
         model.titleLb.text = GLanguageConfig.getText("shangxianshibai");
-        model.numLb.text = levelConfig.monstermax + "/" + levelConfig.monstermax;
+        model.monsterComp.numLb.text = DYBattleData.shareData().maxMonsterNum + "/" + 
+            DYBattleData.shareData().maxMonsterNum;
     }
 
     public override void onDispose()
@@ -25,5 +25,7 @@ public partial class BoardBattleOverLogic : BaseLogic
         base.onDispose();
         
         // 战斗结束, 弹出结算界面
+        
+        UIBattleLogic.logic.exitBattle();
     }
 }

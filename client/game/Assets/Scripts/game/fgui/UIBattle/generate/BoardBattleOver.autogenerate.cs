@@ -27,7 +27,8 @@ public class BoardBattleOver : BaseModel
     public BoardBattleOverLogic logic => (BoardBattleOverLogic) _logic;
 
     public FGUITextField titleLb;
-    public FGUITextField numLb;
+    public ItemBattleOverMonster monsterComp;
+    public Transition t0;
     public BoardBattleOver(string subName) : base(subName)
     {
     }
@@ -41,7 +42,8 @@ public class BoardBattleOver : BaseModel
             if (subName == KEYS.none)
             {
                 titleLb = (FGUITextField)GetChildAt(1);
-                numLb = (FGUITextField)GetChildAt(5);
+                monsterComp = (ItemBattleOverMonster)GetChildAt(2);
+                t0 = GetTransitionAt(0);
             }
         }
         catch (Exception e)

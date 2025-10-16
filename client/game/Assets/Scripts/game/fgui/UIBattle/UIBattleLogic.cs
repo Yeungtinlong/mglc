@@ -167,5 +167,7 @@ public partial class UIBattleLogic : BaseLogic
         base.onDispose();
         DYBattleData.shareData().scene2UIAction = null;
         logic = null;
+        
+        itemBossList.clear();
     }
 }

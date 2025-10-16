@@ -28,9 +28,12 @@ public class BattlePlatformManager
         
         trainState = BattleTrainState.station;
         stateTime = platformConfig.stoptime;
-        DYBattleData.shareData().entryIdList = getEntryIdList();
-        DYBattleData.shareData().trainTravelTime = 0;
-        DYBattleData.shareData().totalTrainTravelTime = getTotalTravelTime();
+        
+        var battleData = DYBattleData.shareData();
+        battleData.entryIdList = getEntryIdList();
+        battleData.trainTravelTime = 0;
+        battleData.totalTrainTravelTime = getTotalTravelTime();
+        battleData.platformIndex = 0;
     }
     
     /// <summary>
@@ -121,6 +124,11 @@ public class BattlePlatformManager
             }
             else if (trainState == BattleTrainState.beforeStation) // 进站前 -> 进站
             {
+                DYBattleData.shareData().platformIndex = platformIndex;
+                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                {
+                    type = Battle2UIType.refreshStationBoss,
+                });
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
                     type = Battle2SceneType.trainStop,

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="321,85">
+  <displayList>
+    <image id="n3_nej2" name="n3" src="keruh" fileName="textures/bg_renshutiao2.png" xy="64,33"/>
+    <image id="n4_nej2" name="n4" src="kerug" fileName="textures/bg_renshutiao1.png" xy="64,33"/>
+    <text id="n5_nej2" name="numLb" xy="138,34" pivot="0.5,0.5" size="102,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="100/100"/>
+    <image id="n2_nej2" name="n2" src="nej21q" fileName="textures/ic_jibaoren.png" xy="0,0"/>
+  </displayList>
+</component>

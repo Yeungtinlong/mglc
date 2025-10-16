@@ -72,6 +72,7 @@
     <component id="oexv1z" name="ItemBattleWarn.xml" path="/"/>
     <component id="oexv20" name="ItemBattleWarnContent.xml" path="/"/>
     <component id="oexv21" name="ItemBattleRed.xml" path="/"/>
+    <component id="oexv22" name="ItemBattleOverMonster.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

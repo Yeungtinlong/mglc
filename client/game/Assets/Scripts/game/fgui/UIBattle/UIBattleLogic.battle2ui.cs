@@ -17,6 +17,10 @@ public partial class UIBattleLogic : BaseLogic
         {
             handleRefreshMonsterNum(param);
         }
+        else if (param.type == Battle2UIType.refreshStationBoss)
+        {
+            refreshStationBoss();
+        }
     }
 
     /// <summary>

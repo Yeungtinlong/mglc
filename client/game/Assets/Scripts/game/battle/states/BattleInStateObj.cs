@@ -25,9 +25,10 @@ public class BattleInStateObj : BaseBattleStateObj
         var dyData = targetObject.dyData();
         dyData.battleTime += dt;
         
-        // 超时了
-        if (dyData.battleTime >= dyData.maxBattleTime)
+        DYBattleData battleData = targetObject.dyData();
+        if (battleData.monsterNum >= battleData.maxMonsterNum)
         {
+            targetObject.stateHelper.alterState(EnumSysBattleState.endBattle);
         }
     }
 }

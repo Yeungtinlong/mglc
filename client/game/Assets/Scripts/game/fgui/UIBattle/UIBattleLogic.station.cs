@@ -1,7 +1,11 @@
+using ShineEngine;
 using UnityEngine;
 
 public partial class UIBattleLogic : BaseLogic
 {
+    // bossIcon列表
+    public SList<ItemBattleBossIcon> itemBossList = new SList<ItemBattleBossIcon>();
+    
     /// <summary>
     /// 站台更新
     /// </summary>
@@ -16,14 +20,14 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void refreshStationUI()
     {
-        refreshBoss();
+        initStationBoss();
         refreshStationPro();
     }
 
     /// <summary>
-    /// 刷新boss
+    /// 初始化boss
     /// </summary>
-    public void refreshBoss()
+    public void initStationBoss()
     {
         var level = AdventureSystemUtils.curLevelId;
         var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
@@ -41,9 +45,25 @@ public partial class UIBattleLogic : BaseLogic
                 
                 itemBoss.position = new Vector2(tmpTime / maxTime * model.contentComp.stationComp.posGra.x, 
                     -model.contentComp.stationComp.posGra.y + itemBoss.height / 2);
-                
+                itemBoss.logic.platformIndex = i;
+                itemBossList.add(itemBoss);
             }
             tmpTime += platformConfig.traveltime + ConstantUtils.trainPrepareEnterStationTime + ConstantUtils.trainEnterStationTime;
+        }
+    }
+
+    /// <summary>
+    /// 刷新站台Boss
+    /// </summary>
+    public void refreshStationBoss()
+    {
+        for (int i = 0; i < itemBossList.size(); i++)
+        {
+            var itemBoss = itemBossList[i];
+            if (itemBoss.logic.platformIndex <= DYBattleData.shareData().platformIndex)
+            {
+                itemBoss.visible = false;
+            }
         }
     }
     

@@ -92,6 +92,9 @@ public partial class DYBattleData : BaseDynamicData
     // 列车移动时间 
     public float trainTravelTime;
     public float totalTrainTravelTime;
+
+    // 站台索引
+    public int platformIndex;
     
     /// <summary>
     /// 销毁战斗
@@ -109,5 +112,8 @@ public partial class DYBattleData : BaseDynamicData
         statMap.clear();
         newMonsterIdList.clear();
         monsterNum = 0;
+        trainTravelTime = 0;
+        totalTrainTravelTime = 0;
+        platformIndex = 0;
     }
 }
