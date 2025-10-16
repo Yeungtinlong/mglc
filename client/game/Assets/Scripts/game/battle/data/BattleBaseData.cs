@@ -28,18 +28,6 @@ public class TurretType
 }
 
 /// <summary>
-/// 炮台等级数据
-/// </summary>
-public class TurretItemLevelData
-{
-    // 炮台类型
-    public int type;
-    
-    // 炮台等级
-    public int level;
-}
-
-/// <summary>
 /// 创建炮台参数
 /// </summary>
 public class CreateTurretParam

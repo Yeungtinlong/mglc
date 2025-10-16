@@ -119,3 +119,15 @@ public class BattleExpData
     // 是否最大等级
     public bool isMaxLevel;
 }
+
+/// <summary>
+/// 战斗炮台数据
+/// </summary>
+public class BattleTurretItemData
+{
+    // 类型
+    public int type;
+    
+    // buff数
+    public int buffCount;
+}

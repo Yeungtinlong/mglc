@@ -6,9 +6,6 @@ using UnityEngine;
 /// </summary>
 public partial class BattleDataManager
 {
-    // 炮台等级数据
-    public Dictionary<int, TurretItemLevelData> turretLevelDict = new Dictionary<int, TurretItemLevelData>();
-    
     /// <summary>
     /// 帧更新
     /// </summary>
@@ -22,6 +19,5 @@ public partial class BattleDataManager
     /// </summary>
     public void destroy()
     {
-        turretLevelDict.Clear();
     }
 }

@@ -73,6 +73,9 @@ public partial class DYBattleData : BaseDynamicData
     // 炮塔Id
     public SList<int> turretIdList = new ();
 
+    // 炮塔
+    public SMap<int, BattleTurretItemData> turretItemMap = new();
+    
     // 伤害统计
     public SMap<int, BattleDamageStatItem> statMap = new();
 

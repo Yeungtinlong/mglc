@@ -126,6 +126,9 @@ public partial class UIBattleLogic : BaseLogic
         // 刷新站台UI
         refreshStationUI();
         
+        // 炮台
+        refreshTurretUI();
+        
         // 怪物过多警告位置
         model.contentComp.warnComp.logic.initPos(model.contentComp.warnPosGra.position);
     }
