@@ -7,6 +7,9 @@ public partial class EventSendRewardData : BaseSystemEvt
 {
     // 奖励配置Id
     public int rewardConfigId;
+
+    // 奖励配置Id数组
+    public int[] rewardConfigIdArr;
     
     // 奖励
     public SList<RewardData> rewardList;
@@ -16,5 +19,6 @@ public partial class EventSendRewardData : BaseSystemEvt
         base.onUse();
         rewardConfigId = 0;
         rewardList = null;
+        rewardConfigIdArr = null;
     }
 }
