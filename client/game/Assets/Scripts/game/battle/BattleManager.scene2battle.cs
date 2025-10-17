@@ -192,15 +192,14 @@ public partial class BattleManager
                     return;
                 }
                 
-                unit.manualDzSkillCast(param);
                 unit.heroData.resetRageVal();
-                
                 DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
                 {
                     type = Battle2UIType.refreshHeroSkill,
                     id = unit.unitId,
                     intVal = unit.heroData.rageVal,
                 });
+                unit.manualDzSkillCast(param);
             }
         }
     }
@@ -245,7 +244,7 @@ public partial class BattleManager
         {
             if (kv.Value.isHero)
             {
-                kv.Value.setSkillDzAutoCast(param.skillAutoCast);
+                kv.Value.setSkillDzAutoCast(param.isSkillAutoCast);
             }
         }
     }

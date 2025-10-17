@@ -173,7 +173,7 @@ public class Scene2BattleParam
     public SMap<int, SList<MonsterSpawnPos>> monsterSpawnMap;
 
     // 技能自动释放
-    public bool skillAutoCast;
+    public bool isSkillAutoCast;
     
     // 是否可释放技能
     public bool isCanCastSkill;

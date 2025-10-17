@@ -46,6 +46,9 @@ public class UI2SceneType
     
     // 火车完全停下
     public const int trainStopOver = 7;
+    
+    // 技能自动释放
+    public const int skillAutoCast = 8;
 }
 
 /// <summary>
@@ -64,4 +67,7 @@ public class UI2SceneParam
 
     // 是否可释放技能
     public bool isCanCastSkill;
+
+    // 是否技能自动释放
+    public bool isSkillAutoCast;
 }

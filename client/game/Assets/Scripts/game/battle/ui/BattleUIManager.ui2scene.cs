@@ -41,6 +41,14 @@ public partial class BattleUIManager
         {
             handleTrainStopOver(param);
         }
+        else if (param.type == UI2SceneType.skillAutoCast) // 英雄技能自动释放
+        {
+            BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+            {
+                type = Scene2BattleType.skillAutoCast,
+                isSkillAutoCast = param.isSkillAutoCast,
+            });
+        }
     }
 
     /// <summary>

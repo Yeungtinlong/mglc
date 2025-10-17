@@ -92,12 +92,33 @@ public partial class BaseUnit
             else if (skillObj.isDz()) // 大招
             {
                 // 先检查是否满足释放条件
-                
-                // 是否可释放
-                if (skillObj.isCanCast())
+                if (isHero)
                 {
-                    skillCast(skillObj);
-                    skillObj.isManual = false;
+                    // 自动释放
+                    if (skillObj.autoCast)
+                    {
+                        if (heroData != null && heroData.isCanCastDz() && skillObj.isCanCast())
+                        {
+                            heroData.resetRageVal();
+                            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                            {
+                                type = Battle2UIType.refreshHeroSkill,
+                                id = unitId,
+                                intVal = heroData.rageVal,
+                            });
+                            
+                            skillCast(skillObj);
+                            skillObj.isManual = false;
+                        }
+                    }
+                    else
+                    {
+                        if (skillObj.isCanCast())
+                        {
+                            skillCast(skillObj);
+                            skillObj.isManual = false;
+                        }
+                    }
                 }
             }
 

@@ -53,6 +53,17 @@ public partial class UIBattleLogic : BaseLogic
         {
             BoardMonsterLogic.show();
         });
+        
+        // 英雄技能自动释放
+        model.contentComp.autoBtn.onClick.Set(() =>
+        {
+            var param = new UI2SceneParam()
+            {
+                type = UI2SceneType.skillAutoCast,
+                isSkillAutoCast = model.contentComp.autoBtn.selected,
+            };
+            DYBattleData.shareData().ui2SceneAction?.Invoke(param);
+        });
     }
 
     public override void onRefreshData()
