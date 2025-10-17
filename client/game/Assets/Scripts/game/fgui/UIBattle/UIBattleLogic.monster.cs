@@ -10,7 +10,7 @@ public partial class UIBattleLogic : BaseLogic
         model.contentComp.monsterProImg.fillAmount = monsterNum / (float)maxMonsterNum;
         model.contentComp.monsterNumLb.text = $"{monsterNum}/{maxMonsterNum}";
 
-        if (monsterNum >= 5)
+        if (monsterNum >= AdventureSystemUtils.getWarnMonsterNum())
         {
             model.redComp.visible = true;
             model.redComp.t0.Play(-1, 0, () => { });

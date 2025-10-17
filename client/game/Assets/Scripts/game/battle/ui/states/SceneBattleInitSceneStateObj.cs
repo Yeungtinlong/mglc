@@ -121,13 +121,10 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
     {
         // 英雄
         {
-            var heroItemDict = GPlayer.data.user.heroData.heroItemDict;
-            foreach (var kv in heroItemDict)
+            var heroList = UserSystemUtils.getHeroPosList();
+            foreach (var heroItemData in heroList)
             {
-                if (kv.Value.pos > 0 && kv.Value.level > 0)
-                {
-                    targetObject.unitUIManager.createHeroObj(kv.Value.id);
-                }
+                targetObject.unitUIManager.createHeroObj(heroItemData.id);
             }    
         }
     }

@@ -34,6 +34,9 @@ public class Battle2UIType
 
     // 刷新站台Boss
     public const int refreshStationBoss = 3;
+
+    // 刷新英雄技能
+    public const int refreshHeroSkill = 4;
 }
 
 /// <summary>
@@ -46,4 +49,9 @@ public class Battle2UIParam
 
     // 经验值
     public float exp;
+
+    public int id;
+
+    // 值
+    public int intVal;
 }

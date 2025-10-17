@@ -37,17 +37,17 @@ public partial class BoardMonsterLogic : BaseLogic
         {
             var monsterConfig = GMonsterConfig.getG(monsterIdList[index]);
             var itemMonster = item as ItemMonsterInfo;
-            itemMonster.iconLoader.url = GModelConfig.getG(monsterConfig.model).icon;
+            itemMonster.iconLoader.url = GModelConfig.getG(monsterConfig.model).icon1;
             itemMonster.nameLb.text = GLanguageConfig.getText(monsterConfig.name);
             itemMonster.descLb.text = GLanguageConfig.getText(monsterConfig.desc);
             if (monsterConfig.boss == 1)
             {
-                itemMonster.typeLb.visible = false;
+                itemMonster.gType.visible = true;
                 itemMonster.typeLb.text = GLanguageConfig.getText("boss");
             }
             else
             {
-                itemMonster.typeLb.visible = false;
+                itemMonster.gType.visible = false;
             }
         };
         model.monsterList.numItems = monsterIdList.Count;

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1334" designImage="ui://6xofei9ftyyi0">
+  <displayList>
+    <graph id="n18_tyyi" name="n18" xy="-125,-333" size="1000,2000" alpha="0.9" type="rect" lineSize="0" fillColor="#ff000000"/>
+    <image id="n3_tyyi" name="n3" src="tyyioy1om4" fileName="textures/ic_tait.png" pkg="qqeb7ivj" xy="211,151" pivot="0.5,0.5" group="n17_tyyi"/>
+    <text id="n4_tyyi" name="titleLb" xy="287,166" pivot="0.5,0.5" size="189,50" group="n17_tyyi" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#f6eed9" strokeColor="#000000" strokeSize="3" text="选择新能力"/>
+    <group id="n17_tyyi" name="gTitle" xy="211,151" size="337,83" advanced="true"/>
+    <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="37,401"/>
+    <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="270,401"/>
+    <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="499,401"/>
+    <component id="n8_tyyi" name="changeBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="128,1030"/>
+    <component id="n10_tyyi" name="changeAdBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="420,1030"/>
+    <text id="n13_tyyi" name="leftDescLb" xy="139,1130" pivot="0.5,0.5" size="165,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" text="本关剩余次数："/>
+    <text id="n14_tyyi" name="leftNumLb" xy="298,1130" pivot="0.5,0.5" size="40,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#29bebe" text="3/3"/>
+    <text id="n15_tyyi" name="highLb" xy="433,1130" pivot="0.5,0.5" size="188,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#d3b236" ubb="true" text="必出[color=#39d71f]免费[/color]高级能力"/>
+    <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="580,1200" controller="stateController,0">
+      <relation target="" sidePair="bottom-bottom"/>
+    </component>
+  </displayList>
+</component>

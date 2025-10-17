@@ -70,6 +70,10 @@ public partial class BattleManager
         {
             monsterSpawnPos(param);
         }
+        else if (param.type == Scene2BattleType.skillAutoCast) // 技能自动释放
+        {
+            skillAutoCast(param);
+        }
     }
 
     /// <summary>
@@ -180,8 +184,21 @@ public partial class BattleManager
     {
         if (instance.heroUnitManager.heroUnitSerialIdMap.TryGetValue(param.heroId, out var serialId))
         {
-            if (instance.heroUnitManager.unitMap.TryGetValue(serialId, out var unit))
+            if (instance.heroUnitManager.unitMap.TryGetValue(serialId, out var unit) && unit.heroData != null)
             {
+                if (!unit.heroData.isCanCastDz())
+                {
+                    param.isCanCastSkill = false;
+                    return;
+                }
+                
+                unit.heroData.resetRageVal();
+                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                {
+                    type = Battle2UIType.refreshHeroSkill,
+                    id = unit.unitId,
+                    intVal = unit.heroData.rageVal,
+                });
                 unit.manualDzSkillCast(param);
             }
         }
@@ -215,5 +232,20 @@ public partial class BattleManager
     {
         instance.battleDataManager.preMonsterSpawnPosMap = param.preMonsterSpawnMap;
         instance.battleDataManager.monsterSpawnPosMap = param.monsterSpawnMap;
+    }
+
+    /// <summary>
+    /// 英雄技能自动释放
+    /// </summary>
+    /// <param name="param"></param>
+    public void skillAutoCast(Scene2BattleParam param)
+    {
+        foreach (var kv in instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isHero)
+            {
+                kv.Value.setSkillDzAutoCast(param.isSkillAutoCast);
+            }
+        }
     }
 }

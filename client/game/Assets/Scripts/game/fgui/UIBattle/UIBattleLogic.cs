@@ -24,6 +24,12 @@ public partial class UIBattleLogic : BaseLogic
         
         logic = this;
 
+        // 三选一
+        onCardShow();
+        
+        // 战斗信息查看
+        onViewInfoShow();
+        
         addIntervalFunc(onUpdate, 16);
     }
 
@@ -53,6 +59,29 @@ public partial class UIBattleLogic : BaseLogic
         {
             BoardMonsterLogic.show();
         });
+        
+        // 英雄技能自动释放
+        model.contentComp.autoBtn.onClick.Set(() =>
+        {
+            var param = new UI2SceneParam()
+            {
+                type = UI2SceneType.skillAutoCast,
+                isSkillAutoCast = model.contentComp.autoBtn.selected,
+            };
+            DYBattleData.shareData().ui2SceneAction?.Invoke(param);
+        });
+
+        // 倍速
+        model.contentComp.speedBtn.onClick.Set(() =>
+        {
+            showCard();
+        });
+        
+        // 三选一
+        onCardBindUIEvent();
+
+        // 查看战斗信息
+        onViewInfoBindUIEvent();
     }
 
     public override void onRefreshData()
@@ -67,33 +96,7 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void refreshUI()
     {
-        // 技能列表
-        refreshSkillList();
-        
         hideContent();
-    }
-
-    /// <summary>
-    /// 刷新技能列表
-    /// </summary>
-    public void refreshSkillList()
-    {
-        var heroList = UserSystemUtils.getHeroPosList();
-        model.contentComp.skillList.itemRenderer = (index, item) =>
-        {
-            var itemSkill = item as ItemBattleSkill;
-            itemSkill.logic.heroId = heroList[index].id;
-            itemSkill.onClick.Set(() =>
-            {
-                DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-                {
-                    type = UI2SceneType.heroCastSkill,
-                    heroId = heroList[index].id,
-                });
-            });
-        };
-        model.contentComp.skillList.numItems = heroList.Count;
-        model.contentComp.skillList.ResizeToFit();
     }
     
     /// <summary>
@@ -129,6 +132,9 @@ public partial class UIBattleLogic : BaseLogic
         // 炮台
         refreshTurretUI();
         
+        // 刷新技能 
+        refreshSkillUI();
+        
         // 怪物过多警告位置
         model.contentComp.warnComp.logic.initPos(model.contentComp.warnPosGra.position);
     }
@@ -158,6 +164,28 @@ public partial class UIBattleLogic : BaseLogic
         });
     }
 
+    /// <summary>
+    /// 暂停游戏
+    /// </summary>
+    public void pauseBattle()
+    {
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.pauseBattle
+        });    
+    }
+    
+    /// <summary>
+    /// 选卡牌战斗UI显示
+    /// </summary>
+    /// <param name="show"></param>
+    public void selectCardBattleUI(bool show)
+    {
+        model.contentComp.monsterList.visible = show;
+        model.contentComp.turretList.visible = show;
+        model.contentComp.gBottom.visible = show;
+    }
+    
     public void onUpdate(int delay)
     {
         stationUpdate(delay);

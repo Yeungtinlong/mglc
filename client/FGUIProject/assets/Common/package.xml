@@ -71,6 +71,12 @@
     <image id="oexvoy1om1" name="bg_3j_xiaod.png" path="/textures/" exported="true" scale="9grid" scale9grid="2,2,4,4"/>
     <image id="oexvoy1om2" name="三级界面字号-1667.png" path="/textures/"/>
     <component id="oexvoy1om3" name="ItemReward@style1.xml" path="/" exported="true"/>
+    <image id="tyyioy1om4" name="ic_tait.png" path="/textures/" exported="true"/>
+    <image id="tyyioy1om5" name="ic_2j_lansean.png" path="/textures/" exported="true" scale="9grid" scale9grid="50,28,100,21"/>
+    <image id="tyyioy1om6" name="ic_2j_lvsean.png" path="/textures/" exported="true" scale="9grid" scale9grid="50,24,100,25"/>
+    <image id="tyyioy1om7" name="icon_kanshipin.png" path="/textures/" exported="true"/>
+    <image id="tyyioy1om8" name="icon_chakanzk.png" path="/textures/" exported="true"/>
+    <image id="tyyioy1om9" name="icon_chakanzk2.png" path="/textures/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

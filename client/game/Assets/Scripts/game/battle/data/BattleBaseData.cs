@@ -123,6 +123,9 @@ public class Scene2BattleType
     
     // 怪物生成点
     public const int monsterSpawnPos = 15;
+
+    // 技能自动释放
+    public const int skillAutoCast = 16;
 }
 
 /// <summary>
@@ -168,6 +171,12 @@ public class Scene2BattleParam
     
     // 怪物生成点
     public SMap<int, SList<MonsterSpawnPos>> monsterSpawnMap;
+
+    // 技能自动释放
+    public bool isSkillAutoCast;
+    
+    // 是否可释放技能
+    public bool isCanCastSkill;
 }
 
 /// <summary>
@@ -394,13 +403,23 @@ public class BattleDamageType
     public const int none = 0;
     
     // 普攻
-    public const int pg = 0;
+    public const int pg = 1;
     
     // 被动
-    public const int bd = 0;
+    public const int bd = 2;
     
     // 大招
-    public const int dz = 0;
+    public const int dz = 3;
+
+    /// <summary>
+    /// 是否普攻
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static bool isPg(int type)
+    {
+        return type == pg;
+    }
 }
 
 /// <summary>

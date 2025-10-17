@@ -244,38 +244,71 @@ public partial class BattleEmiterItemManager
             val = damageVal,
             isDie = isDie,
         });
-        if (isDie)
+        
+        // 伤害来自英雄
+        if (itemData.sourceUnit.isHero)
         {
-            itemData.targetUnit.isEntry = false;
-            itemData.targetUnit.canDestroy = true;
-
-            if (itemData.targetUnit.isMonster)
+            // 普攻伤害
+            if (BattleDamageType.isPg(itemData.damageType))
             {
-                DYBattleData.shareData().monsterNum -= 1;
-                if (DYBattleData.shareData().monsterNum < 0)
+                var rageVal = (int)(Math.Abs(damageVal) / itemData.sourceUnit.heroData.baseAtkVal * GConstant.Rage);
+                if (rageVal > 0)
                 {
-                    DYBattleData.shareData().monsterNum = 0;
+                    itemData.sourceUnit.heroData.addRageVal(rageVal);
+                    
+                    DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                    {
+                        type = Battle2UIType.refreshHeroSkill,
+                        id = itemData.sourceUnit.unitId,
+                        intVal = itemData.sourceUnit.heroData.rageVal,
+                    });
                 }
-                
-                // 刷新经验
-                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
-                {
-                    type = Battle2UIType.refreshExp,
-                    exp = itemData.targetUnit.exp,
-                });
-                
-                // 刷新怪物数量
-                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
-                {
-                    type = Battle2UIType.refreshMonsterNum,
-                });
             }
         }
+        
+        // 死亡
+        if (isDie)
+        {
+            handleDie(itemData);
+        }
 
+        // 伤害统计
         var tmpDamageVal = MathF.Abs(damageVal);
         if (tmpDamageVal > 0)
         {
             updateDamageStat(itemData.sourceUnit, tmpDamageVal);
+        }
+    }
+
+    /// <summary>
+    /// 死亡
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void handleDie(EmitItemData itemData)
+    {
+        itemData.targetUnit.isEntry = false;
+        itemData.targetUnit.canDestroy = true;
+
+        if (itemData.targetUnit.isMonster)
+        {
+            DYBattleData.shareData().monsterNum -= 1;
+            if (DYBattleData.shareData().monsterNum < 0)
+            {
+                DYBattleData.shareData().monsterNum = 0;
+            }
+                
+            // 刷新经验
+            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+            {
+                type = Battle2UIType.refreshExp,
+                exp = itemData.targetUnit.exp,
+            });
+                
+            // 刷新怪物数量
+            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+            {
+                type = Battle2UIType.refreshMonsterNum,
+            });
         }
     }
     

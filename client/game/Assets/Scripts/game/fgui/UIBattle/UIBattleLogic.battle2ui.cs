@@ -21,6 +21,10 @@ public partial class UIBattleLogic : BaseLogic
         {
             refreshStationBoss();
         }
+        else if (param.type == Battle2UIType.refreshHeroSkill)
+        {
+            refreshHeroSkill(param.id, param.intVal);
+        }
     }
 
     /// <summary>
