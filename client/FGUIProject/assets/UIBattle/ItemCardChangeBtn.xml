@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="218,87" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n8_tyyi" name="n8" src="tyyioy1om5" fileName="textures/ic_2j_lansean.png" pkg="qqeb7ivj" xy="0,0" size="218,87"/>
+    <text id="n9_tyyi" name="titleLb" xy="60,23" pivot="0.5,0.5" size="97,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" strokeColor="#000000" strokeSize="2" text="换一批"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

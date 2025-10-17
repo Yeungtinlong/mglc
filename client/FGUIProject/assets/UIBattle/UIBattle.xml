@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" pivot="0.5,0.5" designImage="ui://6xofei9fnej21d">
+<component size="750,1667" pivot="0.5,0.5" designImage="ui://6xofei9fnej21d">
   <displayList>
-    <component id="n11_oexv" name="redComp" src="oexv21" fileName="ItemBattleRed.xml" xy="0,0" size="750,1334" visible="false">
+    <component id="n11_oexv" name="redComp" src="oexv21" fileName="ItemBattleRed.xml" xy="0,0" size="750,1667" visible="false">
       <relation target="" sidePair="width-width,height-height"/>
     </component>
-    <component id="n10_keru" name="contentComp" src="nej21e" fileName="ItemBattleContent.xml" xy="0,0" size="750,1334">
+    <component id="n10_keru" name="contentComp" src="nej21e" fileName="ItemBattleContent.xml" xy="0,0" size="750,1667">
       <relation target="" sidePair="width-width,height-height"/>
     </component>
   </displayList>

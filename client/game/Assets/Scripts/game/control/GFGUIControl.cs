@@ -129,6 +129,12 @@ public class GFGUIControl : FGUIControl
 		ItemBattleRed.KEYS.registFGUI();
 		ItemBattleOverMonster.KEYS.registFGUI();
 		BoardBattlePause.KEYS.registFGUI();
+		ItemSelectCardContent.KEYS.registFGUI();
+		ItemBattleInfo.KEYS.registFGUI();
+		ItemSelectCard.KEYS.registFGUI();
+		ItemBattleViewBtn.KEYS.registFGUI();
+		ItemCardChangeBtn.KEYS.registFGUI();
+		ItemCardChangeAdBtn.KEYS.registFGUI();
 
 		// auto add pkg LayerMain
 		LayerMain.KEYS.registFGUI();

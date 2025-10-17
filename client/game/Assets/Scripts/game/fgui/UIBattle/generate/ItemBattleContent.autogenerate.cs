@@ -51,6 +51,8 @@ public class ItemBattleContent : BaseItemModel
     public ItemBattleStat statComp;
     public ItemBattleWarn warnComp;
     public GGraph warnPosGra;
+    public ItemSelectCardContent cardComp;
+    public ItemBattleInfo infoComp;
 
     public ItemBattleContent(string subName) : base(subName)
     {
@@ -98,6 +100,8 @@ public class ItemBattleContent : BaseItemModel
                 statComp = (ItemBattleStat)GetChildAt(23);
                 warnComp = (ItemBattleWarn)GetChildAt(24);
                 warnPosGra = (GGraph)GetChildAt(25);
+                cardComp = (ItemSelectCardContent)GetChildAt(26);
+                infoComp = (ItemBattleInfo)GetChildAt(27);
             }
         }
         catch (Exception e)

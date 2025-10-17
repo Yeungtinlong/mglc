@@ -24,6 +24,12 @@ public partial class UIBattleLogic : BaseLogic
         
         logic = this;
 
+        // 三选一
+        onCardShow();
+        
+        // 战斗信息查看
+        onViewInfoShow();
+        
         addIntervalFunc(onUpdate, 16);
     }
 
@@ -64,6 +70,18 @@ public partial class UIBattleLogic : BaseLogic
             };
             DYBattleData.shareData().ui2SceneAction?.Invoke(param);
         });
+
+        // 倍速
+        model.contentComp.speedBtn.onClick.Set(() =>
+        {
+            showCard();
+        });
+        
+        // 三选一
+        onCardBindUIEvent();
+
+        // 查看战斗信息
+        onViewInfoBindUIEvent();
     }
 
     public override void onRefreshData()
@@ -146,6 +164,28 @@ public partial class UIBattleLogic : BaseLogic
         });
     }
 
+    /// <summary>
+    /// 暂停游戏
+    /// </summary>
+    public void pauseBattle()
+    {
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.pauseBattle
+        });    
+    }
+    
+    /// <summary>
+    /// 选卡牌战斗UI显示
+    /// </summary>
+    /// <param name="show"></param>
+    public void selectCardBattleUI(bool show)
+    {
+        model.contentComp.monsterList.visible = show;
+        model.contentComp.turretList.visible = show;
+        model.contentComp.gBottom.visible = show;
+    }
+    
     public void onUpdate(int delay)
     {
         stationUpdate(delay);

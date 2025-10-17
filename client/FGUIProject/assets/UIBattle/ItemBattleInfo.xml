@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1334">
+  <displayList>
+    <component id="n0_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="580,1200" controller="stateController,1">
+      <relation target="" sidePair="bottom-bottom"/>
+      <Button title="返回选择"/>
+    </component>
+  </displayList>
+</component>

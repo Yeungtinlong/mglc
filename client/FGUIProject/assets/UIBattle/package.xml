@@ -67,12 +67,22 @@
     <component id="oexv1u" name="ItemBattleStation.xml" path="/"/>
     <component id="oexv1v" name="ItemBattleBossIcon.xml" path="/" exported="true"/>
     <image id="oexv1w" name="bg_hongbianheng.png" path="/textures/"/>
-    <image id="oexv1x" name="bg_hongbianshu.png" path="/textures/" scale="9grid" scale9grid="2,20,4,40"/>
+    <image id="oexv1x" name="bg_hongbianshu.png" path="/textures/" scale="9grid" scale9grid="2,20,4,30"/>
     <image id="oexv1y" name="怪物过多字号、-1334.png" path="/textures/"/>
     <component id="oexv1z" name="ItemBattleWarn.xml" path="/"/>
     <component id="oexv20" name="ItemBattleWarnContent.xml" path="/"/>
     <component id="oexv21" name="ItemBattleRed.xml" path="/"/>
     <component id="oexv22" name="ItemBattleOverMonster.xml" path="/"/>
+    <component id="tyyi1" name="ItemSelectCardContent.xml" path="/" exported="true"/>
+    <component id="tyyi6" name="ItemBattleViewBtn.xml" path="/"/>
+    <component id="tyyi8" name="ItemCardChangeAdBtn.xml" path="/"/>
+    <component id="tyyi7" name="ItemCardChangeBtn.xml" path="/"/>
+    <component id="tyyi5" name="ItemSelectCard.xml" path="/"/>
+    <image id="tyyi2" name="bg_ka.png" path="/textures/"/>
+    <image id="tyyi3" name="bg_kajin.png" path="/textures/"/>
+    <image id="tyyi4" name="ic_kt_jqr.png" path="/textures/"/>
+    <image id="tyyi0" name="三选一-1667.png" path="/textures/"/>
+    <component id="tyyi23" name="ItemBattleInfo.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
