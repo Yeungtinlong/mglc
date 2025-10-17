@@ -10,12 +10,16 @@ public class EnumSysBattleState
     public const int none = 0;
     public const int init = 1;
     public const int beginBattle = 2;
+    // 战斗中
     public const int inBattle = 3;
+    // 展厅
     public const int pauseBattle = 4;
-    public const int endBattle = 5;
-    public const int move = 6;
-    public const int finish = 7;
-    public const int destory = 8;
+    // 三选一
+    public const int selectCard = 5;
+    public const int endBattle = 6;
+    public const int move = 7;
+    public const int finish = 8;
+    public const int destory = 9;
 }
 
 /// <summary>
@@ -130,4 +134,49 @@ public class BattleTurretItemData
     
     // buff数
     public int buffCount;
+}
+
+/// <summary>
+/// 战斗基座数据
+/// </summary>
+public class BattlePedestalItemData
+{
+    // 基座Id
+    public int id;
+
+    // 炮台类型
+    public int turretType;
+
+    // 位置
+    public Vector2 pos;
+
+    // 战斗单位唯一Id
+    public int unitSerialId;
+}
+
+/// <summary>
+/// 战斗卡牌数据
+/// </summary>
+public class BattleCardData
+{
+    // 已选卡牌数
+    public int cardCount;
+
+    // 刷新次数
+    public int refreshCount;
+
+    // 已建炮台数
+    public int turrentCount;
+    
+    // 炮塔Id
+    public SList<int> turretIdList = new ();
+
+    // 炮塔
+    public SMap<int, BattleTurretItemData> turretItemMap = new();
+
+    public void destroyBattle()
+    {
+        turretIdList.clear();
+        turretItemMap.clear();
+    }
 }

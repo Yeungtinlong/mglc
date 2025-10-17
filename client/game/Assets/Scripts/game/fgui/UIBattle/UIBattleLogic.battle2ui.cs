@@ -25,6 +25,10 @@ public partial class UIBattleLogic : BaseLogic
         {
             refreshHeroSkill(param.id, param.intVal);
         }
+        else if (param.type == Battle2UIType.showSelectCard)
+        {
+            showCard();
+        }
     }
 
     /// <summary>
@@ -33,7 +37,6 @@ public partial class UIBattleLogic : BaseLogic
     /// <param name="param"></param>
     public void handleRefreshExp(Battle2UIParam param)
     {
-        AdventureSystemUtils.updateBattleExpData(param.exp);
         refreshExp();
     }
 

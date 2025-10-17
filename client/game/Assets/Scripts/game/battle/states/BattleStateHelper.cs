@@ -23,7 +23,8 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
             addStateObject(EnumSysBattleState.move, new BattleMoveStateObj(null));
             addStateObject(EnumSysBattleState.beginBattle, new BattleBeginStateObj(null));
             addStateObject(EnumSysBattleState.inBattle, new BattleInStateObj(null));
-            addStateObject(EnumSysBattleState.pauseBattle, new BattleEventStateObj(null));
+            addStateObject(EnumSysBattleState.pauseBattle, new BattlePauseStateObj(null));
+            addStateObject(EnumSysBattleState.selectCard, new BattleSelectCardStateObj(null));
             addStateObject(EnumSysBattleState.endBattle, new BattleEndStateObj(new LevelBattleModeEndStateObj()));
             addStateObject(EnumSysBattleState.finish, new BattleFinishStateObj(null));
         }

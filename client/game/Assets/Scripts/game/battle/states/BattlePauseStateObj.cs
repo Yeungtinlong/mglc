@@ -1,9 +1,9 @@
 /// <summary>
 /// 暂停战斗
 /// </summary>
-public class BattleEventStateObj : BaseBattleStateObj
+public class BattlePauseStateObj : BaseBattleStateObj
 {
-    public BattleEventStateObj(BaseBattleModelObj obj) : base(obj)
+    public BattlePauseStateObj(BaseBattleModelObj obj) : base(obj)
     {
     }
 

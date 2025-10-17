@@ -68,12 +68,6 @@ public partial class DYBattleData : BaseDynamicData
 
     // 入口
     public SList<int> entryIdList;
-
-    // 炮塔Id
-    public SList<int> turretIdList = new ();
-
-    // 炮塔
-    public SMap<int, BattleTurretItemData> turretItemMap = new();
     
     // 伤害统计
     public SMap<int, BattleDamageStatItem> statMap = new();
@@ -97,6 +91,14 @@ public partial class DYBattleData : BaseDynamicData
 
     // 站台索引
     public int platformIndex;
+
+    // 基座
+    public SMap<int, BattlePedestalItemData> pedestalMap = new ();
+
+    public bool isSelectCard = false;
+    
+    // 卡牌数据
+    public BattleCardData cardData;
     
     /// <summary>
     /// 销毁战斗
@@ -110,12 +112,17 @@ public partial class DYBattleData : BaseDynamicData
             entryIdList.clear();
         }
         entryIdList = null;
-        turretIdList.clear();
         statMap.clear();
         newMonsterIdList.clear();
         monsterNum = 0;
         trainTravelTime = 0;
         totalTrainTravelTime = 0;
         platformIndex = 0;
+        pedestalMap.clear();
+
+        if (cardData != null)
+        {
+            cardData.destroyBattle();
+        }
     }
 }

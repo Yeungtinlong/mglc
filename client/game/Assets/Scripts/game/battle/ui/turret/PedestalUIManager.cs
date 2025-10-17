@@ -1,13 +1,8 @@
-using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 
 public class PedestalUIManager : MonoBehaviour
 {
-    // 基座数据
-    [HideInInspector]
-    public SMap<int, PedestalItemUIData> pedestalUIDict = new ();
-
     // 炮台
     [HideInInspector]
     public SMap<int, GameObject> turretObjMap = new();
@@ -23,7 +18,7 @@ public class PedestalUIManager : MonoBehaviour
             var id = pedestal.id;
             var turretType = pedestal.turretType;
             
-            pedestalUIDict.Add(id, new PedestalItemUIData()
+            DYBattleData.shareData().pedestalMap.Add(id, new BattlePedestalItemData()
             {
                 id = id,
                 turretType = turretType,
@@ -41,11 +36,11 @@ public class PedestalUIManager : MonoBehaviour
         int id = createParam.id;
         int turretType = createParam.turretType;
         
-        if (!pedestalUIDict.tryGetValue(id, out var itemUIData))
+        if (!DYBattleData.shareData().pedestalMap.tryGetValue(id, out var itemData))
         {
             return;
         }
-        if (itemUIData.turretType > 0)
+        if (itemData.turretType > 0)
         {
             return;
         }
@@ -62,7 +57,7 @@ public class PedestalUIManager : MonoBehaviour
             
             var prefabObj = arg3 as GameObject;
             var turretObj = Instantiate(prefabObj, transform);
-            turretObj.transform.position = itemUIData.pos;
+            turretObj.transform.position = itemData.pos;
             turretObj.transform.localScale = new Vector3(turretConfig.scale, turretConfig.scale, turretConfig.scale);
             var pedestalComp = turretObj.GetComponent<PedestalUI>();
             pedestalComp.id = id;
@@ -87,14 +82,14 @@ public class PedestalUIManager : MonoBehaviour
             BattleManager.instance.scene2BattleAction?.Invoke(param);
         
             // 炮台数据
-            itemUIData.turretType = turretType;
-            itemUIData.unitSerialId = param.unit.unitSerialId;
+            itemData.turretType = turretType;
+            itemData.unitSerialId = param.unit.unitSerialId;
 
             var battleData = DYBattleData.shareData();
             // 炮台Id
-            if (!battleData.turretIdList.contains(turretType))
+            if (!battleData.cardData.turretIdList.contains(turretType))
             {
-                battleData.turretIdList.Add(turretType);
+                battleData.cardData.turretIdList.Add(turretType);
             }
             
             turretObjMap[param.unit.unitSerialId] = turretObj; 
@@ -110,7 +105,7 @@ public class PedestalUIManager : MonoBehaviour
     /// <param name="id">基座Id</param>
     public void removeTurretObj(int id)
     {
-        if (pedestalUIDict.tryGetValue(id, out var pedestalItemData))
+        if (DYBattleData.shareData().pedestalMap.tryGetValue(id, out var pedestalItemData))
         {
             if (pedestalItemData.unitSerialId > 0)
             {
@@ -144,11 +139,6 @@ public class PedestalUIManager : MonoBehaviour
     /// </summary>
     public void destroyBattle()
     {
-        if (pedestalUIDict != null)
-        {
-            pedestalUIDict.clear();
-        }
-
         if (turretObjMap != null)
         {
             turretObjMap.clear();

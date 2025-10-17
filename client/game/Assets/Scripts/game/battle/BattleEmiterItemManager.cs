@@ -296,8 +296,9 @@ public partial class BattleEmiterItemManager
             {
                 DYBattleData.shareData().monsterNum = 0;
             }
-                
+            
             // 刷新经验
+            BattleDataUtil.updateBattleExpData(itemData.targetUnit.exp);
             DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
             {
                 type = Battle2UIType.refreshExp,

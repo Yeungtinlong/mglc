@@ -23,7 +23,7 @@ public class PedestalUI : MonoBehaviour
     
     private void OnMouseDown()
     {
-        if (BattleUIManager.instance.pedestalUIManager.pedestalUIDict.tryGetValue(id, out var pedestalItemData) && 
+        if (DYBattleData.shareData().pedestalMap.tryGetValue(id, out var pedestalItemData) && 
             pedestalItemData.turretType > 0)
         {
             DYBattleData.shareData().updateScene2UIType(new Scene2UIParam()
