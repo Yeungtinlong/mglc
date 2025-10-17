@@ -31,15 +31,12 @@ public class SceneBattleLoadStateObj : BaseUIBattleStateObj
 
         // 英雄
         {
-            var heroItemDict = GPlayer.data.user.heroData.heroItemDict;
-            foreach (var kv in heroItemDict)
+            var heroList = UserSystemUtils.getHeroPosList();
+            foreach (var heroItemData in heroList)
             {
-                if (kv.Value.pos > 0 && kv.Value.level > 0)
-                {
-                    var heroConfig = GHeroConfig.getG(kv.Value.id);
-                    var modelConfig = GModelConfig.getG(heroConfig.model);
-                    resSet.add(modelConfig.model);
-                }
+                var heroConfig = GHeroConfig.getG(heroItemData.id);
+                var modelConfig = GModelConfig.getG(heroConfig.model);
+                resSet.add(modelConfig.model);
             }    
         }
         

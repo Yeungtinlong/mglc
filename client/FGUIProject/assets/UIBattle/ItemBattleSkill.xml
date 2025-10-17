@@ -4,6 +4,6 @@
     <image id="n23_keru" name="n23" src="keruv" fileName="textures/icon_yx5.png" xy="0,0"/>
     <loader id="n27_keru" name="iconLoader" xy="2,2" size="66,66" scale="1.2,1.2" url="ui://6xofei9fkerux"/>
     <image id="n25_keru" name="n25" src="keruu" fileName="textures/icon_yx3.png" xy="0,0"/>
-    <image id="n24_keru" name="proImg" src="kerut" fileName="textures/icon_yx2.png" xy="0,0" fillMethod="radial360" fillAmount=""/>
+    <image id="n24_keru" name="proImg" src="kerut" fileName="textures/icon_yx2.png" xy="0,0" fillMethod="radial360"/>
   </displayList>
 </component>

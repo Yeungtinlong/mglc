@@ -41,6 +41,9 @@ public partial class BaseUnit : IPoolObject
 
     // 怪物数据
     public MonsterUnitData monsterData;
+
+    // 英雄数据
+    public HeroUnitData heroData;
     
     // 是否死亡
     public bool isDie
@@ -64,7 +67,12 @@ public partial class BaseUnit : IPoolObject
 
     public bool isMonster => npcType == NPCType.monster;
     
+    public bool isHero => npcType == NPCType.hero;
+    
     public float exp => isMonster ? monsterData.exp : 0;
+
+    // 单位Id
+    public int unitId => unitProperty.id;
     
     /// <summary>
     /// 构造函数
@@ -240,6 +248,8 @@ public partial class BaseUnit : IPoolObject
         rageState = 0;
         canDestroy = false;
         monsterData = null;
+        heroData = null;
+        
         // buff
         buffObjList.Clear();
         needRemoveBuffObjList.Clear();

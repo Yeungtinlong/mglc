@@ -61,4 +61,7 @@ public class UI2SceneParam
 
     // 唯一标识
     public int serialId;
+
+    // 是否可释放技能
+    public bool isCanCastSkill;
 }

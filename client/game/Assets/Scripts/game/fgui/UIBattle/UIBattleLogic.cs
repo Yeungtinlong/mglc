@@ -67,33 +67,7 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void refreshUI()
     {
-        // 技能列表
-        refreshSkillList();
-        
         hideContent();
-    }
-
-    /// <summary>
-    /// 刷新技能列表
-    /// </summary>
-    public void refreshSkillList()
-    {
-        var heroList = UserSystemUtils.getHeroPosList();
-        model.contentComp.skillList.itemRenderer = (index, item) =>
-        {
-            var itemSkill = item as ItemBattleSkill;
-            itemSkill.logic.heroId = heroList[index].id;
-            itemSkill.onClick.Set(() =>
-            {
-                DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-                {
-                    type = UI2SceneType.heroCastSkill,
-                    heroId = heroList[index].id,
-                });
-            });
-        };
-        model.contentComp.skillList.numItems = heroList.Count;
-        model.contentComp.skillList.ResizeToFit();
     }
     
     /// <summary>
@@ -128,6 +102,9 @@ public partial class UIBattleLogic : BaseLogic
         
         // 炮台
         refreshTurretUI();
+        
+        // 刷新技能 
+        refreshSkillUI();
         
         // 怪物过多警告位置
         model.contentComp.warnComp.logic.initPos(model.contentComp.warnPosGra.position);

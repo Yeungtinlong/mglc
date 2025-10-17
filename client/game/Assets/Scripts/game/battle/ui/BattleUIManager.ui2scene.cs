@@ -100,11 +100,14 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void handleHeroCastSkill(UI2SceneParam param)
     {
-        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        var battleParam = new Scene2BattleParam()
         {
             type = Scene2BattleType.heroCastSkill,
             heroId = param.heroId,
-        });
+            isCanCastSkill = true,
+        };
+        BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
+        param.isCanCastSkill = battleParam.isCanCastSkill;
     }
 
     /// <summary>

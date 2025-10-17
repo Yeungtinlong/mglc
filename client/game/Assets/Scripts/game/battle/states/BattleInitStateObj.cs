@@ -1,3 +1,5 @@
+using ShineEngine;
+
 /// <summary>
 /// 初始化状态
 /// </summary>

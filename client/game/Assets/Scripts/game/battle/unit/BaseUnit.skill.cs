@@ -151,4 +151,19 @@ public partial class BaseUnit
             }
         }
     }
+
+    /// <summary>
+    /// 设置技能大招是否自动释放
+    /// </summary>
+    /// <param name="autoCast"></param>
+    public void setSkillDzAutoCast(bool autoCast)
+    {
+        foreach (var skillObj in skillObjList)
+        {
+            if (skillObj.isDz())
+            {
+                skillObj.autoCast = autoCast;
+            }
+        }
+    }
 }

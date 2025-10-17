@@ -64,7 +64,9 @@ public class BattleHeroUnitManager : BattleUnitManager
         // 英雄Id和唯一标识对应关系
         if (NPCType.hero == unitParam.npcType)
         {
-            heroUnitSerialIdMap.Add(unitParam.unitId, unit.unitSerialId);    
+            heroUnitSerialIdMap.Add(unitParam.unitId, unit.unitSerialId);
+            unit.heroData = new HeroUnitData();
+            unit.heroData.baseAtkVal = (int)pkg[GAttributeType.Physics];
         }
         
         return unit;
