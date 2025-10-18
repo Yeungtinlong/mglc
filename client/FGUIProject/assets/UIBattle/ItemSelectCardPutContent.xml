@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" designImage="ui://6xofei9ftyyi29">
+<component size="750,1334" opaque="false" designImage="ui://6xofei9ftyyi29">
   <displayList>
-    <component id="n2_tyyi" name="reselectBtn" src="tyyi2b" fileName="ItemCardReselectBtn.xml" xy="276,1154">
+    <component id="n2_tyyi" name="reselectBtn" src="tyyi2b" fileName="ItemCardReselectBtn.xml" xy="276,1184">
       <relation target="" sidePair="bottom-bottom"/>
     </component>
   </displayList>

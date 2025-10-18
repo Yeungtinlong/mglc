@@ -6,6 +6,11 @@ public partial class UIBattleLogic : BaseLogic
     public void onCardShow()
     {
         model.contentComp.cardComp.visible = false;
+
+        model.contentComp.cardComp.titleLb.text = GLanguageConfig.getText("xuanzexinliliang");
+        model.contentComp.cardComp.changeBtn.text = GLanguageConfig.getText("huanyipi");
+        model.contentComp.cardComp.changeAdBtn.text = GLanguageConfig.getText("huanyipi");
+        model.contentComp.cardComp.leftDescLb.text = GLanguageConfig.getText("benguanshengyucishu");
     }
 
     public void onCardBindUIEvent()
@@ -21,6 +26,27 @@ public partial class UIBattleLogic : BaseLogic
             viewInfoHideCard();
             showViewInfo();
         });
+        
+        // 卡牌1
+        model.contentComp.cardComp.card1Comp.onClick.Set(() =>
+        {
+            DYBattleData.shareData().cardData.selectCardId = model.contentComp.cardComp.card1Comp.logic.cardId;
+            cardSelect();
+        });
+        
+        // 卡牌2
+        model.contentComp.cardComp.card2Comp.onClick.Set(() =>
+        {
+            DYBattleData.shareData().cardData.selectCardId = model.contentComp.cardComp.card2Comp.logic.cardId;
+            cardSelect();
+        });
+        
+        // 卡牌3
+        model.contentComp.cardComp.card3Comp.onClick.Set(() =>
+        {
+            DYBattleData.shareData().cardData.selectCardId = model.contentComp.cardComp.card3Comp.logic.cardId;
+            cardSelect();
+        });
     }
 
     /// <summary>
@@ -35,8 +61,55 @@ public partial class UIBattleLogic : BaseLogic
         
         // 隐藏战斗UI
         selectCardBattleUI(false);
+
+        // 卡牌信息
+        refreshCardInfo();
     }
 
+    /// <summary>
+    /// 刷新卡牌信息
+    /// </summary>
+    public void refreshCardInfo()
+    {
+        refreshCardItemInfo(model.contentComp.cardComp.card1Comp, 0);
+        refreshCardItemInfo(model.contentComp.cardComp.card2Comp, 1);
+        refreshCardItemInfo(model.contentComp.cardComp.card3Comp, 2);
+    }
+    
+    /// <summary>
+    /// 刷新单张卡牌信息
+    /// </summary>
+    /// <param name="itemCard"></param>
+    /// <param name="index"></param>
+    public void refreshCardItemInfo(ItemSelectCard itemCard, int index)
+    {
+        var cardId = DYBattleData.shareData().cardData.canSelectCardIdList[index];
+        var cardConfig = GCardConfig.getG(cardId);
+        var soulNum = DYBattleData.shareData().soulBallNum;
+
+        itemCard.resController.selectedIndex = soulNum < cardConfig.price ? 0 : 1;
+        itemCard.qualityController.selectedIndex = cardConfig.high;
+        itemCard.stateController.selectedIndex = cardConfig.build == 1 ? 0 : 1;
+        
+        itemCard.titleLb.text = GLanguageConfig.getText(cardConfig.name);
+        itemCard.descLb.text = GLanguageConfig.getText(cardConfig.desc);
+    }
+
+    /// <summary>
+    /// 卡牌选择
+    /// </summary>
+    public void cardSelect()
+    {
+        model.contentComp.cardComp.visible = false;
+        
+        DYBattleData.shareData().ui2SceneAction.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.putPedestalStart,
+        });
+        
+        model.logic.showCardPut();
+    }
+    
     /// <summary>
     /// 隐藏卡牌界面
     /// </summary>

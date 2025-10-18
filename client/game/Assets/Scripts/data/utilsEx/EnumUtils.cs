@@ -82,6 +82,12 @@ public static class EnumBattleState
     public const int endBattle = 7;
     public const int end = 8;
     public const int inEvent = 9;
+    
+    // 三选一
+    public const int selectCard = 10;
+    
+    // 建造炮台
+    public const int newTurret = 11;
 }
 
 #if UNITY_EDITOR

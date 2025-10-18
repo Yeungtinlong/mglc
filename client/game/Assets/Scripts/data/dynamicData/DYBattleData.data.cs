@@ -16,10 +16,12 @@ public class EnumSysBattleState
     public const int pauseBattle = 4;
     // 三选一
     public const int selectCard = 5;
-    public const int endBattle = 6;
-    public const int move = 7;
-    public const int finish = 8;
-    public const int destory = 9;
+    // 建造炮台
+    public const int newTurret = 6;
+    public const int endBattle = 7;
+    public const int move = 8;
+    public const int finish = 9;
+    public const int destory = 10;
 }
 
 /// <summary>
@@ -177,9 +179,19 @@ public class BattleCardData
     // 炮塔
     public SMap<int, BattleTurretItemData> turretItemMap = new();
 
+    // 可选择的卡牌Id
+    public SList<int> canSelectCardIdList = new SList<int>();
+
+    // 选择卡牌Id
+    public int selectCardId;
+    
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
     public void destroyBattle()
     {
         turretIdList.clear();
         turretItemMap.clear();
+        canSelectCardIdList.clear();
     }
 }

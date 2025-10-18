@@ -140,11 +140,7 @@ public partial class UIBattleLogic : BaseLogic
         
         // 刷新技能 
         refreshSkillUI();
-
-        addTimeOutFunc(() =>
-        {
-            showCardPut();
-        }, 1000);
+        
         // 怪物过多警告位置
         model.contentComp.warnComp.logic.initPos(model.contentComp.warnPosGra.position);
     }

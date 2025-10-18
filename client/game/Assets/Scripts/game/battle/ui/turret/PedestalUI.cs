@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -20,7 +21,12 @@ public class PedestalUI : MonoBehaviour
 
     // 动画
     private Animator _ani;
-    
+
+    private void Awake()
+    {
+        GetComponent<SpriteRenderer>().enabled = false;
+    }
+
     private void OnMouseDown()
     {
         if (DYBattleData.shareData().pedestalMap.tryGetValue(id, out var pedestalItemData) && 

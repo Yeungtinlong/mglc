@@ -49,6 +49,12 @@ public class UI2SceneType
     
     // 技能自动释放
     public const int skillAutoCast = 8;
+    
+    // 放炮台开始
+    public const int putPedestalStart = 9;
+    
+    // 放炮台结束
+    public const int putPedestalOver = 10;
 }
 
 /// <summary>

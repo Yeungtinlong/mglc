@@ -49,6 +49,14 @@ public partial class BattleUIManager
                 isSkillAutoCast = param.isSkillAutoCast,
             });
         }
+        else if (param.type == UI2SceneType.putPedestalStart) // 放炮台开始
+        {
+            instance.uiPedestal.putPedestalStart();
+        }
+        else if (param.type == UI2SceneType.putPedestalOver) // 放炮台结束
+        {
+            instance.uiPedestal.putPedestalOver();
+        }
     }
 
     /// <summary>

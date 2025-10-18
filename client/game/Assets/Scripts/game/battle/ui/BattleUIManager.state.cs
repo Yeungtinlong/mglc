@@ -18,5 +18,13 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.endBattle);
         }
+        else if (sysState == EnumSysBattleState.selectCard) // 三选一
+        {
+            _stateHelper.alterState(EnumBattleState.selectCard);
+        }
+        else if (sysState == EnumSysBattleState.newTurret) // 建造炮台
+        {
+            _stateHelper.alterState(EnumBattleState.newTurret);
+        }
     }
 }

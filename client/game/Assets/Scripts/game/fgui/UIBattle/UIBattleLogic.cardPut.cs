@@ -8,7 +8,7 @@ public partial class UIBattleLogic : BaseLogic
     /// </summary>
     public void onCardPutShow()
     {
-        model.cardPutComp.visible = true;
+        model.cardPutComp.visible = false;
     }
 
     public void onCardPutBindUIEvent()
@@ -16,10 +16,18 @@ public partial class UIBattleLogic : BaseLogic
         model.cardPutComp.reselectBtn.onClick.Set(() =>
         {
             model.cardPutComp.visible = false;
+            
+            DYBattleData.shareData().ui2SceneAction.Invoke(new UI2SceneParam()
+            {
+                type = UI2SceneType.putPedestalOver,
+            });
+            
+            showCard();
         });
     }
     
     public void showCardPut()
     {
+        model.cardPutComp.visible = true;
     }
 }

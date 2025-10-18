@@ -15,6 +15,8 @@ public class SceneBattleStateHelper : ASingleStateHelper<BattleUIManager>
         addStateObject(EnumBattleState.endBattle, new SceneBattleInEndStateObj());
         addStateObject(EnumBattleState.end, new UIBattleFinishStateObj());
         addStateObject(EnumBattleState.inEvent, new UIBattleInEventStateObj());
+        addStateObject(EnumBattleState.selectCard, new SceneSelectCardStateObj());
+        addStateObject(EnumBattleState.newTurret, new SceneNewTurretStateObj());
         
         alterState(EnumBattleState.none);
     }
