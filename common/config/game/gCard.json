@@ -63,7 +63,7 @@
     [
         "id",
         "name",
-        "new",
+        "build",
         "high",
         "price",
         "model",
