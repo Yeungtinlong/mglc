@@ -6,11 +6,14 @@ public class PedestalUIManager : MonoBehaviour
     // 炮台
     [HideInInspector]
     public SMap<int, GameObject> turretObjMap = new();
-    
-    private void Start()
+
+    /// <summary>
+    /// 初始化炮台数据
+    /// </summary>
+    public void initPedestalData()
     {
         BattleUIManager.instance.pedestalUIManager = this;
-        
+                
         var pedestalArr = GetComponentsInChildren<PedestalUI>();
         for (int i = 0; i < pedestalArr.Length; i++)
         {
@@ -26,7 +29,7 @@ public class PedestalUIManager : MonoBehaviour
             });
         }
     }
-
+    
     /// <summary>
     /// 创建一个炮台
     /// </summary>

@@ -131,6 +131,8 @@ public class GFGUIControl : FGUIControl
 		BoardBattlePause.KEYS.registFGUI();
 		ItemSelectCardContent.KEYS.registFGUI();
 		ItemBattleInfo.KEYS.registFGUI();
+		ItemSelectCardPutContent.KEYS.registFGUI();
+		ItemCardReselectBtn.KEYS.registFGUI();
 		ItemSelectCard.KEYS.registFGUI();
 		ItemBattleViewBtn.KEYS.registFGUI();
 		ItemCardChangeBtn.KEYS.registFGUI();

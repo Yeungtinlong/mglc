@@ -15,7 +15,7 @@ public class UnitUIManager : MonoBehaviour
     [Tooltip("位置3")]
     public GameObject heroPos3;
     
-    private void Awake()
+    private void Start()
     {
         BattleUIManager.instance.unitUIManager = this;
     }

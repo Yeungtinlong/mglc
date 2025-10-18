@@ -30,6 +30,9 @@ public partial class UIBattleLogic : BaseLogic
         // 战斗信息查看
         onViewInfoShow();
         
+        // 卡牌放置
+        onCardPutShow();
+        
         addIntervalFunc(onUpdate, 16);
     }
 
@@ -82,6 +85,9 @@ public partial class UIBattleLogic : BaseLogic
 
         // 查看战斗信息
         onViewInfoBindUIEvent();
+
+        // 卡牌放置
+        onCardPutBindUIEvent();
     }
 
     public override void onRefreshData()
@@ -134,7 +140,11 @@ public partial class UIBattleLogic : BaseLogic
         
         // 刷新技能 
         refreshSkillUI();
-        
+
+        addTimeOutFunc(() =>
+        {
+            showCardPut();
+        }, 1000);
         // 怪物过多警告位置
         model.contentComp.warnComp.logic.initPos(model.contentComp.warnPosGra.position);
     }

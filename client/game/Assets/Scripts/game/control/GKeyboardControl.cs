@@ -29,14 +29,8 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                var evt = EventTurretLevelData.create();
-                evt.dispatch(() =>
-                {
-                    if (evt.code != ErrorCode.ERROR_CODE_OK)
-                    {
-                        TopTextInfoLogic.show(evt.message);
-                    }
-                });
+                UIBattleLogic.logic.model.cardPutComp.visible = true;
+                UIBattleLogic.logic.showCardPut();
                 break;
             }
             case KeyCode.Q:

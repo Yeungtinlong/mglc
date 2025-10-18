@@ -150,6 +150,9 @@ public class BattlePedestalItemData
     // 位置
     public Vector2 pos;
 
+    // 卡牌显示的坐标
+    public Vector2 cardPos;
+    
     // 战斗单位唯一Id
     public int unitSerialId;
 }

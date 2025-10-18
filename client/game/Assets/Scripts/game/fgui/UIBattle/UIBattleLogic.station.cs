@@ -74,7 +74,10 @@ public partial class UIBattleLogic : BaseLogic
     {
         var travelTime = DYBattleData.shareData().trainTravelTime;
         var totalTravelTime = DYBattleData.shareData().totalTrainTravelTime;
-
+        if (totalTravelTime == 0) {
+            return;
+        }
+        
         var proVal = travelTime / totalTravelTime;
         model.contentComp.stationComp.proImg.width = proVal * model.contentComp.stationComp.bgImg.width;
         model.contentComp.stationComp.posImg.x = proVal * model.contentComp.stationComp.posGra.x;

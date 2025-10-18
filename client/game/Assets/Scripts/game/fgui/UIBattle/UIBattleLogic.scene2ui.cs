@@ -12,6 +12,10 @@ public partial class UIBattleLogic : BaseLogic
         {
             handleNone(param);
         }
+        else if (param.type == Scene2UIType.tips)
+        {
+            TopTextInfoLogic.show(param.msg);
+        }
         else if (param.type == Scene2UIType.showBattleUI)
         {
             showContent();

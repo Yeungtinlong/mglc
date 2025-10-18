@@ -60,6 +60,10 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     // 火车移动时相机视口大小调整
     [HideInInspector] 
     public CameraMoveUI cameraMoveUI;
+
+    // 基座
+    [HideInInspector] 
+    public UIPedestal uiPedestal;
     
     public static BattleUIManager instance
     {

@@ -35,14 +35,14 @@ public class PedestalUI : MonoBehaviour
         }
         
         // 创建一个炮台
-        BattleUIManager.instance.pedestalUIManager.createTurretObj(new CreateTurretParam()
-        {
-            id = id,
-            turretType = randomTurrentType(),
-        });
+        // BattleUIManager.instance.pedestalUIManager.createTurretObj(new CreateTurretParam()
+        // {
+        //     id = id,
+        //     turretType = randomTurrentType(),
+        // });
         
         // 销毁基座
-        Destroy(gameObject);
+        // Destroy(gameObject);
     }
 
     // 随机一个炮台

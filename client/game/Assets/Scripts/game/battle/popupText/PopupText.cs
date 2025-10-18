@@ -40,6 +40,11 @@ public class PopupText : MonoBehaviour
     
     private void Update()
     {
+        if (!BattleManager.instance.isBattle())
+        {
+            return;
+        }
+
         transform.position += moveUpVec3 * Time.deltaTime; 
         moveUpVec3 += moveUpVec3 * Time.deltaTime * moveUpSpeed;
         

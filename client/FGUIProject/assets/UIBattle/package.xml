@@ -83,6 +83,12 @@
     <image id="tyyi4" name="ic_kt_jqr.png" path="/textures/"/>
     <image id="tyyi0" name="三选一-1667.png" path="/textures/"/>
     <component id="tyyi23" name="ItemBattleInfo.xml" path="/"/>
+    <component id="tyyi24" name="ItemSelectCardPutContent.xml" path="/"/>
+    <image id="tyyi25" name="基座.png" path="/textures/"/>
+    <image id="tyyi26" name="ic_shengczj.png" path="/textures/"/>
+    <image id="tyyi27" name="icon_fanwei.png" path="/textures/"/>
+    <image id="tyyi29" name="重选能力字号.png" path="/textures/"/>
+    <component id="tyyi2b" name="ItemCardReselectBtn.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

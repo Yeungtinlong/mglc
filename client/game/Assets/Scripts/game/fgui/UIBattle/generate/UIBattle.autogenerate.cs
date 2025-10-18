@@ -28,6 +28,7 @@ public class UIBattle : BaseModel
 
     public ItemBattleRed redComp;
     public ItemBattleContent contentComp;
+    public ItemSelectCardPutContent cardPutComp;
     public UIBattle(string subName) : base(subName)
     {
     }
@@ -42,6 +43,7 @@ public class UIBattle : BaseModel
             {
                 redComp = (ItemBattleRed)GetChildAt(0);
                 contentComp = (ItemBattleContent)GetChildAt(1);
+                cardPutComp = (ItemSelectCardPutContent)GetChildAt(2);
             }
         }
         catch (Exception e)
