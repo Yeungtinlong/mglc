@@ -185,7 +185,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 9.30011
+  orthographic size: 7.4423194
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -653,6 +653,10 @@ MonoBehaviour:
   pedestalParent: {fileID: 1705313995}
   pedestalPrefab: {fileID: 7453557749942810698, guid: 4adbdab05cdd8404785e5e896f2a9a38,
     type: 3}
+  bgObj: {fileID: 1895401805}
+  isPutting: 0
+  speed: 1.666
+  curAlpha: 1
 --- !u!1 &1618156300
 GameObject:
   m_ObjectHideFlags: 0
