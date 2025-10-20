@@ -65,3 +65,12 @@ TagManager:
   - name: rageText
     uniqueID: 3014893867
     locked: 0
+  - name: UI
+    uniqueID: 4279738455
+    locked: 0
+  - name: UIPedestal
+    uniqueID: 3249378027
+    locked: 0
+  - name: UISelectPedestal
+    uniqueID: 377334141
+    locked: 0

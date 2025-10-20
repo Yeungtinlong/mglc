@@ -28,6 +28,8 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
             addStateObject(EnumSysBattleState.newTurret, new BattleNewTurretStateObj(null));
             addStateObject(EnumSysBattleState.endBattle, new BattleEndStateObj(new LevelBattleModeEndStateObj()));
             addStateObject(EnumSysBattleState.finish, new BattleFinishStateObj(null));
+            addStateObject(EnumSysBattleState.viewBattleInfo, new BattleViewBattleInfoStateObj(null));
+            addStateObject(EnumSysBattleState.selectPedestal, new BattleSelectPedestalStateObj(null));
         }
     }
 

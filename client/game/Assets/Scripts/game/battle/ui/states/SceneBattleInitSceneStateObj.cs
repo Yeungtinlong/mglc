@@ -49,7 +49,7 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         // 英雄 
         initHero();
         
-        BattleUIManager.instance.uiPedestal.initPedestalData();
+        BattleUIManager.instance.uguiUIPedestal.initPedestalData();
         
         targetObject.levelObj = obj;
         overCb?.Invoke();
@@ -130,5 +130,12 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
                 targetObject.unitUIManager.createHeroObj(heroItemData.id);
             }    
         }
+    }
+
+    public override void onExit()
+    {
+        base.onExit();
+        
+        targetObject.uguiUIPedestal.hideBgObj();
     }
 }

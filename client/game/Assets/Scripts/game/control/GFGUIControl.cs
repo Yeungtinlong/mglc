@@ -133,6 +133,8 @@ public class GFGUIControl : FGUIControl
 		ItemBattleInfo.KEYS.registFGUI();
 		ItemSelectCardPutContent.KEYS.registFGUI();
 		ItemCardReselectBtn.KEYS.registFGUI();
+		UIBattleNew.KEYS.registFGUI();
+		ItemBattleSelectPedestal.KEYS.registFGUI();
 		ItemSelectCard.KEYS.registFGUI();
 		ItemBattleViewBtn.KEYS.registFGUI();
 		ItemCardChangeBtn.KEYS.registFGUI();

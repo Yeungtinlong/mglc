@@ -99,6 +99,9 @@ public partial class DYBattleData : BaseDynamicData
     
     // 卡牌数据
     public BattleCardData cardData;
+
+    // 基座Id
+    public int selectPedestalId;
     
     /// <summary>
     /// 销毁战斗

@@ -89,6 +89,9 @@
     <image id="tyyi27" name="icon_fanwei.png" path="/textures/"/>
     <image id="tyyi29" name="重选能力字号.png" path="/textures/"/>
     <component id="tyyi2b" name="ItemCardReselectBtn.xml" path="/"/>
+    <component id="tyyi2d" name="UIBattleNew.xml" path="/" exported="true"/>
+    <component id="tyyi2e" name="ItemBattleSelectPedestal.xml" path="/"/>
+    <component id="tyyi2g" name="ItemBattleSelectPedestalBtn.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

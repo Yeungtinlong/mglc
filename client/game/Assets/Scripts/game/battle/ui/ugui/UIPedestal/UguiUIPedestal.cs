@@ -1,9 +1,7 @@
-using System;
 using ShineEngine;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class UIPedestal : MonoBehaviour
+public class UguiUIPedestal : MonoBehaviour
 {
     // 炮台父节点
     public GameObject pedestalParent;
@@ -15,9 +13,6 @@ public class UIPedestal : MonoBehaviour
     public GameObject bgObj;
     
     [HideInInspector]
-    public bool isPutting;
-    
-    [HideInInspector]
     public float speed = 1.666F;
     [HideInInspector]
     public float curAlpha = 1F;
@@ -27,26 +22,6 @@ public class UIPedestal : MonoBehaviour
     [HideInInspector]
     public SMap<int, UIPedestalItem> pedestalMap = new SMap<int, UIPedestalItem>();
     
-    private void Start()
-    {
-        BattleUIManager.instance.uiPedestal = this;
-        isPutting = false;
-        
-        // 检查场景中是否有 EventSystem
-        if (FindObjectOfType<EventSystem>() == null)
-        {
-            Debug.LogError("场景中缺少 EventSystem！");
-            // 自动创建 EventSystem
-            GameObject eventSystem = new GameObject("EventSystem");
-            eventSystem.AddComponent<EventSystem>();
-            eventSystem.AddComponent<StandaloneInputModule>();
-        }
-        else
-        {
-            Debug.Log("EventSystem 存在");
-        }
-    }
-
     /// <summary>
     /// 初始化基座数据
     /// </summary>
@@ -68,6 +43,7 @@ public class UIPedestal : MonoBehaviour
                 itemComp = pedestalItemObj.AddComponent<UIPedestalItem>();
             }
             itemComp.id = itemData.id;
+            itemComp.initUp();
             
             pedestalItemObj.SetActive(itemData.turretType == 0);
             pedestalMap[itemData.id] = itemComp;
@@ -77,26 +53,45 @@ public class UIPedestal : MonoBehaviour
     }
 
     /// <summary>
-    /// 放炮台开始
+    /// 开始选择基座
     /// </summary>
-    public void putPedestalStart()
+    public void selectPedestalStart()
     {
-        isPutting = true;
         bgObj.SetActive(true);
+
+        foreach (var kv in pedestalMap)
+        {
+            if (DYBattleData.shareData().pedestalMap.tryGetValue(kv.id, out var itemData))
+            {
+                if (itemData.turretType == 0)
+                {
+                    kv.showUp();
+                }
+            }
+        }
     }
 
     /// <summary>
-    /// 放炮台结束
+    /// 选择基座结束
     /// </summary>
-    public void putPedestalOver()
+    public void selectPedestalOver()
     {
-        isPutting = false;
         bgObj.SetActive(false);
+        foreach (var kv in pedestalMap)
+        {
+            kv.hideBuild();
+            kv.hideUp();
+        }
     }
     
     private void Update()
     {
-        if (!isPutting)
+        if (BattleUIManager.instance.stateHelper == null)
+        {
+            return;
+        }
+        
+        if (!BattleUIManager.instance.stateHelper.isSelectPedestal())
         {
             return;
         }
@@ -130,5 +125,24 @@ public class UIPedestal : MonoBehaviour
                 itemComp.changeColor(curAlpha);
             }
         });
+    }
+
+    /// <summary>
+    /// 隐藏背景图
+    /// </summary>
+    public void hideBgObj()
+    {
+        bgObj.SetActive(false);
+    }
+
+    /// <summary>
+    /// 取消新建炮台
+    /// </summary>
+    public void cancelNewTurret()
+    {
+        foreach (var kv in pedestalMap)
+        {
+            kv.onNoClick();
+        }
     }
 }

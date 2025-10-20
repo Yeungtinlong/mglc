@@ -1,11 +1,5 @@
-using System;
-using UnityEngine;
-
 public partial class BattleUIManager
 {
-    // UI2场景事件
-    public Action<UI2SceneParam> ui2SceneAction => handleUIEvent;
-    
     /// <summary>
     /// 处理ui事件
     /// </summary>
@@ -51,11 +45,15 @@ public partial class BattleUIManager
         }
         else if (param.type == UI2SceneType.putPedestalStart) // 放炮台开始
         {
-            instance.uiPedestal.putPedestalStart();
+            instance.uguiUIPedestal.selectPedestalStart();
         }
         else if (param.type == UI2SceneType.putPedestalOver) // 放炮台结束
         {
-            instance.uiPedestal.putPedestalOver();
+            instance.uguiUIPedestal.selectPedestalOver();
+        }
+        else if (param.type == UI2SceneType.alterHelperState) // 修改战斗状态
+        {
+            _stateHelper.alterState(param.helperState);
         }
     }
 

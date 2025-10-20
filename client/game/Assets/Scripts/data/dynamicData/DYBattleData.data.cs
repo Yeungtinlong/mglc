@@ -8,28 +8,34 @@ using UnityEngine;
 public class EnumSysBattleState
 {
     public const int none = 0;
+    
+    // 初始化
     public const int init = 1;
+    
+    // 开始战斗
     public const int beginBattle = 2;
+    
     // 战斗中
     public const int inBattle = 3;
-    // 展厅
+    
+    // 暂停
     public const int pauseBattle = 4;
+    
     // 三选一
     public const int selectCard = 5;
+    
     // 建造炮台
     public const int newTurret = 6;
     public const int endBattle = 7;
     public const int move = 8;
     public const int finish = 9;
     public const int destory = 10;
-}
+    
+    // 查看战斗信息
+    public const int viewBattleInfo = 11;
 
-/// <summary>
-/// UI2战斗参数
-/// </summary>
-public class UI2BattleParam
-{
-    public int type;
+    // 选基座
+    public const int selectPedestal = 12;
 }
 
 

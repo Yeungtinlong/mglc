@@ -24,7 +24,7 @@ public class PedestalUI : MonoBehaviour
 
     private void Awake()
     {
-        GetComponent<SpriteRenderer>().enabled = false;
+        // GetComponent<SpriteRenderer>().enabled = false;
     }
 
     private void OnMouseDown()
@@ -39,23 +39,6 @@ public class PedestalUI : MonoBehaviour
             });
             return;
         }
-        
-        // 创建一个炮台
-        // BattleUIManager.instance.pedestalUIManager.createTurretObj(new CreateTurretParam()
-        // {
-        //     id = id,
-        //     turretType = randomTurrentType(),
-        // });
-        
-        // 销毁基座
-        // Destroy(gameObject);
-    }
-
-    // 随机一个炮台
-    public int randomTurrentType()
-    {
-        var typeArr = new [] {TurretType.kbjqr};
-        return typeArr[Random.Range(0, typeArr.Length)];
     }
     
     /// <summary>

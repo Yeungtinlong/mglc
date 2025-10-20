@@ -1,5 +1,6 @@
 using ShineEngine;
 using UnityEngine;
+using Time = BestHTTP.SecureProtocol.Org.BouncyCastle.Asn1.X509.Time;
 
 public class SeedPackage
 {
@@ -29,8 +30,9 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                UIBattleLogic.logic.model.cardPutComp.visible = true;
-                UIBattleLogic.logic.showCardPut();
+                BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.move);
+                BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.selectCard);
+                                
                 break;
             }
             case KeyCode.Q:

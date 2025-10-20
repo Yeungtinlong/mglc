@@ -17,6 +17,8 @@ public class SceneBattleStateHelper : ASingleStateHelper<BattleUIManager>
         addStateObject(EnumBattleState.inEvent, new UIBattleInEventStateObj());
         addStateObject(EnumBattleState.selectCard, new SceneSelectCardStateObj());
         addStateObject(EnumBattleState.newTurret, new SceneNewTurretStateObj());
+        addStateObject(EnumBattleState.viewBattleInfo, new SceneViewBattleInfoStateObj());
+        addStateObject(EnumBattleState.selectPedestal, new SceneSelectPedestalStateObj());
         
         alterState(EnumBattleState.none);
     }
@@ -28,5 +30,23 @@ public class SceneBattleStateHelper : ASingleStateHelper<BattleUIManager>
     public bool isBattle()
     {
         return curState == EnumBattleState.battleIn;
+    }
+
+    /// <summary>
+    /// 新建炮台
+    /// </summary>
+    /// <returns></returns>
+    public bool isNewTurret()
+    {
+        return curState == EnumBattleState.newTurret;
+    }
+
+    /// <summary>
+    /// 选择基座
+    /// </summary>
+    /// <returns></returns>
+    public bool isSelectPedestal()
+    {
+        return curState == EnumBattleState.selectPedestal;
     }
 }

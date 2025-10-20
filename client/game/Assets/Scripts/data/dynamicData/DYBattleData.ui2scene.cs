@@ -55,6 +55,9 @@ public class UI2SceneType
     
     // 放炮台结束
     public const int putPedestalOver = 10;
+
+    // 战斗UI状态
+    public const int alterHelperState = 11;
 }
 
 /// <summary>
@@ -76,4 +79,7 @@ public class UI2SceneParam
 
     // 是否技能自动释放
     public bool isSkillAutoCast;
+
+    // 战斗状态
+    public int helperState;
 }

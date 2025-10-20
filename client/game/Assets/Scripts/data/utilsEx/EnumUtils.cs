@@ -88,6 +88,12 @@ public static class EnumBattleState
     
     // 建造炮台
     public const int newTurret = 11;
+
+    // 查看战斗信息
+    public const int viewBattleInfo = 12;
+    
+    // 选基座
+    public const int selectPedestal = 13;
 }
 
 #if UNITY_EDITOR

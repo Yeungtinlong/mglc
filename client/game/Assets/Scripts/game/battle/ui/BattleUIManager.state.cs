@@ -26,5 +26,13 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.newTurret);
         }
+        else if (sysState == EnumSysBattleState.viewBattleInfo) // 查看战斗信息
+        {
+            _stateHelper.alterState(EnumBattleState.viewBattleInfo);
+        }
+        else if (sysState == EnumSysBattleState.selectPedestal) // 选基座
+        {
+            _stateHelper.alterState(EnumBattleState.selectPedestal);
+        }
     }
 }

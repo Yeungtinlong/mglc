@@ -10,6 +10,7 @@ public class BattleNewTurretStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
+        targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 
     public override void doUpdate(int dt)

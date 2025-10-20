@@ -32,6 +32,18 @@ public class Scene2UIType
     
     // 显示战斗UI
     public const int showBattleUI = 2;
+
+    // 显示三选一
+    public const int showSelectCard = 3;
+    
+    // 查看战斗信息
+    public const int viewBattleInfo = 4;
+
+    // 选择基座
+    public const int selectPedestal = 5;
+
+    // 三选一完成
+    public const int selectCardOver = 6;
 }
 
 /// <summary>

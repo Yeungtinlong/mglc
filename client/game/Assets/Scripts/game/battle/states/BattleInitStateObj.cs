@@ -14,7 +14,7 @@ public class BattleInitStateObj : BaseBattleStateObj
         base.doEnter();
 
         DYBattleData dyBattleData = targetObject.dyData();
-        
+        dyBattleData.isUIBattleStart = true;
         dyBattleData.battleTime = 0;
         dyBattleData.isSpeed = false;
         dyBattleData.soulBallNum = GConstant.InitialSoul;
@@ -26,5 +26,6 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.warnMonsterNum = (int)(dyBattleData.maxMonsterNum * GConstant.Threshold / 100F);
         dyBattleData.newMonsterIdList = AdventureSystemUtils.getNewMonsterIdList();
         dyBattleData.cardData = new BattleCardData();
+        dyBattleData.level = AdventureSystemUtils.curLevelId;
     }
 }
