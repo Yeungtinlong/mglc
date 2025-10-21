@@ -46,6 +46,9 @@ public class Battle2SceneType
     // 刷新经验值
     public const int refreshExp = 10;
     
+    // 刷新怪物
+    public const int refreshMonsterNum = 11;
+    
     // 创建子弹
     public const int createBullet = 100;
     // 销毁子弹

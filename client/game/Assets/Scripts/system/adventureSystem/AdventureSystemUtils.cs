@@ -268,6 +268,7 @@ public static partial class AdventureSystemUtils
      /// <returns></returns>
     public static int getWarnMonsterNum()
     {
+        return 9;
         return DYBattleData.shareData().warnMonsterNum;
     }
 }

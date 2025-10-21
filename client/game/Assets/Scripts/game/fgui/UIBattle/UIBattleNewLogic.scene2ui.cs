@@ -45,6 +45,14 @@ public partial class UIBattleNewLogic : BaseLogic
         {
             handleShowMonster(param);
         }
+        else if (param.type == Scene2UIType.showRedBg) // 显示红色背景
+        {
+            handleShowRedBg(param);
+        }
+        else if (param.type == Scene2UIType.hideRedBg) // 隐藏红色背景
+        {
+            handleHideRedBg(param);
+        }
     }
 
     /// <summary>
@@ -108,5 +116,25 @@ public partial class UIBattleNewLogic : BaseLogic
     public void handleShowMonster(Scene2UIParam param)
     {
         BoardMonsterLogic.show();
+    }
+
+    /// <summary>
+    /// 显示红色背景
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleShowRedBg(Scene2UIParam param)
+    {
+        model.redComp.visible = true;
+        model.redComp.t0.Play(-1, 0, () => { });
+    }
+    
+    /// <summary>
+    /// 隐藏红色背景
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleHideRedBg(Scene2UIParam param)
+    {
+        model.redComp.t0.Stop();
+        model.redComp.visible = false;
     }
 }

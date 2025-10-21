@@ -305,9 +305,9 @@ public partial class BattleEmiterItemManager
             });
                 
             // 刷新怪物数量
-            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
             {
-                type = Battle2UIType.refreshMonsterNum,
+                type = Battle2SceneType.refreshMonsterNum,
             });
         }
     }

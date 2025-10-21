@@ -51,6 +51,12 @@ public class Scene2UIType
     
     // 显示怪物
     public const int showMonster = 8;
+
+    // 显示红色背景
+    public const int showRedBg = 9;
+    
+    // 隐藏红色背景
+    public const int hideRedBg = 10;
 }
 
 /// <summary>

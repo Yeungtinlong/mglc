@@ -69,6 +69,10 @@ public partial class BattleUIManager
         {
             instance.uguiUIBattle.refreshExp();
         }
+        else if (param.type == Battle2SceneType.refreshMonsterNum) // 刷新怪物
+        {
+            instance.uguiUIBattle.refreshMonsterNumPro();
+        }
     }
 
     /// <summary>

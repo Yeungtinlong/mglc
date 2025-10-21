@@ -7,7 +7,13 @@ public class SceneBattleBeginStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
         
+        // 经验值
         BattleUIManager.instance.uguiUIBattle.refreshExp();
+        
+        // 站台
         BattleUIManager.instance.uguiUIBattle.refreshStationUI();
+        
+        // 怪物
+        BattleUIManager.instance.uguiUIBattle.refreshMonsterNumPro();
     }
 }

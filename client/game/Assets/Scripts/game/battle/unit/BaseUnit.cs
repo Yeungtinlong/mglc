@@ -205,9 +205,9 @@ public partial class BaseUnit : IPoolObject
                 if (isEntry)
                 {
                     DYBattleData.shareData().monsterNum += 1;
-                    DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                     {
-                        type = Battle2UIType.refreshMonsterNum,
+                        type = Battle2SceneType.refreshMonsterNum,
                     });
                 }
             }
