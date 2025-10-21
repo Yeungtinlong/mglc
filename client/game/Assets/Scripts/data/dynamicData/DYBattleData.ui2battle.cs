@@ -18,6 +18,9 @@ public class UI2BattleType
     
     // 切换战斗状态
     public const int alterHelperState = 1;
+
+    // 使用卡牌buff
+    public const int selectCardUse = 2;
 }
 
 /// <summary>

@@ -12,7 +12,9 @@ public partial class UIBattleNewLogic : BaseLogic
     public void onSelectPedestalBindUIEvent()
     {
         // 重选能力
-        model.selectPedestalComp.cardBtn.onClick.Set(() => { 
+        model.selectPedestalComp.cardBtn.onClick.Set(() =>
+        {
+            DYBattleData.shareData().cardData.isReSelect = true;
             DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
             {
                 type = UI2BattleType.alterHelperState,

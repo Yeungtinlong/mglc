@@ -1,3 +1,4 @@
+using System;
 using ShineEngine;
 
 /// <summary>
@@ -12,14 +13,161 @@ public static partial class AdventureSystemUtils
     public static SList<int> getCardCanSelectList()
     {
         var cardData = DYBattleData.shareData().cardData;
+        // 前4次
         if (cardData.cardCount < GConstant.TurretRefresh)
         {
             return getCardNewTurretList();
         }
 
-        return null;
+        // 是否有基座
+        var isHavePedestal = isHaveEmptyPedestal();
+        SList<int> cardIdList = new SList<int>();
+        if (isHavePedestal) // 有基座
+        {
+            // 5个防御塔都已建造
+            if (cardData.turretIdList.Count >= GConstant.TurretMax)
+            {
+                var cardConfigList = new SList<GCardConfig>();
+                GCardConfig.getGDic().forEachValue(tmpConfig =>
+                {
+                    cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
+                    if (cardData.turretIdList.contains(tmpConfig.turret) && selectCount < tmpConfig.nummax)
+                    {
+                        cardConfigList.add(tmpConfig);
+                    }
+                });
+
+                cardIdList = getWeightedRandomCards(cardConfigList);
+            }
+            else
+            {
+                var cardConfigList = new SList<GCardConfig>();
+                GCardConfig.getGDic().forEachValue(tmpConfig =>
+                {
+                    cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
+                    if ((tmpConfig.build == 0 && cardData.turretIdList.contains(tmpConfig.turret) || tmpConfig.build == 1)
+                        && selectCount < tmpConfig.nummax)
+                    {
+                        cardConfigList.add(tmpConfig);  
+                    }
+                });
+                cardIdList = getWeightedRandomCards(cardConfigList);
+            }
+        }
+        else // 无基座
+        {
+            var cardConfigList = new SList<GCardConfig>();
+            GCardConfig.getGDic().forEachValue(tmpConfig =>
+            {
+                cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
+                if (tmpConfig.build == 0 && cardData.turretIdList.contains(tmpConfig.turret) && selectCount < tmpConfig.nummax)
+                {
+                    cardConfigList.add(tmpConfig);
+                }
+            });
+
+            cardIdList = getWeightedRandomCards(cardConfigList);
+        }
+
+        // 高级刷新(必出金卡)
+        if (cardData.isHighRefresh)
+        {
+            var hasHighCard = false;
+            foreach (var cardId in cardIdList)
+            {
+                var cardConfig = GCardConfig.getG(cardId);
+                if (cardConfig.high == 1)
+                {
+                    hasHighCard = true;
+                    break;
+                }
+            }
+
+            if (!hasHighCard)
+            {
+                var cardConfigList = new SList<GCardConfig>();
+                GCardConfig.getGDic().forEachValue(tmpConfig =>
+                {
+                    cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
+                    if (tmpConfig.high == 1 && cardData.turretIdList.contains(tmpConfig.turret) && 
+                        selectCount < tmpConfig.nummax)
+                    {
+                        cardConfigList.add(tmpConfig);
+                    }
+                });
+                var cardId = getWeightedRandomCards(cardConfigList, 1)[0];
+                var index = MathUtils.randomRange(0, 3);
+                cardIdList.remove(index);
+                cardIdList.insert(index, cardId);
+            }
+        }
+        
+        return cardIdList;
     }
 
+    /// <summary>
+    /// 从卡牌配置列表中按权重随机选取X个不重复的卡牌
+    /// </summary>
+    /// <param name="cardConfigList">卡牌配置列表</param>
+    /// <param name="count">选取几个</param>
+    /// <returns>选中的卡牌ID列表</returns>
+    public static SList<int> getWeightedRandomCards(SList<GCardConfig> cardConfigList, int count = 3)
+    {
+        if (count > cardConfigList.Count)
+        {
+            count = cardConfigList.Count;
+        }
+        var resultIds = new SList<int>();
+        var tempList = cardConfigList;
+    
+        // 按权重随机选择3个不重复的卡牌
+        for (int i = 0; i < count && tempList.Count > 0; i++)
+        {
+            // 计算总权重
+            int totalWeight = 0;
+            for (int j = 0; j < tempList.Count; j++)
+            {
+                totalWeight += tempList.get(j).Probability;
+            }
+        
+            if (totalWeight <= 0)
+            {
+                // 如果总权重为0或负数，则随机选择
+                int randomIndex = MathUtils.randomRange(0, tempList.Count);
+                resultIds.add(tempList.get(randomIndex).id);
+                tempList.remove(randomIndex);
+            }
+            else
+            {
+                // 按权重随机选择
+                int randomValue = MathUtils.randomRange(0, totalWeight);
+                int currentWeight = 0;
+                bool selected = false;
+            
+                for (int j = 0; j < tempList.Count; j++)
+                {
+                    currentWeight += tempList.get(j).Probability;
+                    if (randomValue < currentWeight)
+                    {
+                        resultIds.add(tempList.get(j).id);
+                        tempList.remove(j);
+                        selected = true;
+                        break;
+                    }
+                }
+            
+                // 防止由于精度问题未能选中
+                if (!selected && tempList.Count > 0)
+                {
+                    resultIds.add(tempList.get(0).id);
+                    tempList.remove(0);
+                }
+            }
+        }
+    
+        return resultIds;
+    }
+    
     /// <summary>
     /// 返回新建炮台卡牌Id
     /// </summary>
@@ -44,5 +192,106 @@ public static partial class AdventureSystemUtils
         }
         
         return idList;
+    }
+
+    /// <summary>
+    /// 卡牌刷新
+    /// </summary>
+    public static void cardRefresh()
+    {
+        var cardData = DYBattleData.shareData().cardData;
+        cardData.canSelectCardIdList = getCardCanSelectList();
+        
+        // 非高级刷新记录刷新次数
+        if (!cardData.isHighRefresh)
+        {
+            cardData.refreshCount += 1;    
+        }
+        cardData.isRefresh = true;
+    }
+
+    /// <summary>
+    /// 选择卡牌
+    /// </summary>
+    public static void selectCard(int cardId)
+    {
+        DYBattleData.shareData().cardData.selectCardId = cardId;
+        
+        var cardConfig = GCardConfig.getG(cardId);
+        if (cardConfig.build == 1)
+        {
+            DYBattleData.shareData().ui2BattleAction.Invoke(new UI2BattleParam()
+            {
+                type = UI2BattleType.alterHelperState,
+                helperState = EnumSysBattleState.selectPedestal,
+            });
+        }
+        else
+        {
+            updateSelectCardData();
+            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            {
+                type = UI2BattleType.selectCardUse,
+            });
+        }
+    }
+
+    /// <summary>
+    /// 选择完卡牌更新数据
+    /// </summary>
+    public static void updateSelectCardData()
+    {
+        var cardData = DYBattleData.shareData().cardData;
+        cardData.cardCount += 1;
+        var cardConfig = GCardConfig.getG(cardData.selectCardId);
+        if (!cardData.turretIdList.contains(cardConfig.turret))
+        {
+            cardData.turretIdList.Add(cardConfig.turret);
+        }
+
+        if (cardConfig.high == 1)
+        {
+            cardData.selectHighCardCount += 1;
+        }
+    }
+    
+    /// <summary>
+    /// 是否显示高级刷新
+    /// </summary>
+    /// <returns></returns>
+    public static bool isCardShowHighRefresh()
+    {
+        var cardData = DYBattleData.shareData().cardData;
+        
+        var leftCount = GConstant.RespawnHighOdds[0][0] - cardData.selectHighCardCount;
+        var weight = 0;
+        foreach (var arr in GConstant.RespawnHighOdds)
+        {
+            if (leftCount >= arr[0])
+            {
+                weight = arr[1];
+                break;
+            }
+        }
+        return MathUtils.randomRange2(1, 100) < weight;
+    }
+
+    /// <summary>
+    /// 是否有高级卡
+    /// </summary>
+    /// <returns></returns>
+    public static bool isHaveHighCard()
+    {
+        var cardData = DYBattleData.shareData().cardData;
+        // 有高级卡牌不显示
+        foreach (var cardId in cardData.canSelectCardIdList)
+        {
+            var cardConfig = GCardConfig.getG(cardId);
+            if (cardConfig.high == 1)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }

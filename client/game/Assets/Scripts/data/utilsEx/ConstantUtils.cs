@@ -90,6 +90,9 @@ public class ConstantUtils
     // 范围
     public static string rangeTxt => "范围";
     
+    // 灵魂球不足
+    public static string soulNumNotEnoughTxt => "灵魂球不足";
+    
     // 未开启
     public static string funcNoOpen => "功能未开启";
     #endregion

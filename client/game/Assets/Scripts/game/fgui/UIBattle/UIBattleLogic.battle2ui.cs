@@ -27,7 +27,6 @@ public partial class UIBattleLogic : BaseLogic
         }
         else if (param.type == Battle2UIType.showSelectCard)
         {
-            showCard();
         }
     }
 

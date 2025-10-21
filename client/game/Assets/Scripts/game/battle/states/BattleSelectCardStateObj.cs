@@ -10,8 +10,16 @@ public class BattleSelectCardStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
+
+        var cardData = DYBattleData.shareData().cardData;
+        cardData.selectCardId = 0;
+        cardData.isRefresh = false;
+        cardData.isHighRefresh = false;
         
-        DYBattleData.shareData().cardData.canSelectCardIdList = AdventureSystemUtils.getCardCanSelectList();
+        if (!cardData.isReSelect)
+        {
+            DYBattleData.shareData().cardData.canSelectCardIdList = AdventureSystemUtils.getCardCanSelectList();    
+        }
     }
 
     public override void doUpdate(int dt)

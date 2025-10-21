@@ -23,9 +23,6 @@ public partial class UIBattleLogic : BaseLogic
         DYBattleData.shareData().battle2UIAction = handleBattle2UI;
         
         logic = this;
-
-        // 三选一
-        onCardShow();
         
         // 战斗信息查看
         onViewInfoShow();
@@ -77,11 +74,7 @@ public partial class UIBattleLogic : BaseLogic
         // 倍速
         model.contentComp.speedBtn.onClick.Set(() =>
         {
-            showCard();
         });
-        
-        // 三选一
-        onCardBindUIEvent();
 
         // 查看战斗信息
         onViewInfoBindUIEvent();

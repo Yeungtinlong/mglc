@@ -10,6 +10,8 @@ public class BattleNewTurretStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
+
+        AdventureSystemUtils.updateSelectCardData();
         targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 

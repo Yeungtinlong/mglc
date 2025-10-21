@@ -9,8 +9,9 @@ public partial class UIBattleNewLogic : BaseLogic
         model.cardComp.visible = false;
 
         model.cardComp.titleLb.text = GLanguageConfig.getText("xuanzexinliliang");
-        model.cardComp.changeBtn.text = GLanguageConfig.getText("huanyipi");
-        model.cardComp.changeAdBtn.text = GLanguageConfig.getText("huanyipi");
+        model.cardComp.refreshBtn.text = GLanguageConfig.getText("huanyipi");
+        model.cardComp.adRefreshBtn.text = GLanguageConfig.getText("huanyipi");
+        model.cardComp.adHighRefreshBtn.text = GLanguageConfig.getText("huanyipi");
         model.cardComp.leftDescLb.text = GLanguageConfig.getText("benguanshengyucishu");
         
         // 查看战斗信息
@@ -20,15 +21,24 @@ public partial class UIBattleNewLogic : BaseLogic
     public void onSelectCardBindUIEvent()
     {
         // 换一个
-        model.cardComp.changeBtn.onClick.Set(() =>
+        model.cardComp.refreshBtn.onClick.Set(() =>
         {
-            hideSelectCard();
+            DYBattleData.shareData().cardData.isHighRefresh = false;
+            EventCardRefreshData.create().dispatch();
         });
         
         // 广告换一个
-        model.cardComp.changeAdBtn.onClick.Set(() =>
+        model.cardComp.adRefreshBtn.onClick.Set(() =>
         {
-            hideSelectCard();
+            DYBattleData.shareData().cardData.isHighRefresh = false; 
+            EventCardRefreshData.create().dispatch();
+        });
+        
+        // 广告高级换一个
+        model.cardComp.adHighRefreshBtn.onClick.Set(() =>
+        {
+            DYBattleData.shareData().cardData.isHighRefresh = true;
+            EventCardRefreshData.create().dispatch();
         });
         
         // 查看战斗信息
@@ -44,22 +54,19 @@ public partial class UIBattleNewLogic : BaseLogic
         // 卡牌1
         model.cardComp.card1Comp.onClick.Set(() =>
         {
-            DYBattleData.shareData().cardData.selectCardId = model.cardComp.card1Comp.logic.cardId;
-            selectCardUse();
+            selectCardUse(model.cardComp.card1Comp);
         });
         
         // 卡牌2
         model.cardComp.card2Comp.onClick.Set(() =>
         {
-            DYBattleData.shareData().cardData.selectCardId = model.cardComp.card2Comp.logic.cardId;
-            selectCardUse();
+            selectCardUse(model.cardComp.card2Comp);
         });
         
         // 卡牌3
         model.cardComp.card3Comp.onClick.Set(() =>
         {
-            DYBattleData.shareData().cardData.selectCardId = model.cardComp.card3Comp.logic.cardId;
-            selectCardUse();
+            selectCardUse(model.cardComp.card3Comp);
         });
     }
 
@@ -72,8 +79,73 @@ public partial class UIBattleNewLogic : BaseLogic
 
         // 卡牌信息
         refreshSelectCardInfo();
+
+        refreshRefreshBtn();
+        
+        // 刷新资源
+        refreshRes();
     }
 
+    /// <summary>
+    /// 刷新资源
+    /// </summary>
+    public void refreshRes()
+    {
+        // 灵魂球
+        model.cardComp.soulComp.numLb.text = DYBattleData.shareData().soulBallNum.ToString();
+        
+        // 免广告圈
+        model.cardComp.adComp.icon = GItemConfig.getG(EnumResType.adTicket).icon1;
+        model.cardComp.adComp.numLb.text = ResSystemUtils.getResCount(EnumResType.adTicket).ToString();
+    }
+    
+    /// <summary>
+    /// 刷新按钮
+    /// </summary>
+    public void refreshRefreshBtn()
+    {
+        var selectIndex = 0;
+        var cardData = DYBattleData.shareData().cardData;
+        
+        // 前4次不显示
+        if (cardData.cardCount <= GConstant.TurretRefresh)
+        {
+            if (cardData.isRefresh)
+            {
+                selectIndex = 1;
+            }
+            else
+            {
+                selectIndex = cardData.refreshCount >= GConstant.RespawnLowNum ? 2 : 0;
+            }
+        }
+        else
+        {
+            var isHaveHighCard = AdventureSystemUtils.isHaveHighCard();
+            var isShowHighRefresh = AdventureSystemUtils.isCardShowHighRefresh();
+            if (cardData.isRefresh) // 刷新后
+            {
+                selectIndex = isShowHighRefresh && !isHaveHighCard ? 7 : 8;
+            }
+            else // 刷新前
+            {
+                if (cardData.refreshCount < GConstant.RespawnLowNum)
+                {
+                    selectIndex = isShowHighRefresh && !isHaveHighCard ? 3 : 5;
+                }
+                else
+                {
+                    selectIndex = isShowHighRefresh && !isHaveHighCard ? 4 : 6;
+                }
+            }
+        }
+        model.cardComp.refreshController.selectedIndex = selectIndex;
+
+        var leftCount = GConstant.RespawnLowNum - DYBattleData.shareData().cardData.refreshCount;
+        leftCount = leftCount < 0 ? 0 : leftCount;
+        model.cardComp.leftDescLb.setTextParams(leftCount + "/" + GConstant.RespawnLowNum);
+    }
+    
     /// <summary>
     /// 刷新卡牌信息
     /// </summary>
@@ -91,7 +163,8 @@ public partial class UIBattleNewLogic : BaseLogic
     /// <param name="index"></param>
     public void refreshSelectCardItemInfo(ItemSelectCard itemCard, int index)
     {
-        var cardId = DYBattleData.shareData().cardData.canSelectCardIdList[index];
+        var cardData = DYBattleData.shareData().cardData;
+        var cardId = cardData.canSelectCardIdList[index];
         var cardConfig = GCardConfig.getG(cardId);
         var soulNum = DYBattleData.shareData().soulBallNum;
 
@@ -103,19 +176,47 @@ public partial class UIBattleNewLogic : BaseLogic
         itemCard.descLb.text = GLanguageConfig.getText(cardConfig.desc);
 
         itemCard.logic.cardId = cardId;
+
+        // 价格
+        var price = cardConfig.price;
+        if (cardData.isHighRefresh && cardConfig.high == 1)
+        {
+            price = 0;
+        }
+        if (price == 0)
+        {
+            itemCard.soulNumLb.text = GLanguageConfig.getText("mianfei");
+        }
+        else
+        {
+            itemCard.soulNumLb.text = price.ToString();
+        }
     }
 
     /// <summary>
     /// 卡牌选择
     /// </summary>
-    public void selectCardUse()
+    public void selectCardUse(ItemSelectCard itemCard)
     {
-        model.cardComp.visible = false;
-        
-        DYBattleData.shareData().ui2BattleAction.Invoke(new UI2BattleParam()
+        var cardId = itemCard.logic.cardId;
+        var cardConfig = GCardConfig.getG(cardId);
+        var price = cardConfig.price;
+        if (DYBattleData.shareData().cardData.isHighRefresh && cardConfig.high == 1)
         {
-            type = UI2BattleType.alterHelperState,
-            helperState = EnumSysBattleState.selectPedestal,
+            price = 0;
+        }
+
+        if (DYBattleData.shareData().soulBallNum < price)
+        {
+            TopTextInfoLogic.show(ConstantUtils.soulNumNotEnoughTxt);
+            return;
+        }
+        
+        var cardEvt = EventSelectCardData.create();
+        cardEvt.cardId = cardId;
+        cardEvt.dispatch(() =>
+        {
+            model.cardComp.visible = false;
         });
     }
     

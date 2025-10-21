@@ -23,6 +23,7 @@ public class BattleDataUtil
         {
             expData.level += 1;
             expData.exp -= levelUpConfig.exp;
+            DYBattleData.shareData().cardData.isReSelect = false;
             BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.selectCard);
         }
 

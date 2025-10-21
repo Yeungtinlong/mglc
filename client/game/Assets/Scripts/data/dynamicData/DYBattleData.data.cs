@@ -188,8 +188,23 @@ public class BattleCardData
     // 可选择的卡牌Id
     public SList<int> canSelectCardIdList = new SList<int>();
 
+    // 卡牌选择次数
+    public SMap<int, int> cardSelectCountMap = new SMap<int, int>();
+    
     // 选择卡牌Id
     public int selectCardId;
+    
+    // 是否高级刷新
+    public bool isHighRefresh;
+    
+    // 已选高级卡数量 
+    public int selectHighCardCount = 0;
+
+    // 是否刷新
+    public bool isRefresh = false;
+
+    // 是否重选能力
+    public bool isReSelect = false;
     
     /// <summary>
     /// 销毁战斗
@@ -199,5 +214,6 @@ public class BattleCardData
         turretIdList.clear();
         turretItemMap.clear();
         canSelectCardIdList.clear();
+        cardSelectCountMap.clear();
     }
 }

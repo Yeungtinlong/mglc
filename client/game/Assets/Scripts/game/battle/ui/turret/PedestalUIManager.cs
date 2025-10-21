@@ -87,13 +87,6 @@ public class PedestalUIManager : MonoBehaviour
             // 炮台数据
             itemData.turretType = turretType;
             itemData.unitSerialId = param.unit.unitSerialId;
-
-            var battleData = DYBattleData.shareData();
-            // 炮台Id
-            if (!battleData.cardData.turretIdList.contains(turretType))
-            {
-                battleData.cardData.turretIdList.Add(turretType);
-            }
             
             turretObjMap[param.unit.unitSerialId] = turretObj; 
                 

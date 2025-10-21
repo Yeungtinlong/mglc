@@ -86,7 +86,7 @@ public class UguiUIPedestal : MonoBehaviour
     
     private void Update()
     {
-        if (BattleUIManager.instance.stateHelper == null)
+        if (BattleUIManager.instance == null || BattleUIManager.instance.stateHelper == null)
         {
             return;
         }

@@ -21,8 +21,6 @@ public partial class UIBattleLogic : BaseLogic
             {
                 type = UI2SceneType.putPedestalOver,
             });
-            
-            showCard();
         });
     }
     

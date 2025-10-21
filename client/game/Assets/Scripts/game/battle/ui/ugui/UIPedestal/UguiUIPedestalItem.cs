@@ -41,6 +41,11 @@ public class UIPedestalItem : MonoBehaviour
     public void onPedestalClick()
     {
         BattleUIManager.instance.uguiUIPedestal.cancelNewTurret();
+
+        if (!BattleUIManager.instance.stateHelper.isSelectPedestal())
+        {
+            return;
+        }
         startNewTurret();
         pedestalBtn.gameObject.SetActive(false);
     }

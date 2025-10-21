@@ -38,4 +38,24 @@ public partial class AdventureSystem : BaseSystem<SDAdventureData>
     {
         AdventureSystemUtils.chapterEvt(evt);
     }
+
+    /// <summary>
+    /// 卡牌刷新
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onCardRefresh(EventCardRefreshData evt)
+    {
+        AdventureSystemUtils.cardRefresh();
+    }
+    
+    /// <summary>
+    /// 选择卡牌
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onSelectCard(EventSelectCardData evt)
+    {
+        AdventureSystemUtils.selectCard(evt.cardId);
+    }
 }

@@ -30,6 +30,8 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
+                DYBattleData.shareData().cardData.isReSelect = false;
+                DYBattleData.shareData().cardData.isHighRefresh = false;
                 BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.move);
                 BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.selectCard);
                                 
