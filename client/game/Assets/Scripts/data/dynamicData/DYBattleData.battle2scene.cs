@@ -43,6 +43,9 @@ public class Battle2SceneType
     // 开窗
     public const int trainOpenWindow = 9;
     
+    // 刷新经验值
+    public const int refreshExp = 10;
+    
     // 创建子弹
     public const int createBullet = 100;
     // 销毁子弹

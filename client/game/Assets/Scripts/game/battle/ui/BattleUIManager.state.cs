@@ -10,6 +10,10 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.init);
         }
+        else if (sysState == EnumSysBattleState.beginBattle) // 战斗开始
+        {
+            _stateHelper.alterState(EnumBattleState.beginBattle);
+        }
         else if (sysState == EnumSysBattleState.inBattle) // 战斗中
         {
             _stateHelper.alterState(EnumBattleState.battleIn);

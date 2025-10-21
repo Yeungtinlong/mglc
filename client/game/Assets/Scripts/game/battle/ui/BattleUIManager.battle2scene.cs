@@ -43,6 +43,8 @@ public partial class BattleUIManager
         else if (param.type == Battle2SceneType.trainStop)
         {
             trainStop();
+            
+            instance.uguiUIBattle.refreshStationBoss();
         }
         else if (param.type == Battle2SceneType.trainPrepareEnterStation)
         {
@@ -62,6 +64,10 @@ public partial class BattleUIManager
             instance.bgMoveUIComp.canMove = false;
             instance.trainUIManager.playWindowOpenAni();
             instance.trainUIManager.playLadderOpenAni();
+        }
+        else if (param.type == Battle2SceneType.refreshExp) // 刷新经验值
+        {
+            instance.uguiUIBattle.refreshExp();
         }
     }
 

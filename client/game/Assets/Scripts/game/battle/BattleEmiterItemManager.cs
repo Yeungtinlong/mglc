@@ -299,10 +299,9 @@ public partial class BattleEmiterItemManager
             
             // 刷新经验
             BattleDataUtil.updateBattleExpData(itemData.targetUnit.exp);
-            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
             {
-                type = Battle2UIType.refreshExp,
-                exp = itemData.targetUnit.exp,
+                type = Battle2SceneType.refreshExp,
             });
                 
             // 刷新怪物数量

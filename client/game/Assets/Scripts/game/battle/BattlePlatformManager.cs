@@ -125,10 +125,6 @@ public class BattlePlatformManager
             else if (trainState == BattleTrainState.beforeStation) // 进站前 -> 进站
             {
                 DYBattleData.shareData().platformIndex = platformIndex;
-                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
-                {
-                    type = Battle2UIType.refreshStationBoss,
-                });
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
                     type = Battle2SceneType.trainStop,

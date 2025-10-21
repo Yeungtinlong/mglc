@@ -1,7 +1,9 @@
+using System;
+using ShineEngine;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UguiUIBattle : MonoBehaviour
+public partial class UguiUIBattle : MonoBehaviour
 {
     // 统计按钮
     public Button statBtn;
@@ -11,6 +13,20 @@ public class UguiUIBattle : MonoBehaviour
 
     // 加速
     public Toggle speedBtn;
+   
+    private void Start()
+    {
+        stationStart();
+    }
+    
+    /// <summary>
+    /// 帧更新
+    /// </summary>
+    /// <param name="delay"></param>
+    public void update(int delay)
+    {
+        stationUpdate(delay);
+    }
     
     /// <summary>
     /// 统计
