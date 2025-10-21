@@ -15,5 +15,8 @@ public class SceneBattleBeginStateObj : BaseUIBattleStateObj
         
         // 怪物
         BattleUIManager.instance.uguiUIBattle.refreshMonsterNumPro();
+        
+        // 英雄技能
+        BattleUIManager.instance.uguiUIBattle.refreshSkillUI();
     }
 }

@@ -193,9 +193,9 @@ public partial class BattleManager
                 }
                 
                 unit.heroData.resetRageVal();
-                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
-                    type = Battle2UIType.refreshHeroSkill,
+                    type = Battle2SceneType.refreshHeroSkill,
                     id = unit.unitId,
                     intVal = unit.heroData.rageVal,
                 });

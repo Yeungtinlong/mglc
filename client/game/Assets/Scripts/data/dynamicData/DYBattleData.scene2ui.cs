@@ -57,6 +57,9 @@ public class Scene2UIType
     
     // 隐藏红色背景
     public const int hideRedBg = 10;
+
+    // 显示暂停界面
+    public const int showPause = 11;
 }
 
 /// <summary>

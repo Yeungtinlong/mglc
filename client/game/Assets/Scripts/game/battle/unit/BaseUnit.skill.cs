@@ -100,9 +100,9 @@ public partial class BaseUnit
                         if (heroData != null && heroData.isCanCastDz() && skillObj.isCanCast())
                         {
                             heroData.resetRageVal();
-                            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                             {
-                                type = Battle2UIType.refreshHeroSkill,
+                                type = Battle2SceneType.refreshHeroSkill,
                                 id = unitId,
                                 intVal = heroData.rageVal,
                             });

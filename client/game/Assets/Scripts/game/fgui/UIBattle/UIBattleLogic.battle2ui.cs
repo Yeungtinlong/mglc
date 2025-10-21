@@ -9,25 +9,6 @@ public partial class UIBattleLogic : BaseLogic
         if (param.type == Battle2UIType.none)
         {
         }
-        else if (param.type == Battle2UIType.refreshExp)
-        {
-            handleRefreshExp(param);
-        }
-        else if (param.type == Battle2UIType.refreshMonsterNum)
-        {
-            handleRefreshMonsterNum(param);
-        }
-        else if (param.type == Battle2UIType.refreshStationBoss)
-        {
-            refreshStationBoss();
-        }
-        else if (param.type == Battle2UIType.refreshHeroSkill)
-        {
-            refreshHeroSkill(param.id, param.intVal);
-        }
-        else if (param.type == Battle2UIType.showSelectCard)
-        {
-        }
     }
 
     /// <summary>

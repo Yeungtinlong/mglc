@@ -73,6 +73,10 @@ public partial class BattleUIManager
         {
             instance.uguiUIBattle.refreshMonsterNumPro();
         }
+        else if (param.type == Battle2SceneType.refreshHeroSkill) // 刷新英雄技能
+        {
+            instance.uguiUIBattle.refreshHeroSkill(param.id, param.intVal);
+        }
     }
 
     /// <summary>

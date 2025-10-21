@@ -1,5 +1,3 @@
-using System;
-using ShineEngine;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +11,13 @@ public partial class UguiUIBattle : MonoBehaviour
 
     // 加速
     public Toggle speedBtn;
-   
+
+    // 自动
+    public Toggle autoBtn;
+
+    // 暂停
+    public Button pauseBtn;
+    
     private void Start()
     {
         stationStart();
@@ -59,6 +63,36 @@ public partial class UguiUIBattle : MonoBehaviour
     public void onSpeedClick()
     {
         
+    }
+
+    /// <summary>
+    /// 自动
+    /// </summary>
+    public void onAutoClick()
+    {
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.skillAutoCast,
+            isSkillAutoCast = autoBtn.isOn,
+        });
+    }
+
+    /// <summary>
+    /// 暂停
+    /// </summary>
+    public void onPauseClick()
+    {
+        // 暂停
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+        {
+            type = Scene2BattleType.pauseBattle
+        });
+        
+        // 显示暂停界面
+        DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+        {
+            type = Scene2UIType.showPause
+        });
     }
     
     /// <summary>

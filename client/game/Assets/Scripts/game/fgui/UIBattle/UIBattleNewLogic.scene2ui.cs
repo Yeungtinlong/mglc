@@ -53,6 +53,10 @@ public partial class UIBattleNewLogic : BaseLogic
         {
             handleHideRedBg(param);
         }
+        else if (param.type == Scene2UIType.showPause) // 暂停
+        {
+            handleShowPause(param);
+        }
     }
 
     /// <summary>
@@ -136,5 +140,14 @@ public partial class UIBattleNewLogic : BaseLogic
     {
         model.redComp.t0.Stop();
         model.redComp.visible = false;
+    }
+
+    /// <summary>
+    /// 显示暂停界面
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleShowPause(Scene2UIParam param)
+    {
+        BoardBattlePauseLogic.show();
     }
 }

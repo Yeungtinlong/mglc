@@ -256,9 +256,9 @@ public partial class BattleEmiterItemManager
                 {
                     itemData.sourceUnit.heroData.addRageVal(rageVal);
                     
-                    DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                     {
-                        type = Battle2UIType.refreshHeroSkill,
+                        type = Battle2SceneType.refreshHeroSkill,
                         id = itemData.sourceUnit.unitId,
                         intVal = itemData.sourceUnit.heroData.rageVal,
                     });

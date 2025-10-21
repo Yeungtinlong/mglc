@@ -20,17 +20,5 @@ public partial class UIBattleNewLogic : BaseLogic
         if (param.type == Battle2UIType.none)
         {
         }
-        else if (param.type == Battle2UIType.refreshExp)
-        {
-        }
-        else if (param.type == Battle2UIType.refreshMonsterNum)
-        {
-        }
-        else if (param.type == Battle2UIType.refreshStationBoss)
-        {
-        }
-        else if (param.type == Battle2UIType.refreshHeroSkill)
-        {
-        }
     }
 }
