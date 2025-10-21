@@ -48,16 +48,9 @@ public partial class UIBattleLogic : BaseLogic
             BoardBattlePauseLogic.show();
         });
         
-        // 伤害统计
-        model.contentComp.statBtn.onClick.Set(() =>
-        {
-            model.contentComp.statComp.logic.refreshUI(model.contentComp.statBtn);
-        });
-        
         // 怪物
         model.contentComp.monsterBtn.onClick.Set(() =>
         {
-            BoardMonsterLogic.show();
         });
         
         // 英雄技能自动释放

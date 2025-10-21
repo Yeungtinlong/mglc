@@ -37,6 +37,14 @@ public partial class UIBattleNewLogic : BaseLogic
         {
             handleSelectCardOver(param);
         }
+        else if (param.type == Scene2UIType.showStat)
+        {
+            handleShowStat(param);
+        }
+        else if (param.type == Scene2UIType.showMonster)
+        {
+            handleShowMonster(param);
+        }
     }
 
     /// <summary>
@@ -82,5 +90,23 @@ public partial class UIBattleNewLogic : BaseLogic
     public void handleSelectCardOver(Scene2UIParam param)
     {
         hideSelectPedestal();
+    }
+
+    /// <summary>
+    /// 显示伤害统计
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleShowStat(Scene2UIParam param)
+    {
+        model.statComp.logic.refreshUI(param.posVec);
+    }
+
+    /// <summary>
+    /// 显示怪物信息
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleShowMonster(Scene2UIParam param)
+    {
+        BoardMonsterLogic.show();
     }
 }

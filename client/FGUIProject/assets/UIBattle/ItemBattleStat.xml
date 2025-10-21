@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="327,477" pivot="0,1" anchor="true" designImage="ui://6xofei9fnej21f" designImageOffsetX="-106" designImageOffsetY="-938">
+<component size="327,477" anchor="true" designImage="ui://6xofei9fnej21f" designImageOffsetX="-106" designImageOffsetY="-938">
   <displayList>
     <component id="n14_nej2" name="maskBtn" src="s66zoy1oka" fileName="ItemNullBtn.xml" pkg="qqeb7ivj" xy="-336,-763" size="1000,2000"/>
     <image id="n9_nej2" name="n9" src="nej21j" fileName="textures/bg_shanghaitjd.png" xy="4,2" size="320,427">

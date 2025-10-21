@@ -584,7 +584,19 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 589053600}
+        m_TargetAssemblyTypeName: UguiUIBattle, shine-game
+        m_MethodName: onSpeedClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
 --- !u!1 &285900747
 GameObject:
@@ -1370,6 +1382,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d097f717a8b549cf8818c1a75a6d32f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  statBtn: {fileID: 1579742841}
+  monsterBtn: {fileID: 1742975666}
+  speedBtn: {fileID: 207517478}
 --- !u!1 &594625598
 GameObject:
   m_ObjectHideFlags: 0
@@ -3091,8 +3106,9 @@ GameObject:
   - component: {fileID: 1579742843}
   - component: {fileID: 1579742842}
   - component: {fileID: 1579742841}
+  - component: {fileID: 1579742844}
   m_Layer: 5
-  m_Name: gFuncBtn
+  m_Name: statBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3160,7 +3176,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1579742842}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 589053600}
+        m_TargetAssemblyTypeName: UguiUIBattle, shine-game
+        m_MethodName: onStatClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1579742842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3199,6 +3227,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1579742839}
   m_CullTransparentMesh: 1
+--- !u!114 &1579742844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1579742839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d097f717a8b549cf8818c1a75a6d32f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statBtn: {fileID: 1579742841}
+  monsterBtn: {fileID: 0}
+  speedBtn: {fileID: 0}
 --- !u!1 &1607710512
 GameObject:
   m_ObjectHideFlags: 0
@@ -3575,7 +3618,7 @@ GameObject:
   - component: {fileID: 1742975667}
   - component: {fileID: 1742975666}
   m_Layer: 5
-  m_Name: gFuncBtn
+  m_Name: monsterBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3643,7 +3686,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1742975667}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 589053600}
+        m_TargetAssemblyTypeName: UguiUIBattle, shine-game
+        m_MethodName: onMonsterClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1742975667
 MonoBehaviour:
   m_ObjectHideFlags: 0

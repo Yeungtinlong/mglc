@@ -58,6 +58,12 @@ public class UI2SceneType
 
     // 战斗UI状态
     public const int alterHelperState = 11;
+
+    // 关闭统计
+    public const int closeStat = 12;
+    
+    // 关闭怪物
+    public const int closeMonster = 12;
 }
 
 /// <summary>

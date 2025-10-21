@@ -1,6 +1,84 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UguiUIBattle : MonoBehaviour
 {
+    // 统计按钮
+    public Button statBtn;
+
+    // 怪物
+    public Button monsterBtn;
+
+    // 加速
+    public Toggle speedBtn;
     
+    /// <summary>
+    /// 统计
+    /// </summary>
+    public void onStatClick()
+    {
+        btnStateClick(false);
+        DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+        {
+            type = Scene2UIType.showStat,
+            posVec = statBtn.transform.position
+        });
+    }
+
+    /// <summary>
+    /// 怪物
+    /// </summary>
+    public void onMonsterClick()
+    {
+        btnStateClick(false);
+        DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+        {
+            type = Scene2UIType.showMonster
+        });
+    }
+
+    /// <summary>
+    /// 加速
+    /// </summary>
+    public void onSpeedClick()
+    {
+        
+    }
+    
+    /// <summary>
+    /// 按钮状态是否可点击
+    /// </summary>
+    /// <param name="canClick"></param>
+    public void btnStateClick(bool canClick)
+    {
+        btnClick(statBtn, canClick);
+        btnClick(monsterBtn, canClick);
+        toggleBtnClick(speedBtn, canClick);
+    }
+
+    /// <summary>
+    /// 普通按钮
+    /// </summary>
+    /// <param name="obj"></param>
+    /// <param name="canClick"></param>
+    public void btnClick(Button obj, bool canClick)
+    {
+        CanvasGroup canvasGroup = obj.GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+            canvasGroup = obj.gameObject.AddComponent<CanvasGroup>();
+        canvasGroup.blocksRaycasts = canClick;  // 阻止射线检测
+    }
+    
+    /// <summary>
+    /// 复选按钮
+    /// </summary>
+    /// <param name="obj"></param>
+    /// <param name="canClick"></param>
+    public void toggleBtnClick(Toggle obj, bool canClick)
+    {
+        CanvasGroup canvasGroup = obj.GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+            canvasGroup = obj.gameObject.AddComponent<CanvasGroup>();
+        canvasGroup.blocksRaycasts = canClick;  // 阻止射线检测
+    }
 }

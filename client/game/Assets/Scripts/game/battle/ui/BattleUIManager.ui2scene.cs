@@ -55,6 +55,14 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(param.helperState);
         }
+        else if (param.type == UI2SceneType.closeStat) // 关闭统计
+        {
+            instance.uguiUIBattle.btnStateClick(true);
+        }
+        else if (param.type == UI2SceneType.closeMonster) // 关闭怪物
+        {
+            instance.uguiUIBattle.btnStateClick(true);
+        }
     }
 
     /// <summary>

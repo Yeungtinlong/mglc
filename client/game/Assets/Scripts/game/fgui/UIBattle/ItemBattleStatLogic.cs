@@ -1,4 +1,3 @@
-using System;
 using FairyGUI;
 using ShineEngine;
 using UnityEngine;
@@ -13,14 +12,22 @@ public partial class ItemBattleStatLogic : ItemLogic
         model.maskBtn.onClick.Set(() =>
         {
             model.visible = false;
+            DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+            {
+                type = UI2SceneType.closeStat,
+            });
         });
     }
 
     /// <summary>
     /// 刷新UI
     /// </summary>
-    public void refreshUI(GButton statBtn)
+    public void refreshUI(Vector2 worldPosVec)
     {
+        Vector3 screenPos = Camera.main.WorldToScreenPoint(worldPosVec);
+        screenPos.y = Screen.height - screenPos.y; 
+        Vector2 posVec = GRoot.inst.GlobalToLocal(screenPos);
+        
         model.visible = true;
         model.titleLb.text = GLanguageConfig.getText("shanghaitongji");
         
@@ -36,7 +43,7 @@ public partial class ItemBattleStatLogic : ItemLogic
         refreshRankUI(rankList, totalVal);
         model.rankList.ResizeToFit();
 
-        model.position = new Vector3(statBtn.position.x + 90, statBtn.position.y + 80, 0);
+        model.position = new Vector3(posVec.x + 50, posVec.y - 40, 0);
     }
     
     /// <summary>
