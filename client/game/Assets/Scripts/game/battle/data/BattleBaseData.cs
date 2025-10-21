@@ -126,6 +126,9 @@ public class Scene2BattleType
 
     // 技能自动释放
     public const int skillAutoCast = 16;
+    
+    // 使用卡牌buff
+    public const int selectCardUse = 17;
 }
 
 /// <summary>

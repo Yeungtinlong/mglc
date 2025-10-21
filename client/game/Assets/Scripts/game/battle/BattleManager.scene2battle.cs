@@ -74,6 +74,10 @@ public partial class BattleManager
         {
             skillAutoCast(param);
         }
+        else if (param.type == Scene2BattleType.selectCardUse) // 使用卡牌buff
+        {
+            handleSelectCardUse(param);
+        }
     }
 
     /// <summary>
@@ -247,5 +251,13 @@ public partial class BattleManager
                 kv.Value.setSkillDzAutoCast(param.isSkillAutoCast);
             }
         }
+    }
+    
+    /// <summary>
+    /// 使用卡牌buff
+    /// </summary>
+    public void handleSelectCardUse(Scene2BattleParam param)
+    {
+        battleHandle.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 }

@@ -63,7 +63,10 @@ public class UI2SceneType
     public const int closeStat = 12;
     
     // 关闭怪物
-    public const int closeMonster = 12;
+    public const int closeMonster = 13;
+    
+    // 使用卡牌buff
+    public const int selectCardUse = 14;
 }
 
 /// <summary>

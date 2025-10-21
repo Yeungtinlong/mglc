@@ -15,7 +15,6 @@ public partial class BattleManager
         }
         else if (param.type == UI2BattleType.selectCardUse)
         {
-            handleSelectCardUse();
         }
     }
     
@@ -26,13 +25,5 @@ public partial class BattleManager
     public void handleHelperState(UI2BattleParam param)
     {
         battleHandle.stateHelper.alterState(param.helperState);
-    }
-
-    /// <summary>
-    /// 使用卡牌buff
-    /// </summary>
-    public void handleSelectCardUse()
-    {
-        battleHandle.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 }

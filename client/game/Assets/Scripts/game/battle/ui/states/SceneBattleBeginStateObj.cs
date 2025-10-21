@@ -18,5 +18,8 @@ public class SceneBattleBeginStateObj : BaseUIBattleStateObj
         
         // 英雄技能
         BattleUIManager.instance.uguiUIBattle.refreshSkillUI();
+        
+        // 炮台
+        BattleUIManager.instance.uguiUIBattle.initTurretUI();
     }
 }

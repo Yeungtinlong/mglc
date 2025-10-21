@@ -63,6 +63,14 @@ public partial class BattleUIManager
         {
             instance.uguiUIBattle.btnStateClick(true);
         }
+        else if (param.type == UI2SceneType.selectCardUse) // 选择卡牌
+        {
+            instance.uguiUIBattle.refreshTurretUI();
+            BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+            {
+                type = Scene2BattleType.selectCardUse,
+            });
+        }
     }
 
     /// <summary>

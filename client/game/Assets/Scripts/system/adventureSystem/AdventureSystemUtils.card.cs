@@ -229,9 +229,9 @@ public static partial class AdventureSystemUtils
         else
         {
             updateSelectCardData();
-            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
             {
-                type = UI2BattleType.selectCardUse,
+                type = UI2SceneType.selectCardUse,
             });
         }
     }
