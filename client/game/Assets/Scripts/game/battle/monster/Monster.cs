@@ -123,7 +123,7 @@ public partial class Monster : MonoBehaviour
             // 血条位置
             if (hpBar != null)
             {
-                hpBar.updatePos(new Vector2(tmpPos.x, tmpPos.y + offsetY * 1.15F));
+                hpBar.updatePos(new Vector2(tmpPos.x, tmpPos.y + offsetY * 1.6F));
             }
 
             if (posData.isRage && rageState == 0)
