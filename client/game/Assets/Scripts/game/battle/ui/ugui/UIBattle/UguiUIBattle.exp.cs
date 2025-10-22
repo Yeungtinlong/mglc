@@ -7,6 +7,9 @@ public partial class UguiUIBattle : MonoBehaviour
 {
     
     [Header("经验")]
+    [Tooltip("经验")]
+    public GameObject expObj;
+    
     [Tooltip("等级经验进度条")]
     public Image proImg;
     

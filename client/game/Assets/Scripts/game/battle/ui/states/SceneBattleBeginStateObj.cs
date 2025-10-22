@@ -24,5 +24,8 @@ public class SceneBattleBeginStateObj : BaseUIBattleStateObj
         
         // 新怪物
         BattleUIManager.instance.uguiUIBattle.refreshNewMonster();
+
+        // 刷新资源
+        BattleUIManager.instance.uguiUIBattle.refreshRes();
     }
 }

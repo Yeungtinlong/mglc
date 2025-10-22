@@ -17,6 +17,9 @@ public partial class UguiUIBattle : MonoBehaviour
 
     // 暂停
     public Button pauseBtn;
+
+    // 底部对象
+    public GameObject bottomObj;
     
     private void Start()
     {
@@ -68,7 +71,12 @@ public partial class UguiUIBattle : MonoBehaviour
     /// </summary>
     public void onSpeedClick()
     {
-        
+        speedBtn.isOn = false;
+        DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+        {
+            type = Scene2UIType.tips,
+            msg = ConstantUtils.funcNoOpenTxt,
+        });
     }
 
     /// <summary>
@@ -140,6 +148,47 @@ public partial class UguiUIBattle : MonoBehaviour
         if (canvasGroup == null)
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
         canvasGroup.blocksRaycasts = canClick;  // 阻止射线检测
+    }
+
+    /// <summary>
+    /// 三选一界面显示时
+    /// </summary>
+    public void showSelectCard()
+    {
+        btnClick(statBtn, false);
+        toggleBtnClick(speedBtn, false);
+        btnClick(monsterBtn, false);
+        btnClick(pauseBtn, false);
+        
+        bottomObj.SetActive(false);
+    }
+
+    /// <summary>
+    /// 三选一完成
+    /// </summary>
+    public void selectCardOver()
+    {
+        btnClick(statBtn, true);
+        toggleBtnClick(speedBtn, true);
+        btnClick(monsterBtn, true);
+        btnClick(pauseBtn, true);
+        bottomObj.SetActive(true);
+    }
+
+    /// <summary>
+    /// 三选一显示战斗信息
+    /// </summary>
+    public void showViewBattleInfo()
+    {
+        btnClick(monsterBtn, true);
+    }
+    
+    /// <summary>
+    /// 三选一显示战斗信息完成
+    /// </summary>
+    public void viewBattleInfoOver()
+    {
+        btnClick(monsterBtn, false);
     }
     
     /// <summary>

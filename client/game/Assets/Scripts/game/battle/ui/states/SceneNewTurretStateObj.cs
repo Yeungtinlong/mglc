@@ -14,7 +14,8 @@ public class SceneNewTurretStateObj : BaseUIBattleStateObj
             id = dyData().selectPedestalId,
             turretType = cardConfig.turret,
         });
-        
+
+        targetObject.uguiUIBattle.selectCardOver();
         targetObject.uguiUIBattle.refreshTurretUI();
         
         DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()

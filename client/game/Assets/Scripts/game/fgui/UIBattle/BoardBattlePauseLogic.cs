@@ -29,7 +29,7 @@ public partial class BoardBattlePauseLogic : BaseLogic
         // 设置
         model.settingBtn.onClick.Set(() =>
         {
-            TopTextInfoLogic.show(ConstantUtils.funcNoOpen);
+            TopTextInfoLogic.show(ConstantUtils.funcNoOpenTxt);
         });
     }
 

@@ -6,6 +6,8 @@ public class SceneSelectCardStateObj : BaseUIBattleStateObj
     public override void onEnter()
     {
         base.onEnter();
+
+        targetObject.uguiUIBattle.showSelectCard();
         
         // 显示三选一
         DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()

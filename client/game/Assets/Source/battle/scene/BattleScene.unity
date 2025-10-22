@@ -1407,11 +1407,15 @@ MonoBehaviour:
   speedBtn: {fileID: 207517478}
   autoBtn: {fileID: 908674303}
   pauseBtn: {fileID: 1305713946}
+  bottomObj: {fileID: 869922183}
+  expObj: {fileID: 0}
   proImg: {fileID: 1163984262}
   levelLb: {fileID: 23706666}
   monsterProImg: {fileID: 594625600}
   monsterNumLb: {fileID: 285900750}
   newMonsterListView: {fileID: 648097188}
+  resSoulNumLb: {fileID: 545632703}
+  adNumLb: {fileID: 1922339939}
   skillListView: {fileID: 1607710514}
   stationProImg: {fileID: 335188375}
   stationFlagImg: {fileID: 722201621}

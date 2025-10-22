@@ -81,6 +81,10 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(param.helperState);
         }
+        else if (param.type == Battle2SceneType.refreshRes) // 刷新资源
+        {
+            instance.uguiUIBattle.refreshRes();
+        }
     }
 
     /// <summary>

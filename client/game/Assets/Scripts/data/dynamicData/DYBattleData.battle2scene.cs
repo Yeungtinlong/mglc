@@ -55,6 +55,9 @@ public class Battle2SceneType
     // 切换战斗状态
     public const int alterHelperState = 13;
     
+    // 刷新资源
+    public const int refreshRes = 14;
+    
     // 创建子弹
     public const int createBullet = 100;
     // 销毁子弹

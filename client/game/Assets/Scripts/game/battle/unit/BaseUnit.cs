@@ -71,6 +71,8 @@ public partial class BaseUnit : IPoolObject
     
     public float exp => isMonster ? monsterData.exp : 0;
 
+    public int soulNum => isMonster ? monsterData.soul : 0;
+    
     // 单位Id
     public int unitId => unitProperty.id;
     

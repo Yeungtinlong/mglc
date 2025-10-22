@@ -94,7 +94,7 @@ public class ConstantUtils
     public static string soulNumNotEnoughTxt => "灵魂球不足";
     
     // 未开启
-    public static string funcNoOpen => "功能未开启";
+    public static string funcNoOpenTxt => "功能未开启";
     #endregion
     
 

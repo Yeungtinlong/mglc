@@ -309,6 +309,16 @@ public partial class BattleEmiterItemManager
             {
                 type = Battle2SceneType.refreshMonsterNum,
             });
+
+            // 灵魂球
+            if (itemData.targetUnit.soulNum > 0)
+            {
+                DYBattleData.shareData().soulBallNum += itemData.targetUnit.soulNum;
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.refreshRes,
+                });
+            }
         }
     }
     

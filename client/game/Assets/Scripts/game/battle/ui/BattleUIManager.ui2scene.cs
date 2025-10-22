@@ -64,11 +64,16 @@ public partial class BattleUIManager
         }
         else if (param.type == UI2SceneType.selectCardUse) // 选择卡牌
         {
+            instance.uguiUIBattle.selectCardOver();
             instance.uguiUIBattle.refreshTurretUI();
             BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
             {
                 type = Scene2BattleType.selectCardUse,
             });
+        }
+        else if (param.type == UI2SceneType.refreshRes) // 刷新资源
+        {
+            instance.uguiUIBattle.refreshRes();
         }
     }
 

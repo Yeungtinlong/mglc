@@ -67,6 +67,9 @@ public class UI2SceneType
     
     // 使用卡牌buff
     public const int selectCardUse = 14;
+
+    // 刷新资源
+    public const int refreshRes = 15;
 }
 
 /// <summary>

@@ -56,4 +56,20 @@ public partial class LayerGameLogic : BaseLogic
     {
         battleExit();
     }
+
+    /// <summary>
+    /// 资源变化
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onUpdateRes(EventResUpdateData evt)
+    {
+        if (evt.resId == EnumResType.adTicket)
+        {
+            DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+            {
+                type = UI2SceneType.refreshRes,
+            });
+        }
+    }
 }
