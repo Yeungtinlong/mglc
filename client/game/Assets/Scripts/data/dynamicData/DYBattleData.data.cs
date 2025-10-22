@@ -26,7 +26,10 @@ public class EnumSysBattleState
     
     // 建造炮台
     public const int newTurret = 6;
+    
+    // 战斗结束
     public const int endBattle = 7;
+    
     public const int move = 8;
     public const int finish = 9;
     

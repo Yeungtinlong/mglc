@@ -80,6 +80,9 @@
     <image id="tyyioy1oma" name="ic_2j_huangsean.png" path="/textures/" exported="true"/>
     <image id="kcusoy1omb" name="ic_xgwd.png" path="/textures/" exported="true"/>
     <component id="kcusoy1omc" name="ItemContinueBtn.xml" path="/" exported="true"/>
+    <image id="kcus4" name="icon_fenxiang.png" path="/textures/" exported="true"/>
+    <component id="kcusoy1omd" name="ItemShareBtn.xml" path="/" exported="true"/>
+    <image id="kcusoy1ome" name="bg_jianglix.png" path="/textures/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

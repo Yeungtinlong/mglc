@@ -12,7 +12,7 @@ public class SceneBattleStateHelper : ASingleStateHelper<BattleUIManager>
         addStateObject(EnumBattleState.initScene, new SceneBattleInitSceneStateObj());
         addStateObject(EnumBattleState.beginBattle, new SceneBattleBeginStateObj());
         addStateObject(EnumBattleState.battleIn, new SceneBattleInStateObj());
-        addStateObject(EnumBattleState.endBattle, new SceneBattleInEndStateObj());
+        addStateObject(EnumBattleState.endBattle, new SceneBattleEndStateObj());
         addStateObject(EnumBattleState.end, new UIBattleFinishStateObj());
         addStateObject(EnumBattleState.inEvent, new UIBattleInEventStateObj());
         addStateObject(EnumBattleState.selectCard, new SceneSelectCardStateObj());

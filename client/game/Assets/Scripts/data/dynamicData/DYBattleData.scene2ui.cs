@@ -63,6 +63,12 @@ public class Scene2UIType
 
     // 显示新怪物信息
     public const int showNewMonster = 12;
+    
+    // 胜利
+    public const int showBattleWin = 13;
+    
+    // 失败
+    public const int showBattleOver = 14;
 }
 
 /// <summary>

@@ -1,0 +1,75 @@
+using System;
+using ShineEngine;
+
+public partial class ItemBattleDamageRankContentLogic : ItemLogic
+{
+    public override void onShow()
+    {
+        model.statDescLb.text = GLanguageConfig.getText("shanghaipaihang");
+    }
+
+    /// <summary>
+    /// 刷新UI
+    /// </summary>
+    public void refreshUI()
+    {
+        var rankList = AdventureSystemUtils.getDamageDataList();
+        var totalVal = 0F;
+        for (int i = 0; i < rankList.Count; i++)
+        {
+            var itemData = rankList[i];
+            totalVal += itemData.val;
+        }
+        
+        // 伤害排行
+        refreshRankUI(rankList, totalVal);
+    }
+    
+    /// <summary>
+    /// 伤害排行
+    /// </summary>
+    public void refreshRankUI(SList<BattleDamageStatItem> rankList, float totalVal)
+    {
+        if (rankList.Count == 0) return;
+        
+        var firstVal = 0F;
+
+        var num = Math.Min(3, rankList.Count);
+        rankList = rankList.subList(0, num);
+        model.rankList.itemRenderer = (index, item) =>
+        {
+            var itemRank = item as ItemBattleDamageRank;
+            var rankData = rankList[index];
+            var damageVal = rankData.val;
+            itemRank.rankController.selectedIndex = index;
+
+            var npcType = rankData.npcId / 10000;
+            var id = rankData.npcId % 10000;
+            if (npcType == NPCType.hero)
+            {
+                var heroConfig = GHeroConfig.getG(id);
+                itemRank.nameLb.text = (index + 1) + "." + GLanguageConfig.getText(heroConfig.name);
+                itemRank.iconLoader.url = GModelConfig.getG(heroConfig.model).icon;
+            }
+            else if (npcType == NPCType.turret)
+            {
+                var turretConfig = GTurretConfig.getG(id);
+                itemRank.nameLb.text = (index + 1) + "." + GLanguageConfig.getText(turretConfig.name);
+                itemRank.iconLoader.url = GModelConfig.getG(turretConfig.model).icon;
+            }
+            
+            itemRank.val1Lb.text = ((int) damageVal).ToString();
+            itemRank.val2Lb.text = ((damageVal / totalVal * 100)).ToString("F1") + "%";
+            if (index == 0)
+            {
+                firstVal = damageVal;
+                itemRank.proImg.fillAmount = 1;
+            }
+            else
+            {
+                itemRank.proImg.fillAmount = damageVal / firstVal;
+            }
+        };
+        model.rankList.numItems = rankList.Count;
+    }
+}

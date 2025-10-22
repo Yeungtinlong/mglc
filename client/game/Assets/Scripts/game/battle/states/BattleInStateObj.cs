@@ -26,8 +26,14 @@ public class BattleInStateObj : BaseBattleStateObj
         dyData.battleTime += dt;
         
         DYBattleData battleData = targetObject.dyData();
-        if (battleData.monsterNum >= battleData.maxMonsterNum)
+        if (battleData.monsterNum >= battleData.maxMonsterNum) // 超过最大怪物数量
         {
+            battleData.battleResult = 2;
+            targetObject.stateHelper.alterState(EnumSysBattleState.endBattle);
+        }
+        else if (BattleManager.instance.platformManager.isInPlatform() && battleData.isLastPlatform) // 到达终点
+        {
+            battleData.battleResult = 1;
             targetObject.stateHelper.alterState(EnumSysBattleState.endBattle);
         }
     }

@@ -13,6 +13,17 @@ public static partial class ResSystemUtils
     /// <param name="evt">奖励事件</param>
     public static void sendReward(EventSendRewardData evt)
     {
+        if (evt.rewardList != null && evt.rewardList.Count > 0)
+        {
+            foreach (var rewardData in evt.rewardList)
+            {
+                var resId = rewardData.rewardResId;
+                var count = rewardData.rewardNum;
+                resUpdate(resId, count);
+            }
+            return;
+        }
+        
         var reswardList = new SList<RewardData>();
 
         Action<int> rewardCb = rewardConfigId =>

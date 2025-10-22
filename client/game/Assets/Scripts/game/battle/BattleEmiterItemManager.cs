@@ -297,6 +297,8 @@ public partial class BattleEmiterItemManager
                 DYBattleData.shareData().monsterNum = 0;
             }
             
+            DYBattleData.shareData().killMonsterNum += 1;
+            
             // 刷新经验
             BattleDataUtil.updateBattleExpData(itemData.targetUnit.exp);
             DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()

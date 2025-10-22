@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="509,373">
+  <displayList>
+    <text id="n14_kcus" name="statDescLb" xy="207,0" pivot="0.5,0.5" size="130,38" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#dcd15b" align="center" letterSpacing="6" text="伤害排行"/>
+    <image id="n12_kcus" name="n12" src="sztf7" fileName="textures/bg_fjx.png" xy="34,43"/>
+    <list id="n13_kcus" name="rankList" xy="0,73" size="509,300" lineGap="-13" defaultItem="ui://6xofei9fkerua" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

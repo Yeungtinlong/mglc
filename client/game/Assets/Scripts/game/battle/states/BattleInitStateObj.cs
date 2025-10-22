@@ -24,8 +24,11 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.monsterNum = 0;
         dyBattleData.maxMonsterNum = AdventureSystemUtils.getMaxMonsterNum();
         dyBattleData.warnMonsterNum = (int)(dyBattleData.maxMonsterNum * GConstant.Threshold / 100F);
+        dyBattleData.killMonsterNum = 0;
+        dyBattleData.totalMonsterNum = AdventureSystemUtils.getLevelTotalMonsterNum(AdventureSystemUtils.curLevelId);
         dyBattleData.newMonsterIdList = AdventureSystemUtils.getNewMonsterIdList();
         dyBattleData.cardData = new BattleCardData();
         dyBattleData.level = AdventureSystemUtils.curLevelId;
+        dyBattleData.battleResult = 0;
     }
 }

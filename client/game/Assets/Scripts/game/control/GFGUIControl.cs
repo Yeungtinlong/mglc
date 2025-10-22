@@ -113,6 +113,9 @@ public class GFGUIControl : FGUIControl
 		LayerHero.KEYS.registFGUI();
 
 		// auto add pkg UIBattle
+		BoardBattleWin.KEYS.registFGUI();
+		ItemBattleDamageRankContent.KEYS.registFGUI();
+		ItemBattleReward.KEYS.registFGUI();
 		ItemBattleExp.KEYS.registFGUI();
 		ItemBattleDamageRank.KEYS.registFGUI();
 		ItemBattleTurretSelect.KEYS.registFGUI();

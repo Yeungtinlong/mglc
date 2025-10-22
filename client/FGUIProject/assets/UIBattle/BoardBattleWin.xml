@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1334" designImage="ui://6xofei9fkcus1">
+  <controller name="shareController" pages="0,hide,1,show" selected="0">
+    <remark page="0" value="隐藏"/>
+    <remark page="1" value="显示"/>
+  </controller>
+  <displayList>
+    <image id="n0_kcus" name="n0" src="kcus3" fileName="textures/bg_shengli.png" xy="108,-118"/>
+    <image id="n15_kcus" name="star1Img" src="kcus5" fileName="textures/icon_xingsl.png" xy="255,404"/>
+    <image id="n16_kcus" name="star2Img" src="kcus5" fileName="textures/icon_xingsl.png" xy="338,404"/>
+    <image id="n17_kcus" name="star3Img" src="kcus5" fileName="textures/icon_xingsl.png" xy="420,404"/>
+    <component id="n14_kcus" name="damageRankComp" src="kcus2h" fileName="ItemBattleDamageRankContent.xml" xy="119,548"/>
+    <component id="n9_kcus" name="rewardComp" src="kcus2i" fileName="ItemBattleReward.xml" xy="149,901"/>
+    <component id="n1_kcus" name="okBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="275,1116">
+      <gearXY controller="shareController" pages="0" values="275,1116" default="417,1116"/>
+      <Button title="确认" icon="ui://qqeb7ivjtyyioy1om6"/>
+    </component>
+    <component id="n5_kcus" name="shareBtn" src="kcusoy1omd" fileName="ItemShareBtn.xml" pkg="qqeb7ivj" xy="133,1116" group="n19_kcus"/>
+    <text id="n18_kcus" name="leftNumLb" xy="157,1209" pivot="0.5,0.5" size="155,33" group="n19_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" ubb="true" text="剩余次数：[color=#29bebe]3/3[/color]"/>
+    <group id="n19_kcus" name="gShare" xy="133,1116" size="200,126" advanced="true">
+      <gearDisplay controller="shareController" pages="1"/>
+    </group>
+  </displayList>
+</component>

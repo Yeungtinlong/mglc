@@ -61,6 +61,14 @@ public partial class UIBattleNewLogic : BaseLogic
         {
             handleShowNewMonster(param);
         }
+        else if (param.type == Scene2UIType.showBattleWin) // 胜利
+        {
+            BoardBattleWinLogic.show();
+        }
+        else if (param.type == Scene2UIType.showBattleOver) // 失败
+        {
+            BoardBattleOverLogic.show();
+        }
     }
 
     /// <summary>
