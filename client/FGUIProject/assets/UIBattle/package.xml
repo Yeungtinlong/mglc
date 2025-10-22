@@ -98,6 +98,7 @@
     <image id="kcus1" name="胜利-1334.png" path="/textures/"/>
     <component id="kcus2h" name="ItemBattleDamageRankContent.xml" path="/"/>
     <component id="kcus2i" name="ItemBattleReward.xml" path="/"/>
+    <image id="kcus2j" name="暂停界面-1334字号1.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

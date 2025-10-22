@@ -23,7 +23,7 @@ public class BattleEndStateObj : BaseBattleStateObj
         }
         else if (battleData.battleResult == 2)
         {
-            
+            battleData.rewardList = AdventureSystemUtils.getLevelPauseReward(DYBattleData.shareData().level);
         }
     }
 

@@ -26,12 +26,16 @@ public class BoardBattlePause : BaseModel
     }
     public BoardBattlePauseLogic logic => (BoardBattlePauseLogic) _logic;
 
-    public GList rankList;
     public FGUITextField titleLb;
+    public FGUITextField damageRankLb;
+    public GList rankList;
+    public FGUITextField rewardDescLb;
     public GList rewardList;
+    public GGroup gContent;
     public GButton continueBtn;
     public GButton settingBtn;
     public GButton mainBtn;
+    public GGroup gBottom;
     public BoardBattlePause(string subName) : base(subName)
     {
     }
@@ -44,12 +48,16 @@ public class BoardBattlePause : BaseModel
         {
             if (subName == KEYS.none)
             {
+                titleLb = (FGUITextField)GetChildAt(0);
+                damageRankLb = (FGUITextField)GetChildAt(1);
                 rankList = (GList)GetChildAt(3);
-                titleLb = (FGUITextField)GetChildAt(5);
-                rewardList = (GList)GetChildAt(7);
-                continueBtn = (GButton)GetChildAt(8);
-                settingBtn = (GButton)GetChildAt(9);
-                mainBtn = (GButton)GetChildAt(10);
+                rewardDescLb = (FGUITextField)GetChildAt(7);
+                rewardList = (GList)GetChildAt(8);
+                gContent = (GGroup)GetChildAt(9);
+                continueBtn = (GButton)GetChildAt(11);
+                settingBtn = (GButton)GetChildAt(12);
+                mainBtn = (GButton)GetChildAt(13);
+                gBottom = (GGroup)GetChildAt(14);
             }
         }
         catch (Exception e)

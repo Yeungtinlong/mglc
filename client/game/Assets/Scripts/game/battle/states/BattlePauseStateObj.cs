@@ -10,6 +10,7 @@ public class BattlePauseStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
+        DYBattleData.shareData().rewardList = AdventureSystemUtils.getLevelPauseReward(DYBattleData.shareData().level);
     }
 
     public override void doUpdate(int dt)

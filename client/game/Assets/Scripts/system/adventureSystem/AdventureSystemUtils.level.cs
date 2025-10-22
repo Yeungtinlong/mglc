@@ -1,3 +1,4 @@
+using System;
 using ShineEngine;
 
 /// <summary>
@@ -39,6 +40,62 @@ public static partial class AdventureSystemUtils
         return rewardList;
     }
 
+    /// <summary>
+    /// 获取关卡暂停奖励
+    /// </summary>
+    /// <param name="level"></param>
+    /// <returns></returns>
+    public static SList<RewardData> getLevelPauseReward(int level)
+    {
+        var rewardList = new SList<RewardData>();
+        
+        // 进度奖励
+        var rate = DYBattleData.shareData().trainTravelTime / DYBattleData.shareData().totalTrainTravelTime * 100;
+        var rewardRate = 0F;
+        for (int i = GConstant.RewardPercentage.Length - 1; i >= 0; i--)
+        {
+            if (rate >= GConstant.RewardPercentage[i])
+            {
+                rewardRate = GConstant.RewardPercentage[i] / 100F;
+                if (i == GConstant.RewardPercentage.Length - 1)
+                {
+                    rewardRate = 1F;
+                }
+                break;
+            }
+        }
+        if (rewardRate == 0)
+        {
+            return rewardList;
+        }
+        
+        var levelConfig = GLevelConfig.getG(level);
+        foreach (var rewardId in levelConfig.reward)
+        {
+            var rewardConfig = GRewardConfig.getG(rewardId);
+            if (rewardConfig.type == 1)
+            {
+                foreach (var packReward in rewardConfig.pack)
+                {
+                    rewardList.add(new RewardData()
+                    {
+                        rewardResId = packReward[0],
+                        rewardNum =  (int)Math.Ceiling(packReward[1] * rewardRate)
+                    });
+                }
+            }
+            else if (rewardConfig.type == 3)
+            {
+                foreach (var packReward in rewardConfig.pack)
+                {
+                    var tmpRewardList = UserSystemUtils.randomHeroPieceRewardData((int)Math.Ceiling(packReward[1] * rewardRate));
+                    rewardList.addAll(tmpRewardList);
+                }
+            }
+        }
+        return rewardList;
+    }
+    
     /// <summary>
     /// 关卡怪物总数
     /// </summary>
