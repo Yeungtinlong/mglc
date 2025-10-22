@@ -60,6 +60,9 @@ public class Scene2UIType
 
     // 显示暂停界面
     public const int showPause = 11;
+
+    // 显示新怪物信息
+    public const int showNewMonster = 12;
 }
 
 /// <summary>
@@ -74,4 +77,7 @@ public class Scene2UIParam
 
     // 位置
     public Vector2 posVec;
+
+    // id
+    public int id;
 }

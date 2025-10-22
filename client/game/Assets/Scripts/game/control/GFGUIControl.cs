@@ -169,6 +169,8 @@ public class GFGUIControl : FGUIControl
 		LayerTrain.KEYS.registFGUI();
 
 		// auto add pkg BoardMonster
+		BoardNewMonster.KEYS.registFGUI();
+		ItemNewMonsterDesc.KEYS.registFGUI();
 		BoardMonster.KEYS.registFGUI();
 		ItemMonsterInfo.KEYS.registFGUI();
 		BoardLevelMonsterInfo.KEYS.registFGUI();

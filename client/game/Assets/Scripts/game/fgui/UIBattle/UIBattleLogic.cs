@@ -132,19 +132,6 @@ public partial class UIBattleLogic : BaseLogic
     }
 
     /// <summary>
-    /// 退出游戏
-    /// </summary>
-    public void exitBattle()
-    {
-        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-        {
-            type = UI2SceneType.exitBattle
-        });
-        EventBattleLevelExitData.create().dispatch();
-        UIBattleLogic.dispose();
-    }
-
-    /// <summary>
     /// 继续游戏
     /// </summary>
     public void continueBattle()

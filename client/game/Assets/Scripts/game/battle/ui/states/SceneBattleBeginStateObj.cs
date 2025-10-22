@@ -20,6 +20,9 @@ public class SceneBattleBeginStateObj : BaseUIBattleStateObj
         BattleUIManager.instance.uguiUIBattle.refreshSkillUI();
         
         // 炮台
-        BattleUIManager.instance.uguiUIBattle.initTurretUI();
+        BattleUIManager.instance.uguiUIBattle.refreshTurretUI();
+        
+        // 新怪物
+        BattleUIManager.instance.uguiUIBattle.refreshNewMonster();
     }
 }

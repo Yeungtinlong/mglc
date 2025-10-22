@@ -18,6 +18,11 @@
     <image id="oexvg" name="bg_3j_kuang.png" path="/textures/"/>
     <image id="oexvh" name="bg_3j_xiaod.png" path="/textures/"/>
     <component id="oexvi" name="ItemLevelMonsterInfo.xml" path="/"/>
+    <component id="kcusj" name="BoardNewMonster.xml" path="/" exported="true"/>
+    <image id="kcusk" name="新怪物字号1667.png" path="/textures/"/>
+    <image id="kcusl" name="bg_xgw.png" path="/textures/"/>
+    <image id="kcusm" name="本关怪物-1667.png" path="/textures/"/>
+    <component id="kcusn" name="ItemNewMonsterDesc.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

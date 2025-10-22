@@ -17,7 +17,6 @@ public partial class BattleUIManager
         }
         else if (param.type == UI2SceneType.exitBattle) // 退出战斗
         {
-            handleExitBattle(param);
         }
         else if (param.type == UI2SceneType.startBattle) // 开始战斗
         {
@@ -106,8 +105,6 @@ public partial class BattleUIManager
         {
             type = Scene2BattleType.exitBattle
         });
-        
-        destroyBattle();
     }
 
     /// <summary>

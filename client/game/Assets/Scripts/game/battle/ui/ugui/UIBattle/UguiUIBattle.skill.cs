@@ -14,12 +14,17 @@ public partial class UguiUIBattle : MonoBehaviour
 
     // 英雄数据
     public SList<HeroItemData> skillHeroList;
+
+    public void skillStart()
+    {
+        skillListView.InitListView(0, OnGetItemByIndex);
+        skillListView.GetComponent<ScrollRect>().vertical = false;
+    }
     
     public void refreshSkillUI()
     {
         skillHeroList = UserSystemUtils.getHeroPosList();
-        skillListView.InitListView(skillHeroList.Count, OnGetItemByIndex);
-        skillListView.GetComponent<ScrollRect>().vertical = false;
+        skillListView.SetListItemCount(skillHeroList.Count, true);
     }
 
     LoopListViewItem2 OnGetItemByIndex(LoopListView2 listView, int index)
@@ -57,5 +62,15 @@ public partial class UguiUIBattle : MonoBehaviour
         {
             itemSkill.refreshPro(rageVal);
         }
+    }
+    
+    public void skillDestroyBattle()
+    {
+        skillListView.SetListItemCount(0, false);
+        skillListView.RefreshAllShownItem();
+        
+        skillHeroList.clear();
+        skillHeroList = null;
+        skillMap.clear();
     }
 }

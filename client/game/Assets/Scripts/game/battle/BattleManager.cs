@@ -160,14 +160,6 @@ public partial class BattleManager
     {
         return monsterUnitManager.getUnitBySerialId(serialId);
     }
-    
-    /// <summary>
-    /// 退出战斗
-    /// </summary>
-    public void exitBattle()
-    {
-        destoryBattle();
-    }
 
     /// <summary>
     /// 销毁战斗

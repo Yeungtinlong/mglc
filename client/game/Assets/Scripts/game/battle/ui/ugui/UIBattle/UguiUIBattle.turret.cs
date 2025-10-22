@@ -7,11 +7,8 @@ public partial class UguiUIBattle : MonoBehaviour
     [Header("炮台")] 
     [Tooltip("炮台列表")] 
     public LoopListView2 turretListView;
-    
-    /// <summary>
-    /// 初始化列表
-    /// </summary>
-    public void initTurretUI()
+
+    public void turretStart()
     {
         turretListView.InitListView(GConstant.TurretMax, OnGetTurretItemByIndex);
         turretListView.GetComponent<ScrollRect>().vertical = false;
@@ -24,6 +21,11 @@ public partial class UguiUIBattle : MonoBehaviour
             return null;
         }
 
+        if (DYBattleData.shareData().cardData == null)
+        {
+            return null;
+        }
+        
         var turretId = 0;
         var count = 0;
         if (index < DYBattleData.shareData().cardData.turretIdList.Count)
@@ -47,6 +49,13 @@ public partial class UguiUIBattle : MonoBehaviour
     /// </summary>
     public void refreshTurretUI()
     {
+        turretListView.SetListItemCount(GConstant.TurretMax, true);
+        turretListView.RefreshAllShownItem();
+    }
+    
+    public void turretDestroyBattle()
+    {
+        turretListView.SetListItemCount(0, true);
         turretListView.RefreshAllShownItem();
     }
 }

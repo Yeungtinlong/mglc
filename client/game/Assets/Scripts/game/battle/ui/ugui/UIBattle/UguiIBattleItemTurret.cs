@@ -29,7 +29,6 @@ public class UguiIBattleItemTurret : MonoBehaviour
             bg1Img.gameObject.SetActive(false);
             bg2Img.gameObject.SetActive(true);
             turretImg.gameObject.SetActive(true);
-            countLb.gameObject.SetActive(true);
             var modelConfig = GModelConfig.getG(GTurretConfig.getG(turretId).model);
             AssetControl.loadVersionAsset(modelConfig.icon, (isSuccess, errorInfo, obj) =>
             {
@@ -41,6 +40,14 @@ public class UguiIBattleItemTurret : MonoBehaviour
                 Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
                 turretImg.sprite = sprite;
             });
+            
+            var selectCount = 0;
+            if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretId, out var itemData))
+            {
+                selectCount = itemData.selectCount;
+            }
+            countLb.gameObject.SetActive(selectCount > 0);
+            countLb.text = selectCount.ToString();
         }
         else
         {

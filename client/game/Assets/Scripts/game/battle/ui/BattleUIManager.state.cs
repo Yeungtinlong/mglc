@@ -38,5 +38,9 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.selectPedestal);
         }
+        else if (sysState == EnumSysBattleState.pauseBattle) // 暂停
+        {
+            _stateHelper.alterState(EnumBattleState.pauseBattle);
+        }
     }
 }

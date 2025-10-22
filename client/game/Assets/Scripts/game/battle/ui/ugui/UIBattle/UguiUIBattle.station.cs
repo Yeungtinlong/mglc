@@ -120,4 +120,17 @@ public partial class UguiUIBattle : MonoBehaviour
         stationFlagImg.GetComponent<RectTransform>().anchoredPosition =
             new Vector2(stationStartPosVec.x + proVal * stationProMaxWidth, 17F);
     }
+    
+    /// <summary>
+    /// 站台数据销毁
+    /// </summary>
+    public void stationDestroyBattle()
+    {
+        for (int i = 0; i < stationItemBossList.size(); i++)
+        {
+            var itemBoss = stationItemBossList[i];
+            Destroy(itemBoss);
+        }
+        stationItemBossList.clear();
+    }
 }

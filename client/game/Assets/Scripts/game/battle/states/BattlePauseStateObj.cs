@@ -10,7 +10,6 @@ public class BattlePauseStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
-        
     }
 
     public override void doUpdate(int dt)

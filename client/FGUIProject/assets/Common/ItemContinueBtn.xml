@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,82" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n7_kcus" name="n7" src="tyyioy1om5" fileName="textures/ic_2j_lansean.png" xy="0,0"/>
+    <text id="n8_kcus" name="title" xy="39,19" size="120,40" font="ui://qqeb7ivjta6eeaaa33" fontSize="29" color="#ffffff" leading="-1" strokeColor="#000000" strokeSize="2" text="点击继续"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

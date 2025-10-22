@@ -29,6 +29,8 @@ public class EnumSysBattleState
     public const int endBattle = 7;
     public const int move = 8;
     public const int finish = 9;
+    
+    // 销毁战斗
     public const int destory = 10;
     
     // 查看战斗信息
@@ -140,8 +142,8 @@ public class BattleTurretItemData
     // 类型
     public int type;
     
-    // buff数
-    public int buffCount;
+    // 选择次数
+    public int selectCount;
 }
 
 /// <summary>

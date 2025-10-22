@@ -253,6 +253,20 @@ public static partial class AdventureSystemUtils
         {
             cardData.selectHighCardCount += 1;
         }
+
+        if (cardConfig.build == 0)
+        {
+            if (!cardData.turretItemMap.tryGetValue(cardConfig.turret, out var itemData))
+            {
+                itemData = new BattleTurretItemData()
+                {
+                    type = cardConfig.turret,
+                    selectCount = 0,
+                };
+                cardData.turretItemMap[cardConfig.turret] = itemData;
+            }
+            itemData.selectCount += 1;
+        }
     }
     
     /// <summary>

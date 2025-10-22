@@ -52,6 +52,9 @@ public class Battle2SceneType
     // 刷新英雄技能
     public const int refreshHeroSkill = 12;
     
+    // 切换战斗状态
+    public const int alterHelperState = 13;
+    
     // 创建子弹
     public const int createBullet = 100;
     // 销毁子弹
@@ -104,4 +107,7 @@ public class Battle2SceneParam
 
     // 值
     public int intVal;
+    
+    // 战斗状态
+    public int helperState;
 }

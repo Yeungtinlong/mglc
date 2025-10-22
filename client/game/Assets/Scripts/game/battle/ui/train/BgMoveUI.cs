@@ -41,7 +41,12 @@ public class BgMoveUI : MonoBehaviour
 
     void Update()
     {
-        if (!canMove) return;
+        if (!canMove ||
+            BattleUIManager.instance.stateHelper == null ||
+            !BattleUIManager.instance.stateHelper.isBattle())
+        {
+            return;
+        }
 
         float deltaTime = Mathf.Min(Time.deltaTime, MAX_DELTA_TIME);
         

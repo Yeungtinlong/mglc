@@ -184,6 +184,10 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         
         // 动态数据
         DYBattleData.shareData().destroyBattle();
+
+        // 销毁战斗
+        uguiUIPedestal.destoryBattle();
+        uguiUIBattle.destoryBattle();
         
         // 先临时这么处理
         MainC.audio.playMusic(ConstantUtils.bgmMusic, true);

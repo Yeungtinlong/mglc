@@ -78,6 +78,8 @@
     <image id="tyyioy1om8" name="icon_chakanzk.png" path="/textures/" exported="true"/>
     <image id="tyyioy1om9" name="icon_chakanzk2.png" path="/textures/" exported="true"/>
     <image id="tyyioy1oma" name="ic_2j_huangsean.png" path="/textures/" exported="true"/>
+    <image id="kcusoy1omb" name="ic_xgwd.png" path="/textures/" exported="true"/>
+    <component id="kcusoy1omc" name="ItemContinueBtn.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

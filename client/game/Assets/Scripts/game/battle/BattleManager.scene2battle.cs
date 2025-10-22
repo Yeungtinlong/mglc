@@ -32,7 +32,6 @@ public partial class BattleManager
         }
         else if (param.type == Scene2BattleType.exitBattle) // 退出战斗
         {
-            exitBattle();
         }
         else if (param.type == Scene2BattleType.startBattle) // 开始战斗
         {

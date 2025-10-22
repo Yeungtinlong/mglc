@@ -35,25 +35,4 @@ public partial class UguiUIBattle : MonoBehaviour
             });
         }
     }
-
-    /// <summary>
-    /// 刷新新怪物
-    /// </summary>
-    public void refreshNewMonster()
-    {
-        // var monsterIdList = DYBattleData.shareData().newMonsterIdList;
-        // model.contentComp.monsterList.itemRenderer = (index, item) =>
-        // {
-        //     var monsterId = monsterIdList[index];
-        //     
-        //     item.onClick.Set(() =>
-        //     {
-        //         TopTextInfoLogic.show("这是怪物详情提示");
-        //         DYBattleData.shareData().newMonsterIdList.removeObj(monsterId);
-        //         refreshNewMonster();
-        //     });
-        // };
-        // model.contentComp.monsterList.numItems = monsterIdList.size();
-        // model.contentComp.monsterList.ResizeToFit();
-    }
 }

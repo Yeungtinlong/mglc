@@ -21,6 +21,12 @@ public partial class UguiUIBattle : MonoBehaviour
     private void Start()
     {
         stationStart();
+
+        newMonsterStart();
+
+        skillStart();
+        
+        turretStart();
     }
     
     /// <summary>
@@ -87,12 +93,6 @@ public partial class UguiUIBattle : MonoBehaviour
         {
             type = Scene2BattleType.pauseBattle
         });
-        
-        // 显示暂停界面
-        DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
-        {
-            type = Scene2UIType.showPause
-        });
     }
     
     /// <summary>
@@ -101,9 +101,7 @@ public partial class UguiUIBattle : MonoBehaviour
     /// <param name="canClick"></param>
     public void btnStateClick(bool canClick)
     {
-        btnClick(statBtn, canClick);
-        btnClick(monsterBtn, canClick);
-        toggleBtnClick(speedBtn, canClick);
+        uiCanClick(canClick);
     }
 
     /// <summary>
@@ -130,5 +128,28 @@ public partial class UguiUIBattle : MonoBehaviour
         if (canvasGroup == null)
             canvasGroup = obj.gameObject.AddComponent<CanvasGroup>();
         canvasGroup.blocksRaycasts = canClick;  // 阻止射线检测
+    }
+    
+    /// <summary>
+    /// UI是否可点击
+    /// </summary>
+    /// <param name="canClick"></param>
+    public void uiCanClick(bool canClick)
+    {
+        CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+            canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        canvasGroup.blocksRaycasts = canClick;  // 阻止射线检测
+    }
+    
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void destoryBattle()
+    {
+        newMonsterDestroyBattle();
+        skillDestroyBattle();
+        turretDestroyBattle();
+        stationDestroyBattle();
     }
 }

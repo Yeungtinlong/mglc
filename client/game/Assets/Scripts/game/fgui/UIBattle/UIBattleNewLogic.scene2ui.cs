@@ -57,6 +57,10 @@ public partial class UIBattleNewLogic : BaseLogic
         {
             handleShowPause(param);
         }
+        else if (param.type == Scene2UIType.showNewMonster) // 新怪物
+        {
+            handleShowNewMonster(param);
+        }
     }
 
     /// <summary>
@@ -149,5 +153,17 @@ public partial class UIBattleNewLogic : BaseLogic
     public void handleShowPause(Scene2UIParam param)
     {
         BoardBattlePauseLogic.show();
+    }
+
+    /// <summary>
+    /// 新怪物
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleShowNewMonster(Scene2UIParam param)
+    {
+        BoardNewMonsterLogic.show(new BoardNewMonsterData()
+        {
+            monsterId = param.id
+        });
     }
 }

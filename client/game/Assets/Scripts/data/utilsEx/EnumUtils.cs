@@ -94,6 +94,12 @@ public static class EnumBattleState
     
     // 选基座
     public const int selectPedestal = 13;
+    
+    // 销毁战斗
+    public const int destory = 14;
+    
+    // 暂停
+    public const int pauseBattle = 15;
 }
 
 #if UNITY_EDITOR

@@ -15,14 +15,14 @@ public partial class BoardBattlePauseLogic : BaseLogic
         // 继续游戏
         model.continueBtn.onClick.Set(() =>
         {
-            UIBattleLogic.logic.continueBattle();
+            UIBattleNewLogic.logic.continueBattle();
             dispose();
         });
         
         // 回到主界面
         model.mainBtn.onClick.Set(() =>
         {
-            UIBattleLogic.logic.exitBattle();
+            UIBattleNewLogic.logic.exitBattle();
             dispose();
         });
         

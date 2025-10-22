@@ -145,4 +145,16 @@ public class UguiUIPedestal : MonoBehaviour
             kv.onNoClick();
         }
     }
+
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void destoryBattle()
+    {
+        foreach (var kv in pedestalMap)
+        {
+            Destroy(kv.gameObject);
+        }
+        pedestalMap.clear();
+    }
 }

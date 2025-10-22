@@ -77,6 +77,10 @@ public partial class BattleUIManager
         {
             instance.uguiUIBattle.refreshHeroSkill(param.id, param.intVal);
         }
+        else if (param.type == Battle2SceneType.alterHelperState) // 状态机状态
+        {
+            _stateHelper.alterState(param.helperState);
+        }
     }
 
     /// <summary>

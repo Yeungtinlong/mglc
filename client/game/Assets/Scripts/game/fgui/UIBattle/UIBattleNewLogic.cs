@@ -45,4 +45,30 @@ public partial class UIBattleNewLogic : BaseLogic
         // 选择基座
         onSelectPedestalBindUIEvent();
     }
+    
+    /// <summary>
+    /// 退出游戏
+    /// </summary>
+    public void exitBattle()
+    {
+        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+        {
+            type = UI2BattleType.alterHelperState,
+            helperState = EnumSysBattleState.destory
+        });
+        EventBattleLevelExitData.create().dispatch();
+        dispose();
+    }
+    
+    /// <summary>
+    /// 继续游戏
+    /// </summary>
+    public void continueBattle()
+    {
+        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+        {
+            type = UI2BattleType.alterHelperState,
+            helperState = EnumSysBattleState.inBattle
+        });
+    }
 }
