@@ -1,4 +1,5 @@
 using ShineEngine;
+using UnityEngine;
 
 public class SingleEmiter : BaseEmiter
 {
@@ -54,15 +55,37 @@ public class SingleEmiter : BaseEmiter
             targetUnit = targetUnit,
             speed = moveSpeed,
             damageType = damageType,
+            bulletId = bulletId,
         };
         BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
         
-        // 创建怪物对象
+        var targetPos = targetUnit.posVec;
+        
+        // 计算方向向量
+        var direction = targetPos - startPos;
+        // 计算角度（弧度转角度）
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        
+        // 子弹发射特效
+        if (bulletConfig.effectid > 0)
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.fireBulletEffect,
+                bulletId = bulletId,
+                pos = startPos,
+            });
+        }
+        
+        // 创建子弹
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
             type = Battle2SceneType.createBullet,
             serialId = itemData.itemSerialId,
             bulletId = bulletId,
+            angle = angle,
         });
     }
 

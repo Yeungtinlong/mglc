@@ -1,0 +1,122 @@
+using ShineEngine;
+using UnityEngine;
+
+public partial class BattleUIManager
+{
+    /// <summary>
+    /// 子弹发射特效
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleFireBulletEffect(Battle2SceneParam param)
+    {
+        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
+        var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid);
+        
+        loadPrefab(vfxConfig.effect, prefabObj =>
+        {
+            GameObject obj = BattleObjectPool.instance.getFromPool(prefabObj);
+            obj.transform.position = param.pos;
+            obj.transform.localScale = new Vector3(vfxConfig.scale, vfxConfig.scale, vfxConfig.scale);
+            var effectUI = obj.GetComponent<EffectUI>();
+            if (effectUI == null)
+            {
+                effectUI = obj.AddComponent<EffectUI>();
+            }
+            effectUI.isAutoUse = true;
+        });
+    }
+    
+    /// <summary>
+    /// 子弹命中特效
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleBulletHitEffect(Battle2SceneParam param)
+    {
+        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
+        var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid2);
+        
+        loadPrefab(vfxConfig.effect, prefabObj =>
+        {
+            GameObject obj = BattleObjectPool.instance.getFromPool(prefabObj);
+            obj.transform.position = param.pos;
+            obj.transform.localScale = new Vector3(vfxConfig.scale, vfxConfig.scale, vfxConfig.scale);
+            var effectUI = obj.GetComponent<EffectUI>();
+            if (effectUI == null)
+            {
+                effectUI = obj.AddComponent<EffectUI>();
+            }
+            effectUI.isAutoUse = true;
+        });
+    }
+    
+    /// <summary>
+    /// 创建子弹
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleCreateBullet(Battle2SceneParam param)
+    {
+        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
+        var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid1);
+        
+        loadPrefab(vfxConfig.effect, prefabObj =>
+        {
+            if (BattleManager.instance.emiterItemManager.emitItemDict.TryGetValue(param.serialId, out var itemData))
+            {
+                GameObject obj = BattleObjectPool.instance.getFromPool(prefabObj);
+                obj.transform.position = itemData.itemPos;
+                obj.transform.localScale = new Vector3(vfxConfig.scale, vfxConfig.scale, vfxConfig.scale);
+                obj.transform.localEulerAngles = new Vector3(0, 0, param.angle);
+                
+                var effectUI = obj.GetComponent<EffectUI>();
+                if (effectUI == null)
+                {
+                    effectUI = obj.AddComponent<EffectUI>();
+                }
+                effectUI.isAutoUse = false;
+                
+                var bulletComp = obj.GetComponent<Bullet>();
+                if (bulletComp == null)
+                {
+                    bulletComp = obj.AddComponent<Bullet>();
+                }
+                bulletComp.serialId = param.serialId;
+            
+                instance.objDict.Add(param.serialId, obj);
+            
+                // 设置子弹形状
+                var shapeComp = obj.GetComponent<ShapeUI>();
+                if (shapeComp == null)
+                {
+                    shapeComp = obj.AddComponent<ShapeUI>();
+                    shapeComp.shapeType = ColliderShapeType.CIRCLE;
+                    shapeComp.radius = 0.5F;
+                }
+                var battleParam = new Scene2BattleParam()
+                {
+                    type = Scene2BattleType.setBulletShape,
+                    serialId = param.serialId,
+                    shapeData = new ObjShapeData()
+                    {
+                        shapeType = shapeComp.shapeType,
+                        radius = shapeComp.radius,
+                        size = new Vector2(shapeComp.width, shapeComp.height),
+                    }
+                };
+                BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
+            }
+        });
+    }
+    
+    /// <summary>
+    /// 销毁子弹
+    /// </summary>
+    /// <param name="param"></param>
+    public void destroyBullet(Battle2SceneParam param)
+    {
+        if (instance.objDict.TryGetValue(param.serialId, out var tmpObj))
+        {
+            BattleObjectPool.instance.backToPool(tmpObj);
+            instance.objDict.Remove(param.serialId);
+        }
+    }
+}

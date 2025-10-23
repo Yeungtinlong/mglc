@@ -57,6 +57,9 @@ public class ConstantUtils
     public static string bgmMusic = "sound/bgm.mp3";
     public static string bgmBattleMusic = "sound/bgmbattle.mp3";
 
+    // 特效层
+    public static int effectLayerId = LayerMask.NameToLayer("Effect");
+    
     #region 文本提示
     // 金币不足
     public static string goldNotEnoughTxt => GLanguageConfig.getText("jinbibuzu");

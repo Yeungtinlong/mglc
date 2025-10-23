@@ -11,12 +11,12 @@ TagManager:
   - 
   - Water
   - UI
-  - battle
-  - unit
-  - hpBar
-  - popupText
-  - battleBg
-  - 
+  - Battle
+  - Unit
+  - HpBar
+  - PopupText
+  - BattleBg
+  - Effect
   - 
   - 
   - 
@@ -58,6 +58,9 @@ TagManager:
     locked: 0
   - name: hpBar
     uniqueID: 3174291955
+    locked: 0
+  - name: Effect
+    uniqueID: 509715955
     locked: 0
   - name: popupText
     uniqueID: 2914038797

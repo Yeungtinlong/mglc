@@ -158,6 +158,18 @@ public partial class BattleEmiterItemManager
             createDamage(itemData);
             // 设置为可销毁
             itemData.canDestroy = true;
+            
+            // 子弹命中特效
+            var bulletConfig = GBattleBulletConfig.getG(itemData.bulletId);
+            if (bulletConfig.effectid > 0)
+            {
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.bulletHitEffect,
+                    bulletId = itemData.bulletId,
+                    pos = pos,
+                });
+            }
         }
         else
         {
@@ -226,11 +238,14 @@ public partial class BattleEmiterItemManager
     /// <param name="itemData"></param>
     public void createDamage(EmitItemData itemData)
     {
+        // 子弹命中特效
+        var bulletConfig = GBattleBulletConfig.getG(itemData.bulletId);
         BattleManager.instance.damageManager.addDamage(new DamageItemData()
         {
             atkUnit = itemData.sourceUnit,
             defUnit = itemData.targetUnit,
             damageType = itemData.damageType,
+            atkTime = bulletConfig.hitime,
         });
     }
     

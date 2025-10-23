@@ -59,12 +59,19 @@ public class Battle2SceneType
     public const int refreshRes = 14;
     
     // 创建子弹
-    public const int createBullet = 100;
+    public const int createBullet = 15;
+    
     // 销毁子弹
-    public const int destroyBullet = 101;
+    public const int destroyBullet = 16;
 
     // 被攻击
-    public const int beAtk = 200;
+    public const int beAtk = 17;
+    
+    // 子弹发射特效
+    public const int fireBulletEffect = 18;
+    
+    // 子弹命中特效
+    public const int bulletHitEffect = 19;
 }
 
 /// <summary>
@@ -113,4 +120,7 @@ public class Battle2SceneParam
     
     // 战斗状态
     public int helperState;
+
+    // 角度
+    public float angle;
 }

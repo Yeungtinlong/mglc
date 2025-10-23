@@ -21,7 +21,7 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.createBullet)
         {
-            createBullet(param);
+            handleCreateBullet(param);
         }
         else if (param.type == Battle2SceneType.destroyBullet)
         {
@@ -84,6 +84,14 @@ public partial class BattleUIManager
         else if (param.type == Battle2SceneType.refreshRes) // 刷新资源
         {
             instance.uguiUIBattle.refreshRes();
+        }
+        else if (param.type == Battle2SceneType.fireBulletEffect) // 子弹发射特效
+        {
+            handleFireBulletEffect(param);
+        }
+        else if (param.type == Battle2SceneType.bulletHitEffect) // 子弹命中特效
+        {
+            handleBulletHitEffect(param);
         }
     }
 
@@ -160,63 +168,6 @@ public partial class BattleUIManager
             
             monsterComp.offsetY = shapeComp.height * monsterConfig.scale / 2 - 0.3F * monsterConfig.scale; // 0.3是30/100 怪物有30像素的偏移
         });
-    }
-
-    /// <summary>
-    /// 创建子弹
-    /// </summary>
-    /// <param name="param"></param>
-    public void createBullet(Battle2SceneParam param)
-    {
-        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
-        loadVersionAsset(bulletConfig.effect, (b, s, arg3) =>
-        {
-            if (!b || arg3 == null)
-            {
-                Ctrl.log("战斗资源加载失败", bulletConfig.effect);
-                return;
-            }
-            
-            var bulletPrefab = arg3 as GameObject;
-            if (BattleManager.instance.emiterItemManager.emitItemDict.TryGetValue(param.serialId, out var itemData))
-            {
-                GameObject obj = BattleObjectPool.instance.getFromPool(bulletPrefab);
-                obj.transform.position = itemData.itemPos;
-                obj.transform.localScale = new Vector3(bulletConfig.scale, bulletConfig.scale, bulletConfig.scale);
-                var bulletComp = obj.GetComponent<Bullet>();
-                bulletComp.serialId = param.serialId;
-            
-                instance.objDict.Add(param.serialId, obj);
-            
-                // 设置子弹形状
-                var shapeComp = obj.GetComponent<ShapeUI>();
-                var battleParam = new Scene2BattleParam()
-                {
-                    type = Scene2BattleType.setBulletShape,
-                    serialId = param.serialId,
-                    shapeData = new ObjShapeData()
-                    {
-                        shapeType = shapeComp.shapeType,
-                        radius = shapeComp.radius,
-                        size = new Vector2(shapeComp.width, shapeComp.height),
-                    }
-                };
-                BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
-            }
-        });
-    }
-    
-    /// <summary>
-    /// 销毁子弹
-    /// </summary>
-    /// <param name="param"></param>
-    public void destroyBullet(Battle2SceneParam param)
-    {
-        if (instance.objDict.TryGetValue(param.serialId, out var tmpObj))
-        {
-            BattleObjectPool.instance.backToPool(tmpObj);
-            instance.objDict.Remove(param.serialId);
-        }
     }
 
     /// <summary>

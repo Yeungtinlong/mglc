@@ -172,10 +172,13 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
 
         // 资源数据
         assetDestroyBattle();
-        
+            
         // 对象池资源
         poolDestroyBattle();
             
+        // 预制体
+        prefabDestroyBattle();
+        
         // 炮台
         if (pedestalUIManager != null)
         {

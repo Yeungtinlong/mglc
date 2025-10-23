@@ -18,8 +18,13 @@ public class BattleDamageManager
         int i = 0;
         while (i < itemList.Count)
         {
-            doDamage(itemList[i]);
-            itemList.remove(0);
+            var itemData = itemList[i];
+            itemData.atkTime -= delay;
+            if (itemData.atkTime <= 0)
+            {
+                doDamage(itemData);
+                itemList.remove(0);    
+            }
         }
     }
 
@@ -38,7 +43,7 @@ public class BattleDamageManager
         {
             return;
         }
-
+        
         var atkUnit = itemData.atkUnit;
         var defUnit = itemData.defUnit;
         var tmpHp = defUnit.hp;

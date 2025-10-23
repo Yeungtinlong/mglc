@@ -480,4 +480,7 @@ public class DamageItemData
 
     // 伤害类型
     public int damageType;
+
+    // 攻击时间
+    public float atkTime;
 }

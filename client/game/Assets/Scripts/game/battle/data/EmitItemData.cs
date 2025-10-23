@@ -39,4 +39,7 @@ public class EmitItemData
     
     // 伤害类型 1普攻 2被动 3大招
     public int damageType = BattleDamageType.none;
+
+    // 子弹Id
+    public int bulletId;
 }
