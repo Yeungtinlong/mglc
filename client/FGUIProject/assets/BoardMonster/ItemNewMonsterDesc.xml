@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="107,30">
+  <displayList>
+    <image id="n4_kcus" name="n4" src="kcusoy1omb" fileName="textures/ic_xgwd.png" pkg="qqeb7ivj" xy="0,6"/>
+    <text id="n5_kcus" name="descLb" xy="19,0" size="88,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#bd7310" leading="-1" text="生物单位"/>
+  </displayList>
+</component>

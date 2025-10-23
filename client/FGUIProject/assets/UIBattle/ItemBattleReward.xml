@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="472,181">
+  <displayList>
+    <image id="n9_kcus" name="n9" src="sztfoy1olc" fileName="textures/bg_jianglid.png" pkg="qqeb7ivj" xy="0,0" size="472,181"/>
+    <text id="n6_kcus" name="rewardDescLb" xy="215,3" pivot="0.5,0.5" size="56,36" font="ui://qqeb7ivjta6eeaaa33" fontSize="26" color="#dcd15b" align="center" text="奖励"/>
+    <image id="n10_kcus" name="n10" src="kcusoy1ome" fileName="textures/bg_jianglix.png" pkg="qqeb7ivj" xy="285,21"/>
+    <image id="n11_kcus" name="n11" src="kcusoy1ome" fileName="textures/bg_jianglix.png" pkg="qqeb7ivj" xy="191,21" scale="-1,1"/>
+    <list id="n8_kcus" name="rewardList" xy="20,46" size="432,98" layout="row" overflow="scroll" scroll="horizontal" colGap="23" defaultItem="ui://qqeb7ivjkeruoy1ols" align="center" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

@@ -43,6 +43,8 @@ public partial class BattleUIManager
         else if (param.type == Battle2SceneType.trainStop)
         {
             trainStop();
+            
+            instance.uguiUIBattle.refreshStationBoss();
         }
         else if (param.type == Battle2SceneType.trainPrepareEnterStation)
         {
@@ -62,6 +64,26 @@ public partial class BattleUIManager
             instance.bgMoveUIComp.canMove = false;
             instance.trainUIManager.playWindowOpenAni();
             instance.trainUIManager.playLadderOpenAni();
+        }
+        else if (param.type == Battle2SceneType.refreshExp) // 刷新经验值
+        {
+            instance.uguiUIBattle.refreshExp();
+        }
+        else if (param.type == Battle2SceneType.refreshMonsterNum) // 刷新怪物
+        {
+            instance.uguiUIBattle.refreshMonsterNumPro();
+        }
+        else if (param.type == Battle2SceneType.refreshHeroSkill) // 刷新英雄技能
+        {
+            instance.uguiUIBattle.refreshHeroSkill(param.id, param.intVal);
+        }
+        else if (param.type == Battle2SceneType.alterHelperState) // 状态机状态
+        {
+            _stateHelper.alterState(param.helperState);
+        }
+        else if (param.type == Battle2SceneType.refreshRes) // 刷新资源
+        {
+            instance.uguiUIBattle.refreshRes();
         }
     }
 

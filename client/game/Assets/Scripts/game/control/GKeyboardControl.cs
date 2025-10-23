@@ -1,5 +1,6 @@
 using ShineEngine;
 using UnityEngine;
+using Time = BestHTTP.SecureProtocol.Org.BouncyCastle.Asn1.X509.Time;
 
 public class SeedPackage
 {
@@ -29,14 +30,14 @@ public class GKeyboardControl : KeyboardControl
         {
             case KeyCode.F:
             {
-                var evt = EventTurretLevelData.create();
-                evt.dispatch(() =>
-                {
-                    if (evt.code != ErrorCode.ERROR_CODE_OK)
-                    {
-                        TopTextInfoLogic.show(evt.message);
-                    }
-                });
+                // 显示三选一
+                // DYBattleData.shareData().cardData.isReSelect = false;
+                // DYBattleData.shareData().cardData.isHighRefresh = false;
+                // BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.move);
+                // BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.selectCard);
+
+                DYBattleData.shareData().rewardList = AdventureSystemUtils.getLevelWinReward(AdventureSystemUtils.curLevelId);
+                BoardBattleWinLogic.show();
                 break;
             }
             case KeyCode.Q:

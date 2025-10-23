@@ -6,6 +6,15 @@ public partial class BoardBattlePauseData : IShowData
 }
 public partial class BoardBattlePauseLogic : BaseLogic
 {
+    public override void onShow()
+    {
+        base.onShow();
+        
+        model.titleLb.text = GLanguageConfig.getText("zanting");
+        model.rewardDescLb.text = GLanguageConfig.getText("jiangli");
+        model.damageRankLb.text = GLanguageConfig.getText("shanghaipaihang");
+    }
+
     public override void onBindUIEvent()
     {
         base.onBindUIEvent();
@@ -15,21 +24,21 @@ public partial class BoardBattlePauseLogic : BaseLogic
         // 继续游戏
         model.continueBtn.onClick.Set(() =>
         {
-            UIBattleLogic.logic.continueBattle();
+            UIBattleNewLogic.logic.continueBattle();
             dispose();
         });
         
         // 回到主界面
         model.mainBtn.onClick.Set(() =>
         {
-            UIBattleLogic.logic.exitBattle();
+            UIBattleNewLogic.logic.exitBattle();
             dispose();
         });
         
         // 设置
         model.settingBtn.onClick.Set(() =>
         {
-            TopTextInfoLogic.show(ConstantUtils.funcNoOpen);
+            TopTextInfoLogic.show(ConstantUtils.funcNoOpenTxt);
         });
     }
 
@@ -55,6 +64,26 @@ public partial class BoardBattlePauseLogic : BaseLogic
         
         // 伤害排行
         refreshRankUI(rankList, totalVal);
+        
+        // 刷新奖励
+        refreshRewardUI();
+    }
+
+    /// <summary>
+    /// 刷新奖励
+    /// </summary>
+    public void refreshRewardUI()
+    {
+        var rewardList = DYBattleData.shareData().rewardList;
+        model.rewardList.itemRenderer = (index, item) =>
+        {
+            var itemReward = item as ItemReward;
+            var itemConfig = GItemConfig.getG(rewardList[index].rewardResId);
+            itemReward.bgLoader.url = GQualityConfig.getG(itemConfig.quality).boxPath;
+            itemReward.iconLoader.url = itemConfig.icon;
+            itemReward.numLb.text = rewardList[index].rewardNum.ToString();
+        };
+        model.rewardList.numItems = rewardList.Count;
     }
     
     /// <summary>

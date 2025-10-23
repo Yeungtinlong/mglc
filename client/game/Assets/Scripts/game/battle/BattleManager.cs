@@ -55,9 +55,19 @@ public partial class BattleManager
         stationManager = new BattleTrainStationManager();
         unitPoolMgr = new BaseUnitPoolMgr();
         
+        // 接受UI事件
+        DYBattleData.shareData().ui2BattleAction = handleUI2Battle;
+        
         TimeDriver.instance.setInterval(onUpdate, 16);
 
         initScreenData();
+    }
+
+    /// <summary>
+    /// 初始化
+    /// </summary>
+    public void init()
+    {
     }
 
     /// <summary>
@@ -149,14 +159,6 @@ public partial class BattleManager
     public BaseUnit getMonsterUnitBySerialId(int serialId)
     {
         return monsterUnitManager.getUnitBySerialId(serialId);
-    }
-    
-    /// <summary>
-    /// 退出战斗
-    /// </summary>
-    public void exitBattle()
-    {
-        destoryBattle();
     }
 
     /// <summary>

@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" designImage="ui://6xofei9ftyyi0">
+<component size="750,1334" designImage="ui://6xofei9foexv1y">
+  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,4,state5,5,state6,6,state7,7,state8,9,state9" selected="8">
+    <remark page="0" value="前4次有次数"/>
+    <remark page="1" value="前4次刷新之后"/>
+    <remark page="2" value="前4次无次数"/>
+    <remark page="3" value="4次以后有次数并且显示高级刷新"/>
+    <remark page="4" value="4次以后无次数并且显示高级刷新"/>
+    <remark page="5" value="4次以后有次数并且不显示高级按钮"/>
+    <remark page="6" value="4次以后无次数并且不显示高级按钮"/>
+    <remark page="7" value="4次以后刷新之后并且显示高级刷新"/>
+    <remark page="8" value="4次以后刷新之后并且不显示高级刷新"/>
+  </controller>
   <displayList>
     <graph id="n18_tyyi" name="n18" xy="-125,-333" size="1000,2000" alpha="0.9" type="rect" lineSize="0" fillColor="#ff000000"/>
     <image id="n3_tyyi" name="n3" src="tyyioy1om4" fileName="textures/ic_tait.png" pkg="qqeb7ivj" xy="211,151" pivot="0.5,0.5" group="n17_tyyi"/>
@@ -8,13 +19,26 @@
     <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="37,401"/>
     <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="270,401"/>
     <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="499,401"/>
-    <component id="n8_tyyi" name="changeBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="128,1030"/>
-    <component id="n10_tyyi" name="changeAdBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="420,1030"/>
-    <text id="n13_tyyi" name="leftDescLb" xy="139,1130" pivot="0.5,0.5" size="165,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" text="本关剩余次数："/>
-    <text id="n14_tyyi" name="leftNumLb" xy="298,1130" pivot="0.5,0.5" size="40,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#29bebe" text="3/3"/>
-    <text id="n15_tyyi" name="highLb" xy="433,1130" pivot="0.5,0.5" size="188,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#d3b236" ubb="true" text="必出[color=#39d71f]免费[/color]高级能力"/>
     <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="580,1200" controller="stateController,0">
       <relation target="" sidePair="bottom-bottom"/>
     </component>
+    <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="128,1030" group="n19_kcus"/>
+    <text id="n13_tyyi" name="leftDescLb" xy="137,1130" size="201,33" group="n19_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数：[color=#29BEBE]3/3[/color]"/>
+    <group id="n19_kcus" name="gRefresh" xy="128,1030" size="218,133" advanced="true">
+      <gearDisplay controller="refreshController" pages="0,3,5"/>
+      <gearXY controller="refreshController" pages="0,5" values="266,1030|266,1030" default="128,1030"/>
+    </group>
+    <component id="n10_tyyi" name="adHighRefreshBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="420,1030" group="n20_kcus"/>
+    <text id="n15_tyyi" name="highLb" xy="433,1130" pivot="0.5,0.5" size="188,33" group="n20_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#d3b236" ubb="true" text="必出[color=#39d71f]免费[/color]高级能力"/>
+    <group id="n20_kcus" name="gAdHighRefresh" xy="420,1030" size="218,133" advanced="true">
+      <gearDisplay controller="refreshController" pages="3,4,7"/>
+      <gearXY controller="refreshController" pages="7" values="266,1030" default="420,1030"/>
+    </group>
+    <component id="n22_kcus" name="adRefreshBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="128,1030">
+      <gearDisplay controller="refreshController" pages="2,4,6"/>
+      <gearXY controller="refreshController" pages="0,2,6" values="266,1030|266,1030|266,1030" default="128,1030"/>
+    </component>
+    <component id="n23_kcus" name="soulComp" src="oexvoy1olz" fileName="ItemRes1.xml" pkg="qqeb7ivj" xy="479,12"/>
+    <component id="n24_kcus" name="adComp" src="oexvoy1olz" fileName="ItemRes1.xml" pkg="qqeb7ivj" xy="609,12"/>
   </displayList>
 </component>

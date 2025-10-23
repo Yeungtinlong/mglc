@@ -18,5 +18,7 @@ public class SceneBattleInStateObj : BaseUIBattleStateObj
     public override void onUpdate(int dt)
     {
         base.onUpdate(dt);
+        
+        targetObject.uguiUIBattle.update(dt);
     }
 }

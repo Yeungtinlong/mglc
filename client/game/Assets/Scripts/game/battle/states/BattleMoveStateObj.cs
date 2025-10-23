@@ -18,8 +18,6 @@ public class BattleMoveStateObj : BaseBattleStateObj
     public override void doUpdate(int dt)
     {
         base.doUpdate(dt);
-        
-        targetObject.stateHelper.alterState(EnumSysBattleState.beginBattle);
     }
 
     public override void doExit()

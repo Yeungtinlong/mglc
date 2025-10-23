@@ -11,6 +11,8 @@ public partial class LayerGameLogic : BaseLogic
     {
         UIConfig.lockOffsetTop = true;
         UINavigationLogic.show();
+
+        BattleManager.instance.init();
         
         addTimeOutFunc((() => { MainC.audio.playMusic(ConstantUtils.bgmMusic, true); }), 1000);
     }
@@ -53,5 +55,21 @@ public partial class LayerGameLogic : BaseLogic
     public void onLevelBattleExit(EventBattleLevelExitData evt)
     {
         battleExit();
+    }
+
+    /// <summary>
+    /// 资源变化
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onUpdateRes(EventResUpdateData evt)
+    {
+        if (evt.resId == EnumResType.adTicket)
+        {
+            DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+            {
+                type = UI2SceneType.refreshRes,
+            });
+        }
     }
 }

@@ -256,9 +256,9 @@ public partial class BattleEmiterItemManager
                 {
                     itemData.sourceUnit.heroData.addRageVal(rageVal);
                     
-                    DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                     {
-                        type = Battle2UIType.refreshHeroSkill,
+                        type = Battle2SceneType.refreshHeroSkill,
                         id = itemData.sourceUnit.unitId,
                         intVal = itemData.sourceUnit.heroData.rageVal,
                     });
@@ -296,19 +296,31 @@ public partial class BattleEmiterItemManager
             {
                 DYBattleData.shareData().monsterNum = 0;
             }
-                
+            
+            DYBattleData.shareData().killMonsterNum += 1;
+            
             // 刷新经验
-            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+            BattleDataUtil.updateBattleExpData(itemData.targetUnit.exp);
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
             {
-                type = Battle2UIType.refreshExp,
-                exp = itemData.targetUnit.exp,
+                type = Battle2SceneType.refreshExp,
             });
                 
             // 刷新怪物数量
-            DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
             {
-                type = Battle2UIType.refreshMonsterNum,
+                type = Battle2SceneType.refreshMonsterNum,
             });
+
+            // 灵魂球
+            if (itemData.targetUnit.soulNum > 0)
+            {
+                DYBattleData.shareData().soulBallNum += itemData.targetUnit.soulNum;
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.refreshRes,
+                });
+            }
         }
     }
     

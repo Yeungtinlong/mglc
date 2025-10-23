@@ -49,6 +49,14 @@
         {
             "key" : "battleLevelExit",
             "des" : "关卡战斗退出"
+        },
+        {
+            "key" : "cardRefresh",
+            "des" : "卡牌刷新"
+        },
+        {
+            "key" : "selectCard",
+            "des" : "选择卡牌"
         }
     ]
 }

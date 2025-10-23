@@ -32,10 +32,4 @@ public partial class LayerHeroLogic : BaseLogic
             });
         });
     }
-
-    [BindSysEvent]
-    public void battleLevelStart(EventBattleLevelStartData evt)
-    {
-        
-    }
 }

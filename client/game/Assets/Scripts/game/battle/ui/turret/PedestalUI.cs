@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -20,10 +21,20 @@ public class PedestalUI : MonoBehaviour
 
     // 动画
     private Animator _ani;
-    
+
+    private void Awake()
+    {
+        // GetComponent<SpriteRenderer>().enabled = false;
+    }
+
     private void OnMouseDown()
     {
-        if (BattleUIManager.instance.pedestalUIManager.pedestalUIDict.tryGetValue(id, out var pedestalItemData) && 
+        if (!BattleUIManager.instance.stateHelper.isBattle())
+        {
+            return;
+        }
+        
+        if (DYBattleData.shareData().pedestalMap.tryGetValue(id, out var pedestalItemData) && 
             pedestalItemData.turretType > 0)
         {
             DYBattleData.shareData().updateScene2UIType(new Scene2UIParam()
@@ -33,23 +44,6 @@ public class PedestalUI : MonoBehaviour
             });
             return;
         }
-        
-        // 创建一个炮台
-        BattleUIManager.instance.pedestalUIManager.createTurretObj(new CreateTurretParam()
-        {
-            id = id,
-            turretType = randomTurrentType(),
-        });
-        
-        // 销毁基座
-        Destroy(gameObject);
-    }
-
-    // 随机一个炮台
-    public int randomTurrentType()
-    {
-        var typeArr = new [] {TurretType.kbjqr};
-        return typeArr[Random.Range(0, typeArr.Length)];
     }
     
     /// <summary>

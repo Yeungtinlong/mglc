@@ -37,6 +37,9 @@ public class Battle2UIType
 
     // 刷新英雄技能
     public const int refreshHeroSkill = 4;
+    
+    // 显示三选一
+    public const int showSelectCard = 5;
 }
 
 /// <summary>

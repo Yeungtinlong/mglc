@@ -49,6 +49,8 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         // 英雄 
         initHero();
         
+        BattleUIManager.instance.uguiUIPedestal.initPedestalData();
+        
         targetObject.levelObj = obj;
         overCb?.Invoke();
     }
@@ -110,8 +112,9 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         var pedestalhComp = pathPosObj.GetComponent<PedestalUIManager>();
         if (pedestalhComp == null)
         {
-            pathPosObj.AddComponent<PedestalUIManager>();
-        }  
+            pedestalhComp = pathPosObj.AddComponent<PedestalUIManager>();
+        } 
+        pedestalhComp.initPedestalData();
     }
 
     /// <summary>
@@ -127,5 +130,12 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
                 targetObject.unitUIManager.createHeroObj(heroItemData.id);
             }    
         }
+    }
+
+    public override void onExit()
+    {
+        base.onExit();
+        
+        targetObject.uguiUIPedestal.hideBgObj();
     }
 }

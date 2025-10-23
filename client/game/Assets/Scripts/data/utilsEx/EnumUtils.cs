@@ -82,6 +82,24 @@ public static class EnumBattleState
     public const int endBattle = 7;
     public const int end = 8;
     public const int inEvent = 9;
+    
+    // 三选一
+    public const int selectCard = 10;
+    
+    // 建造炮台
+    public const int newTurret = 11;
+
+    // 查看战斗信息
+    public const int viewBattleInfo = 12;
+    
+    // 选基座
+    public const int selectPedestal = 13;
+    
+    // 销毁战斗
+    public const int destory = 14;
+    
+    // 暂停
+    public const int pauseBattle = 15;
 }
 
 #if UNITY_EDITOR

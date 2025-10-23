@@ -66,4 +66,14 @@ public class EnumSysEvent
     /// 关卡战斗退出
     /// </summary>
     public const int battleLevelExit = 10012;
+
+    /// <summary>
+    /// 卡牌刷新
+    /// </summary>
+    public const int cardRefresh = 10013;
+
+    /// <summary>
+    /// 选择卡牌
+    /// </summary>
+    public const int selectCard = 10014;
 }

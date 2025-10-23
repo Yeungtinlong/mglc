@@ -68,12 +68,6 @@ public partial class DYBattleData : BaseDynamicData
 
     // 入口
     public SList<int> entryIdList;
-
-    // 炮塔Id
-    public SList<int> turretIdList = new ();
-
-    // 炮塔
-    public SMap<int, BattleTurretItemData> turretItemMap = new();
     
     // 伤害统计
     public SMap<int, BattleDamageStatItem> statMap = new();
@@ -90,13 +84,40 @@ public partial class DYBattleData : BaseDynamicData
     public int warnMonsterNum;
     // 最大怪物数量
     public int maxMonsterNum;
-
+    // 击杀怪物
+    public int killMonsterNum;
+    // 总怪物
+    public int totalMonsterNum;
+    // 星数
+    public int starCount;
+    
     // 列车移动时间 
     public float trainTravelTime;
     public float totalTrainTravelTime;
 
     // 站台索引
     public int platformIndex;
+    // 是否最后一个站台
+    public bool isLastPlatform;
+    // 最大站台索引
+    public int maxPlatformIndex;
+    
+    // 基座
+    public SMap<int, BattlePedestalItemData> pedestalMap = new ();
+
+    public bool isSelectCard = false;
+    
+    // 卡牌数据
+    public BattleCardData cardData;
+
+    // 基座Id
+    public int selectPedestalId;
+
+    // 奖励
+    public SList<RewardData> rewardList;
+
+    // 战斗结果 0战斗中 1胜利 2失败
+    public int battleResult = 0;
     
     /// <summary>
     /// 销毁战斗
@@ -110,12 +131,17 @@ public partial class DYBattleData : BaseDynamicData
             entryIdList.clear();
         }
         entryIdList = null;
-        turretIdList.clear();
         statMap.clear();
         newMonsterIdList.clear();
         monsterNum = 0;
         trainTravelTime = 0;
         totalTrainTravelTime = 0;
         platformIndex = 0;
+        pedestalMap.clear();
+
+        if (cardData != null)
+        {
+            cardData.destroyBattle();
+        }
     }
 }

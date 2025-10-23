@@ -35,22 +35,4 @@ public partial class UIBattleLogic : BaseLogic
         model.contentComp.skillList.numItems = heroList.Count;
         model.contentComp.skillList.ResizeToFit();
     }
-
-    /// <summary>
-    /// 刷新英雄技能
-    /// </summary>
-    /// <param name="heroId"></param>
-    /// <param name="rageVal"></param>
-    public void refreshHeroSkill(int heroId, int rageVal)
-    {
-        if (skillMap.tryGetValue(heroId, out var itemSkill))
-        {
-            itemSkill.proImg.fillAmount = rageVal / (float)GConstant.RageMax;
-
-            if (rageVal >= GConstant.RageMax)
-            {
-                
-            }
-        }
-    }
 }

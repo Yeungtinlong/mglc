@@ -15,7 +15,6 @@ public partial class UIBattleLogic : BaseLogic
         model.contentComp.infoComp.viewBtn.onClick.Set(() =>
         {
             hideViewInfo();
-            viewInfoShowCard();
         });
     }
 

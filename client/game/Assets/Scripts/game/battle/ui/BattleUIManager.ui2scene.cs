@@ -1,11 +1,5 @@
-using System;
-using UnityEngine;
-
 public partial class BattleUIManager
 {
-    // UI2场景事件
-    public Action<UI2SceneParam> ui2SceneAction => handleUIEvent;
-    
     /// <summary>
     /// 处理ui事件
     /// </summary>
@@ -23,7 +17,6 @@ public partial class BattleUIManager
         }
         else if (param.type == UI2SceneType.exitBattle) // 退出战斗
         {
-            handleExitBattle(param);
         }
         else if (param.type == UI2SceneType.startBattle) // 开始战斗
         {
@@ -48,6 +41,39 @@ public partial class BattleUIManager
                 type = Scene2BattleType.skillAutoCast,
                 isSkillAutoCast = param.isSkillAutoCast,
             });
+        }
+        else if (param.type == UI2SceneType.putPedestalStart) // 放炮台开始
+        {
+            instance.uguiUIPedestal.selectPedestalStart();
+        }
+        else if (param.type == UI2SceneType.putPedestalOver) // 放炮台结束
+        {
+            instance.uguiUIPedestal.selectPedestalOver();
+        }
+        else if (param.type == UI2SceneType.alterHelperState) // 修改战斗状态
+        {
+            _stateHelper.alterState(param.helperState);
+        }
+        else if (param.type == UI2SceneType.closeStat) // 关闭统计
+        {
+            instance.uguiUIBattle.btnStateClick(true);
+        }
+        else if (param.type == UI2SceneType.closeMonster) // 关闭怪物
+        {
+            instance.uguiUIBattle.btnStateClick(true);
+        }
+        else if (param.type == UI2SceneType.selectCardUse) // 选择卡牌
+        {
+            instance.uguiUIBattle.selectCardOver();
+            instance.uguiUIBattle.refreshTurretUI();
+            BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
+            {
+                type = Scene2BattleType.selectCardUse,
+            });
+        }
+        else if (param.type == UI2SceneType.refreshRes) // 刷新资源
+        {
+            instance.uguiUIBattle.refreshRes();
         }
     }
 
@@ -84,8 +110,6 @@ public partial class BattleUIManager
         {
             type = Scene2BattleType.exitBattle
         });
-        
-        destroyBattle();
     }
 
     /// <summary>

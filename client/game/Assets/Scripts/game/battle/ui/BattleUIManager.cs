@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 /// <summary>
 /// 战斗UI管理器
@@ -9,10 +10,24 @@ using UnityEngine.Serialization;
 public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
 {
     // 基座
+    [Tooltip("UGUI基座")]
+    public UguiUIPedestal uguiUIPedestal;
+    
+    // 战斗UI
+    [Tooltip("建造炮台")]
+    public UguiUIBattle uguiUIBattle;
+    
+    // 基座
     public PedestalUIManager pedestalUIManager;
 
     // 英雄
-    [FormerlySerializedAs("heroUIManager")] public UnitUIManager unitUIManager;
+    [HideInInspector]
+    public UnitUIManager unitUIManager;
+
+    [Header("基座加成图片")] 
+    public Image speedImg;
+    public Image rangeImg;
+    public Image atkImg;
     
     [Header("预制体")]
     // 伤害瓢字预制体
@@ -169,6 +184,10 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         
         // 动态数据
         DYBattleData.shareData().destroyBattle();
+
+        // 销毁战斗
+        uguiUIPedestal.destoryBattle();
+        uguiUIBattle.destoryBattle();
         
         // 先临时这么处理
         MainC.audio.playMusic(ConstantUtils.bgmMusic, true);

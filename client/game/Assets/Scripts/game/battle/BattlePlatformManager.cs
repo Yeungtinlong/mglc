@@ -34,6 +34,8 @@ public class BattlePlatformManager
         battleData.trainTravelTime = 0;
         battleData.totalTrainTravelTime = getTotalTravelTime();
         battleData.platformIndex = 0;
+        battleData.isLastPlatform = false;
+        battleData.maxPlatformIndex = maxPlatformIndex;
     }
     
     /// <summary>
@@ -99,6 +101,10 @@ public class BattlePlatformManager
                     DYBattleData.shareData().entryIdList = getEntryIdList();
                     BattleManager.instance.monsterSpawnManager.preMonsterSpawn(platformIndex);
                 }
+                else
+                {
+                    DYBattleData.shareData().isLastPlatform = true;
+                }
             }
             else if (trainState == BattleTrainState.prepareEnterStation) // 准备进站 -> 进站中
             {
@@ -125,10 +131,6 @@ public class BattlePlatformManager
             else if (trainState == BattleTrainState.beforeStation) // 进站前 -> 进站
             {
                 DYBattleData.shareData().platformIndex = platformIndex;
-                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
-                {
-                    type = Battle2UIType.refreshStationBoss,
-                });
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
                     type = Battle2SceneType.trainStop,
@@ -193,7 +195,7 @@ public class BattlePlatformManager
     /// </summary>
     public void fixTravelTime()
     {
-        if (platformIndex >= maxPlatformIndex)
+        if (platformIndex >= maxPlatformIndex && DYBattleData.shareData().isLastPlatform)
         {
             DYBattleData.shareData().trainTravelTime = DYBattleData.shareData().totalTrainTravelTime;
             return;
@@ -210,6 +212,15 @@ public class BattlePlatformManager
             tmpTime += platformConfig.traveltime + ConstantUtils.trainPrepareEnterStationTime + ConstantUtils.trainEnterStationTime;
         }
         DYBattleData.shareData().trainTravelTime = tmpTime;
+    }
+
+    /// <summary>
+    /// 是否在站台
+    /// </summary>
+    /// <returns></returns>
+    public bool isInPlatform()
+    {
+        return trainState == BattleTrainState.station;
     }
     
     /// <summary>

@@ -32,7 +32,6 @@ public partial class BattleManager
         }
         else if (param.type == Scene2BattleType.exitBattle) // 退出战斗
         {
-            exitBattle();
         }
         else if (param.type == Scene2BattleType.startBattle) // 开始战斗
         {
@@ -73,6 +72,10 @@ public partial class BattleManager
         else if (param.type == Scene2BattleType.skillAutoCast) // 技能自动释放
         {
             skillAutoCast(param);
+        }
+        else if (param.type == Scene2BattleType.selectCardUse) // 使用卡牌buff
+        {
+            handleSelectCardUse(param);
         }
     }
 
@@ -193,9 +196,9 @@ public partial class BattleManager
                 }
                 
                 unit.heroData.resetRageVal();
-                DYBattleData.shareData().battle2UIAction?.Invoke(new Battle2UIParam()
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
-                    type = Battle2UIType.refreshHeroSkill,
+                    type = Battle2SceneType.refreshHeroSkill,
                     id = unit.unitId,
                     intVal = unit.heroData.rageVal,
                 });
@@ -247,5 +250,13 @@ public partial class BattleManager
                 kv.Value.setSkillDzAutoCast(param.isSkillAutoCast);
             }
         }
+    }
+    
+    /// <summary>
+    /// 使用卡牌buff
+    /// </summary>
+    public void handleSelectCardUse(Scene2BattleParam param)
+    {
+        battleHandle.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 }

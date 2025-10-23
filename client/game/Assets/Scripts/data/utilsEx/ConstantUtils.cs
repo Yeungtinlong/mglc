@@ -74,8 +74,27 @@ public class ConstantUtils
     public static string taskTxt => GLanguageConfig.getText("battlerenwu");
     // 挑战赛
     public static string challengeTxt => GLanguageConfig.getText("battletiaozhansai");
+    
+    // 返回选择
+    public static string returnSelectCardTxt => "返回选择";
+    
+    // 查看战斗信息
+    public static string viewBattleInfoTxt => "查看战况";
+    
+    // 伤害
+    public static string atkTxt => "伤害";
+    
+    // 攻速
+    public static string speedTxt => "攻速";
+    
+    // 范围
+    public static string rangeTxt => "范围";
+    
+    // 灵魂球不足
+    public static string soulNumNotEnoughTxt => "灵魂球不足";
+    
     // 未开启
-    public static string funcNoOpen => "功能未开启";
+    public static string funcNoOpenTxt => "功能未开启";
     #endregion
     
 

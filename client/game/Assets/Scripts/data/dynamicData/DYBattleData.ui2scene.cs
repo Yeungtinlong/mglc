@@ -49,6 +49,27 @@ public class UI2SceneType
     
     // 技能自动释放
     public const int skillAutoCast = 8;
+    
+    // 放炮台开始
+    public const int putPedestalStart = 9;
+    
+    // 放炮台结束
+    public const int putPedestalOver = 10;
+
+    // 战斗UI状态
+    public const int alterHelperState = 11;
+
+    // 关闭统计
+    public const int closeStat = 12;
+    
+    // 关闭怪物
+    public const int closeMonster = 13;
+    
+    // 使用卡牌buff
+    public const int selectCardUse = 14;
+
+    // 刷新资源
+    public const int refreshRes = 15;
 }
 
 /// <summary>
@@ -70,4 +91,7 @@ public class UI2SceneParam
 
     // 是否技能自动释放
     public bool isSkillAutoCast;
+
+    // 战斗状态
+    public int helperState;
 }

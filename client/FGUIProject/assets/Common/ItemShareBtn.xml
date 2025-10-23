@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,82" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n2_kcus" name="n2" src="tyyioy1om5" fileName="textures/ic_2j_lansean.png" xy="0,0"/>
+    <image id="n3_kcus" name="n3" src="kcus4" fileName="textures/icon_fenxiang.png" xy="9,13"/>
+    <text id="n4_kcus" name="title" xy="58,18" pivot="0.5,0.5" size="128,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="分享双倍"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

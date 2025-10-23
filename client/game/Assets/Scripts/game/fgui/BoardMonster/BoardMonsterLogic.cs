@@ -53,4 +53,14 @@ public partial class BoardMonsterLogic : BaseLogic
         model.monsterList.numItems = monsterIdList.Count;
         model.monsterList.ResizeToFit();
     }
+
+    public override void onDispose()
+    {
+        base.onDispose();
+        
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.closeMonster,
+        });
+    }
 }

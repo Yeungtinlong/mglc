@@ -30,9 +30,8 @@ public class ItemSelectCard : BaseButtonModel
     public Controller resController;
     public Controller qualityController;
     public Controller stateController;
+    public FGUITextField titleLb;
     public FGUILoader iconLoader;
-    public FGUITextField nameLb;
-    public FGUITextField numLb;
     public FGUITextField soulNumLb;
     public FGUITextField descLb;
 
@@ -61,11 +60,10 @@ public class ItemSelectCard : BaseButtonModel
                 resController = GetControllerAt(0);
                 qualityController = GetControllerAt(1);
                 stateController = GetControllerAt(2);
+                titleLb = (FGUITextField)GetChildAt(2);
                 iconLoader = (FGUILoader)GetChildAt(3);
-                nameLb = (FGUITextField)GetChildAt(4);
-                numLb = (FGUITextField)GetChildAt(5);
-                soulNumLb = (FGUITextField)GetChildAt(7);
-                descLb = (FGUITextField)GetChildAt(8);
+                soulNumLb = (FGUITextField)GetChildAt(5);
+                descLb = (FGUITextField)GetChildAt(6);
             }
         }
         catch (Exception e)

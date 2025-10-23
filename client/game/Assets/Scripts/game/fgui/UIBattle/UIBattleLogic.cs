@@ -23,12 +23,12 @@ public partial class UIBattleLogic : BaseLogic
         DYBattleData.shareData().battle2UIAction = handleBattle2UI;
         
         logic = this;
-
-        // 三选一
-        onCardShow();
         
         // 战斗信息查看
         onViewInfoShow();
+        
+        // 卡牌放置
+        onCardPutShow();
         
         addIntervalFunc(onUpdate, 16);
     }
@@ -48,16 +48,9 @@ public partial class UIBattleLogic : BaseLogic
             BoardBattlePauseLogic.show();
         });
         
-        // 伤害统计
-        model.contentComp.statBtn.onClick.Set(() =>
-        {
-            model.contentComp.statComp.logic.refreshUI(model.contentComp.statBtn);
-        });
-        
         // 怪物
         model.contentComp.monsterBtn.onClick.Set(() =>
         {
-            BoardMonsterLogic.show();
         });
         
         // 英雄技能自动释放
@@ -74,14 +67,13 @@ public partial class UIBattleLogic : BaseLogic
         // 倍速
         model.contentComp.speedBtn.onClick.Set(() =>
         {
-            showCard();
         });
-        
-        // 三选一
-        onCardBindUIEvent();
 
         // 查看战斗信息
         onViewInfoBindUIEvent();
+
+        // 卡牌放置
+        onCardPutBindUIEvent();
     }
 
     public override void onRefreshData()
@@ -137,19 +129,6 @@ public partial class UIBattleLogic : BaseLogic
         
         // 怪物过多警告位置
         model.contentComp.warnComp.logic.initPos(model.contentComp.warnPosGra.position);
-    }
-
-    /// <summary>
-    /// 退出游戏
-    /// </summary>
-    public void exitBattle()
-    {
-        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-        {
-            type = UI2SceneType.exitBattle
-        });
-        EventBattleLevelExitData.create().dispatch();
-        UIBattleLogic.dispose();
     }
 
     /// <summary>

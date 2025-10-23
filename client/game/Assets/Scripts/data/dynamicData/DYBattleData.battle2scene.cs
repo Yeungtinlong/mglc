@@ -43,6 +43,21 @@ public class Battle2SceneType
     // 开窗
     public const int trainOpenWindow = 9;
     
+    // 刷新经验值
+    public const int refreshExp = 10;
+    
+    // 刷新怪物
+    public const int refreshMonsterNum = 11;
+    
+    // 刷新英雄技能
+    public const int refreshHeroSkill = 12;
+    
+    // 切换战斗状态
+    public const int alterHelperState = 13;
+    
+    // 刷新资源
+    public const int refreshRes = 14;
+    
     // 创建子弹
     public const int createBullet = 100;
     // 销毁子弹
@@ -90,4 +105,12 @@ public class Battle2SceneParam
     
     // 预生成怪物位置点Id
     public int preMonsterPosId;
+    
+    public int id;
+
+    // 值
+    public int intVal;
+    
+    // 战斗状态
+    public int helperState;
 }

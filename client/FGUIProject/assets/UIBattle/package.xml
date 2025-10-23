@@ -83,6 +83,22 @@
     <image id="tyyi4" name="ic_kt_jqr.png" path="/textures/"/>
     <image id="tyyi0" name="三选一-1667.png" path="/textures/"/>
     <component id="tyyi23" name="ItemBattleInfo.xml" path="/"/>
+    <component id="tyyi24" name="ItemSelectCardPutContent.xml" path="/"/>
+    <image id="tyyi25" name="基座.png" path="/textures/"/>
+    <image id="tyyi26" name="ic_shengczj.png" path="/textures/"/>
+    <image id="tyyi27" name="icon_fanwei.png" path="/textures/"/>
+    <image id="tyyi29" name="重选能力字号.png" path="/textures/"/>
+    <component id="tyyi2b" name="ItemCardReselectBtn.xml" path="/"/>
+    <component id="tyyi2d" name="UIBattleNew.xml" path="/" exported="true"/>
+    <component id="tyyi2e" name="ItemBattleSelectPedestal.xml" path="/"/>
+    <component id="tyyi2g" name="ItemBattleSelectPedestalBtn.xml" path="/"/>
+    <component id="kcus0" name="BoardBattleWin.xml" path="/" exported="true"/>
+    <image id="kcus3" name="bg_shengli.png" path="/textures/"/>
+    <image id="kcus5" name="icon_xingsl.png" path="/textures/"/>
+    <image id="kcus1" name="胜利-1334.png" path="/textures/"/>
+    <component id="kcus2h" name="ItemBattleDamageRankContent.xml" path="/"/>
+    <component id="kcus2i" name="ItemBattleReward.xml" path="/"/>
+    <image id="kcus2j" name="暂停界面-1334字号1.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

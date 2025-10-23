@@ -27,17 +27,22 @@ public class ItemSelectCardContent : BaseItemModel
     }
     public ItemSelectCardContentLogic logic => (ItemSelectCardContentLogic) _logic;
 
+    public Controller refreshController;
     public FGUITextField titleLb;
     public GGroup gTitle;
     public ItemSelectCard card1Comp;
     public ItemSelectCard card2Comp;
     public ItemSelectCard card3Comp;
-    public ItemCardChangeBtn changeBtn;
-    public ItemCardChangeAdBtn changeAdBtn;
-    public FGUITextField leftDescLb;
-    public FGUITextField leftNumLb;
-    public FGUITextField highLb;
     public ItemBattleViewBtn viewBtn;
+    public ItemCardChangeBtn refreshBtn;
+    public FGUITextField leftDescLb;
+    public GGroup gRefresh;
+    public ItemCardChangeAdBtn adHighRefreshBtn;
+    public FGUITextField highLb;
+    public GGroup gAdHighRefresh;
+    public ItemCardChangeAdBtn adRefreshBtn;
+    public ItemRes1 soulComp;
+    public ItemRes1 adComp;
 
     public ItemSelectCardContent(string subName) : base(subName)
     {
@@ -61,17 +66,22 @@ public class ItemSelectCardContent : BaseItemModel
         {
             if (subName == KEYS.none)
             {
+                refreshController = GetControllerAt(0);
                 titleLb = (FGUITextField)GetChildAt(2);
                 gTitle = (GGroup)GetChildAt(3);
                 card1Comp = (ItemSelectCard)GetChildAt(4);
                 card2Comp = (ItemSelectCard)GetChildAt(5);
                 card3Comp = (ItemSelectCard)GetChildAt(6);
-                changeBtn = (ItemCardChangeBtn)GetChildAt(7);
-                changeAdBtn = (ItemCardChangeAdBtn)GetChildAt(8);
+                viewBtn = (ItemBattleViewBtn)GetChildAt(7);
+                refreshBtn = (ItemCardChangeBtn)GetChildAt(8);
                 leftDescLb = (FGUITextField)GetChildAt(9);
-                leftNumLb = (FGUITextField)GetChildAt(10);
-                highLb = (FGUITextField)GetChildAt(11);
-                viewBtn = (ItemBattleViewBtn)GetChildAt(12);
+                gRefresh = (GGroup)GetChildAt(10);
+                adHighRefreshBtn = (ItemCardChangeAdBtn)GetChildAt(11);
+                highLb = (FGUITextField)GetChildAt(12);
+                gAdHighRefresh = (GGroup)GetChildAt(13);
+                adRefreshBtn = (ItemCardChangeAdBtn)GetChildAt(14);
+                soulComp = (ItemRes1)GetChildAt(15);
+                adComp = (ItemRes1)GetChildAt(16);
             }
         }
         catch (Exception e)

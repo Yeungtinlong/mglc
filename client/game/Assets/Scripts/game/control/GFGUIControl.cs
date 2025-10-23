@@ -113,6 +113,9 @@ public class GFGUIControl : FGUIControl
 		LayerHero.KEYS.registFGUI();
 
 		// auto add pkg UIBattle
+		BoardBattleWin.KEYS.registFGUI();
+		ItemBattleDamageRankContent.KEYS.registFGUI();
+		ItemBattleReward.KEYS.registFGUI();
 		ItemBattleExp.KEYS.registFGUI();
 		ItemBattleDamageRank.KEYS.registFGUI();
 		ItemBattleTurretSelect.KEYS.registFGUI();
@@ -131,6 +134,10 @@ public class GFGUIControl : FGUIControl
 		BoardBattlePause.KEYS.registFGUI();
 		ItemSelectCardContent.KEYS.registFGUI();
 		ItemBattleInfo.KEYS.registFGUI();
+		ItemSelectCardPutContent.KEYS.registFGUI();
+		ItemCardReselectBtn.KEYS.registFGUI();
+		UIBattleNew.KEYS.registFGUI();
+		ItemBattleSelectPedestal.KEYS.registFGUI();
 		ItemSelectCard.KEYS.registFGUI();
 		ItemBattleViewBtn.KEYS.registFGUI();
 		ItemCardChangeBtn.KEYS.registFGUI();
@@ -165,6 +172,8 @@ public class GFGUIControl : FGUIControl
 		LayerTrain.KEYS.registFGUI();
 
 		// auto add pkg BoardMonster
+		BoardNewMonster.KEYS.registFGUI();
+		ItemNewMonsterDesc.KEYS.registFGUI();
 		BoardMonster.KEYS.registFGUI();
 		ItemMonsterInfo.KEYS.registFGUI();
 		BoardLevelMonsterInfo.KEYS.registFGUI();

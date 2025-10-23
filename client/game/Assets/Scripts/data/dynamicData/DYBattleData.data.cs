@@ -8,22 +8,39 @@ using UnityEngine;
 public class EnumSysBattleState
 {
     public const int none = 0;
+    
+    // 初始化
     public const int init = 1;
+    
+    // 开始战斗
     public const int beginBattle = 2;
+    
+    // 战斗中
     public const int inBattle = 3;
+    
+    // 暂停
     public const int pauseBattle = 4;
-    public const int endBattle = 5;
-    public const int move = 6;
-    public const int finish = 7;
-    public const int destory = 8;
-}
+    
+    // 三选一
+    public const int selectCard = 5;
+    
+    // 建造炮台
+    public const int newTurret = 6;
+    
+    // 战斗结束
+    public const int endBattle = 7;
+    
+    public const int move = 8;
+    public const int finish = 9;
+    
+    // 销毁战斗
+    public const int destory = 10;
+    
+    // 查看战斗信息
+    public const int viewBattleInfo = 11;
 
-/// <summary>
-/// UI2战斗参数
-/// </summary>
-public class UI2BattleParam
-{
-    public int type;
+    // 选基座
+    public const int selectPedestal = 12;
 }
 
 
@@ -128,6 +145,80 @@ public class BattleTurretItemData
     // 类型
     public int type;
     
-    // buff数
-    public int buffCount;
+    // 选择次数
+    public int selectCount;
+}
+
+/// <summary>
+/// 战斗基座数据
+/// </summary>
+public class BattlePedestalItemData
+{
+    // 基座Id
+    public int id;
+
+    // 炮台类型
+    public int turretType;
+
+    // 位置
+    public Vector2 pos;
+
+    // 卡牌显示的坐标
+    public Vector2 cardPos;
+    
+    // 战斗单位唯一Id
+    public int unitSerialId;
+}
+
+/// <summary>
+/// 战斗卡牌数据
+/// </summary>
+public class BattleCardData
+{
+    // 已选卡牌数
+    public int cardCount;
+
+    // 刷新次数
+    public int refreshCount;
+
+    // 已建炮台数
+    public int turrentCount;
+    
+    // 炮塔Id
+    public SList<int> turretIdList = new ();
+
+    // 炮塔
+    public SMap<int, BattleTurretItemData> turretItemMap = new();
+
+    // 可选择的卡牌Id
+    public SList<int> canSelectCardIdList = new SList<int>();
+
+    // 卡牌选择次数
+    public SMap<int, int> cardSelectCountMap = new SMap<int, int>();
+    
+    // 选择卡牌Id
+    public int selectCardId;
+    
+    // 是否高级刷新
+    public bool isHighRefresh;
+    
+    // 已选高级卡数量 
+    public int selectHighCardCount = 0;
+
+    // 是否刷新
+    public bool isRefresh = false;
+
+    // 是否重选能力
+    public bool isReSelect = false;
+    
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void destroyBattle()
+    {
+        turretIdList.clear();
+        turretItemMap.clear();
+        canSelectCardIdList.clear();
+        cardSelectCountMap.clear();
+    }
 }

@@ -10,6 +10,10 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.init);
         }
+        else if (sysState == EnumSysBattleState.beginBattle) // 战斗开始
+        {
+            _stateHelper.alterState(EnumBattleState.beginBattle);
+        }
         else if (sysState == EnumSysBattleState.inBattle) // 战斗中
         {
             _stateHelper.alterState(EnumBattleState.battleIn);
@@ -17,6 +21,26 @@ public partial class BattleUIManager
         else if (sysState == EnumSysBattleState.endBattle) // 战斗结束
         {
             _stateHelper.alterState(EnumBattleState.endBattle);
+        }
+        else if (sysState == EnumSysBattleState.selectCard) // 三选一
+        {
+            _stateHelper.alterState(EnumBattleState.selectCard);
+        }
+        else if (sysState == EnumSysBattleState.newTurret) // 建造炮台
+        {
+            _stateHelper.alterState(EnumBattleState.newTurret);
+        }
+        else if (sysState == EnumSysBattleState.viewBattleInfo) // 查看战斗信息
+        {
+            _stateHelper.alterState(EnumBattleState.viewBattleInfo);
+        }
+        else if (sysState == EnumSysBattleState.selectPedestal) // 选基座
+        {
+            _stateHelper.alterState(EnumBattleState.selectPedestal);
+        }
+        else if (sysState == EnumSysBattleState.pauseBattle) // 暂停
+        {
+            _stateHelper.alterState(EnumBattleState.pauseBattle);
         }
     }
 }

@@ -400,7 +400,7 @@ public partial class LayerMainLogic
     public void startBattle()
     {
         DYBattleData.shareData().isUIBattleStart = true;
-        UIBattleLogic.show();
+        UIBattleNewLogic.show();
     }
     
     /// <summary>

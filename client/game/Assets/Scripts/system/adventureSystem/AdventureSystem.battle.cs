@@ -9,7 +9,6 @@ public partial class AdventureSystem
     [BindSysEvent]
     public void onLevelBattleStart(EventBattleLevelStartData evt)
     {
-        DYBattleData.shareData().isUIBattleStart = true;
         DYBattleData.shareData().battleMode = EnumBattleMode.level;
         DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
         {

@@ -13,6 +13,18 @@ public class BattleEndStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
+
+        var battleData = DYBattleData.shareData();
+
+        if (battleData.battleResult == 1)
+        {
+            battleData.rewardList = AdventureSystemUtils.getLevelWinReward(DYBattleData.shareData().level);
+            battleData.starCount = AdventureSystemUtils.getLevelBattleStarCount();    
+        }
+        else if (battleData.battleResult == 2)
+        {
+            battleData.rewardList = AdventureSystemUtils.getLevelPauseReward(DYBattleData.shareData().level);
+        }
     }
 
     public override void doUpdate(int dt)

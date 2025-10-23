@@ -5,5 +5,6 @@ public class LevelBattleModeInitStateObj : BaseBattleModelObj
 {
     public override void doEnter()
     {
+        base.doEnter();
     }
 }
