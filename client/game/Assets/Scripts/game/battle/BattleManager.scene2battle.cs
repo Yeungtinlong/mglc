@@ -139,6 +139,7 @@ public partial class BattleManager
             heroId = param.heroId,
             pos = param.pos,
             firePosArr = param.firePosArr,
+            pgFirePos = param.pgFirePos,
         });
         param.unit = unit;
     }

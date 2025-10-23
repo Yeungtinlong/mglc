@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
@@ -227,127 +226,12 @@ public partial class BattleEmiterItemManager
     /// <param name="itemData"></param>
     public void createDamage(EmitItemData itemData)
     {
-        var tmpHp = itemData.targetUnit.hp;
-        var dhpResultData = BattleDamageUtils.getAttributeDPH(new DPHBattleDamageParam()
+        BattleManager.instance.damageManager.addDamage(new DamageItemData()
         {
-            atkPkg = itemData.sourceUnit.pkg,
-            defPkg = itemData.targetUnit.pkg,
+            atkUnit = itemData.sourceUnit,
+            defUnit = itemData.targetUnit,
+            damageType = itemData.damageType,
         });
-        var damageVal = -(int)dhpResultData.damageVal;
-        itemData.targetUnit.changeHp(damageVal);
-        var isDie = tmpHp > 0 && itemData.targetUnit.isDie;
-        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-        {
-            type = Battle2SceneType.beAtk,
-            serialId = itemData.targetUnit.unitSerialId,
-            curHp = itemData.targetUnit.hp,
-            val = damageVal,
-            isDie = isDie,
-        });
-        
-        // 伤害来自英雄
-        if (itemData.sourceUnit.isHero)
-        {
-            // 普攻伤害
-            if (BattleDamageType.isPg(itemData.damageType))
-            {
-                var rageVal = (int)(Math.Abs(damageVal) / itemData.sourceUnit.heroData.baseAtkVal * GConstant.Rage);
-                if (rageVal > 0)
-                {
-                    itemData.sourceUnit.heroData.addRageVal(rageVal);
-                    
-                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                    {
-                        type = Battle2SceneType.refreshHeroSkill,
-                        id = itemData.sourceUnit.unitId,
-                        intVal = itemData.sourceUnit.heroData.rageVal,
-                    });
-                }
-            }
-        }
-        
-        // 死亡
-        if (isDie)
-        {
-            handleDie(itemData);
-        }
-
-        // 伤害统计
-        var tmpDamageVal = MathF.Abs(damageVal);
-        if (tmpDamageVal > 0)
-        {
-            updateDamageStat(itemData.sourceUnit, tmpDamageVal);
-        }
-    }
-
-    /// <summary>
-    /// 死亡
-    /// </summary>
-    /// <param name="itemData"></param>
-    public void handleDie(EmitItemData itemData)
-    {
-        itemData.targetUnit.isEntry = false;
-        itemData.targetUnit.canDestroy = true;
-
-        if (itemData.targetUnit.isMonster)
-        {
-            DYBattleData.shareData().monsterNum -= 1;
-            if (DYBattleData.shareData().monsterNum < 0)
-            {
-                DYBattleData.shareData().monsterNum = 0;
-            }
-            
-            DYBattleData.shareData().killMonsterNum += 1;
-            
-            // 刷新经验
-            BattleDataUtil.updateBattleExpData(itemData.targetUnit.exp);
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.refreshExp,
-            });
-                
-            // 刷新怪物数量
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.refreshMonsterNum,
-            });
-
-            // 灵魂球
-            if (itemData.targetUnit.soulNum > 0)
-            {
-                DYBattleData.shareData().soulBallNum += itemData.targetUnit.soulNum;
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.refreshRes,
-                });
-            }
-        }
-    }
-    
-    /// <summary>
-    /// 伤害统计
-    /// </summary>
-    /// <param name="sourceUnit"></param>
-    /// <param name="damageVal"></param>
-    public void updateDamageStat(BaseUnit sourceUnit, float damageVal)
-    {
-        if (sourceUnit == null || sourceUnit.damageNpcId == 0 ||
-            (sourceUnit.npcType != NPCType.hero && sourceUnit.npcType != NPCType.turret))
-        {
-            return;
-        }
-
-        var npcId = sourceUnit.damageNpcId;
-        if (!DYBattleData.shareData().statMap.tryGetValue(npcId, out var statItem))
-        {
-            statItem = new BattleDamageStatItem()
-            {
-                npcId = npcId,
-                val = 0
-            };
-        }
-        statItem.val += damageVal;
-        DYBattleData.shareData().statMap[npcId] = statItem;
     }
     
     /// <summary>

@@ -28,6 +28,9 @@ public partial class BattleManager
     // 站台
     public BattleTrainStationManager stationManager;
     
+    // 伤害
+    public BattleDamageManager damageManager;
+    
     // 战斗处理
     public BattleHandle battleHandle;
 
@@ -53,6 +56,7 @@ public partial class BattleManager
         emiterItemManager = new BattleEmiterItemManager();
         platformManager = new BattlePlatformManager();
         stationManager = new BattleTrainStationManager();
+        damageManager = new BattleDamageManager();
         unitPoolMgr = new BaseUnitPoolMgr();
         
         // 接受UI事件
@@ -104,6 +108,7 @@ public partial class BattleManager
             emiterItemManager?.onUpdate(delay);
             platformManager?.onUpdate(delay);
             stationManager?.onUpdate(delay);
+            damageManager?.onUpdate(delay);
         }
     }
 

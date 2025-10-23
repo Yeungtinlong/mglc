@@ -2,6 +2,13 @@ using UnityEngine;
 
 public class UnitUI : MonoBehaviour
 {
+    [Header("发射点")]
+    // 发射点
+    public GameObject firePos;
+
+    // 普攻发射点
+    public GameObject pgFirePos;
+    
     // 英雄Id
     [HideInInspector]
     public int heroId;
@@ -9,9 +16,6 @@ public class UnitUI : MonoBehaviour
     // 所在位置
     [HideInInspector]
     public int pos;
-
-    // 发射点
-    public GameObject firePos;
     
     // 动画
     private Animator _ani;
@@ -31,7 +35,6 @@ public class UnitUI : MonoBehaviour
         }
         else if (param.skillType == EnumBattleSkillType.bd) // 被动
         {
-            
         }
         else if (param.skillType == EnumBattleSkillType.dz) // 大招
         {

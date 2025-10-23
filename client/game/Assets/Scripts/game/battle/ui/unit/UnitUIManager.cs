@@ -76,6 +76,7 @@ public class UnitUIManager : MonoBehaviour
                 heroId = heroId,
                 pos = heroObj.transform.position,
                 firePosArr = firePosArr,
+                pgFirePos = unitUI.pgFirePos.transform.position, 
             };
             BattleManager.instance.scene2BattleAction?.Invoke(param);
             

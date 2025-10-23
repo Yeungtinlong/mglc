@@ -58,6 +58,9 @@ public class CreateHeroParam
     
     // 发射位置
     public Vector2[] firePosArr;
+    
+    // 普攻发射点
+    public Vector2 pgFirePos;
 }
 
 /// <summary>
@@ -144,6 +147,9 @@ public class Scene2BattleParam
     
     // 开火点
     public Vector2[] firePosArr;
+
+    // 普攻发射点
+    public Vector2 pgFirePos;
     
     // 单位
     public BaseUnit unit;
@@ -459,4 +465,19 @@ public class BattleTrainState
     public const int openWindow = 7;
     // 进站前(延迟进站, UI效果用的)
     public const int beforeStation = 8;
+}
+
+/// <summary>
+/// 单个伤害
+/// </summary>
+public class DamageItemData
+{
+    // 攻击者
+    public BaseUnit atkUnit;
+    
+    // 被攻击者
+    public BaseUnit defUnit;
+
+    // 伤害类型
+    public int damageType;
 }
