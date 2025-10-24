@@ -50,6 +50,8 @@ public partial class LayerShopLogic : BaseLogic
     /// </summary>
     public void refreshUI()
     {
+        model.gTop.visible = false;
+        
         setLeftTime();
         
         refreshLeftTime(0);
@@ -59,6 +61,11 @@ public partial class LayerShopLogic : BaseLogic
         refreshShopUI();
         
         refreshResUI();
+        
+        addTimeOutFunc(() =>
+        {
+            model.contentAni.Play();
+        }, 50);
     }
 
     /// <summary>

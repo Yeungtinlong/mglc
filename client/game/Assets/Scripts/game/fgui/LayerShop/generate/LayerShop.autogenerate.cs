@@ -39,6 +39,7 @@ public class LayerShop : BaseModel
     public GGraph topGra;
     public GGraph bottomGra;
     public GGraph bottom1Gra;
+    public Transition contentAni;
     public LayerShop(string subName) : base(subName)
     {
     }
@@ -51,19 +52,20 @@ public class LayerShop : BaseModel
         {
             if (subName == KEYS.none)
             {
-                diamondComp = (ItemResNewAdd)GetChildAt(2);
-                goldComp = (ItemResNewAdd)GetChildAt(3);
-                adComp = (ItemResNew)GetChildAt(4);
-                gTop = (GGroup)GetChildAt(5);
-                dayRewardTitleLb = (FGUITextField)GetChildAt(8);
-                timeLb = (FGUITextField)GetChildAt(9);
-                dayRewardShopList = (GList)GetChildAt(10);
-                dayRewardBtn = (ItemShopDayRewardBtn)GetChildAt(11);
-                shopList = (GList)GetChildAt(12);
-                gContent = (GGroup)GetChildAt(13);
-                topGra = (GGraph)GetChildAt(14);
-                bottomGra = (GGraph)GetChildAt(15);
-                bottom1Gra = (GGraph)GetChildAt(16);
+                diamondComp = (ItemResNewAdd)GetChildAt(3);
+                goldComp = (ItemResNewAdd)GetChildAt(4);
+                adComp = (ItemResNew)GetChildAt(5);
+                gTop = (GGroup)GetChildAt(6);
+                dayRewardTitleLb = (FGUITextField)GetChildAt(9);
+                timeLb = (FGUITextField)GetChildAt(10);
+                dayRewardShopList = (GList)GetChildAt(11);
+                dayRewardBtn = (ItemShopDayRewardBtn)GetChildAt(12);
+                shopList = (GList)GetChildAt(13);
+                gContent = (GGroup)GetChildAt(14);
+                topGra = (GGraph)GetChildAt(15);
+                bottomGra = (GGraph)GetChildAt(16);
+                bottom1Gra = (GGraph)GetChildAt(17);
+                contentAni = GetTransitionAt(0);
             }
         }
         catch (Exception e)

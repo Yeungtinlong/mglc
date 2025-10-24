@@ -4,9 +4,12 @@
     <image id="n2_kcus" name="n2" src="kcus2" fileName="textures/bg_sdbg.png" xy="0,144" size="750,1190">
       <relation target="" sidePair="bottom-bottom"/>
     </image>
-    <image id="n1_kcus" name="n1" src="kcus3" fileName="textures/bg_shangdians.png" xy="0,-262">
-      <relation target="n2_kcus" sidePair="bottom-top"/>
+    <image id="n1_kcus" name="n1" src="kcus3" fileName="textures/bg_shangdians.png" xy="0,-261">
+      <relation target="n48_k7ei" sidePair="bottom-bottom"/>
     </image>
+    <graph id="n48_k7ei" name="n48" xy="155,59" size="1,1" type="rect">
+      <relation target="n44_k7ei" sidePair="bottom-bottom"/>
+    </graph>
     <component id="n41_kcus" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="43,19" group="n47_k7ei"/>
     <component id="n42_kcus" name="goldComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="258,19" group="n47_k7ei"/>
     <component id="n43_kcus" name="adComp" src="kcusl" fileName="ItemResNew@style1.xml" pkg="qqeb7ivj" xy="467,21" group="n47_k7ei"/>
@@ -34,14 +37,20 @@
     <group id="n16_kcus" name="gContent" xy="64,321" size="622,842" advanced="true">
       <relation target="n46_k7ei" sidePair="bottom-bottom"/>
     </group>
-    <graph id="n44_k7ei" name="topGra" xy="747,0" size="100,750" type="rect">
+    <graph id="n44_k7ei" name="topGra" xy="747,0" size="100,750" visible="false" type="rect">
       <relation target="" sidePair="bottomext-bottom%"/>
     </graph>
-    <graph id="n45_k7ei" name="bottomGra" xy="747,750" size="100,584" type="rect">
+    <graph id="n45_k7ei" name="bottomGra" xy="747,750" size="100,584" visible="false" type="rect">
       <relation target="n44_k7ei" sidePair="height-height%,top-bottom"/>
     </graph>
-    <graph id="n46_k7ei" name="bottom1Gra" xy="847,750" size="100,238" type="rect">
+    <graph id="n46_k7ei" name="bottom1Gra" xy="847,750" size="100,238" visible="false" type="rect">
       <relation target="n45_k7ei" sidePair="height-height%,top-top"/>
     </graph>
   </displayList>
+  <transition name="contentAni">
+    <item time="0" type="Visible" target="n47_k7ei" value="true"/>
+    <item time="0" type="XY" target="n16_kcus" tween="true" startValue="-,1371" endValue="64,321" duration="8" ease="Custom" customEase="2,0,0,0.5025,-0.0175,0.4741118,1.121612,1,2,0.5625002,1.21,0.6508885,1.298388,0.5975,0.94,1,0,1,1"/>
+    <item time="0" type="XY" target="n47_k7ei" tween="true" startValue="-,-210,0.057,-0.157" endValue="43,19" duration="8" ease="Elastic.InOut"/>
+    <item time="8" type="Visible" target="n47_k7ei" value="true"/>
+  </transition>
 </component>
