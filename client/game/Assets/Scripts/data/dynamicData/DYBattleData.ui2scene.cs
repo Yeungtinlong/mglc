@@ -70,6 +70,9 @@ public class UI2SceneType
 
     // 刷新资源
     public const int refreshRes = 15;
+    
+    // 进入游戏
+    public const int enterGame = 16;
 }
 
 /// <summary>

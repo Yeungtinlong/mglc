@@ -18,6 +18,11 @@ public partial class LayerMainLogic : BaseLogic
         model.topGra.visible = false;
         model.bottomGra.visible = false;
         model.bottom1Gra.visible = false;
+        
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.enterGame
+        });
     }
 
     public override void onBindUIEvent()

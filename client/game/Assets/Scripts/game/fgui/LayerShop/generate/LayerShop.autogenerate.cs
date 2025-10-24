@@ -26,7 +26,19 @@ public class LayerShop : BaseModel
     }
     public LayerShopLogic logic => (LayerShopLogic) _logic;
 
-    public FGUITextField titleLb;
+    public ItemResNewAdd diamondComp;
+    public ItemResNewAdd goldComp;
+    public ItemResNew adComp;
+    public GGroup gTop;
+    public FGUITextField dayRewardTitleLb;
+    public FGUITextField timeLb;
+    public GList dayRewardShopList;
+    public ItemShopDayRewardBtn dayRewardBtn;
+    public GList shopList;
+    public GGroup gContent;
+    public GGraph topGra;
+    public GGraph bottomGra;
+    public GGraph bottom1Gra;
     public LayerShop(string subName) : base(subName)
     {
     }
@@ -39,7 +51,19 @@ public class LayerShop : BaseModel
         {
             if (subName == KEYS.none)
             {
-                titleLb = (FGUITextField)GetChildAt(0);
+                diamondComp = (ItemResNewAdd)GetChildAt(2);
+                goldComp = (ItemResNewAdd)GetChildAt(3);
+                adComp = (ItemResNew)GetChildAt(4);
+                gTop = (GGroup)GetChildAt(5);
+                dayRewardTitleLb = (FGUITextField)GetChildAt(8);
+                timeLb = (FGUITextField)GetChildAt(9);
+                dayRewardShopList = (GList)GetChildAt(10);
+                dayRewardBtn = (ItemShopDayRewardBtn)GetChildAt(11);
+                shopList = (GList)GetChildAt(13);
+                gContent = (GGroup)GetChildAt(14);
+                topGra = (GGraph)GetChildAt(15);
+                bottomGra = (GGraph)GetChildAt(16);
+                bottom1Gra = (GGraph)GetChildAt(17);
             }
         }
         catch (Exception e)

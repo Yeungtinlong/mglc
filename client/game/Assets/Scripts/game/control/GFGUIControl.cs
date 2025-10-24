@@ -103,6 +103,8 @@ public class GFGUIControl : FGUIControl
 		ItemEffectObj.KEYS.registFGUI();
 		ItemRes.KEYS.registFGUI();
 		ItemResAdd.KEYS.registFGUI();
+		ItemResNewAdd.KEYS.registFGUI();
+		ItemResNew.KEYS.registFGUI();
 		ItemReward.KEYS.registFGUI();
 		ItemRes1.KEYS.registFGUI();
 		ItemFuncBtn.KEYS.registFGUI();
@@ -163,6 +165,12 @@ public class GFGUIControl : FGUIControl
 		LayerGame.KEYS.registFGUI();
 
 		// auto add pkg LayerShop
+		ItemShopDayRewardBtn.KEYS.registFGUI();
+		ItemShopDayReward.KEYS.registFGUI();
+		ItemShopDiamonBuyBtn.KEYS.registFGUI();
+		ItemShopShareBtn.KEYS.registFGUI();
+		ItemShopReward.KEYS.registFGUI();
+		ItemShopAdBuyBtn.KEYS.registFGUI();
 		LayerShop.KEYS.registFGUI();
 
 		// auto add pkg LayerTurret

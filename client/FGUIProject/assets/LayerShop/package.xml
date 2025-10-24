@@ -2,6 +2,23 @@
 <packageDescription id="112n83yx">
   <resources>
     <component id="rdox0" name="LayerShop.xml" path="/" exported="true"/>
+    <image id="kcus1" name="商店-1334.png" path="/textures/"/>
+    <image id="kcus2" name="bg_sdbg.png" path="/textures/" scale="9grid" scale9grid="185,1146,374,23"/>
+    <image id="kcus3" name="bg_shangdians.png" path="/textures/" scale="9grid" scale9grid="186,33,374,36"/>
+    <image id="kcus6" name="商店-1667.png" path="/textures/"/>
+    <image id="kcus7" name="bg_shangdbg1.png" path="/textures/"/>
+    <image id="kcus8" name="bg_shangdianb2.png" path="/textures/"/>
+    <image id="kcus9" name="bg_shangdianb3.png" path="/textures/"/>
+    <component id="kcusa" name="ItemShopDayRewardBtn.xml" path="/"/>
+    <image id="kcusb" name="bg_shangdianb4.png" path="/textures/" scale="9grid" scale9grid="29,22,58,18"/>
+    <image id="kcusc" name="icon_sdjinbi.png" path="/textures/"/>
+    <component id="kcusd" name="ItemShopDayReward.xml" path="/"/>
+    <component id="kcuse" name="ItemShopDiamonBuyBtn.xml" path="/"/>
+    <component id="kcusf" name="ItemShopShareBtn.xml" path="/"/>
+    <component id="kcusg" name="ItemShopBuyOver.xml" path="/"/>
+    <component id="kcush" name="ItemShopReward.xml" path="/"/>
+    <component id="kcusi" name="ItemShopAdBuyBtn.xml" path="/"/>
+    <image id="kcusj" name="icon_8zhe.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

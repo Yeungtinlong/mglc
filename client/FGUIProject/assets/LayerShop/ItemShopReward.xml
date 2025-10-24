@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="177,225">
+  <controller name="btnController" pages="0,diamond,1,ad,2,share,3,over" selected="3">
+    <remark page="0" value="钻石"/>
+    <remark page="1" value="广告"/>
+    <remark page="2" value="分享"/>
+    <remark page="3" value="已售罊"/>
+  </controller>
+  <displayList>
+    <image id="n17_kcus" name="n17" src="kcus9" fileName="textures/bg_shangdianb3.png" xy="0,0"/>
+    <image id="n18_kcus" name="n18" src="kcusb" fileName="textures/bg_shangdianb4.png" xy="30,44"/>
+    <text id="n19_kcus" name="nameLb" xy="63,11" pivot="0.5,0.5" size="46,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="金币"/>
+    <loader id="n20_kcus" name="iconLoader" xy="40,40" size="100,100" url="ui://112n83yxkcusc" clearOnPublish="true"/>
+    <text id="n21_kcus" name="numLb" xy="93,105" pivot="1,0" size="49,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="1000"/>
+    <component id="n22_kcus" name="diamondBuyBtn" src="kcuse" fileName="ItemShopDiamonBuyBtn.xml" xy="30,154">
+      <gearDisplay controller="btnController" pages="0"/>
+    </component>
+    <component id="n25_kcus" name="shareBuyBtn" src="kcusf" fileName="ItemShopShareBtn.xml" xy="30,154">
+      <gearDisplay controller="btnController" pages="2"/>
+    </component>
+    <component id="n31_kcus" name="buyOverBtn" src="kcusg" fileName="ItemShopBuyOver.xml" xy="30,154" touchable="false" grayed="true">
+      <gearDisplay controller="btnController" pages="3"/>
+    </component>
+    <component id="n32_kcus" name="adBuyBtn" src="kcusi" fileName="ItemShopAdBuyBtn.xml" xy="30,154">
+      <gearDisplay controller="btnController" pages="1"/>
+    </component>
+    <image id="n33_kcus" name="n33" src="kcusj" fileName="textures/icon_8zhe.png" xy="-13,26" group="n34_kcus"/>
+    <text id="n35_kcus" name="disacountLb" xy="10,43" pivot="0.5,0.5" size="39,32" group="n34_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="22" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="8折"/>
+    <group id="n34_kcus" name="gDiscount" xy="-13,26" size="79,53" advanced="true"/>
+  </displayList>
+</component>

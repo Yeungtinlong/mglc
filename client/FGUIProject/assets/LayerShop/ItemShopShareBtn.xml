@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="120,49" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n25_kcus" name="n25" src="tyyioy1om6" fileName="textures/ic_2j_lvsean.png" pkg="qqeb7ivj" xy="0,0" scale="0.6,0.6"/>
+    <image id="n28_kcus" name="n28" src="kcus4" fileName="textures/icon_fenxiang.png" pkg="qqeb7ivj" xy="18,7" group="n29_kcus" scale="0.6,0.6"/>
+    <text id="n27_kcus" name="priceLb" xy="55,10" size="42,28" group="n29_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="免费"/>
+    <group id="n29_kcus" name="gMid" xy="18,7" size="79,60" advanced="true">
+      <relation target="" sidePair="center-center"/>
+    </group>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

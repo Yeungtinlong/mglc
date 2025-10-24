@@ -328,7 +328,7 @@ public class EnumCurrencyType
     public const int ad = 1;
     
     // 钻石
-    public const int diamond = 1;
+    public const int diamond = 2;
 }
 
 /// <summary>

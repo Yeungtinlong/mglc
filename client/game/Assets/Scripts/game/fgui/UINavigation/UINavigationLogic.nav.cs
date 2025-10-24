@@ -45,6 +45,7 @@ public partial class UINavigationLogic : BaseLogic
             if (LayerShopLogic.logic != null)
             {
                 LayerShopLogic.logic.model.visible = true;
+                LayerShopLogic.logic.refreshUI();
             }
             else
             {

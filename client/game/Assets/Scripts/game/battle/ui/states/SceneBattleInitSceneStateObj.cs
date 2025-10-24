@@ -49,7 +49,8 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
         // 英雄 
         initHero();
         
-        BattleUIManager.instance.uguiUIPedestal.initPedestalData();
+        targetObject.uguiUIBattle.initBattle();
+        targetObject.uguiUIPedestal.initPedestalData();
         
         targetObject.levelObj = obj;
         overCb?.Invoke();

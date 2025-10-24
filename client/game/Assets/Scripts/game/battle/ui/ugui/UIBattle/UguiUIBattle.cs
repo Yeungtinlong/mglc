@@ -151,6 +151,21 @@ public partial class UguiUIBattle : MonoBehaviour
     }
 
     /// <summary>
+    /// 进入游戏
+    /// </summary>
+    public void enterGame()
+    {
+        uiCanClick(false);
+    }
+
+    public void initBattle()
+    {
+        uiCanClick(true);
+        
+        autoBtn.isOn = false;
+    }
+    
+    /// <summary>
     /// 三选一界面显示时
     /// </summary>
     public void showSelectCard()

@@ -83,6 +83,13 @@
     <image id="kcus4" name="icon_fenxiang.png" path="/textures/" exported="true"/>
     <component id="kcusoy1omd" name="ItemShareBtn.xml" path="/" exported="true"/>
     <image id="kcusoy1ome" name="bg_jianglix.png" path="/textures/" exported="true"/>
+    <image id="kcusoy1omf" name="2.png" path="/textures/" exported="true"/>
+    <image id="kcusoy1omg" name="bg_shangdk.png" path="/textures/" exported="true"/>
+    <image id="kcusoy1omh" name="icon_huobi+.png" path="/textures/" exported="true"/>
+    <component id="kcusoy1omi" name="ItemResNewAddBtn.xml" path="/" exported="true"/>
+    <component id="kcusoy1omj" name="ItemResNew.xml" path="/" exported="true"/>
+    <component id="kcusk" name="ItemResNewAdd.xml" path="/" exported="true"/>
+    <component id="kcusl" name="ItemResNew@style1.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

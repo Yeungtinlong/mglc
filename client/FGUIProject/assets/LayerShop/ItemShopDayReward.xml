@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="118,117">
+  <displayList>
+    <image id="n12_kcus" name="n12" src="kcusb" fileName="textures/bg_shangdianb4.png" xy="0,7" size="118,110"/>
+    <loader id="n13_kcus" name="iconLoader" xy="6,0" size="100,100" scale="1.05,1.05" url="ui://112n83yxkcusc" fill="scaleFree" clearOnPublish="true"/>
+    <text id="n14_kcus" name="numLb" xy="52,83" pivot="1,0" size="53,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="1000"/>
+  </displayList>
+</component>

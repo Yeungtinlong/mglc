@@ -75,6 +75,10 @@ public partial class BattleUIManager
         {
             instance.uguiUIBattle.refreshRes();
         }
+        else if (param.type == UI2SceneType.enterGame) // 进入游戏
+        {
+            instance.uguiUIBattle.enterGame();
+        }
     }
 
     /// <summary>

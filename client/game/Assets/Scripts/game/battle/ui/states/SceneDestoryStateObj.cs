@@ -7,6 +7,8 @@ public class SceneDestoryStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
         
+        targetObject.uguiUIBattle.uiCanClick(false);
+        
         targetObject.destroyBattle();
     }
 

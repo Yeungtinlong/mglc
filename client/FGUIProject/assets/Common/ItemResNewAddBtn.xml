@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="25,28" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n36_kcus" name="n36" src="kcusoy1omh" fileName="textures/icon_huobi+.png" xy="0,0"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>
