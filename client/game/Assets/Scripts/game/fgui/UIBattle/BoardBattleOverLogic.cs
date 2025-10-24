@@ -25,7 +25,6 @@ public partial class BoardBattleOverLogic : BaseLogic
         base.onDispose();
         
         // 战斗结束, 弹出结算界面
-        
-        UIBattleNewLogic.logic.exitBattle();
+        BoardBattleFailLogic.show();
     }
 }

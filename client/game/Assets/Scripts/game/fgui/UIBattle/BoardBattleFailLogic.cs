@@ -1,10 +1,3 @@
-/** This is an automatically generated class by FairyGUI. Please do not modify it. **/
-
-using ShineEngine;
-using ShineEngine;
-using FairyGUI;
-using FairyGUI.Utils;
-
 public partial class BoardBattleFailData : IShowData
 {
 
@@ -17,6 +10,8 @@ public partial class BoardBattleFailLogic : BaseLogic
         
         model.rewardDescLb.text = GLanguageConfig.getText("yihuodejiangli");
         model.retryBtn.iconLoader.url = GItemConfig.getG(EnumResType.energy).icon1;
+        
+        config.isBackDispose = false;
     }
 
     public override void onBindUIEvent()
@@ -90,6 +85,8 @@ public partial class BoardBattleFailLogic : BaseLogic
     /// </summary>
     public void onRetry()
     {
+        UIBattleNewLogic.logic.exitBattle();
+        
         // 战斗进行中
         if (DYBattleData.shareData().isUIBattleStart)
         {

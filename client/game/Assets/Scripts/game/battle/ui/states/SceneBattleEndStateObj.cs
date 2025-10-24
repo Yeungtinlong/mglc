@@ -7,6 +7,8 @@ public class SceneBattleEndStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
 
+        DYBattleData.shareData().isUIBattleStart = false;
+        
         if (DYBattleData.shareData().battleResult == 1)
         {
             DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
