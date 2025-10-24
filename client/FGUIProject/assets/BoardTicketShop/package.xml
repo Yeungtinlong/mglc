@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="uffsyas7">
+  <resources>
+    <component id="k7ei0" name="BoardTicketShop.xml" path="/" exported="true"/>
+    <image id="k7ei1" name="售票处字号-1334.png" path="/textures/"/>
+    <image id="k7ei2" name="bg_shoupiaoc.png" path="/textures/"/>
+    <image id="k7ei3" name="ic_shoupiaodb.png" path="/textures/"/>
+    <component id="k7ei5" name="ItemTicketShop.xml" path="/"/>
+    <component id="k7ei6" name="BoardTicketBuy.xml" path="/" exported="true"/>
+    <image id="k7ei7" name="车票字号.png" path="/textures/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

@@ -13,11 +13,7 @@
     <image id="kcusb" name="bg_shangdianb4.png" path="/textures/" scale="9grid" scale9grid="29,22,58,18"/>
     <image id="kcusc" name="icon_sdjinbi.png" path="/textures/"/>
     <component id="kcusd" name="ItemShopDayReward.xml" path="/"/>
-    <component id="kcuse" name="ItemShopDiamonBuyBtn.xml" path="/"/>
-    <component id="kcusf" name="ItemShopShareBtn.xml" path="/"/>
-    <component id="kcusg" name="ItemShopBuyOver.xml" path="/"/>
     <component id="kcush" name="ItemShopReward.xml" path="/"/>
-    <component id="kcusi" name="ItemShopAdBuyBtn.xml" path="/"/>
     <image id="kcusj" name="icon_8zhe.png" path="/textures/"/>
   </resources>
   <publish name=""/>

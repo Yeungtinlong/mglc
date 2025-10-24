@@ -6,7 +6,7 @@ using FairyGUI.Utils;
 using UnityEngine;
 using ShineEngine;
 
-public class ItemShopDiamonBuyBtn : BaseButtonModel
+public class ItemShopAdBuyBtn : BaseButtonModel
 {
 
     public class KEYS
@@ -14,26 +14,26 @@ public class ItemShopDiamonBuyBtn : BaseButtonModel
         public const string none = "none";
         public static SMap < string, string > uuidDict = new SMap<string, string>(1)
         {
-            { "none", "ui://112n83yxkcuse" }
+            { "none", "ui://qqeb7ivjkcusi" }
         };
         public static void registFGUI()
         {
-            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemShopDiamonBuyBtn(KEYS.none));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemShopAdBuyBtn(KEYS.none));
         }
     }
     public static string URL(string subModelName = KEYS.none)
     {
         return KEYS.uuidDict[subModelName];
     }
-    public ItemShopDiamonBuyBtnLogic logic => (ItemShopDiamonBuyBtnLogic) _logic;
+    public ItemShopAdBuyBtnLogic logic => (ItemShopAdBuyBtnLogic) _logic;
 
     public FGUILoader iconLoader;
     public FGUITextField priceLb;
     public GGroup gMid;
 
-    public ItemShopDiamonBuyBtn(string subName) : base(subName)
+    public ItemShopAdBuyBtn(string subName) : base(subName)
     {
-        _logic = new ItemShopDiamonBuyBtnLogic(subName);
+        _logic = new ItemShopAdBuyBtnLogic(subName);
         _logic.bindModel(this);
         GameC.fgui.addItemLogic((ItemLogic)_logic);
     }
@@ -67,26 +67,26 @@ public class ItemShopDiamonBuyBtn : BaseButtonModel
     }
 
     /** 创建对象 */
-    public static ItemShopDiamonBuyBtn create(string subModelName = ItemShopDiamonBuyBtn.KEYS.none)
+    public static ItemShopAdBuyBtn create(string subModelName = ItemShopAdBuyBtn.KEYS.none)
     {
-        string uuid = ItemShopDiamonBuyBtn.URL(subModelName);
+        string uuid = ItemShopAdBuyBtn.URL(subModelName);
         if (string.IsNullOrEmpty(uuid))
         {
-            Ctrl.errorLog("[ItemShopDiamonBuyBtn.create] 找不到 指定 model ：" + subModelName);
+            Ctrl.errorLog("[ItemShopAdBuyBtn.create] 找不到 指定 model ：" + subModelName);
             return null;
         }
-        return UIPackage.CreateObjectFromURL(uuid) as ItemShopDiamonBuyBtn;
+        return UIPackage.CreateObjectFromURL(uuid) as ItemShopAdBuyBtn;
     }
 
 }
 
-public partial class ItemShopDiamonBuyBtnLogic : ItemLogic
+public partial class ItemShopAdBuyBtnLogic : ItemLogic
 {
 
     /** 模块类型从定义 */
-    public ItemShopDiamonBuyBtn model => (ItemShopDiamonBuyBtn) _model;
+    public ItemShopAdBuyBtn model => (ItemShopAdBuyBtn) _model;
 
-    public ItemShopDiamonBuyBtnLogic(string subModelName = "none"):base("ItemShopDiamonBuyBtn",subModelName)
+    public ItemShopAdBuyBtnLogic(string subModelName = "none"):base("ItemShopAdBuyBtn",subModelName)
     {
     }
 

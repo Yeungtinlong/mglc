@@ -12,16 +12,16 @@
     <text id="n19_kcus" name="nameLb" xy="63,11" pivot="0.5,0.5" size="46,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="金币"/>
     <loader id="n20_kcus" name="iconLoader" xy="40,40" size="100,100" url="ui://112n83yxkcusc" clearOnPublish="true"/>
     <text id="n21_kcus" name="numLb" xy="93,105" pivot="1,0" size="49,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="1000"/>
-    <component id="n22_kcus" name="diamondBuyBtn" src="kcuse" fileName="ItemShopDiamonBuyBtn.xml" xy="30,154">
+    <component id="n22_kcus" name="diamondBuyBtn" src="kcuse" fileName="ItemShopDiamonBuyBtn.xml" xy="30,154" pkg="qqeb7ivj">
       <gearDisplay controller="btnController" pages="0"/>
     </component>
-    <component id="n25_kcus" name="shareBuyBtn" src="kcusf" fileName="ItemShopShareBtn.xml" xy="30,154">
+    <component id="n25_kcus" name="shareBuyBtn" src="kcusf" fileName="ItemShopShareBtn.xml" xy="30,154" pkg="qqeb7ivj">
       <gearDisplay controller="btnController" pages="2"/>
     </component>
-    <component id="n31_kcus" name="buyOverBtn" src="kcusg" fileName="ItemShopBuyOver.xml" xy="30,154" touchable="false" grayed="true">
+    <component id="n31_kcus" name="buyOverBtn" src="kcusg" fileName="ItemShopBuyOver.xml" xy="30,154" touchable="false" grayed="true" pkg="qqeb7ivj">
       <gearDisplay controller="btnController" pages="3"/>
     </component>
-    <component id="n32_kcus" name="adBuyBtn" src="kcusi" fileName="ItemShopAdBuyBtn.xml" xy="30,154">
+    <component id="n32_kcus" name="adBuyBtn" src="kcusi" fileName="ItemShopAdBuyBtn.xml" xy="30,154" pkg="qqeb7ivj">
       <gearDisplay controller="btnController" pages="1"/>
     </component>
     <image id="n33_kcus" name="n33" src="kcusj" fileName="textures/icon_8zhe.png" xy="-13,26" group="n34_kcus"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="749,747">
+<component size="749,747" opaque="false">
   <controller name="stateController" pages="0,lock,1,unlock" selected="0">
     <remark page="0" value="未解锁"/>
     <remark page="1" value="解锁"/>

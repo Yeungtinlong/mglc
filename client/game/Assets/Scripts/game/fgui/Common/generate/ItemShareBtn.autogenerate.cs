@@ -6,7 +6,7 @@ using FairyGUI.Utils;
 using UnityEngine;
 using ShineEngine;
 
-public class ItemShopAdBuyBtn : BaseButtonModel
+public class ItemShareBtn : BaseButtonModel
 {
 
     public class KEYS
@@ -14,26 +14,25 @@ public class ItemShopAdBuyBtn : BaseButtonModel
         public const string none = "none";
         public static SMap < string, string > uuidDict = new SMap<string, string>(1)
         {
-            { "none", "ui://112n83yxkcusi" }
+            { "none", "ui://qqeb7ivjkcusoy1omd" }
         };
         public static void registFGUI()
         {
-            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemShopAdBuyBtn(KEYS.none));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemShareBtn(KEYS.none));
         }
     }
     public static string URL(string subModelName = KEYS.none)
     {
         return KEYS.uuidDict[subModelName];
     }
-    public ItemShopAdBuyBtnLogic logic => (ItemShopAdBuyBtnLogic) _logic;
+    public ItemShareBtnLogic logic => (ItemShareBtnLogic) _logic;
 
-    public FGUILoader iconLoader;
-    public FGUITextField priceLb;
-    public GGroup gMid;
+    public GImage bgImg;
+    public GGroup gInfo;
 
-    public ItemShopAdBuyBtn(string subName) : base(subName)
+    public ItemShareBtn(string subName) : base(subName)
     {
-        _logic = new ItemShopAdBuyBtnLogic(subName);
+        _logic = new ItemShareBtnLogic(subName);
         _logic.bindModel(this);
         GameC.fgui.addItemLogic((ItemLogic)_logic);
     }
@@ -53,9 +52,8 @@ public class ItemShopAdBuyBtn : BaseButtonModel
         {
             if (subName == KEYS.none)
             {
-                iconLoader = (FGUILoader)GetChildAt(1);
-                priceLb = (FGUITextField)GetChildAt(2);
-                gMid = (GGroup)GetChildAt(3);
+                bgImg = (GImage)GetChildAt(0);
+                gInfo = (GGroup)GetChildAt(3);
             }
         }
         catch (Exception e)
@@ -67,26 +65,26 @@ public class ItemShopAdBuyBtn : BaseButtonModel
     }
 
     /** 创建对象 */
-    public static ItemShopAdBuyBtn create(string subModelName = ItemShopAdBuyBtn.KEYS.none)
+    public static ItemShareBtn create(string subModelName = ItemShareBtn.KEYS.none)
     {
-        string uuid = ItemShopAdBuyBtn.URL(subModelName);
+        string uuid = ItemShareBtn.URL(subModelName);
         if (string.IsNullOrEmpty(uuid))
         {
-            Ctrl.errorLog("[ItemShopAdBuyBtn.create] 找不到 指定 model ：" + subModelName);
+            Ctrl.errorLog("[ItemShareBtn.create] 找不到 指定 model ：" + subModelName);
             return null;
         }
-        return UIPackage.CreateObjectFromURL(uuid) as ItemShopAdBuyBtn;
+        return UIPackage.CreateObjectFromURL(uuid) as ItemShareBtn;
     }
 
 }
 
-public partial class ItemShopAdBuyBtnLogic : ItemLogic
+public partial class ItemShareBtnLogic : ItemLogic
 {
 
     /** 模块类型从定义 */
-    public ItemShopAdBuyBtn model => (ItemShopAdBuyBtn) _model;
+    public ItemShareBtn model => (ItemShareBtn) _model;
 
-    public ItemShopAdBuyBtnLogic(string subModelName = "none"):base("ItemShopAdBuyBtn",subModelName)
+    public ItemShareBtnLogic(string subModelName = "none"):base("ItemShareBtn",subModelName)
     {
     }
 

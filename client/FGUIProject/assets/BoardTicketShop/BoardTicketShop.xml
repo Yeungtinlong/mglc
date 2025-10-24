@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="689,972" designImage="ui://uffsyas7k7ei1" designImageOffsetX="-36" designImageOffsetY="-206">
+  <displayList>
+    <image id="n1_k7ei" name="n1" src="sztfoy1ola" fileName="textures/bg_2j_diban.png" pkg="qqeb7ivj" xy="32,541" size="633,410"/>
+    <image id="n0_k7ei" name="n0" src="k7ei2" fileName="textures/bg_shoupiaoc.png" xy="-11,-43"/>
+    <text id="n2_k7ei" name="titleLb" xy="285,70" size="127,55" font="ui://qqeb7ivjta6eeaaa33" fontSize="41" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="售票处"/>
+    <component id="n19_k7ei" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="601,70"/>
+    <list id="n18_k7ei" name="shopList" xy="92,600" size="517,312" layout="row" colGap="34" defaultItem="ui://uffsyas7k7ei5">
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

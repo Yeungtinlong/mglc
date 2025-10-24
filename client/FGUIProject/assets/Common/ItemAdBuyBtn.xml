@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,82" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n14_k7ei" name="n14" src="tyyioy1om6" fileName="textures/ic_2j_lvsean.png" xy="0,0"/>
+    <image id="n18_k7ei" name="n18" src="tyyioy1om7" fileName="textures/icon_kanshipin.png" xy="22,20" group="n17_k7ei"/>
+    <text id="n16_k7ei" name="priceLb" xy="76,19" size="100,43" group="n17_k7ei" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="100(1)"/>
+    <group id="n17_k7ei" name="gInfo" xy="22,19" size="154,43" advanced="true">
+      <relation target="" sidePair="center-center"/>
+    </group>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

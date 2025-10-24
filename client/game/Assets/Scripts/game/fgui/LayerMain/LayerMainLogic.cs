@@ -36,6 +36,12 @@ public partial class LayerMainLogic : BaseLogic
         // 章节
         onChapterBindUIEvent();
         
+        // 售票处(体力)
+        model.energyComp.addBtn.onClick.Set(() =>
+        {
+            BoardTicketShopLogic.show();
+        });
+        
         // 测试
         onTestBindUIEvent();
     }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,893">
+<component size="750,893" opaque="false">
   <displayList>
     <component id="n21_rdox" name="chapterIconComp" src="upueo" fileName="ItemMainChapterIcon.xml" xy="0,0" group="n45_rdox"/>
     <component id="n8_rdox" name="rankBtn" src="rdoxoy1okr" fileName="ItemRankBtn.xml" pkg="qqeb7ivj" xy="605,55" size="118,129" group="n13_rdox"/>
