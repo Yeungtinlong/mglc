@@ -13,18 +13,17 @@
     <group id="n47_k7ei" name="gTop" xy="43,19" size="569,51" advanced="true">
       <relation target="n44_k7ei" sidePair="bottom-bottom"/>
     </group>
-    <image id="n5_kcus" name="n5" src="kcus7" fileName="textures/bg_shangdbg1.png" xy="64,324" group="n16_kcus"/>
-    <image id="n4_kcus" name="n4" src="kcus8" fileName="textures/bg_shangdianb2.png" xy="64,401" group="n16_kcus"/>
-    <text id="n6_kcus" name="dayRewardTitleLb" xy="295,344" pivot="0.5,0.5" size="160,53" group="n16_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="39" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="每日领取"/>
-    <text id="n7_kcus" name="timeLb" xy="246,425" size="259,35" group="n16_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#87180e" align="center" text="刷新时间剩余08:16:03"/>
-    <list id="n15_kcus" name="dayRewardShopList" xy="158,457" size="443,122" group="n16_kcus" layout="row" colGap="43" defaultItem="ui://112n83yxkcusd" autoClearItems="true">
+    <image id="n5_kcus" name="n5" src="kcus7" fileName="textures/bg_shangdbg1.png" xy="64,321" group="n16_kcus"/>
+    <image id="n4_kcus" name="n4" src="kcus8" fileName="textures/bg_shangdianb2.png" xy="64,398" group="n16_kcus"/>
+    <text id="n6_kcus" name="dayRewardTitleLb" xy="295,341" pivot="0.5,0.5" size="160,53" group="n16_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="39" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="每日领取"/>
+    <text id="n7_kcus" name="timeLb" xy="246,422" size="259,35" group="n16_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#87180e" align="center" text="刷新时间剩余08:16:03"/>
+    <list id="n15_kcus" name="dayRewardShopList" xy="158,454" size="443,122" group="n16_kcus" layout="row" colGap="43" defaultItem="ui://112n83yxkcusd" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <component id="n9_kcus" name="dayRewardBtn" src="kcusa" fileName="ItemShopDayRewardBtn.xml" xy="281,589" group="n16_kcus"/>
-    <component id="n17_kcus" name="n17" src="kcush" fileName="ItemShopReward.xml" xy="69,702" group="n16_kcus"/>
-    <list id="n35_kcus" name="shopList" xy="68,703" size="616,463" group="n16_kcus" layout="flow_hz" lineGap="9" colGap="42" defaultItem="ui://112n83yxkcush" autoClearItems="true">
+    <component id="n9_kcus" name="dayRewardBtn" src="kcusa" fileName="ItemShopDayRewardBtn.xml" xy="281,586" group="n16_kcus"/>
+    <list id="n35_kcus" name="shopList" xy="68,700" size="616,463" group="n16_kcus" layout="flow_hz" lineGap="9" colGap="42" defaultItem="ui://112n83yxkcush" autoClearItems="true">
       <item/>
       <item/>
       <item/>
@@ -32,7 +31,7 @@
       <item/>
       <item/>
     </list>
-    <group id="n16_kcus" name="gContent" xy="64,324" size="622,842" advanced="true">
+    <group id="n16_kcus" name="gContent" xy="64,321" size="622,842" advanced="true">
       <relation target="n46_k7ei" sidePair="bottom-bottom"/>
     </group>
     <graph id="n44_k7ei" name="topGra" xy="747,0" size="100,750" type="rect">

@@ -20,6 +20,9 @@ public partial class LayerShopLogic : BaseLogic
         model.dayRewardBtn.text = GLanguageConfig.getText("meirilingqu");
         
         addIntervalFunc(refreshLeftTime, 200);
+
+        model.diamondComp.addBtn.visible = false;
+        model.goldComp.addBtn.visible = false;
     }
 
     public override void onBindUIEvent()

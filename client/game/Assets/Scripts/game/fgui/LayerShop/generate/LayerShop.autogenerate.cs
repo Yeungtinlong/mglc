@@ -59,11 +59,11 @@ public class LayerShop : BaseModel
                 timeLb = (FGUITextField)GetChildAt(9);
                 dayRewardShopList = (GList)GetChildAt(10);
                 dayRewardBtn = (ItemShopDayRewardBtn)GetChildAt(11);
-                shopList = (GList)GetChildAt(13);
-                gContent = (GGroup)GetChildAt(14);
-                topGra = (GGraph)GetChildAt(15);
-                bottomGra = (GGraph)GetChildAt(16);
-                bottom1Gra = (GGraph)GetChildAt(17);
+                shopList = (GList)GetChildAt(12);
+                gContent = (GGroup)GetChildAt(13);
+                topGra = (GGraph)GetChildAt(14);
+                bottomGra = (GGraph)GetChildAt(15);
+                bottom1Gra = (GGraph)GetChildAt(16);
             }
         }
         catch (Exception e)
