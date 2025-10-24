@@ -1,6 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1667">
+<component size="750,1334" designImage="ui://17jkdhz6k7ei6">
   <displayList>
-    <text id="n1_rdox" name="titleLb" xy="254,507" pivot="0.5,0.5" size="277,53" font="ui://qqeb7ivjta6eeaaa33" fontSize="39" color="#dbf1f4" align="center" strokeColor="#000000" strokeSize="5" text="这是防御塔界面"/>
+    <image id="n3_k7ei" name="n3" src="k7ei1" fileName="textures/bg_fangyutabg.png" xy="0,-166" size="750,1667">
+      <relation target="" sidePair="middle-middle"/>
+    </image>
+    <component id="n4_k7ei" name="goldComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="46,59" group="n19_k7ei"/>
+    <group id="n19_k7ei" name="gTop" xy="46,59" size="187,51" advanced="true">
+      <relation target="n22_k7ei" sidePair="bottom-bottom"/>
+    </group>
+    <image id="n5_k7ei" name="n5" src="k7ei2" fileName="textures/bg_fytbz.png" xy="8,197" size="731,646" group="n18_k7ei"/>
+    <list id="n12_k7ei" name="turretList" xy="50,230" size="659,542" group="n18_k7ei" layout="flow_hz" lineGap="38" colGap="13" defaultItem="ui://17jkdhz6k7ei8" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <text id="n6_k7ei" name="levelLb" xy="236,851" size="276,43" group="n18_k7ei" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" align="center" ubb="true" strokeColor="#000000" strokeSize="3" text="建筑总等级：[color=#ecec01]174[/color]级"/>
+    <group id="n18_k7ei" name="gContent" xy="8,197" size="731,696" advanced="true">
+      <relation target="n24_k7ei" sidePair="bottom-bottom"/>
+    </group>
+    <component id="n13_k7ei" name="levelBtn" src="k7ei9" fileName="ImteTurretLevelBtn.xml" xy="223,984" group="n20_k7ei"/>
+    <group id="n20_k7ei" name="gBottom" xy="223,984" size="304,120" advanced="true">
+      <relation target="" sidePair="bottom-bottom"/>
+    </group>
+    <graph id="n22_k7ei" name="topGra" xy="754,0" size="100,750" type="rect">
+      <relation target="" sidePair="bottomext-bottom%"/>
+    </graph>
+    <graph id="n23_k7ei" name="bottomGra" xy="754,750" size="100,584" type="rect">
+      <relation target="n22_k7ei" sidePair="height-height%,top-bottom"/>
+    </graph>
+    <graph id="n24_k7ei" name="bottom1Gra" xy="854,750" size="100,238" type="rect">
+      <relation target="n23_k7ei" sidePair="height-height%,top-top"/>
+    </graph>
   </displayList>
 </component>

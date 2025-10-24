@@ -36,8 +36,8 @@ public class GKeyboardControl : KeyboardControl
                 // BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.move);
                 // BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.selectCard);
 
-                DYBattleData.shareData().rewardList = AdventureSystemUtils.getLevelWinReward(AdventureSystemUtils.curLevelId);
-                BoardBattleWinLogic.show();
+                DYBattleData.shareData().rewardList = AdventureSystemUtils.getLevelPauseReward(AdventureSystemUtils.curLevelId);
+                BoardBattleFailLogic.show();
                 break;
             }
             case KeyCode.Q:

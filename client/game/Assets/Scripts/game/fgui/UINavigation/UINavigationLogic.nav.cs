@@ -56,6 +56,7 @@ public partial class UINavigationLogic : BaseLogic
         {
             if (LayerTurretLogic.logic != null)
             {
+                LayerTurretLogic.logic.refreshUI();
                 LayerTurretLogic.logic.model.visible = true;
             }
             else

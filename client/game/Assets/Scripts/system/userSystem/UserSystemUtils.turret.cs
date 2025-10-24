@@ -112,7 +112,7 @@ public static partial class UserSystemUtils
     public static int getTurrentLevelCostResCount(int level)
     {
         GTurretLevelConfig levelConfig = null;
-        foreach (var id in GTurretLevelConfigEx.idList)
+        foreach (var id in GTurretConfigEx.idList)
         {
             levelConfig = GTurretLevelConfig.getG(id);
             if (levelConfig.id >= level)

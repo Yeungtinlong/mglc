@@ -1,13 +1,18 @@
-/** This is an automatically generated class by FairyGUI. Please do not modify it. **/
-
-using ShineEngine;
-using FairyGUI;
-using FairyGUI.Utils;
-
 public partial class ItemResNewAddLogic : ItemLogic
 {
-    public override void onShow()
+    public int resId;
+
+    public override void onBindUIEvent()
     {
-        // Ctrl.log("[ItemResNewAdd] model 显示完成 ...");
+        base.onBindUIEvent();
+        
+        model.addBtn.onClick.Set(() => { });
+    }
+
+    public void refreshUI(int resId)
+    {
+        this.resId = resId;
+        model.resComp.iconLoader.url = GItemConfig.getG(resId).icon1;
+        model.resComp.numLb.text = ResSystemUtils.getResCount(resId).ToString();
     }
 }

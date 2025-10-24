@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="304,120" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n13_k7ei" name="n13" src="rdoxoy1ol3" fileName="textures/icon_lvse.png" pkg="qqeb7ivj" xy="0,0"/>
+    <text id="n14_k7ei" name="levelDescLb" xy="97,4" size="112,38" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#ffffff" align="center" ubb="true" strokeColor="#000000" strokeSize="3" text="随机升级"/>
+    <image id="n15_k7ei" name="n15" src="k7ei3" fileName="textures/ic_anbg.png" pkg="qqeb7ivj" xy="89,52"/>
+    <image id="n16_k7ei" name="n16" src="keruoy1olr" fileName="textures/1.png" pkg="qqeb7ivj" xy="55,45"/>
+    <text id="n17_k7ei" name="numLb" xy="106,50" size="132,40" font="ui://qqeb7ivjta6eeaaa33" fontSize="29" color="#ffffff" align="center" ubb="true" autoSize="none" strokeColor="#000000" strokeSize="2" text="1800"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

@@ -99,6 +99,7 @@
     <component id="k7eioy1oml" name="ItemOverBuyBtn.xml" path="/" exported="true"/>
     <image id="k7eioy1omm" name="车票字号.png" path="/textures/"/>
     <image id="k7eioy1omn" name="icon_suipian.png" path="/textures/" exported="true"/>
+    <image id="k7ei3" name="ic_anbg.png" path="/textures/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

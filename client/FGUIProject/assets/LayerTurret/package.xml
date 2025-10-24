@@ -2,6 +2,14 @@
 <packageDescription id="17jkdhz6">
   <resources>
     <component id="rdox0" name="LayerTurret.xml" path="/" exported="true"/>
+    <image id="k7ei1" name="bg_fangyutabg.png" path="/textures/" scale="9grid" scale9grid="0,236,749,1224"/>
+    <image id="k7ei2" name="bg_fytbz.png" path="/textures/" scale="9grid" scale9grid="42,27,34,37"/>
+    <image id="k7ei4" name="ic_huikuai.png" path="/textures/"/>
+    <image id="k7ei5" name="ic_suo.png" path="/textures/"/>
+    <image id="k7ei6" name="防御塔字号-1334.png" path="/textures/"/>
+    <image id="k7ei7" name="110101.png" path="/textures/"/>
+    <component id="k7ei8" name="ItemTurret.xml" path="/"/>
+    <component id="k7ei9" name="ImteTurretLevelBtn.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
