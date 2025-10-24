@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="239,310">
+  <controller name="btnController" pages="1,diamond,3,ad,0,share,4,over" selected="0">
+    <remark page="0" value="钻石"/>
+    <remark page="1" value="广告"/>
+    <remark page="2" value="分享"/>
+    <remark page="3" value="已售罊"/>
+  </controller>
+  <displayList>
+    <image id="n3_k7ei" name="n3" src="k7ei3" fileName="textures/ic_shoupiaodb.png" xy="0,0"/>
+    <image id="n7_k7ei" name="n7" src="keruoy1olo" fileName="textures/1_hui.png" pkg="qqeb7ivj" xy="39,32" scale="0.7,0.7"/>
+    <loader id="n9_k7ei" name="iconLoader" xy="59,48" size="144,144" scale="0.7,0.7" url="ui://qqeb7ivjkeruoy1olq" clearOnPublish="true"/>
+    <text id="n10_k7ei" name="numLb" xy="124,120" pivot="1,0" size="43,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="10"/>
+    <component id="n13_k7ei" name="shareBtn" src="kcusoy1omd" fileName="ItemShareBtn.xml" pkg="qqeb7ivj" xy="18,202">
+      <gearDisplay controller="btnController" pages="0"/>
+      <Button title="免费"/>
+    </component>
+    <component id="n14_k7ei" name="diamondBtn" src="k7ei4" fileName="ItemDiamondBuyBtn.xml" pkg="qqeb7ivj" xy="18,202">
+      <gearDisplay controller="btnController" pages="1"/>
+    </component>
+    <component id="n15_k7ei" name="adBtn" src="k7eioy1omk" fileName="ItemAdBuyBtn.xml" pkg="qqeb7ivj" xy="18,202">
+      <gearDisplay controller="btnController" pages="3"/>
+    </component>
+    <component id="n16_k7ei" name="overBtn" src="k7eioy1oml" fileName="ItemOverBuyBtn.xml" pkg="qqeb7ivj" xy="18,202" touchable="false" grayed="true">
+      <gearDisplay controller="btnController" pages="4"/>
+    </component>
+  </displayList>
+</component>

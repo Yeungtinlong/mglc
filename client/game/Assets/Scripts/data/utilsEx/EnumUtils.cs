@@ -100,6 +100,12 @@ public static class EnumBattleState
     
     // 暂停
     public const int pauseBattle = 15;
+
+    // 显示怪物
+    public const int showMonster = 16;
+    
+    // 显示新怪物
+    public const int showNewMonster = 17;
 }
 
 #if UNITY_EDITOR

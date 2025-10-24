@@ -181,36 +181,17 @@ public partial class LayerShopLogic : BaseLogic
             
             // 钻石
             itemShop.diamondBuyBtn.onClick.Set(() => { 
-                var shopEvt = EventShopBuyData.create();
-                shopEvt.type = 1;
-                shopEvt.id = shopConfig.id;
-                shopEvt.dispatch(() =>
-                {
-                    if (shopEvt.code == ErrorCode.ERROR_CODE_OK)
-                    {
-                        refreshShopUI();
-                    }
-                    else
-                    {
-                        TopTextInfoLogic.show(shopEvt.message);
-                    }
-                });
+                shopBuy(shopConfig);
             });
             
             // 广告
             itemShop.adBuyBtn.onClick.Set(() => { 
-                var shopEvt = EventShopBuyData.create();
-                shopEvt.type = 1;
-                shopEvt.id = shopConfig.id;
-                shopEvt.dispatch(refreshShopUI);
+                shopBuy(shopConfig);
             });
             
             // 广告
             itemShop.shareBuyBtn.onClick.Set(() => { 
-                var shopEvt = EventShopBuyData.create();
-                shopEvt.type = 1;
-                shopEvt.id = shopConfig.id;
-                shopEvt.dispatch(refreshShopUI);
+                shopBuy(shopConfig);
             });
         };
         model.shopList.numItems = shopConfigList.Count;

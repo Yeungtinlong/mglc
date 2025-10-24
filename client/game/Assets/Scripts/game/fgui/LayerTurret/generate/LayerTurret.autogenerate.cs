@@ -26,7 +26,16 @@ public class LayerTurret : BaseModel
     }
     public LayerTurretLogic logic => (LayerTurretLogic) _logic;
 
-    public FGUITextField titleLb;
+    public ItemResNewAdd goldComp;
+    public GGroup gTop;
+    public GList turretList;
+    public FGUITextField levelLb;
+    public GGroup gContent;
+    public ImteTurretLevelBtn levelBtn;
+    public GGroup gBottom;
+    public GGraph topGra;
+    public GGraph bottomGra;
+    public GGraph bottom1Gra;
     public LayerTurret(string subName) : base(subName)
     {
     }
@@ -39,7 +48,16 @@ public class LayerTurret : BaseModel
         {
             if (subName == KEYS.none)
             {
-                titleLb = (FGUITextField)GetChildAt(0);
+                goldComp = (ItemResNewAdd)GetChildAt(1);
+                gTop = (GGroup)GetChildAt(2);
+                turretList = (GList)GetChildAt(4);
+                levelLb = (FGUITextField)GetChildAt(5);
+                gContent = (GGroup)GetChildAt(6);
+                levelBtn = (ImteTurretLevelBtn)GetChildAt(7);
+                gBottom = (GGroup)GetChildAt(8);
+                topGra = (GGraph)GetChildAt(9);
+                bottomGra = (GGraph)GetChildAt(10);
+                bottom1Gra = (GGraph)GetChildAt(11);
             }
         }
         catch (Exception e)

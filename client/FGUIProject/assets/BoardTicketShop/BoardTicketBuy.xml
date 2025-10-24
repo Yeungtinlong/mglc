@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="596,405" designImage="ui://uffsyas7k7ei7" designImageAlpha="0">
+  <controller name="btnController" pages="1,diamond,3,ad,0,share,4,over" selected="0">
+    <remark page="0" value="钻石"/>
+    <remark page="1" value="广告"/>
+    <remark page="2" value="分享"/>
+    <remark page="3" value="已售罊"/>
+  </controller>
+  <displayList>
+    <image id="n0_k7ei" name="n0" src="oexve" fileName="textures/bg_3j_diban.png" pkg="qqeb7ivj" xy="13,52" size="565,353"/>
+    <image id="n1_k7ei" name="n1" src="oexvf" fileName="textures/bg_3j_dibant.png" pkg="qqeb7ivj" xy="11,7"/>
+    <component id="n4_k7ei" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="511,-4"/>
+    <text id="n5_k7ei" name="titleLb" xy="255,18" size="78,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="车票"/>
+    <image id="n6_k7ei" name="n6" src="keruoy1olo" fileName="textures/1_hui.png" pkg="qqeb7ivj" xy="224,103" scale="0.7,0.7"/>
+    <loader id="n7_k7ei" name="iconLoader" xy="244,119" size="144,144" scale="0.7,0.7" url="ui://qqeb7ivjkeruoy1olq" clearOnPublish="true"/>
+    <text id="n8_k7ei" name="numLb" xy="309,191" pivot="1,0" size="43,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="10"/>
+    <component id="n9_k7ei" name="shareBtn" src="kcusoy1omd" fileName="ItemShareBtn.xml" pkg="qqeb7ivj" xy="195,296">
+      <gearDisplay controller="btnController" pages="0"/>
+      <Button title="免费"/>
+    </component>
+    <component id="n10_k7ei" name="diamondBtn" src="k7ei4" fileName="ItemDiamondBuyBtn.xml" pkg="qqeb7ivj" xy="195,296">
+      <gearDisplay controller="btnController" pages="1"/>
+    </component>
+    <component id="n11_k7ei" name="adBtn" src="k7eioy1omk" fileName="ItemAdBuyBtn.xml" pkg="qqeb7ivj" xy="195,296">
+      <gearDisplay controller="btnController" pages="3"/>
+    </component>
+    <component id="n12_k7ei" name="overBtn" src="k7eioy1oml" fileName="ItemOverBuyBtn.xml" pkg="qqeb7ivj" xy="195,296" touchable="false" grayed="true">
+      <gearDisplay controller="btnController" pages="4"/>
+    </component>
+    <text id="n13_k7ei" name="descLb" xy="225,250" pivot="1,0" size="142,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#392e22" align="center" text="用于挑战关卡"/>
+  </displayList>
+</component>

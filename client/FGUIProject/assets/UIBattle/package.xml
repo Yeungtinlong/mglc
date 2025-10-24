@@ -99,6 +99,11 @@
     <component id="kcus2h" name="ItemBattleDamageRankContent.xml" path="/"/>
     <component id="kcus2i" name="ItemBattleReward.xml" path="/"/>
     <image id="kcus2j" name="暂停界面-1334字号1.png" path="/textures/"/>
+    <component id="k7ei2k" name="BoardBattleFail.xml" path="/" exported="true"/>
+    <image id="k7ei2l" name="失败界面1334.png" path="/textures/"/>
+    <image id="k7ei2m" name="bg_shibai.png" path="/textures/"/>
+    <component id="k7ei2n" name="ItemBattleExitBtn.xml" path="/"/>
+    <component id="k7ei2o" name="ItemBattleRetryBtn.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

@@ -23,6 +23,5 @@ public partial class AdventureSystem
     [BindSysEvent]
     public void onLevelBattleExit(EventBattleLevelExitData evt)
     {
-        DYBattleData.shareData().isUIBattleStart = false;
     }
 }

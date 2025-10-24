@@ -24,6 +24,11 @@ public partial class BattleManager
     /// <param name="param"></param>
     public void handleHelperState(UI2BattleParam param)
     {
+        if (battleHandle == null || battleHandle.stateHelper == null)
+        {
+            return;
+        }
+        
         battleHandle.stateHelper.alterState(param.helperState);
     }
 }

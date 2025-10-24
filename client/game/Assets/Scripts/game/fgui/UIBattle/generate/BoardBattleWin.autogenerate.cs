@@ -33,7 +33,7 @@ public class BoardBattleWin : BaseModel
     public ItemBattleDamageRankContent damageRankComp;
     public ItemBattleReward rewardComp;
     public GButton okBtn;
-    public GButton shareBtn;
+    public ItemShareBtn shareBtn;
     public FGUITextField leftNumLb;
     public GGroup gShare;
     public BoardBattleWin(string subName) : base(subName)
@@ -55,7 +55,7 @@ public class BoardBattleWin : BaseModel
                 damageRankComp = (ItemBattleDamageRankContent)GetChildAt(4);
                 rewardComp = (ItemBattleReward)GetChildAt(5);
                 okBtn = (GButton)GetChildAt(6);
-                shareBtn = (GButton)GetChildAt(7);
+                shareBtn = (ItemShareBtn)GetChildAt(7);
                 leftNumLb = (FGUITextField)GetChildAt(8);
                 gShare = (GGroup)GetChildAt(9);
             }

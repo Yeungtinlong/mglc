@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="120,49" pivot="0.5,0.5" extention="Button">
-  <displayList>
-    <image id="n31_kcus" name="n31" src="tyyioy1om6" fileName="textures/ic_2j_lvsean.png" pkg="qqeb7ivj" xy="0,0" scale="0.6,0.6"/>
-    <text id="n33_kcus" name="n33" xy="27,10" size="61,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="已售罄"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
-</component>

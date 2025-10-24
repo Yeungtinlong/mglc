@@ -33,6 +33,7 @@ public class ItemReward : BaseButtonModel
     public FGUILoader bgLoader;
     public FGUILoader iconLoader;
     public FGUITextField numLb;
+    public GImage pieceImg;
 
     public ItemReward(string subName) : base(subName)
     {
@@ -59,12 +60,14 @@ public class ItemReward : BaseButtonModel
                 bgLoader = (FGUILoader)GetChildAt(0);
                 iconLoader = (FGUILoader)GetChildAt(1);
                 numLb = (FGUITextField)GetChildAt(2);
+                pieceImg = (GImage)GetChildAt(3);
             }
             else if (subName == KEYS.style1)
             {
                 bgLoader = (FGUILoader)GetChildAt(0);
                 iconLoader = (FGUILoader)GetChildAt(1);
                 numLb = (FGUITextField)GetChildAt(2);
+                pieceImg = (GImage)GetChildAt(3);
             }
         }
         catch (Exception e)

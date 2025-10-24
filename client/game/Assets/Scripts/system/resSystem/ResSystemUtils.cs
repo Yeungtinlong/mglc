@@ -73,7 +73,15 @@ public static partial class ResSystemUtils
         {
             var resId = packArr[0];
             var count = packArr[1];
-            resUpdate(resId, count);
+            if (resId == EnumResType.energy)
+            {
+                UserSystemUtils.updateEnergyCount(count);    
+            }
+            else 
+            {
+                resUpdate(resId, count);    
+            }
+
             reswardList.add(new RewardData() { rewardResId = resId, rewardNum = count });
         }
     }

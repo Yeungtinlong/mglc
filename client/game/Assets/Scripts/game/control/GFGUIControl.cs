@@ -103,8 +103,15 @@ public class GFGUIControl : FGUIControl
 		ItemEffectObj.KEYS.registFGUI();
 		ItemRes.KEYS.registFGUI();
 		ItemResAdd.KEYS.registFGUI();
+		ItemDiamondBuyBtn.KEYS.registFGUI();
+		ItemAdBuyBtn.KEYS.registFGUI();
+		ItemOverBuyBtn.KEYS.registFGUI();
+		ItemShopDiamonBuyBtn.KEYS.registFGUI();
+		ItemShopShareBtn.KEYS.registFGUI();
+		ItemShopAdBuyBtn.KEYS.registFGUI();
 		ItemResNewAdd.KEYS.registFGUI();
 		ItemResNew.KEYS.registFGUI();
+		ItemShareBtn.KEYS.registFGUI();
 		ItemReward.KEYS.registFGUI();
 		ItemRes1.KEYS.registFGUI();
 		ItemFuncBtn.KEYS.registFGUI();
@@ -115,6 +122,9 @@ public class GFGUIControl : FGUIControl
 		LayerHero.KEYS.registFGUI();
 
 		// auto add pkg UIBattle
+		BoardBattleFail.KEYS.registFGUI();
+		ItemBattleExitBtn.KEYS.registFGUI();
+		ItemBattleRetryBtn.KEYS.registFGUI();
 		BoardBattleWin.KEYS.registFGUI();
 		ItemBattleDamageRankContent.KEYS.registFGUI();
 		ItemBattleReward.KEYS.registFGUI();
@@ -167,13 +177,12 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg LayerShop
 		ItemShopDayRewardBtn.KEYS.registFGUI();
 		ItemShopDayReward.KEYS.registFGUI();
-		ItemShopDiamonBuyBtn.KEYS.registFGUI();
-		ItemShopShareBtn.KEYS.registFGUI();
 		ItemShopReward.KEYS.registFGUI();
-		ItemShopAdBuyBtn.KEYS.registFGUI();
 		LayerShop.KEYS.registFGUI();
 
 		// auto add pkg LayerTurret
+		ItemTurret.KEYS.registFGUI();
+		ImteTurretLevelBtn.KEYS.registFGUI();
 		LayerTurret.KEYS.registFGUI();
 
 		// auto add pkg LayerTrain
@@ -186,6 +195,11 @@ public class GFGUIControl : FGUIControl
 		ItemMonsterInfo.KEYS.registFGUI();
 		BoardLevelMonsterInfo.KEYS.registFGUI();
 		ItemLevelMonsterInfo.KEYS.registFGUI();
+
+		// auto add pkg BoardTicketShop
+		BoardTicketShop.KEYS.registFGUI();
+		ItemTicketShop.KEYS.registFGUI();
+		BoardTicketBuy.KEYS.registFGUI();
 
 		// auto add end
     }

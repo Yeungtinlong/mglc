@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,82" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n7_k7ei" name="n7" src="tyyioy1om6" fileName="textures/ic_2j_lvsean.png" pkg="qqeb7ivj" xy="0,0"/>
+    <text id="n8_k7ei" name="titleLb" xy="37,8" pivot="0.5,0.5" size="124,42" font="ui://qqeb7ivjta6eeaaa33" fontSize="30" color="#ffffff" align="center" ubb="true" strokeColor="#000000" strokeSize="2" text="重试本关"/>
+    <loader id="n9_k7ei" name="iconLoader" xy="71,48" size="50,50" scale="0.5,0.5" url="ui://qqeb7ivjkcusoy1omf" clearOnPublish="true"/>
+    <text id="n10_k7ei" name="numLb" xy="98,44" pivot="0.5,0.5" size="30,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#333333" align="center" ubb="true" text="x5"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="154,154">
+  <controller name="stateController" pages="0,lock,1,unlock" selected="0">
+    <remark page="0" value="未解锁"/>
+    <remark page="1" value="解锁"/>
+  </controller>
+  <displayList>
+    <image id="n10_k7ei" name="n10" src="k7ei4" fileName="textures/ic_huikuai.png" xy="2,2" group="n12_k7ei"/>
+    <image id="n11_k7ei" name="n11" src="k7ei5" fileName="textures/ic_suo.png" xy="39,33" group="n12_k7ei"/>
+    <group id="n12_k7ei" name="gLock" xy="2,2" size="148,148" advanced="true">
+      <gearDisplay controller="stateController" pages="0"/>
+    </group>
+    <image id="n7_k7ei" name="n7" src="keruoy1olo" fileName="textures/1_hui.png" pkg="qqeb7ivj" xy="9,7" group="n13_k7ei" scale="0.7,0.7"/>
+    <loader id="n8_k7ei" name="iconLoader" xy="-10,-10" size="195,195" group="n13_k7ei" scale="0.93,0.93" url="ui://17jkdhz6k7ei7" fill="scaleFree" clearOnPublish="true"/>
+    <text id="n9_k7ei" name="levelLb" xy="79,107" pivot="1,0" size="58,35" group="n13_k7ei" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" ubb="true" strokeColor="#000000" strokeSize="3" text="18级"/>
+    <group id="n13_k7ei" name="gUnlock" xy="-10,-10" size="219,217" advanced="true">
+      <gearDisplay controller="stateController" pages="1"/>
+    </group>
+  </displayList>
+</component>

@@ -13,6 +13,7 @@ public class UguiBattleItemNewMonster : MonoBehaviour
     // 怪物Id
     [HideInInspector]
     public int monsterId;
+    
     public void setItemData(int monsterId)
     {
         this.monsterId = monsterId;
@@ -31,12 +32,11 @@ public class UguiBattleItemNewMonster : MonoBehaviour
 
     public void onClick()
     {
-        DYBattleData.shareData().newMonsterIdList.removeObj(monsterId);
-        BattleUIManager.instance.uguiUIBattle.refreshNewMonster();
-        DYBattleData.shareData().scene2UIAction.Invoke(new Scene2UIParam()
+        DYBattleData.shareData().newMonsterId = monsterId;
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
         {
-            type = Scene2UIType.showNewMonster,
-            id = monsterId,
+            type = Scene2BattleType.helperState,
+            helperState = EnumSysBattleState.showNewMonster,
         });
     }
 }

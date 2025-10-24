@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,82" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n14_k7ei" name="n14" src="tyyioy1om6" fileName="textures/ic_2j_lvsean.png" xy="0,0"/>
+    <text id="n16_k7ei" name="priceLb" xy="51,19" pivot="0.5,0.5" size="97,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="已售罄"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

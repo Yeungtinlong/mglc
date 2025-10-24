@@ -58,7 +58,7 @@ public partial class BoardBattleWinLogic : BaseLogic
         model.rewardComp.logic.refreshUI();
         
         // 分享
-        model.shareController.selectedIndex = GPlayer.data.user.shareCount >= GConstant.LevelShareMax ? 0 : 1;
+        model.shareController.selectedIndex = GPlayer.data.user.battleShareCount >= GConstant.LevelShareMax ? 0 : 1;
 
         // 星星
         var starCount = DYBattleData.shareData().starCount;

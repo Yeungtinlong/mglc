@@ -98,6 +98,11 @@ public class ConstantUtils
     
     // 未开启
     public static string funcNoOpenTxt => "功能未开启";
+    
+    // 战斗进行中
+    public static string battleingTxt => "战斗进行中";
+    // 防御塔等级
+    public static string turretLevelTxt => "$1级";
     #endregion
     
 

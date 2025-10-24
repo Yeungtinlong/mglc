@@ -28,6 +28,6 @@ public partial class SDUserData : BaseSaveData
     // 炮台数据
     public TurretData turretData = new TurretData();
     
-    // 分享次数
-    public int shareCount = 0;
+    // 战斗分享次数
+    public int battleShareCount = 0;
 }
