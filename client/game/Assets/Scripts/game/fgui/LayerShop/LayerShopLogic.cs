@@ -119,12 +119,12 @@ public partial class LayerShopLogic : BaseLogic
         if (UserSystemUtils.isShopDayRewardCanReceive())
         {
             model.dayRewardBtn.enabled = true;
-            model.dayRewardBtn.text = GLanguageConfig.getText("meirilingqu");
+            model.dayRewardBtn.titleLb.text = GLanguageConfig.getText("meirilingqu");
         }
         else
         {
             model.dayRewardBtn.enabled = false;
-            model.dayRewardBtn.text = GLanguageConfig.getText("yishouqing");
+            model.dayRewardBtn.titleLb.text = GLanguageConfig.getText("yilingqu");
         }
     }
 
