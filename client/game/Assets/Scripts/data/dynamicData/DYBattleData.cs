@@ -77,6 +77,7 @@ public partial class DYBattleData : BaseDynamicData
 
     // 新怪物Id
     public SList<int> newMonsterIdList = new();
+    public int newMonsterId;
 
     // 怪物数量
     public int monsterNum;

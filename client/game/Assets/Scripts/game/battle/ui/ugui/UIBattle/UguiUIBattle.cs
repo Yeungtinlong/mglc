@@ -59,10 +59,10 @@ public partial class UguiUIBattle : MonoBehaviour
     /// </summary>
     public void onMonsterClick()
     {
-        btnStateClick(false);
-        DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+        BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
         {
-            type = Scene2UIType.showMonster
+            type = Scene2BattleType.helperState,
+            helperState = EnumSysBattleState.showMonster,
         });
     }
 

@@ -58,9 +58,10 @@ public partial class BoardMonsterLogic : BaseLogic
     {
         base.onDispose();
         
-        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
         {
-            type = UI2SceneType.closeMonster,
+            type = UI2BattleType.alterHelperState,
+            helperState = EnumSysBattleState.inBattle
         });
     }
 }

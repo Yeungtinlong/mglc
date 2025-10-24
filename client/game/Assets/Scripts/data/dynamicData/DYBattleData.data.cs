@@ -41,6 +41,12 @@ public class EnumSysBattleState
 
     // 选基座
     public const int selectPedestal = 12;
+    
+    // 显示怪物信息
+    public const int showMonster = 13;
+    
+    // 显示新怪
+    public const int showNewMonster = 14;
 }
 
 

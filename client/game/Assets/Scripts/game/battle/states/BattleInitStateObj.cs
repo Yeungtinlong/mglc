@@ -27,6 +27,7 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.killMonsterNum = 0;
         dyBattleData.totalMonsterNum = AdventureSystemUtils.getLevelTotalMonsterNum(AdventureSystemUtils.curLevelId);
         dyBattleData.newMonsterIdList = AdventureSystemUtils.getNewMonsterIdList();
+        dyBattleData.newMonsterId = 0;
         dyBattleData.cardData = new BattleCardData();
         dyBattleData.level = AdventureSystemUtils.curLevelId;
         dyBattleData.battleResult = 0;

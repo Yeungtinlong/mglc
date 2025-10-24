@@ -21,6 +21,8 @@ public class SceneBattleStateHelper : ASingleStateHelper<BattleUIManager>
         addStateObject(EnumBattleState.selectPedestal, new SceneSelectPedestalStateObj());
         addStateObject(EnumBattleState.destory, new SceneDestoryStateObj());
         addStateObject(EnumBattleState.pauseBattle, new ScenePauseStateObj());
+        addStateObject(EnumBattleState.showMonster, new SceneShowMonsterStateObj());
+        addStateObject(EnumBattleState.showNewMonster, new SceneShowNewMonsterStateObj());
         
         alterState(EnumBattleState.none);
     }

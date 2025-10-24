@@ -42,5 +42,13 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.pauseBattle);
         }
+        else if (sysState == EnumSysBattleState.showMonster) // 显示怪物
+        {
+            _stateHelper.alterState(EnumBattleState.showMonster);
+        }
+        else if (sysState == EnumSysBattleState.showNewMonster) // 显示新怪物
+        {
+            _stateHelper.alterState(EnumBattleState.showNewMonster);
+        }
     }
 }
