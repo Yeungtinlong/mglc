@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1161" designImage="ui://6xofei9fk7ei2l" designImageAlpha="0">
+  <controller name="shareController" pages="0,hide,1,show" selected="0">
+    <remark page="0" value="隐藏"/>
+    <remark page="1" value="显示"/>
+  </controller>
+  <displayList>
+    <image id="n0_k7ei" name="n0" src="k7ei2m" fileName="textures/bg_shibai.png" xy="145,3" group="n19_k7ei"/>
+    <text id="n1_k7ei" name="rewardDescLb" xy="314,370" pivot="0.5,0.5" size="119,33" group="n19_k7ei" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#6f8487" align="center" text="已获得奖励"/>
+    <image id="n2_k7ei" name="n2" src="sztf7" fileName="textures/bg_fjx.png" xy="138,408" size="474,36" group="n19_k7ei"/>
+    <component id="n4_k7ei" name="shareBtn" src="kcusoy1omd" fileName="ItemShareBtn.xml" pkg="qqeb7ivj" xy="134,802" group="n6_k7ei"/>
+    <text id="n5_k7ei" name="leftNumLb" xy="158,895" pivot="0.5,0.5" size="155,33" group="n6_k7ei" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" ubb="true" text="剩余次数：[color=#29bebe]3/3[/color]"/>
+    <group id="n6_k7ei" name="gShare" xy="134,802" size="200,126" group="n19_k7ei" advanced="true">
+      <gearDisplay controller="shareController" pages="1"/>
+    </group>
+    <component id="n7_k7ei" name="retryBtn" src="k7ei2o" fileName="ItemBattleRetryBtn.xml" xy="275,800" group="n19_k7ei">
+      <gearXY controller="shareController" pages="0" values="275,800" default="418,800"/>
+    </component>
+    <list id="n16_k7ei" name="rewardList" xy="137,492" size="477,291" group="n19_k7ei" layout="flow_hz" overflow="scroll" lineGap="28" colGap="29" defaultItem="ui://qqeb7ivjkeruoy1ols" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <component id="n17_k7ei" name="exitBtn" src="k7ei2n" fileName="ItemBattleExitBtn.xml" xy="324,1022" group="n19_k7ei"/>
+    <group id="n19_k7ei" name="gContent" xy="134,3" size="480,1143" advanced="true"/>
+  </displayList>
+</component>
