@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public partial class BattleEmiterItemManager
 {
@@ -59,7 +60,8 @@ public partial class BattleEmiterItemManager
                 // 直线飞行
                 var dir = itemData.direction;
                 pos += dir * (itemData.speed * delay);
-                updateEmitItemDataPos(itemData, pos);
+                // 0F是暂时先这么传的，具体需要改
+                updateEmitItemDataPos(itemData, pos, 0F);
 
                 // 处理子弹运行方向是否发生碰撞
                 handleDirection(itemData);
@@ -161,6 +163,10 @@ public partial class BattleEmiterItemManager
         var toTarget = targetPos - pos;
         var distance = toTarget.magnitude;
         var moveDistance = itemData.speed * delay;
+        
+        // 计算角度（弧度转角度）
+        float angle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg;
+        
         if (distance <= moveDistance)
         {
             // 直接命中目标
@@ -186,7 +192,7 @@ public partial class BattleEmiterItemManager
         {
             pos += toTarget.normalized * moveDistance;
         }
-        updateEmitItemDataPos(itemData, pos);
+        updateEmitItemDataPos(itemData, pos, angle);
     }
 
     /// <summary>
@@ -225,7 +231,7 @@ public partial class BattleEmiterItemManager
     /// </summary>
     /// <param name="itemData"></param>
     /// <param name="pos"></param>
-    public void updateEmitItemDataPos(EmitItemData itemData, Vector2 pos)
+    public void updateEmitItemDataPos(EmitItemData itemData, Vector2 pos, float angle)
     {
         itemData.itemPos = pos;
         if (!DYBattleData.shareData().posMap.TryGetValue(itemData.itemSerialId, out var posData))
@@ -239,7 +245,8 @@ public partial class BattleEmiterItemManager
         }
         else
         {
-            DYBattleData.shareData().posMap[itemData.itemSerialId].pos = pos;
+            posData.pos = pos;
+            posData.angle = angle;
         }
     }
 

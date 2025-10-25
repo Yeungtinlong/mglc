@@ -24,6 +24,7 @@ public class Bullet : MonoBehaviour
         if (DYBattleData.shareData().posMap.TryGetValue(serialId, out var posData))
         {
             transform.position = posData.pos;
+            transform.localEulerAngles = new Vector3(0, 0, posData.angle);
         }
     }
 }

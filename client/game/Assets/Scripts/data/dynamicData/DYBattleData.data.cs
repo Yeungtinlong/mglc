@@ -96,6 +96,9 @@ public class UnitPosData
     
     // 是否惊吓
     public bool isRage;
+    
+    // 角度
+    public float angle;
 }
 
 /// <summary>
