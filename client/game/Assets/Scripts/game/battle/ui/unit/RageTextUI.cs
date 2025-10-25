@@ -13,10 +13,6 @@ public class RageTextUI : MonoBehaviour
     // 显示剩余时间
     [HideInInspector]
     public float showLeftTime;
-
-    // Y偏移
-    [HideInInspector]
-    public float offsetY;
     
     private void Awake()
     {
@@ -37,6 +33,7 @@ public class RageTextUI : MonoBehaviour
         if (showLeftTime <= 0)
         {
             hide();
+            return;
         }
         
         showLeftTime -= Time.deltaTime;
@@ -44,8 +41,9 @@ public class RageTextUI : MonoBehaviour
         {
             if (BattleUIManager.instance.objDict.TryGetValue(monsterUnitSerialId, out var monsterObj))
             {
+                var monsterComp = monsterObj.GetComponent<Monster>();
                 var tmpPos = monsterObj.transform.position;
-                transform.position = new Vector2(tmpPos.x, tmpPos.y + offsetY);
+                transform.position = new Vector2(tmpPos.x, monsterComp.hpOffsetTransform.position.y);
             }
         }
     }

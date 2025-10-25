@@ -242,7 +242,6 @@ public partial class BattleUIManager
         {
             rageTextUIComp = rageTextObj.AddComponent<RageTextUI>();
         }
-        rageTextUIComp.offsetY = monsterComp.offsetY * 3F;
         rageTextUIComp.monsterUnitSerialId = param.serialId;
         var monsterConfig = GMonsterConfig.getG(param.unitId);
         rageTextUIComp.setText(monsterConfig.talk[MathUtils.randomRange(0, monsterConfig.talk.Length - 1)]);

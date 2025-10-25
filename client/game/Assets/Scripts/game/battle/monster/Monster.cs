@@ -15,6 +15,9 @@ public partial class Monster : MonoBehaviour
     [HideInInspector] 
     public int preMonsterPosId;
     
+    [HideInInspector] 
+    public Transform hpOffsetTransform;
+    
     private SpriteRenderer _spriteRenderer;
 
     // 动画
@@ -61,12 +64,14 @@ public partial class Monster : MonoBehaviour
 
     // 等待排队状态标识
     private bool waitTrainFlag;
-    
+
     void Start()
     {
         // 显示怪物显示层级
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
+
+        hpOffsetTransform = transform.Find("hpOffsetObj");
     }
     
     void Update()
@@ -124,7 +129,7 @@ public partial class Monster : MonoBehaviour
             // 血条位置
             if (hpBar != null)
             {
-                hpBar.updatePos(new Vector2(tmpPos.x, tmpPos.y + offsetY * 1.6F));
+                hpBar.updatePos(new Vector2(hpOffsetTransform.position.x, hpOffsetTransform.position.y));
             }
 
             if (posData.isRage && rageState == 0)
