@@ -7,7 +7,7 @@
     <image id="n71_mlww" name="n71" src="mlwwoy1omq" fileName="textures/icon_bg1.png" pkg="qqeb7ivj" xy="82,100">
       <relation target="" sidePair="center-center"/>
     </image>
-    <list id="n69_mlww" name="rewardInfoList" xy="15,11" size="167,83" layout="row" overflow="scroll" colGap="6" defaultItem="ui://qqeb7ivjmlwwt" align="center" autoClearItems="true">
+    <list id="n69_mlww" name="rewardInfoList" xy="15,11" size="167,86" layout="row" colGap="6" defaultItem="ui://qqeb7ivjmlwwt" align="center" autoClearItems="true">
       <item/>
       <item/>
     </list>
