@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: E_Mate_line_323
-  m_Shader: {fileID: 4800000, guid: 34f8529e53ef9ef4284fd115cfabbeb4, type: 3}
+  m_Shader: {fileID: 4800000, guid: 60cef9df980b6f148884192b87e3dd98, type: 3}
   m_ValidKeywords:
   - _MASKALPHA_R
   - _TWISTALPHA_R
