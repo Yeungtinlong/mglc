@@ -56,19 +56,19 @@ public class SingleEmiter : BaseEmiter
             speed = moveSpeed,
             damageType = damageType,
             bulletId = bulletId,
+            isCreateBullet = false,
         };
-        BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
-        
-        var targetPos = targetUnit.posVec;
         
         // 计算方向向量
+        var targetPos = targetUnit.posVec;
         var direction = targetPos - startPos;
         // 计算角度（弧度转角度）
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
-        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        itemData.angle = angle;
+        BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
         
         // 子弹发射特效
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
         if (bulletConfig.effectid > 0)
         {
             DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
@@ -78,15 +78,6 @@ public class SingleEmiter : BaseEmiter
                 pos = startPos,
             });
         }
-        
-        // 创建子弹
-        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-        {
-            type = Battle2SceneType.createBullet,
-            serialId = itemData.itemSerialId,
-            bulletId = bulletId,
-            angle = angle,
-        });
     }
 
     /// <summary>

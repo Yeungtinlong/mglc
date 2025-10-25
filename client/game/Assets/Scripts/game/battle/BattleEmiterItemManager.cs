@@ -17,6 +17,9 @@ public partial class BattleEmiterItemManager
         {
             itemData.targetPos = itemData.targetUnit.posVec;
         }
+
+        var bulletConfig = GBattleBulletConfig.getG(itemData.bulletId);
+        itemData.bulletTime = bulletConfig.bullettime;
         itemData.maxLifeTime = ConstantUtils.bulletMaxTime;
         itemData.curLifeTime = 0;
         emitItemDict.Add(itemData.itemSerialId, itemData);
@@ -41,14 +44,34 @@ public partial class BattleEmiterItemManager
     {
         foreach (var kv in emitItemDict)
         {
-            kv.Value.curLifeTime += delay;
+            var itemData = kv.Value;
             
-            if (kv.Value.canDestroy)
+            itemData.bulletTime -= delay;
+            if (itemData.bulletTime > 0)
+            {
+                continue;
+            }
+
+            // 创建子弹
+            if (!itemData.isCreateBullet)
+            {
+                itemData.isCreateBullet = true;
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.createBullet,
+                    serialId = itemData.itemSerialId,
+                    bulletId = itemData.bulletId,
+                    angle = itemData.angle,
+                });
+            }
+            
+            itemData.curLifeTime += delay;
+            
+            if (itemData.canDestroy)
             {
                 continue;
             }
             
-            var itemData = kv.Value;
             if (itemData.targetUnit != null)
             {
                 handleTarget(itemData, delay);

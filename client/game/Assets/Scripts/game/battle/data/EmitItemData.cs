@@ -42,4 +42,13 @@ public class EmitItemData
 
     // 子弹Id
     public int bulletId;
+
+    // 子弹发射时间(施法时间)
+    public float bulletTime;
+    
+    // 角度
+    public float angle;
+
+    // 是否创建了子弹
+    public bool isCreateBullet;
 }
