@@ -157,6 +157,7 @@ public class GFGUIControl : FGUIControl
 
 		// auto add pkg LayerMain
 		LayerMain.KEYS.registFGUI();
+		ItemMainLevelRewardInfo.KEYS.registFGUI();
 		ItemMainArrow.KEYS.registFGUI();
 		ItemChapterLevelBtn.KEYS.registFGUI();
 		ItemMainLevelPass.KEYS.registFGUI();

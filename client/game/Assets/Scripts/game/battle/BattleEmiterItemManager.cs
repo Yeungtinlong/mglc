@@ -146,7 +146,8 @@ public partial class BattleEmiterItemManager
         // 子弹位置
         Vector2 pos = itemData.itemPos;
         // 目标位置
-        var targetPos = itemData.targetPos;
+        // var targetPos = itemData.targetPos;
+        var targetPos = itemData.targetUnit.posVec;
         var toTarget = targetPos - pos;
         var distance = toTarget.magnitude;
         var moveDistance = itemData.speed * delay;

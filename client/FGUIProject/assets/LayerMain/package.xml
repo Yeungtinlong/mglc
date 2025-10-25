@@ -27,6 +27,8 @@
     <image id="upuep" name="bg_suozi.png" path="/textures/"/>
     <component id="sztfq" name="BoardLevelPerfectTip.xml" path="/" exported="true"/>
     <image id="sztfr" name="二级弹窗字号-1334.png" path="/textures/"/>
+    <image id="mlwws" name="主界面-奖励预览字号1334.png" path="/textures/"/>
+    <component id="mlwwu" name="ItemMainLevelRewardInfo.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

@@ -45,6 +45,7 @@ public class ItemMainContent : BaseItemModel
     public GButton explainBtn;
     public GGroup gTitle;
     public GGroup gContent;
+    public ItemMainLevelRewardInfo rewardInfoComp;
     public Transition chapterAni;
     public Transition entryAni;
 
@@ -88,6 +89,7 @@ public class ItemMainContent : BaseItemModel
                 explainBtn = (GButton)GetChildAt(17);
                 gTitle = (GGroup)GetChildAt(18);
                 gContent = (GGroup)GetChildAt(19);
+                rewardInfoComp = (ItemMainLevelRewardInfo)GetChildAt(20);
                 chapterAni = GetTransitionAt(0);
                 entryAni = GetTransitionAt(1);
             }

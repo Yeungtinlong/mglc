@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,893" opaque="false">
+<component size="750,893" opaque="false" designImage="ui://jnq181g9mlwws" designImageOffsetY="-883">
   <displayList>
     <component id="n21_rdox" name="chapterIconComp" src="upueo" fileName="ItemMainChapterIcon.xml" xy="0,0" group="n45_rdox"/>
     <component id="n8_rdox" name="rankBtn" src="rdoxoy1okr" fileName="ItemRankBtn.xml" pkg="qqeb7ivj" xy="605,55" size="118,129" group="n13_rdox"/>
@@ -42,6 +42,7 @@
     </component>
     <group id="n62_rdox" name="gTitle" xy="263,133" size="285,62" group="n45_rdox" advanced="true"/>
     <group id="n45_rdox" name="gContent" xy="0,0" size="749,893" advanced="true"/>
+    <component id="n63_mlww" name="rewardInfoComp" src="mlwwu" fileName="ItemMainLevelRewardInfo.xml" xy="484,649" visible="false"/>
   </displayList>
   <transition name="chapterAni">
     <item time="0" type="Alpha" target="n27_rdox" tween="true" startValue="0" endValue="1" duration="12" ease="Quad.In"/>
