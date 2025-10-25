@@ -131,10 +131,6 @@ public partial class Monster : MonoBehaviour
             {
                 rageState = 1;
                 playRageAni(posData);
-                if (rageTextUIComp != null)
-                {
-                    rageTextUIComp.show(new Vector2(tmpPos.x, tmpPos.y + offsetY * 2.4F));
-                }
             }
             else
             {

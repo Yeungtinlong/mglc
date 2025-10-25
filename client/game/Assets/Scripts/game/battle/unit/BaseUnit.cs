@@ -211,6 +211,11 @@ public partial class BaseUnit : IPoolObject
                     {
                         type = Battle2SceneType.refreshMonsterNum,
                     });
+
+                    if (monsterData != null)
+                    {
+                        monsterData.isRageText = false;
+                    }
                 }
             }
             

@@ -72,6 +72,9 @@ public class Battle2SceneType
     
     // 子弹命中特效
     public const int bulletHitEffect = 19;
+
+    // 显示惊吓文本
+    public const int showRageText = 20;
 }
 
 /// <summary>

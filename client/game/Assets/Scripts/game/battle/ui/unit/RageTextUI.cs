@@ -1,4 +1,4 @@
-using ShineEngine;
+using System;
 using UnityEngine;
 using Text = UnityEngine.UI.Text;
 
@@ -6,6 +6,18 @@ public class RageTextUI : MonoBehaviour
 {
     private Text _descTextLb;
 
+    // 怪物唯一标识
+    [HideInInspector]
+    public int monsterUnitSerialId;
+
+    // 显示剩余时间
+    [HideInInspector]
+    public float showLeftTime;
+
+    // Y偏移
+    [HideInInspector]
+    public float offsetY;
+    
     private void Awake()
     {
         _descTextLb = transform.Find("descLb").GetComponent<Text>();
@@ -20,6 +32,24 @@ public class RageTextUI : MonoBehaviour
         _descTextLb.text = GLanguageConfig.getText(descLb);
     }
 
+    private void Update()
+    {
+        if (showLeftTime <= 0)
+        {
+            hide();
+        }
+        
+        showLeftTime -= Time.deltaTime;
+        if (showLeftTime > 0)
+        {
+            if (BattleUIManager.instance.objDict.TryGetValue(monsterUnitSerialId, out var monsterObj))
+            {
+                var tmpPos = monsterObj.transform.position;
+                transform.position = new Vector2(tmpPos.x, tmpPos.y + offsetY);
+            }
+        }
+    }
+
     /// <summary>
     /// 显示
     /// </summary>
@@ -30,6 +60,13 @@ public class RageTextUI : MonoBehaviour
         transform.position = posVec;
     }
 
+    public void show()
+    {
+        showLeftTime = GConstant.TalkPlatformKeep;
+        transform.gameObject.SetActive(true);
+        Update();
+    }
+    
     /// <summary>
     /// 隐藏
     /// </summary>

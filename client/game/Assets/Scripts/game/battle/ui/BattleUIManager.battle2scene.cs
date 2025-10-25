@@ -93,6 +93,10 @@ public partial class BattleUIManager
         {
             handleBulletHitEffect(param);
         }
+        else if (param.type == Battle2SceneType.showRageText) // 显示惊吓文本
+        {
+            handleShowRageText(param);
+        }
     }
 
     /// <summary>
@@ -125,15 +129,6 @@ public partial class BattleUIManager
             var hpBarComp = hpObj.GetComponent<HpBar>();
             hpBarComp.unitSerialId = param.serialId;
             hpBarComp.setHp(param.curHp, param.maxHp);
-
-            // 惊吓
-            RageTextUI rageTextUIComp = null;
-            if (MathUtils.randomRange2(1, 100) <= GConstant.talkProbability && monsterConfig.talk.Length > 0)
-            {
-                var rageTextObj = getRageTextObj();
-                rageTextUIComp = rageTextObj.GetComponent<RageTextUI>();
-                rageTextUIComp.setText(monsterConfig.talk[MathUtils.randomRange(0, monsterConfig.talk.Length - 1)]);
-            }
             
             // 创建怪物
             var obj = arg3 as GameObject;
@@ -143,7 +138,6 @@ public partial class BattleUIManager
             monsterComp.unitSerialId = param.serialId;
             monsterComp.preMonsterPosId = param.preMonsterPosId;
             monsterComp.hpBar = hpBarComp;
-            monsterComp.rageTextUIComp = rageTextUIComp;
             monsterComp.resetData();
             monsterObj.transform.position = param.pos;
             monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
@@ -224,5 +218,34 @@ public partial class BattleUIManager
         {
             instance.pedestalUIManager.playUnitSkillAni(param);
         }
+    }
+
+    /// <summary>
+    /// 显示惊吓文本
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleShowRageText(Battle2SceneParam param)
+    {
+        if (!instance.objDict.TryGetValue(param.serialId, out var monsterObj))
+        {
+            return;
+        }
+        var monsterComp = monsterObj.GetComponent<Monster>();
+        if (monsterComp == null)
+        {
+            return;
+        }
+        
+        var rageTextObj = getRageTextObj();
+        var rageTextUIComp = rageTextObj.GetComponent<RageTextUI>();
+        if (rageTextUIComp == null)
+        {
+            rageTextUIComp = rageTextObj.AddComponent<RageTextUI>();
+        }
+        rageTextUIComp.offsetY = monsterComp.offsetY * 3F;
+        rageTextUIComp.monsterUnitSerialId = param.serialId;
+        var monsterConfig = GMonsterConfig.getG(param.unitId);
+        rageTextUIComp.setText(monsterConfig.talk[MathUtils.randomRange(0, monsterConfig.talk.Length - 1)]);
+        rageTextUIComp.show();
     }
 }

@@ -17,4 +17,7 @@ public class MonsterUnitData
 
     // 入口Id
     public int entryId;
+
+    // 是否显示过惊吓气泡
+    public bool isRageText;
 }

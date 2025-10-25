@@ -90,7 +90,26 @@ public class BattleDamageManager
         {
             handleDie(defUnit);
         }
-
+        else
+        {
+            if (defUnit.monsterData != null && !defUnit.monsterData.isRageText)
+            {
+                var hpRate1 = tmpHp / (float)defUnit.maxHp * 100;
+                var hpRate2 = defUnit.hp / (float)defUnit.maxHp * 100;
+                var isRate = MathUtils.randomRange2(1, 100) <= GConstant.talkProbability;
+                if (hpRate1 > GConstant.TalkHp && hpRate2 <= GConstant.TalkHp && isRate)
+                {
+                    defUnit.monsterData.isRageText = true;
+                    
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.showRageText,
+                        serialId = defUnit.unitSerialId, 
+                        unitId = defUnit.unitId,
+                    });
+                }
+            }
+        }
         // 伤害统计
         var tmpDamageVal = MathF.Abs(damageVal);
         if (tmpDamageVal > 0)
