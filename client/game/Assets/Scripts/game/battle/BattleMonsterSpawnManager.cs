@@ -216,7 +216,7 @@ public class BattleMonsterSpawnManager
         var startPos = new Vector3(startPosParam.pos.x, startPosParam.pos.y, 0);
         var baseUnit = BattleManager.instance.monsterUnitManager.createMonsterUnit(new CreateBattleUnitParam()
         {
-            unitId = 1,
+            unitId = unitId,
             posParam = startPosParam,
             targetPosParam = BattleManager.instance.getNextPosParam(startPosParam),
             attrKvList = attrKvList,
