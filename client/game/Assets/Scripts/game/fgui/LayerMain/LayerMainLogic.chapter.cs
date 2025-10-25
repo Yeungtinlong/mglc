@@ -163,8 +163,10 @@ public partial class LayerMainLogic
             itemReward.descLb.text = GLanguageConfig.getText("tongguan" + (index + 1));
             itemReward.redPointComp.visible = index + 1 <= star && index + 1 > rewardStar;
             
-            itemReward.onClick.Set(() =>
+            itemReward.onClick.Set((ctx) =>
             {
+                ctx.StopPropagation();
+                
                 // 已通过
                 if (itemReward.stateController.selectedIndex == 1)
                 {
@@ -181,7 +183,10 @@ public partial class LayerMainLogic
                 }
                 else // 未通过
                 {
-                    TopTextInfoLogic.show("弹出奖励详情");
+                    var posVec = itemReward.TransformPoint(Vector2.zero, model);
+                    posVec.x += itemReward.width / 2;
+                    posVec.y -= 40;
+                    model.contentComp.rewardInfoComp.logic.showReward(level, index + 1, posVec);
                 }
             });
         };

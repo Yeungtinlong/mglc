@@ -17,6 +17,19 @@ public partial class LayerGameLogic : BaseLogic
         addTimeOutFunc((() => { MainC.audio.playMusic(ConstantUtils.bgmMusic, true); }), 1000);
     }
 
+    public override void onBindUIEvent()
+    {
+        base.onBindUIEvent();
+        
+        GRoot.inst.onTouchBegin.Add(() =>
+        {
+            if (LayerMainLogic.logic != null)
+            {
+                LayerMainLogic.logic.model.contentComp.rewardInfoComp.logic.hideReward();
+            }
+        });
+    }
+
     /// <summary>
     /// 战斗开始
     /// </summary>

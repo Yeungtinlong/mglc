@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="196,121" pivot="0.5,1" anchor="true">
+  <displayList>
+    <image id="n70_mlww" name="n70" src="mlwwoy1omr" fileName="textures/icon_bg2.png" pkg="qqeb7ivj" xy="-1,0" size="198,106">
+      <relation target="n69_mlww" sidePair="rightext-right"/>
+    </image>
+    <image id="n71_mlww" name="n71" src="mlwwoy1omq" fileName="textures/icon_bg1.png" pkg="qqeb7ivj" xy="82,100">
+      <relation target="" sidePair="center-center"/>
+    </image>
+    <list id="n69_mlww" name="rewardInfoList" xy="15,11" size="167,83" layout="row" overflow="scroll" colGap="6" defaultItem="ui://qqeb7ivjmlwwt" align="center" autoClearItems="true">
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+  <relation target="n70_mlww" sidePair="width-width"/>
+</component>

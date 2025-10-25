@@ -101,6 +101,10 @@
     <image id="k7eioy1omn" name="icon_suipian.png" path="/textures/" exported="true"/>
     <image id="k7ei3" name="ic_anbg.png" path="/textures/" exported="true"/>
     <image id="k7eioy1omo" name="icon_lingqu.png" path="/textures/" exported="true"/>
+    <image id="mlwwoy1omp" name="bg_jianglidb.png" path="/textures/" exported="true"/>
+    <component id="mlwwt" name="ItemReward@style2.xml" path="/" exported="true"/>
+    <image id="mlwwoy1omq" name="icon_bg1.png" path="/textures/" exported="true"/>
+    <image id="mlwwoy1omr" name="icon_bg2.png" path="/textures/" exported="true" scale="9grid" scale9grid="26,26,52,52"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
