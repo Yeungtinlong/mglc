@@ -31,6 +31,9 @@ public partial class BattleManager
     // 伤害
     public BattleDamageManager damageManager;
     
+    // 惊吓气泡
+    public BattleMonsterRageTextManager  rageTextManager;
+    
     // 战斗处理
     public BattleHandle battleHandle;
 
@@ -57,6 +60,7 @@ public partial class BattleManager
         platformManager = new BattlePlatformManager();
         stationManager = new BattleTrainStationManager();
         damageManager = new BattleDamageManager();
+        rageTextManager = new BattleMonsterRageTextManager();
         unitPoolMgr = new BaseUnitPoolMgr();
         
         // 接受UI事件
@@ -109,6 +113,7 @@ public partial class BattleManager
             platformManager?.onUpdate(delay);
             stationManager?.onUpdate(delay);
             damageManager?.onUpdate(delay);
+            rageTextManager?.onUpdate(delay);
         }
     }
 
