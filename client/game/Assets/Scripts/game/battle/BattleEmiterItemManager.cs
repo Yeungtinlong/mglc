@@ -139,8 +139,6 @@ public partial class BattleEmiterItemManager
     /// </summary>
     /// <param name="itemData"></param>
     /// <param name="delay"></param>
-    /// <param name="pos"></param>
-    /// <param name="removeItemList"></param>
     public void handleTarget(EmitItemData itemData, float delay)
     {
         // 子弹位置
