@@ -94,7 +94,8 @@ public partial class Monster : MonoBehaviour
             if (posObj != null)
             {
                 playIdleAni();
-                transform.position = posObj.transform.position;
+                var tmpPos = posObj.transform.position;
+                transform.position = new Vector3(tmpPos.x, tmpPos.y + offsetY);
                 return;
             }
         }
