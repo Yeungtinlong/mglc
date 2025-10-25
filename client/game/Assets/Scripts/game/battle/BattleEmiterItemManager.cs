@@ -146,6 +146,18 @@ public partial class BattleEmiterItemManager
         // 目标位置
         // var targetPos = itemData.targetPos;
         var targetPos = itemData.targetUnit.posVec;
+        if (itemData.targetUnit.shapeData != null)
+        {
+            if (itemData.targetUnit.shapeData.isCircle())
+            {
+                targetPos.y += itemData.targetUnit.shapeData.radius;    
+            }
+            else if (itemData.targetUnit.shapeData.isRect())
+            {
+                targetPos.y += itemData.targetUnit.shapeData.size.y / 2;    
+            }
+        }
+        
         var toTarget = targetPos - pos;
         var distance = toTarget.magnitude;
         var moveDistance = itemData.speed * delay;
