@@ -14,11 +14,7 @@ public class BattleBeginStateObj : BaseBattleStateObj
         targetObject.dyData().beginBattleTime = 0;
         
         var battleData = DYBattleData.shareData();
-        var level = AdventureSystemUtils.curLevelId;
-        battleData.level = level;
-
-        var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
-        BattleManager.instance.platformManager.initPlatformData(platformList);
+        var platformList = GLevelPlatformConfigEx.levelPlatformMap[battleData.level];
         BattleManager.instance.monsterSpawnManager.initMonsterSpawnData(platformList);
         
         targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
