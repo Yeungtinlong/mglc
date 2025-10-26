@@ -16,7 +16,7 @@ public class RageTextUI : MonoBehaviour
     
     private void Awake()
     {
-        _descTextLb = transform.Find("descLb").GetComponent<Text>();
+        _descTextLb = transform.Find("bgImg/descLb").GetComponent<Text>();
     }
 
     /// <summary>
