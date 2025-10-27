@@ -28,7 +28,7 @@ public partial class BattleMonsterUnitManager : BattleUnitManager
             }
         }
         
-        BaseUnit unit = BattleManager.instance.unitPoolMgr.getBaseUnit();
+        BaseUnit unit = new BaseUnit();
         unit.dynamicData = new DynamicUnitData();
         unit.posParam = unitParam.posParam;
         unit.posVec = unitParam.posParam.pos;

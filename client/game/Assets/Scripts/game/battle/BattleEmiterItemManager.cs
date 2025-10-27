@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public partial class BattleEmiterItemManager
 {
     // 发射数据
-    public Dictionary<int, EmitItemData> emitItemDict = new Dictionary<int, EmitItemData>();
+    public Dictionary<int, EmitItemData> emitItemDict = new ();
 
     /// <summary>
     /// 添加发射物数据
@@ -169,8 +168,11 @@ public partial class BattleEmiterItemManager
         // 子弹位置
         Vector2 pos = itemData.itemPos;
         // 目标位置
-        // var targetPos = itemData.targetPos;
-        var targetPos = itemData.targetUnit.posVec;
+        var targetPos = itemData.targetPos;
+        if (itemData.targetUnit != null && !itemData.targetUnit.isDie)
+        {
+            targetPos = itemData.targetUnit.posVec;
+        }
         if (itemData.targetUnit.shapeData != null)
         {
             if (itemData.targetUnit.shapeData.isCircle())

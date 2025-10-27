@@ -192,7 +192,5 @@ public partial class BattleManager
         emiterItemManager.emitDestroy();
         // 生成怪物
         monsterSpawnManager.destroyBattle();
-        // 单位
-        unitPoolMgr.destoryBattle();
     }
 }

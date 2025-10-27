@@ -34,8 +34,11 @@ public class BattleUnitManager : IManager
         
         foreach (var tmpUnit in removeList)
         {
+            if (unitMap.TryGetValue(tmpUnit.unitSerialId, out var unit))
+            {
+                unit.onDestory();
+            }
             unitMap.Remove(tmpUnit.unitSerialId);
-            BattleManager.instance.unitPoolMgr.backToPool(tmpUnit);
         }
     }
     
@@ -119,10 +122,8 @@ public class BattleUnitManager : IManager
         {
             kv.Value.onDestory();
         }
-        
         unitMap.Clear();
     }
-    
 }
 
 /// <summary>
