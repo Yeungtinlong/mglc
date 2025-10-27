@@ -126,4 +126,7 @@ public class Battle2SceneParam
 
     // 角度
     public float angle;
+
+    // 是否在站台上
+    public bool isStation = true;
 }

@@ -244,7 +244,12 @@ public partial class BattleUIManager
         }
         rageTextUIComp.monsterUnitSerialId = param.serialId;
         var monsterConfig = GMonsterConfig.getG(param.unitId);
-        rageTextUIComp.setText(monsterConfig.talk[MathUtils.randomRange(0, monsterConfig.talk.Length - 1)]);
+        var talkArr = monsterConfig.talk;
+        if (param.isStation)
+        {
+            talkArr = monsterConfig.talk1;
+        }
+        rageTextUIComp.setText(talkArr[MathUtils.randomRange2(0, talkArr.Length - 1)]);
         rageTextUIComp.show();
     }
 }

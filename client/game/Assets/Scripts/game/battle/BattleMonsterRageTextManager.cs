@@ -62,6 +62,7 @@ public class BattleMonsterRageTextManager
                     type = Battle2SceneType.showRageText,
                     serialId = tmpUnit.unitSerialId, 
                     unitId = tmpUnit.unitId,
+                    isStation = true,
                 });
             }
         }

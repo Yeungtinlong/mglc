@@ -106,6 +106,7 @@ public class BattleDamageManager
                         type = Battle2SceneType.showRageText,
                         serialId = defUnit.unitSerialId, 
                         unitId = defUnit.unitId,
+                        isStation = false,
                     });
                 }
             }
