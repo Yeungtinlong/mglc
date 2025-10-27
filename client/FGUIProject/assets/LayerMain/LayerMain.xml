@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" pivot="0.5,0.5" designImage="ui://jnq181g9rdoxm">
+<component size="750,1334" pivot="0.5,0.5" designImage="ui://jnq181g9mlwwv">
   <displayList>
     <image id="n0_gaj6" name="n0" src="gaj61" fileName="textures/bg_mdh.png" xy="0,-164" size="750,1667">
       <relation target="" sidePair="middle-middle%"/>
     </image>
-    <component id="n1_gaj6" name="diamondComp" src="gaj6oy1okf" fileName="ItemResAdd.xml" pkg="qqeb7ivj" xy="30,17" group="n19_rdox"/>
-    <component id="n2_gaj6" name="goldComp" src="gaj6oy1okf" fileName="ItemResAdd.xml" pkg="qqeb7ivj" xy="243,17" group="n19_rdox"/>
-    <component id="n5_gaj6" name="adComp" src="gaj6oy1okj" fileName="ItemRes@style1.xml" pkg="qqeb7ivj" xy="461,17" group="n19_rdox"/>
-    <group id="n19_rdox" name="gResTop1" xy="30,17" size="562,52" group="n46_rdox" advanced="true"/>
-    <component id="n18_rdox" name="energyComp" src="rdoxoy1ol0" fileName="ItemResEnergyAdd.xml" pkg="qqeb7ivj" xy="30,69" group="n20_rdox"/>
-    <component id="n6_gaj6" name="starComp" src="gaj6oy1okd" fileName="ItemRes.xml" pkg="qqeb7ivj" xy="245,69" group="n20_rdox">
-      <property target="iconLoader" propertyId="1" value="ui://qqeb7ivjgaj6oy1oke"/>
-    </component>
-    <group id="n20_rdox" name="gResTop2" xy="30,69" size="397,77" group="n46_rdox" advanced="true"/>
-    <group id="n46_rdox" name="gTop" xy="30,17" size="562,129" advanced="true">
+    <component id="n1_gaj6" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="43,19" group="n19_rdox"/>
+    <component id="n2_gaj6" name="goldComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="254,19" group="n19_rdox"/>
+    <component id="n5_gaj6" name="adComp" src="kcusl" fileName="ItemResNew@style1.xml" pkg="qqeb7ivj" xy="464,19" group="n19_rdox"/>
+    <group id="n19_rdox" name="gResTop1" xy="43,19" size="566,51" group="n46_rdox" advanced="true"/>
+    <component id="n18_rdox" name="energyComp" src="rdoxoy1ol0" fileName="ItemResEnergyAdd.xml" pkg="qqeb7ivj" xy="43,73" group="n20_rdox"/>
+    <component id="n6_gaj6" name="starComp" src="kcusoy1omj" fileName="ItemResNew.xml" pkg="qqeb7ivj" xy="254,73" group="n20_rdox"/>
+    <group id="n20_rdox" name="gResTop2" xy="43,73" size="398,77" group="n46_rdox" advanced="true"/>
+    <group id="n46_rdox" name="gTop" xy="43,19" size="566,131" advanced="true">
       <relation target="n53_rdox" sidePair="bottom-bottom"/>
     </group>
     <component id="n8_rdox" name="contentComp" src="rdoxn" fileName="ItemMainContent.xml" xy="0,56">

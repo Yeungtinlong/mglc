@@ -29,6 +29,7 @@
     <image id="sztfr" name="二级弹窗字号-1334.png" path="/textures/"/>
     <image id="mlwws" name="主界面-奖励预览字号1334.png" path="/textures/"/>
     <component id="mlwwu" name="ItemMainLevelRewardInfo.xml" path="/"/>
+    <image id="mlwwv" name="主界面1334-10.25.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

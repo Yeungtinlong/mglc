@@ -26,12 +26,12 @@ public class LayerMain : BaseModel
     }
     public LayerMainLogic logic => (LayerMainLogic) _logic;
 
-    public ItemResAdd diamondComp;
-    public ItemResAdd goldComp;
-    public ItemRes adComp;
+    public ItemResNewAdd diamondComp;
+    public ItemResNewAdd goldComp;
+    public ItemResNew adComp;
     public GGroup gResTop1;
     public ItemResEnergyAdd energyComp;
-    public ItemRes starComp;
+    public ItemResNew starComp;
     public GGroup gResTop2;
     public GGroup gTop;
     public ItemMainContent contentComp;
@@ -58,12 +58,12 @@ public class LayerMain : BaseModel
         {
             if (subName == KEYS.none)
             {
-                diamondComp = (ItemResAdd)GetChildAt(1);
-                goldComp = (ItemResAdd)GetChildAt(2);
-                adComp = (ItemRes)GetChildAt(3);
+                diamondComp = (ItemResNewAdd)GetChildAt(1);
+                goldComp = (ItemResNewAdd)GetChildAt(2);
+                adComp = (ItemResNew)GetChildAt(3);
                 gResTop1 = (GGroup)GetChildAt(4);
                 energyComp = (ItemResEnergyAdd)GetChildAt(5);
-                starComp = (ItemRes)GetChildAt(6);
+                starComp = (ItemResNew)GetChildAt(6);
                 gResTop2 = (GGroup)GetChildAt(7);
                 gTop = (GGroup)GetChildAt(8);
                 contentComp = (ItemMainContent)GetChildAt(9);

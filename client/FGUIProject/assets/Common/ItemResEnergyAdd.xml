@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="199,77" designImage="ui://qqeb7ivjgaj6oy1okc" designImageOffsetX="-35" designImageOffsetY="-151" designImageAlpha="0">
   <displayList>
-    <component id="n4_gaj6" name="resComp" src="gaj6oy1okd" fileName="ItemRes.xml" xy="1,1"/>
-    <component id="n3_gaj6" name="addBtn" src="gaj6oy1oki" fileName="ItemResAddBtn.xml" xy="152,4"/>
-    <text id="n5_rdox" name="timeLb" xy="70,44" pivot="0.5,0.5" size="66,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" text="18:20"/>
+    <component id="n4_gaj6" name="resComp" src="kcusoy1omj" fileName="ItemResNew.xml" xy="1,1"/>
+    <component id="n3_gaj6" name="addBtn" src="kcusoy1omi" fileName="ItemResNewAddBtn.xml" xy="22,24"/>
+    <text id="n5_rdox" name="timeLb" xy="75,41" pivot="0.5,0.5" size="66,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" text="18:20"/>
   </displayList>
 </component>

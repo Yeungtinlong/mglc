@@ -27,7 +27,7 @@ public class ItemResEnergyAdd : BaseItemModel
     }
     public ItemResEnergyAddLogic logic => (ItemResEnergyAddLogic) _logic;
 
-    public ItemRes resComp;
+    public ItemResNew resComp;
     public GButton addBtn;
     public FGUITextField timeLb;
 
@@ -53,7 +53,7 @@ public class ItemResEnergyAdd : BaseItemModel
         {
             if (subName == KEYS.none)
             {
-                resComp = (ItemRes)GetChildAt(0);
+                resComp = (ItemResNew)GetChildAt(0);
                 addBtn = (GButton)GetChildAt(1);
                 timeLb = (FGUITextField)GetChildAt(2);
             }
