@@ -48,6 +48,7 @@ public class BattleUnitUtils
             skillIdList = skillIdList,
             firePosArr = param.firePosArr,
             pos = param.pos,
+            atkRange = turretConfig.range,
         });
 
         return unit;
@@ -143,6 +144,7 @@ public class BattleUnitUtils
             pos = param.pos,
             firePosArr = param.firePosArr,
             npcType = NPCType.hero,
+            atkRange = heroConfig.range,
         });
 
         return unit;

@@ -75,6 +75,10 @@ public partial class BaseUnit : IPoolObject
     
     // 单位Id
     public int unitId => unitProperty.id;
+
+    // 射程
+    public float atkRange => dynamicData.atkRange;
+    public float sqrAtkRange =>dynamicData.sqrAtkRange;
     
     /// <summary>
     /// 构造函数

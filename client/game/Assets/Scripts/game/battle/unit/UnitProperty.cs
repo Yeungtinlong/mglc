@@ -25,7 +25,7 @@ public class UnitProperty
     
     // 血量
     public int hp => resourece.hp;
-
+    
     // 伤害npcId
     public int damageNpcId => sourceNpcId == 0 ? npcId : sourceNpcId;
 }

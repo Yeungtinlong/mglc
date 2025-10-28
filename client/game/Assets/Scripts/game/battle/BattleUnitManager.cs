@@ -166,4 +166,7 @@ public class CreateBattleUnitParam
 
     // 第几站
     public int platform;
+
+    // 射程
+    public float atkRange;
 }

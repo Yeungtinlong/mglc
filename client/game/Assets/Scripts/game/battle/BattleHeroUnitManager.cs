@@ -24,6 +24,7 @@ public class BattleHeroUnitManager : BattleUnitManager
         
         BaseUnit unit = new BaseUnit();
         unit.dynamicData = new DynamicUnitData();
+        unit.dynamicData.atkRange = unitParam.atkRange;
         
         // 发射器
         unit.emiterArr = unitParam.emiterArr;

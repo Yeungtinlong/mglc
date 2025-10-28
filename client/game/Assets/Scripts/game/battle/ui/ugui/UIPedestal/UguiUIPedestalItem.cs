@@ -2,7 +2,7 @@ using ShineEngine;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIPedestalItem : MonoBehaviour
+public class UguiUIPedestalItem : MonoBehaviour
 {
     // 基座按钮
     public Button pedestalBtn;
@@ -117,10 +117,44 @@ public class UIPedestalItem : MonoBehaviour
         changeColor(0F);
         upObj.SetActive(false);
     }
-
+    
     public void showBuild()
     {
         buildObj.SetActive(true);
+
+        var addRange = 0F;
+        var level = DYBattleData.shareData().level;
+        if (GLevelPresetConfigEx.presetMap.tryGetValue(level, out var presetMap))
+        {
+            if (presetMap.tryGetValue(id, out var presetConfig))
+            {
+                if (presetConfig.buff.Length > 0 && presetConfig.buff[0] == 2)
+                {
+                    addRange = presetConfig.buff[2] / 100F;
+                }
+            }
+        }
+        
+        var cardConfig = GCardConfig.getG(DYBattleData.shareData().cardData.selectCardId);
+        var turretConfig = GTurretConfig.getG(cardConfig.turret);
+        var tmpScale = turretConfig.range * ConstantUtils.rangeRate;
+        range1Img.rectTransform.localScale = new Vector3(tmpScale, tmpScale, tmpScale);
+        range1Img.gameObject.SetActive(true);
+        var color = range1Img.color;
+        color.a = 1F;
+        range1Img.color = color;
+        if (addRange > 0)
+        {
+            color.a = 0.5F;
+            range1Img.color = color;
+            var tmpScale1 = turretConfig.range * (1 + addRange) * ConstantUtils.rangeRate;
+            range2Img.rectTransform.localScale = new Vector3(tmpScale1, tmpScale1, tmpScale1);
+            range2Img.gameObject.SetActive(true);
+        }
+        else
+        {
+            range2Img.gameObject.SetActive(false);
+        }
     }
 
     public void hideBuild()

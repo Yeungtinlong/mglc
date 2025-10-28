@@ -57,6 +57,11 @@ public class ConstantUtils
     public static string bgmMusic = "sound/bgm.mp3";
     public static string bgmBattleMusic = "sound/bgmbattle.mp3";
 
+    // 射程比例 
+    public static float rangeRate = 0.406504065F; // 100/492 图片是492*492的
+    
+    
+    
     // 特效层
     public static int effectLayerId = LayerMask.NameToLayer("Effect");
     

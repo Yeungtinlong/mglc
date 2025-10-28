@@ -41,9 +41,6 @@ public partial class BaseUnit
     
         // 获取所有怪物单位
         var monsterUnits = BattleManager.instance.monsterUnitManager.unitMap;
-    
-        Vector2 startPos = posVec;
-    
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
@@ -51,10 +48,10 @@ public partial class BaseUnit
             {
                 continue;
             }
-        
-            float distanceSqr = (monster.posVec - startPos).sqrMagnitude;
-        
-            if (distanceSqr < minDistanceSqr)
+            
+            // 在攻击范围以内
+            float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
+            if (distanceSqr < minDistanceSqr && distanceSqr <= dynamicData.sqrAtkRange)
             {
                 minDistanceSqr = distanceSqr;
                 nearestUnit = monster;

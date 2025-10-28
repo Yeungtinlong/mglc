@@ -20,7 +20,7 @@ public class UguiUIPedestal : MonoBehaviour
     private bool isDecreasing = true; // 控制变化方向
 
     [HideInInspector]
-    public SMap<int, UIPedestalItem> pedestalMap = new SMap<int, UIPedestalItem>();
+    public SMap<int, UguiUIPedestalItem> pedestalMap = new SMap<int, UguiUIPedestalItem>();
     
     /// <summary>
     /// 初始化基座数据
@@ -37,10 +37,10 @@ public class UguiUIPedestal : MonoBehaviour
             var pedestalItemObj = Instantiate(pedestalPrefab, pedestalParent.transform);
             pedestalItemObj.transform.position = itemData.pos;
 
-            var itemComp = pedestalItemObj.GetComponent<UIPedestalItem>();
+            var itemComp = pedestalItemObj.GetComponent<UguiUIPedestalItem>();
             if (itemComp == null)
             {
-                itemComp = pedestalItemObj.AddComponent<UIPedestalItem>();
+                itemComp = pedestalItemObj.AddComponent<UguiUIPedestalItem>();
             }
             itemComp.id = itemData.id;
             itemComp.initUp();
