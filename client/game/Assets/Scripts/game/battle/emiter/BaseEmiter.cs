@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShineEngine;
 using UnityEngine;
 
 public class BaseEmiter : IEmiter
@@ -19,7 +20,7 @@ public class BaseEmiter : IEmiter
     public BaseUnit unit;
 
     // 目标对象列表
-    public List<BaseUnit> targetUnitList;
+    public SList<BaseUnit> targetUnitList;
 
     // 子弹Id
     public int bulletId;

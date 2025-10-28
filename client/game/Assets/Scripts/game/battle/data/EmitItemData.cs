@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// 发射对象数据
 /// </summary>
-public class EmitItemData
+public partial class EmitItemData
 {
     // 唯一标识
     public int itemSerialId;
@@ -51,4 +51,244 @@ public class EmitItemData
 
     // 是否创建了子弹
     public bool isCreateBullet;
+
+    public void onUpdate(float delay)
+    {
+        checkCreateBullet();
+            
+        curLifeTime += delay;
+            
+        if (canDestroy)
+        {
+            return;
+        }
+            
+        updatePos(delay);
+            
+        // 子弹是否超过最大时间
+        checkLifeTime();
+
+        // 检测是否超过屏幕
+        checkScreenBounds();
+    }
+    
+    public virtual void updatePos(float delay)
+    {
+        if (targetUnit != null)
+        {
+            handleTarget(delay);
+        }
+        else
+        {
+            // 当前位置
+            Vector2 pos = itemPos;
+            // 直线飞行
+            var dir = direction;
+            pos += dir * (speed * delay);
+            // 0F是暂时先这么传的，具体需要改
+            updateEmitItemDataPos(pos, 0F);
+
+            // 处理子弹运行方向是否发生碰撞
+            handleDirection();
+        }
+    }
+
+    /// <summary>
+    /// 检查是否创建子弹
+    /// </summary>
+    public virtual void checkCreateBullet()
+    {
+        // 创建子弹
+        if (!isCreateBullet)
+        {
+            isCreateBullet = true;
+            createBullet();
+        }
+    }
+
+    /// <summary>
+    /// 创建子弹
+    /// </summary>
+    public virtual void createBullet()
+    {
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.createBullet,
+            serialId = itemSerialId,
+            bulletId = bulletId,
+            angle = angle,
+        });
+    }
+    
+    /// <summary>
+    /// 处理有目标的子弹
+    /// </summary>
+    /// <param name="delay"></param>
+    public virtual void handleTarget(float delay)
+    {
+        // 子弹位置
+        Vector2 pos = itemPos;
+        // 目标位置
+        var targetPos = this.targetPos;
+        if (targetUnit != null && !targetUnit.isDie)
+        {
+            targetPos = targetUnit.posVec;
+        }
+        if (targetUnit.shapeData != null)
+        {
+            if (targetUnit.shapeData.isCircle())
+            {
+                targetPos.y += targetUnit.shapeData.radius;    
+            }
+            else if (targetUnit.shapeData.isRect())
+            {
+                targetPos.y += targetUnit.shapeData.size.y / 2;    
+            }
+        }
+        
+        var toTarget = targetPos - pos;
+        var distance = toTarget.magnitude;
+        var moveDistance = speed * delay;
+        
+        // 计算角度（弧度转角度）
+        float angle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg;
+        
+        if (distance <= moveDistance)
+        {
+            // 直接命中目标
+            pos = targetPos;
+            itemPos = pos;
+            handleArriveTarget();
+        }
+        else
+        {
+            pos += toTarget.normalized * moveDistance;
+        }
+        updateEmitItemDataPos(pos, angle);
+    }
+    
+    /// <summary>
+    /// 处理子弹达到目标
+    /// </summary>
+    public void handleArriveTarget()
+    {
+        // 伤害
+        createDamage();
+        
+        // 设置为可销毁
+        canDestroy = true;
+            
+        // 子弹命中特效
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        if (bulletConfig.effectid > 0)
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bulletHitEffect,
+                bulletId = bulletId,
+                pos = itemPos,
+            });
+        }
+    }
+    /// <summary>
+    /// 处理带方向的
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void handleDirection()
+    {
+        // 遍历怪物单位
+        var unitMap = BattleManager.instance.getAllMonsterUnit();
+        foreach (var pair in unitMap)
+        {
+            var target = pair.Value;
+            if (target == null || target.isDie || !target.isEntry) continue;
+            
+            // 自身源单位不判定
+            if (sourceUnit != null && target.unitSerialId == sourceUnit.unitSerialId)
+            {
+                continue;
+            }
+
+            // 是否发生碰撞
+            if (isCollider(target))
+            {
+                targetUnit = target;
+                // 伤害
+                createDamage();
+                // 设置为可销毁
+                canDestroy = true;
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 创建伤害
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void createDamage()
+    {
+        // 子弹命中特效
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        BattleManager.instance.damageManager.addDamage(new DamageItemData()
+        {
+            atkUnit = sourceUnit,
+            defUnit = targetUnit,
+            damageType = damageType,
+            atkTime = bulletConfig.hitime,
+        });
+    }
+    
+    /// <summary>
+    /// 更新发射物位置
+    /// </summary>
+    /// <param name="pos"></param>
+    public void updateEmitItemDataPos(Vector2 pos, float angle)
+    {
+        itemPos = pos;
+        if (!DYBattleData.shareData().posMap.TryGetValue(itemSerialId, out var posData))
+        {
+            posData = new UnitPosData()
+            {
+                pos = pos,
+                dir = PathPosDir.NONE
+            };
+            DYBattleData.shareData().posMap[itemSerialId] = posData;
+        }
+        else
+        {
+            posData.pos = pos;
+            posData.angle = angle;
+        }
+    }
+    
+    /// <summary>
+    /// 检测是否超过最大时间
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void checkLifeTime()
+    {
+        if (curLifeTime > maxLifeTime)
+        {
+            canDestroy = true;
+        }
+    }
+    
+    /// <summary>
+    /// 检测是否超出屏幕
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void checkScreenBounds()
+    {
+        float screenLeft = BattleManager.instance.screenLeft;
+        float screenRight = BattleManager.instance.screenRight;
+        float screenTop = BattleManager.instance.screenTop;
+        float screenBottom = BattleManager.instance.screenBottom;
+        
+        Vector2 bulletPos = itemPos;
+        if (bulletPos.x < screenLeft || bulletPos.x > screenRight || 
+            bulletPos.y < screenBottom || bulletPos.y > screenTop)
+        {
+            canDestroy = true;
+        }
+    }
 }

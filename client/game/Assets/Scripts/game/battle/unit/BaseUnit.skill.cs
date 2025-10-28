@@ -28,11 +28,12 @@ public partial class BaseUnit
         skillObj.cooldown = skillConfig.coolTime;
         if (skillConfig.emiter > 0)
         {
-            skillObj.emiter = EmiterManager.createEmiter(skillConfig.emiter);
-            skillObj.emiter.unit = this;
-            skillObj.emiter.firePos = param.firePosArr[0];
-            skillObj.emiter.bulletId = skillConfig.bullet;
-            skillObj.emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
+            var emiter = EmiterManager.createEmiter(skillConfig.emiter);
+            emiter.unit = this;
+            emiter.firePos = param.firePosArr[0];
+            emiter.bulletId = skillConfig.bullet;
+            emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
+            skillObj.emiter = emiter;
         }
 
         var damageType = BattleDamageType.none;
@@ -137,7 +138,11 @@ public partial class BaseUnit
     { 
         if (skillObj.emiter != null)
         {
-            skillObj.emiter.targetUnitList = findTarget(skillObj);
+            skillObj.emiter.targetUnitList = findTarget(new BattleFindTargetParam()
+            {
+                findTargetType = skillObj.skillConfig.targeting,
+                emiter = skillObj.emiter,
+            });
             if (skillObj.emiter.targetUnitList.Count == 0)
             {
                 // 未找到攻击目标

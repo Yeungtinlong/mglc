@@ -363,6 +363,9 @@ public class EnumEmiterType
     public const int single = 1;
     // 扇形发射
     public const int fan = 2;
+    
+    // 聂小倩大招
+    public const int nxqdz = 3;
 }
 
 /// <summary>
@@ -484,3 +487,27 @@ public class DamageItemData
     // 攻击时间
     public float atkTime;
 }
+
+/// <summary>
+/// 选取目标参数
+/// </summary>
+public class BattleFindTargetParam
+{
+    // 选取目标类型 1距离最近
+    public int findTargetType;
+
+    // 数量
+    public int count;
+
+    // 发射器
+    public BaseEmiter emiter;
+}
+
+public class BattleFindTargetType
+{
+    // 距离最近
+    public const int nearest = 1;
+    
+    // 随机
+    public const int random = 2;
+} 

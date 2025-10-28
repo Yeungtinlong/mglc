@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -9,24 +10,40 @@ public partial class BaseUnit
     /// <summary>
     /// 寻找攻击目标
     /// </summary>
-    public List<BaseUnit> findTarget(UnitSkillObj skillObj)
+    public SList<BaseUnit> findTarget(BattleFindTargetParam param)
     {
-        var targetList = new List<BaseUnit>();
+        var targetList = new SList<BaseUnit>();
+        var emiterConfig = GBattleEmiterConfig.getG(param.emiter.id);
 
-        BaseUnit targetUnit = null;
-        if (skillObj.skillConfig.targeting == 1)
+        if (param.count == 0)
         {
-            targetUnit = findNearestUnit();
+            if (emiterConfig.emitertype == EnumEmiterType.nxqdz)
+            {
+                param.count = emiterConfig.num;
+            }    
+        }
+        
+        if (param.findTargetType == BattleFindTargetType.nearest) // 距离最近
+        {
+            var targetUnit = findNearestUnit();
+            if (targetUnit != null)
+            {
+                targetList.Add(targetUnit);    
+            }
+        }
+        else if (param.findTargetType == BattleFindTargetType.random) // 随机目标
+        {
+            targetList = findRandomTargets(emiterConfig.num);
         }
         else
         {
-            targetUnit = randomOneUnit();
+            var targetUnit = randomOneUnit();
+            if (targetUnit != null)
+            {
+                targetList.Add(targetUnit);    
+            }
         }
 
-        if (targetUnit != null)
-        {
-            targetList.Add(targetUnit);    
-        }
         return targetList;
     }
 
@@ -69,7 +86,7 @@ public partial class BaseUnit
     {
         var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
 
-        var tmpList = new List<BaseUnit>();
+        var tmpList = new SList<BaseUnit>();
         foreach (var kv in unitMap)
         {
             if (kv.Value.isDie || !kv.Value.isEntry) continue;
@@ -129,5 +146,56 @@ public partial class BaseUnit
         }
         
         return targets;
+    }
+    
+    /// <summary>
+    /// 随机选取在射程范围内的N个目标单位
+    /// </summary>
+    /// <param name="count">需要选取的目标数量</param>
+    /// <returns>随机选取的在射程范围内的目标单位列表</returns>
+    private SList<BaseUnit> findRandomTargets(int count)
+    {
+        var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
+        var targetList = new SList<BaseUnit>();
+
+        // 收集所有在射程范围内的有效目标单位
+        foreach (var kv in unitMap)
+        {
+            var target = kv.Value;
+            if (target != null && !target.isDie && target.isEntry)
+            {
+                // 检查目标是否在攻击范围内
+                float distanceSqr = (target.posVec - posVec).sqrMagnitude;
+                if (distanceSqr <= dynamicData.sqrAtkRange)
+                {
+                    targetList.Add(target);
+                }
+            }
+        }
+
+        // 如果有效目标数量小于等于需要的数量，直接返回所有有效目标
+        if (targetList.Count <= count)
+        {
+            return targetList;
+        }
+
+        // 随机选取N个目标
+        var randomTargets = new SList<BaseUnit>();
+        var randomIndices = new SList<int>();
+    
+        // 生成不重复的随机索引
+        while (randomTargets.Count < count && randomIndices.Count < targetList.Count)
+        {
+            int randomIndex = Random.Range(0, targetList.Count);
+        
+            // 确保不会添加重复的索引
+            if (!randomIndices.contains(randomIndex))
+            {
+                randomIndices.Add(randomIndex);
+                randomTargets.Add(targetList[randomIndex]);
+            }
+        }
+
+        return randomTargets;
     }
 }
