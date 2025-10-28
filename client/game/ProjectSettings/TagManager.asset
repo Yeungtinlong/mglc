@@ -53,6 +53,12 @@ TagManager:
   - name: battleBg
     uniqueID: 397856469
     locked: 0
+  - name: TrainLadder
+    uniqueID: 611386533
+    locked: 0
+  - name: TrainCarriage
+    uniqueID: 4217079129
+    locked: 0
   - name: unit
     uniqueID: 224129337
     locked: 0
