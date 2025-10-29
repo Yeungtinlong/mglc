@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="214,453" pivot="0.5,0.5" extention="Button" designImage="ui://6xofei9ftyyi0" designImageOffsetX="-38" designImageOffsetY="-572">
-  <controller name="resController" pages="0,no,1,yes" selected="1">
+  <controller name="resController" pages="0,no,1,yes" selected="0">
     <remark page="0" value="资源不够"/>
     <remark page="1" value="资源够"/>
   </controller>
@@ -20,9 +20,9 @@
       <gearDisplay controller="qualityController" pages="1"/>
     </image>
     <text id="n6_tyyi" name="titleLb" xy="62,12" pivot="0.5,0.5" size="88,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#ccd4dd" strokeColor="#000000" strokeSize="2" text="新增建筑"/>
-    <loader id="n7_tyyi" name="iconLoader" xy="12,76" size="195,195" scale="0.9,0.9" url="ui://6xofei9ftyyi4"/>
+    <loader id="n7_tyyi" name="iconLoader" xy="12,76" size="195,195" scale="0.9,0.9" url="ui://6xofei9ftyyi4" clearOnPublish="true"/>
     <image id="n10_tyyi" name="n10" src="oexvoy1oly" fileName="textures/6.png" pkg="qqeb7ivj" xy="66,391" scale="0.6,0.6"/>
-    <text id="n11_tyyi" name="soulNumLb" xy="99,389" size="33,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" strokeColor="#000000" strokeSize="2" text="10">
+    <text id="n11_tyyi" name="soulNumLb" xy="99,389" size="33,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#f70000" strokeColor="#000000" strokeSize="2" text="10">
       <gearColor controller="resController" pages="0" values="#f70000,#000000" default="#ffffff,#000000"/>
     </text>
     <text id="n14_tyyi" name="descLb" xy="12,267" size="188,99" font="ui://qqeb7ivjta6eeaaa33" fontSize="17" color="#291601" align="center" ubb="true" autoSize="shrink" text="伤害[color=#C00B0B]+80%[/color]"/>

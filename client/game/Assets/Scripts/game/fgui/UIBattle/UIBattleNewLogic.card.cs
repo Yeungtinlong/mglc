@@ -166,6 +166,8 @@ public partial class UIBattleNewLogic : BaseLogic
         var cardData = DYBattleData.shareData().cardData;
         var cardId = cardData.canSelectCardIdList[index];
         var cardConfig = GCardConfig.getG(cardId);
+        var turretConfig = GTurretConfig.getG(cardConfig.turret);
+        var modelConfig = GModelConfig.getG(turretConfig.model);
         var soulNum = DYBattleData.shareData().soulBallNum;
 
         itemCard.resController.selectedIndex = soulNum < cardConfig.price ? 0 : 1;
@@ -174,6 +176,7 @@ public partial class UIBattleNewLogic : BaseLogic
         
         itemCard.titleLb.text = GLanguageConfig.getText(cardConfig.name);
         itemCard.descLb.text = GLanguageConfig.getText(cardConfig.desc);
+        itemCard.iconLoader.url = modelConfig.icon1;
 
         itemCard.logic.cardId = cardId;
 
