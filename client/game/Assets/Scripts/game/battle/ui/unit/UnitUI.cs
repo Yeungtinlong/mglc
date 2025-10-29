@@ -35,6 +35,7 @@ public class UnitUI : MonoBehaviour
         }
         else if (param.skillType == EnumBattleSkillType.bd) // 被动
         {
+            _ani.Play("bd");
         }
         else if (param.skillType == EnumBattleSkillType.dz) // 大招
         {

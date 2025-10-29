@@ -33,7 +33,7 @@ public class SingleEmiter : BaseEmiter
             return;
         }
 
-        if (targetUnitList.Count == 0)
+        if (targetUnitList == null || targetUnitList.Count == 0)
         {
             Ctrl.log("发射器未找到目标对象");
             return;

@@ -186,6 +186,9 @@ public class Scene2BattleParam
     
     // 是否可释放技能
     public bool isCanCastSkill;
+
+    // 技能释放提示
+    public string castSkillTips;
 }
 
 /// <summary>

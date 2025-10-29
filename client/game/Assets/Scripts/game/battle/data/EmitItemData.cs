@@ -17,8 +17,8 @@ public partial class EmitItemData
     // 目标单位
     public BaseUnit targetUnit;
 
-    // 首次攻击目标(回旋子弹, 子弹返回时目标单位发生了变化)
-    public BaseUnit firstTargetUnit;
+    // 追踪目标
+    public BaseUnit trackTargetUnit;
     
     // 目标位置
     public Vector2 targetPos;
@@ -137,9 +137,9 @@ public partial class EmitItemData
         Vector2 pos = itemPos;
         // 目标位置
         var targetPos = this.targetPos;
-        if (targetUnit != null && !targetUnit.isDie)
+        if (trackTargetUnit != null && !trackTargetUnit.isDie)
         {
-            targetPos = targetUnit.posVec;
+            targetPos = trackTargetUnit.posVec;
         }
         if (targetUnit.shapeData != null)
         {

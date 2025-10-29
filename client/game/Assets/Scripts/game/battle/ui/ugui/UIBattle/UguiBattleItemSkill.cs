@@ -55,14 +55,15 @@ public class UguiBattleItemSkill : MonoBehaviour
             type = Scene2BattleType.heroCastSkill,
             heroId = heroId,
             isCanCastSkill = true,
+            castSkillTips = "",
         };
         BattleManager.instance.scene2BattleAction?.Invoke(param);
-        if (!param.isCanCastSkill)
+        if (!string.IsNullOrEmpty(param.castSkillTips))
         {
             DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
             {
                 type = Scene2UIType.tips,
-                msg = GLanguageConfig.getText("nuqibuzu")
+                msg = GLanguageConfig.getText(param.castSkillTips)
             });
         }
     }

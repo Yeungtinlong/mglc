@@ -193,7 +193,28 @@ public partial class BattleManager
                 if (!unit.heroData.isCanCastDz())
                 {
                     param.isCanCastSkill = false;
+                    param.castSkillTips = "nuqibuzu";
                     return;
+                }
+
+                foreach (var skillObj in unit.skillObjList)
+                {
+                    if (skillObj.isDz())
+                    {
+                        var targeList = unit.findTarget(new BattleFindTargetParam()
+                        {
+                            findTargetType = skillObj.skillConfig.targeting,
+                            emiter = skillObj.emiter,
+                        });
+                        if (targeList.Count == 0)
+                        {
+                            param.isCanCastSkill = false;
+                            param.castSkillTips = ConstantUtils.noAtkTargetTxt;;
+                            return;
+                        }
+                        
+                        skillObj.emiter.targetUnitList = targeList;
+                    }
                 }
                 
                 unit.heroData.resetRageVal();

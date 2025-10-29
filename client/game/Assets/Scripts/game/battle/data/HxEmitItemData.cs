@@ -68,9 +68,9 @@ public class HxEmitItemData : EmitItemData
                 targetUnit.monsterData.isAtkFrozen = true;
             }
             
-            firstTargetUnit = targetUnit;
-            targetUnit = sourceUnit;
+            trackTargetUnit = sourceUnit;
             targetPos = sourceUnit.posVec;
+            speed = GBattleBulletConfig.getG(bulletId).speed1;
             
             isStay = true;
             isGo = false;
@@ -92,9 +92,9 @@ public class HxEmitItemData : EmitItemData
             });
         }
 
-        if (firstTargetUnit != null)
+        if (targetUnit != null)
         {
-            firstTargetUnit.monsterData.isAtkFrozen = false;
+            targetUnit.monsterData.isAtkFrozen = false;
         }
         
         base.destory();

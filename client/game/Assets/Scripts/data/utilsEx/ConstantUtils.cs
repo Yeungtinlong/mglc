@@ -108,6 +108,8 @@ public class ConstantUtils
     public static string battleingTxt => "战斗进行中";
     // 防御塔等级
     public static string turretLevelTxt => "$1级";
+    // 未找到攻击目标
+    public static string noAtkTargetTxt => "未找到攻击目标";
     #endregion
     
 

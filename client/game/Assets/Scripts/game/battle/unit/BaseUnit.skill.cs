@@ -140,6 +140,17 @@ public partial class BaseUnit
                 if (skillObj.cooldown <= 0)
                 {
                     skillObj.cooldown = skillObj.skillConfig.coolTime;
+                    var targetList = findTarget(new BattleFindTargetParam()
+                    {
+                        findTargetType = skillObj.skillConfig.targeting,
+                        emiter = skillObj.emiter,
+                    });
+                    if (targetList.Count == 0)
+                    {
+                        continue;
+                    }
+                    
+                    skillObj.emiter.targetUnitList = targetList;
                     skillCast(skillObj);
                 }
             }
@@ -148,6 +159,18 @@ public partial class BaseUnit
                 // 先检查是否满足释放条件
                 if (skillObj.isManual)
                 {
+                    var targetList = findTarget(new BattleFindTargetParam()
+                    {
+                        findTargetType = skillObj.skillConfig.targeting,
+                        emiter = skillObj.emiter,
+                    });
+                    if (targetList.Count == 0)
+                    {
+                        continue;
+                    }
+                    
+                    skillObj.emiter.targetUnitList = targetList;
+                    
                     skillCast(skillObj);
                     skillObj.isManual = false;
                 }
@@ -162,6 +185,16 @@ public partial class BaseUnit
                     {
                         if (heroData != null && heroData.isCanCastDz() && skillObj.isCanCast())
                         {
+                            var targeList = findTarget(new BattleFindTargetParam()
+                            {
+                                findTargetType = skillObj.skillConfig.targeting,
+                                emiter = skillObj.emiter,
+                            });
+                            if (targeList.Count == 0)
+                            {
+                                continue;
+                            }
+                            
                             heroData.resetRageVal();
                             DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                             {
@@ -170,6 +203,7 @@ public partial class BaseUnit
                                 intVal = heroData.rageVal,
                             });
                             
+                            skillObj.emiter.targetUnitList = targeList;
                             skillCast(skillObj);
                             skillObj.isManual = false;
                         }
@@ -205,17 +239,6 @@ public partial class BaseUnit
     { 
         if (skillObj.emiter != null)
         {
-            skillObj.emiter.targetUnitList = findTarget(new BattleFindTargetParam()
-            {
-                findTargetType = skillObj.skillConfig.targeting,
-                emiter = skillObj.emiter,
-            });
-            if (skillObj.emiter.targetUnitList.Count == 0)
-            {
-                // 未找到攻击目标
-                Ctrl.log("技能未找到攻击目标，不释放技能");
-                return;
-            }
             skillObj.emiter.resetData();
             
             // 播放技能动画

@@ -16,6 +16,11 @@ public partial class BattleEmiterItemManager
             itemData.targetPos = itemData.targetUnit.posVec;
         }
 
+        if (itemData.trackTargetUnit == null)
+        {
+            itemData.trackTargetUnit = itemData.targetUnit;
+        }
+        
         var bulletConfig = GBattleBulletConfig.getG(itemData.bulletId);
         itemData.bulletTime = bulletConfig.bullettime;
         itemData.maxLifeTime = ConstantUtils.bulletMaxTime;
