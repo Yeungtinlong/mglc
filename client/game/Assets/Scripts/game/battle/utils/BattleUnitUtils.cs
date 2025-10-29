@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using ShineEngine;
 
-public class BattleUnitUtils
+public partial class BattleUnitUtils
 {
     /// <summary>
     /// 创建炮台战斗单位

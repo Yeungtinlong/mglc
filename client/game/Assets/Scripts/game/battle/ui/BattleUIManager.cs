@@ -57,6 +57,9 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     [HideInInspector]
     public Dictionary<int, GameObject> objDict = new Dictionary<int, GameObject>();
 
+    // 特效对象
+    public Dictionary<int, GameObject> effectObjDict = new ();
+    
     // 状态机
     private SceneBattleStateHelper _stateHelper;
     public SceneBattleStateHelper stateHelper => _stateHelper;
@@ -162,6 +165,8 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
 
             objDict.Clear();
         }
+        
+        effectObjDict.Clear();
         
         // 关卡对象
         if (levelObj != null)

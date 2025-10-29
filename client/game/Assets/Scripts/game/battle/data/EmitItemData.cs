@@ -17,6 +17,9 @@ public partial class EmitItemData
     // 目标单位
     public BaseUnit targetUnit;
 
+    // 首次攻击目标(回旋子弹, 子弹返回时目标单位发生了变化)
+    public BaseUnit firstTargetUnit;
+    
     // 目标位置
     public Vector2 targetPos;
     
@@ -52,6 +55,9 @@ public partial class EmitItemData
     // 是否创建了子弹
     public bool isCreateBullet;
 
+    // 施法特效Id
+    public int bulletEffectSerialId;
+    
     public void onUpdate(float delay)
     {
         checkCreateBullet();
@@ -117,6 +123,7 @@ public partial class EmitItemData
             serialId = itemSerialId,
             bulletId = bulletId,
             angle = angle,
+            bulletEffectSerialId = bulletEffectSerialId,
         });
     }
     
@@ -170,7 +177,7 @@ public partial class EmitItemData
     /// <summary>
     /// 处理子弹达到目标
     /// </summary>
-    public void handleArriveTarget()
+    public virtual void handleArriveTarget()
     {
         // 伤害
         createDamage();
@@ -290,5 +297,15 @@ public partial class EmitItemData
         {
             canDestroy = true;
         }
+    }
+
+    public virtual void destory()
+    {
+        // 销毁子弹
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.destroyBullet,
+            serialId = itemSerialId,
+        });
     }
 }

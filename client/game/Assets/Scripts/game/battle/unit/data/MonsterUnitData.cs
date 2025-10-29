@@ -20,4 +20,7 @@ public class MonsterUnitData
 
     // 是否显示过惊吓气泡
     public bool isRageText;
+
+    // 是否攻击冻结
+    public bool isAtkFrozen;
 }

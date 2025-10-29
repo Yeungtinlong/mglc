@@ -366,6 +366,9 @@ public class EnumEmiterType
     
     // 聂小倩大招
     public const int nxqdz = 3;
+
+    // 伤害范围
+    public const int damageRange = 4;
 }
 
 /// <summary>
@@ -510,4 +513,31 @@ public class BattleFindTargetType
     
     // 随机
     public const int random = 2;
-} 
+}
+
+/// <summary>
+/// 创建子弹参数
+/// </summary>
+public class BattleEmitItemDataCreateParam
+{
+    // 发射位置
+    public Vector2 firePos;
+
+    // 战斗单位
+    public BaseUnit unit;
+
+    // 目标单位
+    public BaseUnit targetUnit;
+
+    // 子弹Id
+    public int bulletId;
+
+    // 移动速度
+    public float moveSpeed;
+
+    // 伤害类型 1普攻 2被动 3大招
+    public int damageType;
+
+    // 施法特效Id
+    public int bulletEffectSerialId;
+}

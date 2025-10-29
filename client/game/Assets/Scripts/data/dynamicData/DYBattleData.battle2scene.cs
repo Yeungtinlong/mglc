@@ -75,6 +75,9 @@ public class Battle2SceneType
 
     // 显示惊吓文本
     public const int showRageText = 20;
+    
+    // 销毁施法特效
+    public const int destroyBulletEffect = 21;
 }
 
 /// <summary>
@@ -129,4 +132,7 @@ public class Battle2SceneParam
 
     // 是否在站台上
     public bool isStation = true;
+
+    // 子弹施法特效Id
+    public int bulletEffectSerialId;
 }

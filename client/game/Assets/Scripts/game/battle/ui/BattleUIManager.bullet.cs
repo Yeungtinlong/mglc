@@ -1,4 +1,3 @@
-using ShineEngine;
 using UnityEngine;
 
 public partial class BattleUIManager
@@ -23,6 +22,13 @@ public partial class BattleUIManager
                 effectUI = obj.AddComponent<EffectUI>();
             }
             effectUI.isAutoUse = true;
+
+            if (AdventureSystemUtils.noAutoUseEffectIdList.contains(bulletConfig.effectid))
+            {
+                effectUI.isAutoUse = false;
+            }
+            
+            effectObjDict[param.bulletEffectSerialId] = obj;
         });
     }
     
@@ -103,6 +109,18 @@ public partial class BattleUIManager
                     }
                 };
                 BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
+                
+                // 
+                if (param.bulletEffectSerialId > 0 &&
+                    instance.effectObjDict.TryGetValue(param.bulletEffectSerialId, out var effectObj))
+                {
+                    var bulletEffectUI = effectObj.GetComponent<EffectUI>();
+                    if (bulletEffectUI != null)
+                    {                        
+                        bulletEffectUI.setLineStartPos(itemData.itemPos);
+                        bulletEffectUI.setLinePos2(obj);
+                    }
+                }
             }
         });
     }
@@ -117,6 +135,18 @@ public partial class BattleUIManager
         {
             BattleObjectPool.instance.backToPool(tmpObj);
             instance.objDict.Remove(param.serialId);
+        }
+    }
+
+    /// <summary>
+    /// 销毁施法特效
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleDestroyBulletEffect(Battle2SceneParam param)
+    {
+        if (effectObjDict.TryGetValue(param.bulletEffectSerialId, out var tmpObj))
+        {
+            BattleObjectPool.instance.backToPool(tmpObj);
         }
     }
 }

@@ -78,7 +78,7 @@ public partial class BaseUnit : IPoolObject
 
     // 射程
     public float atkRange => dynamicData.atkRange;
-    public float sqrAtkRange =>dynamicData.sqrAtkRange;
+    public float sqrAtkRange => dynamicData.sqrAtkRange;
     
     /// <summary>
     /// 构造函数
@@ -137,9 +137,12 @@ public partial class BaseUnit : IPoolObject
         }
 
         // 如果是怪物，是否在排队进入列车中
-        if (monsterData != null && monsterData.isWaitEnterTrain)
+        if (monsterData != null)
         {
-            return;
+            if (monsterData.isWaitEnterTrain || monsterData.isAtkFrozen)
+            {
+                return;
+            }
         }
         
         // 惊吓中不移动位置

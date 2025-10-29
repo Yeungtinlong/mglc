@@ -66,9 +66,10 @@ public class BattleHeroUnitManager : BattleUnitManager
         if (NPCType.hero == unitParam.npcType)
         {
             heroUnitSerialIdMap.Add(unitParam.unitId, unit.unitSerialId);
-            unit.heroData = new HeroUnitData();
-            unit.heroData.baseAtkVal = (int)pkg[GAttributeType.Physics];
         }
+        
+        unit.heroData = new HeroUnitData();
+        unit.heroData.baseAtkVal = (int)pkg[GAttributeType.Physics];
         
         return unit;
     }

@@ -1,0 +1,75 @@
+using System;
+using ShineEngine;
+using UnityEngine;
+
+/// <summary>
+/// 只有伤害的范围发射器(比如聂小倩被动伤害)
+/// </summary>
+public class DamageRangeEmiter : BaseEmiter
+{
+    // 发射数量
+    public int num;
+
+    // 已发射数量
+    public int curNum;
+
+    // 伤害范围
+    public float range;
+
+    // 位置
+    public Vector2 pos;
+
+    // 发射完成回调
+    public Action emitOverCb;
+    
+    public override void update(float delay)
+    {
+        if (curNum >= num)
+        {
+            return;
+        }
+        
+        nextFireTime -= delay;
+        if (nextFireTime <= 0)
+        {
+            curNum += 1;
+            nextFireTime = fireRate;
+            emit();
+
+            if (curNum == num)
+            {
+                emitOverCb?.Invoke();
+            }
+        }
+    }
+    
+    public override void emit()
+    {
+        if (unit == null)
+        {
+            Ctrl.log("发射器未设置所属对象");
+            return;
+        }
+        
+        var targetList = BattleUnitUtils.findRandomTargets(Int32.MaxValue, pos, range);
+        foreach (var targetUnit in targetList)
+        {
+            BattleManager.instance.damageManager.addDamage(new DamageItemData()
+            {
+                atkUnit = unit,
+                defUnit = targetUnit,
+                damageType = damageType,
+                atkTime = 0,
+            });
+        }
+    }
+
+    /// <summary>
+    /// 重置数据
+    /// </summary>
+    public override void resetData()
+    {
+        nextFireTime = 0f;
+        curNum = 0;
+    }
+}

@@ -9,6 +9,9 @@ public class HeroUnitData
     // 怒气值
     public int rageVal;
 
+    // 命中技能对象
+    public UnitSkillObj hitSkillObj;
+    
     /// <summary>
     /// 加怒气值
     /// </summary>

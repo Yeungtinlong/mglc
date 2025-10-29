@@ -49,6 +49,21 @@ public class EmiterManager
     }
     
     /// <summary>
+    /// 发射器 -- 伤害范围(聂小倩被动范围伤害)
+    /// </summary>
+    /// <returns></returns>
+    public static BaseEmiter createDamageRangeEmiter(int id)
+    {
+        var emiterConfig = GBattleEmiterConfig.getG(id);
+        var emiter = new DamageRangeEmiter();
+        emiter.id = id;
+        emiter.num = emiterConfig.wavenum; // 子弹数
+        emiter.curNum = 0; // 当前波数
+        emiter.fireRate = emiterConfig.coolTime; // 波间隔
+        return emiter;
+    }
+    
+    /// <summary>
     /// 创建发射器
     /// </summary>
     /// <param name="id"></param>
@@ -70,6 +85,11 @@ public class EmiterManager
         if (emiterType == EnumEmiterType.nxqdz)
         {
             return createNxqDzEmiter(id);
+        }
+        
+        if (emiterType == EnumEmiterType.damageRange)
+        {
+            return createDamageRangeEmiter(id);
         }
         return new SingleEmiter();
     }

@@ -60,12 +60,7 @@ public partial class BattleEmiterItemManager
             var itemData = kv.Value;
             if (itemData.canDestroy)
             {
-                // 销毁子弹
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.destroyBullet,
-                    serialId = itemData.itemSerialId,
-                });
+                itemData.destory();
                 removeList.Add(itemData);
             }
         }

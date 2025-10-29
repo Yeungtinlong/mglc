@@ -1,13 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-[ExecuteInEditMode]
 public class LineManager : MonoBehaviour
 {
     public LineRenderer line;
-    public Transform pos1;
     public Transform pos2;
-    // Start is called before the first frame update
+
+    // 起始位置
+    public Vector2 startPos;
+    
     void Start()
     {
         line.positionCount = 2;
@@ -15,7 +14,12 @@ public class LineManager : MonoBehaviour
 
     void Update()
     {
-        line.SetPosition(0, pos1.position);
-        line.SetPosition(1, pos2.position);
+        if (pos2 == null)
+        {
+            return;
+        }
+        
+        line.SetPosition(0, startPos);
+        line.SetPosition(1, transform.InverseTransformPoint(pos2.position));
     }
 }

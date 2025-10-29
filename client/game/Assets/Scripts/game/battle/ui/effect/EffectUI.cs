@@ -8,6 +8,9 @@ public class EffectUI : MonoBehaviour
     // 是否自动回收
     [HideInInspector]
     public bool isAutoUse = false;
+
+    [HideInInspector]
+    public LineManager lineManager;
     
     private void Start()
     {
@@ -29,6 +32,8 @@ public class EffectUI : MonoBehaviour
                 }
             }
         }
+        
+        lineManager = GetComponentInChildren<LineManager>();
     }
     
     void Update()
@@ -51,6 +56,22 @@ public class EffectUI : MonoBehaviour
         if (allStopped) 
         {
             BattleObjectPool.instance.backToPool(gameObject);
+        }
+    }
+
+    public void setLineStartPos(Vector2 startPos)
+    {
+        if (lineManager != null)
+        {
+            lineManager.startPos = transform.InverseTransformPoint(startPos);
+        }
+    }
+    
+    public void setLinePos2(GameObject obj)
+    {
+        if (lineManager != null)
+        {
+            lineManager.pos2 = obj.transform;
         }
     }
 }

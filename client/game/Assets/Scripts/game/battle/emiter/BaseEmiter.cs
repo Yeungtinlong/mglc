@@ -30,6 +30,9 @@ public class BaseEmiter : IEmiter
 
     // 伤害类型 1普攻 2被动 3大招
     public int damageType = BattleDamageType.none;
+
+    // 施法特效Id
+    public int bulletEffectSerialId;
     
     /// <summary>
     /// 帧更新

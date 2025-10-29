@@ -64,6 +64,63 @@ public partial class BaseUnit
     }
 
     /// <summary>
+    /// 子弹命中技能效果
+    /// </summary>
+    /// <param name="skillId"></param>
+    public void learnHeroBulletHitSkill(int skillId)
+    {
+        GBattleSkillConfig skillConfig = GBattleSkillConfig.getG(skillId);
+        if (skillConfig == null)
+        {
+            Ctrl.errorLog("找不到 GBattleSkillConfig 配置 key:" + skillId);
+            return;
+        }
+
+        var skillObj = new UnitSkillObj();
+        skillObj.skillConfig = skillConfig;
+        skillObj.cooldown = skillConfig.coolTime;
+        if (skillConfig.emiter > 0)
+        {
+            var emiter = EmiterManager.createEmiter(skillConfig.emiter);
+            emiter.unit = this;
+            skillObj.emiter = emiter;
+        }
+
+        var damageType = BattleDamageType.none;
+        
+        // 技能类型
+        if (skillConfig.skillDescribe.Equals("pugong"))
+        {
+            skillObj.skillType = EnumBattleSkillType.pg;
+            damageType = BattleDamageType.pg;
+        }
+        else if (skillConfig.skillDescribe.Equals("beidong"))
+        {
+            skillObj.skillType = EnumBattleSkillType.bd;
+            damageType = BattleDamageType.bd;
+        }
+        else if (skillConfig.skillDescribe.Equals("dazhao"))
+        {
+            skillObj.skillType = EnumBattleSkillType.dz;
+            damageType = BattleDamageType.dz;
+        }
+
+        if (skillObj.emiter != null)
+        {
+            skillObj.emiter.damageType = damageType;
+            if (skillObj.emiter is DamageRangeEmiter emiter)
+            {
+                emiter.range = skillConfig.aoehit;
+            }
+        }
+
+        if (heroData != null)
+        {
+            heroData.hitSkillObj = skillObj;
+        }
+    }
+    
+    /// <summary>
     /// 技能帧更新
     /// </summary>
     /// <param name="delay"></param>
@@ -89,6 +146,11 @@ public partial class BaseUnit
             else if (skillObj.isBd()) // 被动
             {
                 // 先检查是否满足释放条件
+                if (skillObj.isManual)
+                {
+                    skillCast(skillObj);
+                    skillObj.isManual = false;
+                }
             }
             else if (skillObj.isDz()) // 大招
             {
@@ -127,6 +189,11 @@ public partial class BaseUnit
             {
                 skillObj.emiter.update(timePass);
             }
+        }
+        
+        if (heroData != null)
+        {
+            heroData.hitSkillObj?.emiter?.update(timePass);
         }
     }
     
@@ -170,7 +237,7 @@ public partial class BaseUnit
     {
         foreach (var skillObj in skillObjList)
         {
-            if (skillObj.isDz())
+            if (skillObj.isBd())
             {
                 skillObj.isManual = true;
                 break;

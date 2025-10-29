@@ -46,38 +46,15 @@ public class SingleEmiter : BaseEmiter
             return;
         }
 
-        var startPos = firePos;
-        var itemData = new EmitItemData()
+        BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
         {
-            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-            itemPos = startPos,
-            sourceUnit = unit,
+            firePos = firePos,
+            unit = unit,
             targetUnit = targetUnit,
-            speed = moveSpeed,
-            damageType = damageType,
             bulletId = bulletId,
-            isCreateBullet = false,
-        };
-        
-        // 计算方向向量
-        var targetPos = targetUnit.posVec;
-        var direction = targetPos - startPos;
-        // 计算角度（弧度转角度）
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        itemData.angle = angle;
-        BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
-        
-        // 子弹发射特效
-        var bulletConfig = GBattleBulletConfig.getG(bulletId);
-        if (bulletConfig.effectid > 0)
-        {
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.fireBulletEffect,
-                bulletId = bulletId,
-                pos = startPos,
-            });
-        }
+            moveSpeed = moveSpeed,
+            damageType = damageType,
+        });
     }
 
     /// <summary>

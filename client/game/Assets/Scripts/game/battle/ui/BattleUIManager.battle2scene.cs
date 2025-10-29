@@ -97,6 +97,10 @@ public partial class BattleUIManager
         {
             handleShowRageText(param);
         }
+        else if (param.type == Battle2SceneType.destroyBulletEffect) // 销毁施法特效
+        {
+            handleDestroyBulletEffect(param);
+        }
     }
 
     /// <summary>

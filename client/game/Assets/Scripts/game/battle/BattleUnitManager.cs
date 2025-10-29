@@ -109,6 +109,8 @@ public class BattleUnitManager : IManager
         if (unit != null)
         {
             unitMap.Remove(unit.unitSerialId);
+            
+            unit.onDestory();
         }
     }
     
