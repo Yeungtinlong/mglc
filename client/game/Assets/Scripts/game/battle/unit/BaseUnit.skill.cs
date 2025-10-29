@@ -269,7 +269,7 @@ public partial class BaseUnit
     {
         foreach (var skillObj in skillObjList)
         {
-            if (skillObj.isBd())
+            if (skillObj.isDz())
             {
                 skillObj.isManual = true;
                 break;
