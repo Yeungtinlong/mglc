@@ -48,6 +48,10 @@ public partial class BaseUnit
         {
             skillObj.skillType = EnumBattleSkillType.bd;
             damageType = BattleDamageType.bd;
+            if (skillConfig.conditionIdArr.Length >= 2)
+            {
+                skillObj.bdCastCount = skillConfig.conditionIdArr[1];
+            }
         }
         else if (skillConfig.skillDescribe.Equals("dazhao"))
         {
@@ -152,12 +156,16 @@ public partial class BaseUnit
                     
                     skillObj.emiter.targetUnitList = targetList;
                     skillCast(skillObj);
+                    if (heroData != null)
+                    {
+                        heroData.pgAtkCount += 1;
+                    }
                 }
             }
             else if (skillObj.isBd()) // 被动
             {
                 // 先检查是否满足释放条件
-                if (skillObj.isManual)
+                if (heroData != null && heroData.pgAtkCount >= skillObj.bdCastCount)
                 {
                     var targetList = findTarget(new BattleFindTargetParam()
                     {
@@ -172,6 +180,7 @@ public partial class BaseUnit
                     skillObj.emiter.targetUnitList = targetList;
                     
                     skillCast(skillObj);
+                    heroData.pgAtkCount = 0;
                     skillObj.isManual = false;
                 }
             }

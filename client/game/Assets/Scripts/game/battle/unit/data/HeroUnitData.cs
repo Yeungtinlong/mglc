@@ -11,6 +11,9 @@ public class HeroUnitData
 
     // 命中技能对象
     public UnitSkillObj hitSkillObj;
+
+    // 普攻计数 
+    public int pgAtkCount;
     
     /// <summary>
     /// 加怒气值

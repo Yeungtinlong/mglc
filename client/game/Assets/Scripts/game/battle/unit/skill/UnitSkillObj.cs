@@ -20,6 +20,9 @@ public class UnitSkillObj
 
     // 是否手动释放了
     public bool isManual;
+
+    // 被动释放计数
+    public int bdCastCount;
     
     /// <summary>
     /// 是否可释放
