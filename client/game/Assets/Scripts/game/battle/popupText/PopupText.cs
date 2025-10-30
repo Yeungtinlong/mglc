@@ -7,51 +7,74 @@ using UnityEngine;
 public class PopupText : MonoBehaviour
 {
     private TextMeshPro _textMesh;
-    private Color _color;
+
+    // 目标位置
+    private Vector2 targetPos;
     
-    [Header("向上移动")]
-    [Tooltip("向上移动方向")] 
-    public Vector3 moveUpVec3 = new Vector3(0, 1, 0);
-    [Tooltip("向上移动速度")]
-    public float moveUpSpeed = 0.2F;
+    // 是否开始移动
+    private bool isMoving = false;
 
-    // 最大消失时间
-    private const float _disappearTimeMax = 0.5F;
-    private float _curDisappearTime;
-
-    // 记录初始移动方向
-    private Vector3 _initUpVec3;
-    private void Awake()
+    public bool isStay = false;
+    public float stayTime;
+    
+    void Start()
     {
         _textMesh = GetComponent<TextMeshPro>();
-        _initUpVec3 = moveUpVec3;
     }
 
-    /// <summary>
-    /// 重置数据
-    /// </summary>
-    public void resetData(int damageVal)
-    {
-        _curDisappearTime = _disappearTimeMax;
-        moveUpVec3 = _initUpVec3;
-        
-        _textMesh.text = damageVal.ToString();
-    }
-    
-    private void Update()
+    void Update()
     {
         if (!BattleManager.instance.isBattle())
         {
             return;
         }
 
-        transform.position += moveUpVec3 * Time.deltaTime; 
-        moveUpVec3 += moveUpVec3 * Time.deltaTime * moveUpSpeed;
-        
-        _curDisappearTime -= Time.deltaTime;
-        if (_curDisappearTime <= 0)
+        if (isStay)
         {
-            BattleUIManager.instance.backPopupTextObj(gameObject);
+            stayTime -= Time.deltaTime;
+            if (stayTime <= 0)
+            {
+                BattleUIManager.instance.backPopupTextObj(gameObject);
+            }
         }
+        
+        if (isMoving)
+        {
+            // 向目标位置移动
+            transform.position = Vector2.MoveTowards(transform.position, targetPos, GConstant.HitTextSpeed * Time.deltaTime);
+            
+            // 检查是否到达目标位置
+            if (Vector2.Distance(transform.position, targetPos) < 0.01f)
+            {
+                isMoving = false;
+                isStay = true;
+                stayTime = GConstant.HitTextTime;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 开始飘字效果
+    /// </summary>
+    public void startFloating(Vector2 startPos, int val)
+    {
+        transform.position = startPos;
+        if (_textMesh == null)
+        {
+            _textMesh = GetComponent<TextMeshPro>();
+        }
+        _textMesh.text = val.ToString();
+        
+        // 在以startPos为圆心，radius为半径的范围内随机选择一个目标点
+        Vector2 randomDirection = Random.insideUnitCircle.normalized;
+        var radius = GConstant.HitTextRange;
+        float randomDistance = Random.Range(radius / 2, radius);
+        targetPos = startPos + randomDirection * randomDistance;
+        
+        // 开始移动
+        isMoving = true;
+        
+        isStay = false;
+        stayTime = 0F;
     }
 }

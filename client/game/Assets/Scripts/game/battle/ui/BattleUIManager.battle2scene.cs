@@ -179,8 +179,7 @@ public partial class BattleUIManager
             var monsterComp = tmpObj.GetComponent<Monster>();
             monsterComp.hpBar.changeHp(param.curHp);
             var popupTextObj = getPopupTextObj();
-            popupTextObj.GetComponent<PopupText>().resetData((int)param.val);
-            popupTextObj.transform.position = tmpObj.transform.position;
+            popupTextObj.GetComponent<PopupText>().startFloating(tmpObj.transform.position, (int)param.val);
 
             if (param.isDie)
             {
