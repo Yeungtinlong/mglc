@@ -78,9 +78,21 @@ public class HxEmitItemData : EmitItemData
         else
         {
             canDestroy = true;
+            checkSkillCastOver();
         }
     }
 
+    /// <summary>
+    /// 检查技能是否施法完成
+    /// </summary>
+    public void checkSkillCastOver()
+    {
+        if (skillObj != null && BattleSkillCastOverType.isHxBulletArrive(skillObj.skillConfig.castOverType))
+        {
+            skillObj.castOver();
+        }
+    }
+    
     public override void destory()
     {
         if (bulletEffectSerialId > 0)

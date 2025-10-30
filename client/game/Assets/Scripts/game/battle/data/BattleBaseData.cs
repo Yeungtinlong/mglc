@@ -555,6 +555,9 @@ public class BattleSkillCastOverType
     // 子弹到达目标
     public const int bulletArrive = 1;
     
+    // 子弹到达目标（回旋子弹回到角色身上）
+    public const int hxBulletArrive = 2;
+    
     // 发射完成
     public const int emitOver = 3;
 
@@ -577,4 +580,15 @@ public class BattleSkillCastOverType
     {
         return type == bulletArrive;
     }
+    
+    /// <summary>
+    /// 子弹到达目标（回旋子弹回到角色身上）
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static bool isHxBulletArrive(int type)
+    {
+        return type == hxBulletArrive;
+    }
+    
 }

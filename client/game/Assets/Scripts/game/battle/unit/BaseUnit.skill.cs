@@ -173,7 +173,6 @@ public partial class BaseUnit
                     // 被动/大招释放中，CD不走
                     if (heroData == null || (!heroData.isBdCasting() && !heroData.isDzCasting()))
                     {
-                        Ctrl.log("释放普通CD减少", heroData.isBdCasting(), heroData.isDzCasting());
                         skillObj.cooldown -= timePass;    
                     }
                 }    
@@ -204,7 +203,7 @@ public partial class BaseUnit
                         findTargetType = skillObj.skillConfig.targeting,
                         emiter = skillObj.emiter,
                     });
-                    if (targetList.Count == 0 || true)
+                    if (targetList.Count == 0)
                     {
                         continue;
                     }
@@ -215,8 +214,8 @@ public partial class BaseUnit
                     if (heroData != null)
                     {
                         heroData.bdCastTime = Time.time;
+                        heroData.pgAtkCount = 0;
                     }
-                    heroData.pgAtkCount = 0;
                     skillObj.isManual = false;
                 }
             }
