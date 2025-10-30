@@ -80,7 +80,7 @@ public class PedestalUI : MonoBehaviour
     {
         if (_ani == null)
         {
-            _ani = GetComponent<Animator>();
+            _ani = GetComponentInChildren<Animator>();
         }
     }
 }

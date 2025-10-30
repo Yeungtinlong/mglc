@@ -62,7 +62,8 @@ public class PedestalUIManager : MonoBehaviour
             var turretObj = Instantiate(prefabObj, transform);
             turretObj.transform.position = itemData.pos;
             turretObj.transform.localScale = new Vector3(turretConfig.scale, turretConfig.scale, turretConfig.scale);
-            var pedestalComp = turretObj.GetComponent<PedestalUI>();
+            
+            var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
             pedestalComp.id = id;
             pedestalComp.turretType = turretType;
 
@@ -125,7 +126,7 @@ public class PedestalUIManager : MonoBehaviour
     {
         if (turretObjMap.tryGetValue(param.serialId, out var tmpObj))
         {
-            var pedestalComp = tmpObj.GetComponent<PedestalUI>();
+            var pedestalComp = tmpObj.GetComponentInChildren<PedestalUI>();
             pedestalComp.playUnitSkillAni();
         }
     }
