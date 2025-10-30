@@ -1373,6 +1373,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _GradientScale: 10
+    - _OutlineWidth: 0.4
     - _ScaleRatioA: 0.9
     - _ScaleRatioB: 0.50625
     - _ScaleRatioC: 0.50625
