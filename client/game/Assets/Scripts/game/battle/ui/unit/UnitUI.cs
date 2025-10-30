@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 public class UnitUI : MonoBehaviour
@@ -40,6 +41,10 @@ public class UnitUI : MonoBehaviour
         else if (param.skillType == EnumBattleSkillType.dz) // 大招
         {
             _ani.Play("dz");
+        }
+        else
+        {
+            _ani.Play("idle");
         }
     }
 
