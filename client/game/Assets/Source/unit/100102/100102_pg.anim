@@ -28,10 +28,6 @@ AnimationClip:
       value: {fileID: 21300000, guid: 83c3ff91b0218d44394dc413dc44d5b4, type: 3}
     - time: 0.5
       value: {fileID: 21300000, guid: d1679fdd23ed6ca4e9c790720fe43bf0, type: 3}
-    - time: 0.6666667
-      value: {fileID: 21300000, guid: 8ad3a2c6da3be8943a0b3d004608264b, type: 3}
-    - time: 0.8333333
-      value: {fileID: 21300000, guid: 690ebcee5a167a04e82bf46437739267, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -58,19 +54,17 @@ AnimationClip:
     - {fileID: 21300000, guid: d61c1aadd6430b1428a4b450b7ed6573, type: 3}
     - {fileID: 21300000, guid: 83c3ff91b0218d44394dc413dc44d5b4, type: 3}
     - {fileID: 21300000, guid: d1679fdd23ed6ca4e9c790720fe43bf0, type: 3}
-    - {fileID: 21300000, guid: 8ad3a2c6da3be8943a0b3d004608264b, type: 3}
-    - {fileID: 21300000, guid: 690ebcee5a167a04e82bf46437739267, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1
+    m_StopTime: 0.6666667
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 1
+    m_LoopTime: 0
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0
@@ -84,11 +78,4 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events:
-  - time: 1
-    functionName: onAniOverEvent
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
+  m_Events: []
