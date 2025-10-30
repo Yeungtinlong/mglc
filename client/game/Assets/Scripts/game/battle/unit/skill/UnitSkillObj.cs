@@ -1,3 +1,5 @@
+using System;
+
 /// <summary>
 /// 技能对象
 /// </summary>
@@ -23,6 +25,13 @@ public class UnitSkillObj
 
     // 被动释放计数
     public int bdCastCount;
+
+    // 所属单位对象
+    public BaseUnit unit;
+    
+    public Action pgOverCb;
+    public Action bdOverCb;
+    public Action dzOverCb;
     
     /// <summary>
     /// 是否可释放
@@ -61,5 +70,24 @@ public class UnitSkillObj
     public bool isDz()
     {
         return skillType == EnumBattleSkillType.dz;
+    }
+
+    /// <summary>
+    /// 技能释放完成
+    /// </summary>
+    public void castOver()
+    {
+        if (isPg())
+        {
+            pgOverCb?.Invoke();
+        }
+        else if (isBd())
+        {
+            bdOverCb?.Invoke();
+        }
+        else if (isDz())
+        {
+            dzOverCb?.Invoke();
+        }
     }
 }

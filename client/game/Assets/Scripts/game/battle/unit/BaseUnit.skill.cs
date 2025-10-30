@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ShineEngine;
+using UnityEngine;
 
 /// <summary>
 /// 技能
@@ -24,6 +25,7 @@ public partial class BaseUnit
         }
 
         var skillObj = new UnitSkillObj();
+        skillObj.unit = this;
         skillObj.skillConfig = skillConfig;
         skillObj.cooldown = skillConfig.coolTime;
         if (skillConfig.emiter > 0)
@@ -33,6 +35,7 @@ public partial class BaseUnit
             emiter.firePos = param.firePosArr[0];
             emiter.bulletId = skillConfig.bullet;
             emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
+            emiter.skillObj = skillObj;
             skillObj.emiter = emiter;
         }
 
@@ -43,6 +46,17 @@ public partial class BaseUnit
         {
             skillObj.skillType = EnumBattleSkillType.pg;
             damageType = BattleDamageType.pg;
+            skillObj.pgOverCb = () => {
+                if (heroData != null)
+                {
+                    if (!heroData.isBdCasting() && !heroData.isDzCasting())
+                    {
+                        playIdleAni();    
+                    }
+                    
+                    heroData.pgAtkCount += 1;
+                }
+            };
         }
         else if (skillConfig.skillDescribe.Equals("beidong"))
         {
@@ -52,11 +66,28 @@ public partial class BaseUnit
             {
                 skillObj.bdCastCount = skillConfig.conditionIdArr[1];
             }
+            skillObj.bdOverCb = () => {
+                if (heroData != null)
+                {
+                    if (!heroData.isDzCasting())
+                    {
+                        playIdleAni();    
+                    }
+                    heroData.bdCastTime = 0;
+                }
+            };
         }
         else if (skillConfig.skillDescribe.Equals("dazhao"))
         {
             skillObj.skillType = EnumBattleSkillType.dz;
             damageType = BattleDamageType.dz;
+            skillObj.dzOverCb = () => {
+                if (heroData != null)
+                {
+                    playIdleAni();
+                    heroData.dzCastTime = 0;
+                }
+            };
         }
 
         if (skillObj.emiter != null)
@@ -139,7 +170,12 @@ public partial class BaseUnit
             {
                 if (skillObj.cooldown > 0)
                 {
-                    skillObj.cooldown -= timePass;
+                    // 被动/大招释放中，CD不走
+                    if (heroData == null || (!heroData.isBdCasting() && !heroData.isDzCasting()))
+                    {
+                        Ctrl.log("释放普通CD减少", heroData.isBdCasting(), heroData.isDzCasting());
+                        skillObj.cooldown -= timePass;    
+                    }
                 }    
                 if (skillObj.cooldown <= 0)
                 {
@@ -156,10 +192,6 @@ public partial class BaseUnit
                     
                     skillObj.emiter.targetUnitList = targetList;
                     skillCast(skillObj);
-                    if (heroData != null)
-                    {
-                        heroData.pgAtkCount += 1;
-                    }
                 }
             }
             else if (skillObj.isBd()) // 被动
@@ -172,7 +204,7 @@ public partial class BaseUnit
                         findTargetType = skillObj.skillConfig.targeting,
                         emiter = skillObj.emiter,
                     });
-                    if (targetList.Count == 0)
+                    if (targetList.Count == 0 || true)
                     {
                         continue;
                     }
@@ -180,6 +212,10 @@ public partial class BaseUnit
                     skillObj.emiter.targetUnitList = targetList;
                     
                     skillCast(skillObj);
+                    if (heroData != null)
+                    {
+                        heroData.bdCastTime = Time.time;
+                    }
                     heroData.pgAtkCount = 0;
                     skillObj.isManual = false;
                 }
@@ -212,9 +248,16 @@ public partial class BaseUnit
                                 intVal = heroData.rageVal,
                             });
                             
+                            // 检查被动
+                            checkBdSkill();
+                            
                             skillObj.emiter.targetUnitList = targeList;
                             skillCast(skillObj);
                             skillObj.isManual = false;
+                            if (heroData != null)
+                            {
+                                heroData.dzCastTime = Time.time;
+                            }
                         }
                     }
                     else
@@ -223,6 +266,10 @@ public partial class BaseUnit
                         {
                             skillCast(skillObj);
                             skillObj.isManual = false;
+                            if (heroData != null)
+                            {
+                                heroData.dzCastTime = Time.time;
+                            }
                         }
                     }
                 }
@@ -238,6 +285,13 @@ public partial class BaseUnit
         {
             heroData.hitSkillObj?.emiter?.update(timePass);
         }
+    }
+
+    /// <summary>
+    /// 释放大招需要检查被动是否释放中，如果释放中需要中断
+    /// </summary>
+    public void checkBdSkill()
+    {
     }
     
     /// <summary>
@@ -290,5 +344,20 @@ public partial class BaseUnit
                 skillObj.autoCast = autoCast;
             }
         }
+    }
+
+    /// <summary>
+    /// 播放休闲动作
+    /// </summary>
+    public void playIdleAni()
+    {
+        // 播放技能动画
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.playUnitSkillAni,
+            serialId = unitSerialId,
+            skillType = EnumBattleSkillType.idle,
+            npcType = npcType,
+        });
     }
 }

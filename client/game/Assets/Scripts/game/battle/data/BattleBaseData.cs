@@ -541,6 +541,40 @@ public class BattleEmitItemDataCreateParam
     // 伤害类型 1普攻 2被动 3大招
     public int damageType;
 
-    // 施法特效Id
-    public int bulletEffectSerialId;
+    // 技能对象
+    public UnitSkillObj skillObj;
+}
+
+/// <summary>
+/// 技能释放完成类型
+/// </summary>
+public class BattleSkillCastOverType
+{
+    public const int none = 0;
+    
+    // 子弹到达目标
+    public const int bulletArrive = 1;
+    
+    // 发射完成
+    public const int emitOver = 3;
+
+    /// <summary>
+    /// 发射完成
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static bool isEmitOver(int type)
+    {
+        return type == emitOver;
+    }
+
+    /// <summary>
+    /// 子弹到达目标
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static bool isBulletArrive(int type)
+    {
+        return type == bulletArrive;
+    }
 }

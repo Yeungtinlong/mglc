@@ -69,6 +69,8 @@ public class EnumBattleSelectTargetSortType
 /// </summary>
 public class EnumBattleSkillType
 {
+    public const int idle = 0;
+    
     // 普攻
     public const int pg = 1;
     

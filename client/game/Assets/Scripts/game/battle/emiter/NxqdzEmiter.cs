@@ -38,6 +38,12 @@ public class NxqdzEmiter : BaseEmiter
             emitWave();
             currentWave++;
             lastEmitTime = Time.time;
+            
+            if (currentWave >= waveNum && skillObj != null &&
+                BattleSkillCastOverType.isEmitOver(skillObj.skillConfig.castOverType))
+            {
+                TimeDriver.instance.setTimeOut(skillObj.castOver, 500);
+            }
         }
     }
     

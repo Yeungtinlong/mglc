@@ -1,5 +1,4 @@
 using ShineEngine;
-using UnityEngine;
 
 public class SingleEmiter : BaseEmiter
 {
@@ -21,7 +20,12 @@ public class SingleEmiter : BaseEmiter
         {
             curNum += 1;
             nextFireTime = fireRate;
-            emit();    
+            emit();
+
+            if (curNum >= num && skillObj != null && BattleSkillCastOverType.isEmitOver(skillObj.skillConfig.castOverType))
+            {
+                skillObj.castOver();
+            }
         }
     }
     
@@ -54,6 +58,7 @@ public class SingleEmiter : BaseEmiter
             bulletId = bulletId,
             moveSpeed = moveSpeed,
             damageType = damageType,
+            skillObj = skillObj,
         });
     }
 

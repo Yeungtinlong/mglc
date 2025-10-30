@@ -10,6 +10,7 @@ public partial class BattleEmiterItemManager
     {
         var startPos = param.firePos;
         var itemData = createEmitItemData(param);
+        itemData.skillObj = param.skillObj;
         
         // 计算方向向量
         var targetPos = param.targetUnit.posVec;

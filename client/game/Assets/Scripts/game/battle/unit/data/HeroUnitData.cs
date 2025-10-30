@@ -1,3 +1,5 @@
+using UnityEngine;
+
 /// <summary>
 /// 英雄单位数据
 /// </summary>
@@ -14,6 +16,10 @@ public class HeroUnitData
 
     // 普攻计数 
     public int pgAtkCount;
+
+    // 被动/大招释放时间
+    public float bdCastTime;
+    public float dzCastTime;
     
     /// <summary>
     /// 加怒气值
@@ -48,5 +54,33 @@ public class HeroUnitData
     public bool isCanCastDz()
     {
         return rageVal >= GConstant.RageMax || true;
+    }
+
+    /// <summary>
+    /// 被动是否释放中
+    /// </summary>
+    /// <returns></returns>
+    public bool isBdCasting()
+    {
+        if (bdCastTime > 0 && bdCastTime + 5 <= Time.time)
+        {
+            bdCastTime = 0;
+        }
+
+        return bdCastTime > 0;
+    }
+    
+    /// <summary>
+    /// 大招是否释放中
+    /// </summary>
+    /// <returns></returns>
+    public bool isDzCasting()
+    {
+        if (dzCastTime > 0 && dzCastTime + 5 <= Time.time)
+        {
+            dzCastTime = 0;
+        }
+
+        return dzCastTime > 0;
     }
 }

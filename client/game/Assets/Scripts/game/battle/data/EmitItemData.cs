@@ -57,6 +57,9 @@ public partial class EmitItemData
 
     // 施法特效Id
     public int bulletEffectSerialId;
+
+    // 技能对象
+    public UnitSkillObj skillObj;
     
     public void onUpdate(float delay)
     {
@@ -196,7 +199,21 @@ public partial class EmitItemData
                 pos = itemPos,
             });
         }
+        
+        checkSkillCastOver();
     }
+
+    /// <summary>
+    /// 检查技能是否施法完成
+    /// </summary>
+    public void checkSkillCastOver()
+    {
+        if (skillObj != null && BattleSkillCastOverType.isBulletArrive(skillObj.skillConfig.castOverType))
+        {
+            skillObj.castOver();
+        }
+    }
+    
     /// <summary>
     /// 处理带方向的
     /// </summary>
