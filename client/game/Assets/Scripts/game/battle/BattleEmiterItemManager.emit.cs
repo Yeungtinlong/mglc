@@ -67,6 +67,16 @@ public partial class BattleEmiterItemManager
             };
         }
 
-        return null;
+        return new EmitItemData()
+        {
+            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+            itemPos = param.firePos,
+            sourceUnit = param.unit,
+            targetUnit = param.targetUnit,
+            speed = param.moveSpeed,
+            damageType = param.damageType,
+            bulletId = param.bulletId,
+            isCreateBullet = false,
+        };;
     }
 }
