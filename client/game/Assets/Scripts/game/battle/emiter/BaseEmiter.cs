@@ -33,6 +33,9 @@ public class BaseEmiter : IEmiter
 
     // 技能对象
     public UnitSkillObj skillObj;
+
+    // 伤害比例
+    public float atkRate = 1F;
     
     /// <summary>
     /// 帧更新

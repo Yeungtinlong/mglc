@@ -60,6 +60,7 @@ public class DamageRangeEmiter : BaseEmiter
                 defUnit = targetUnit,
                 damageType = damageType,
                 atkTime = 0,
+                atkRate = atkRate,
             });
         }
     }

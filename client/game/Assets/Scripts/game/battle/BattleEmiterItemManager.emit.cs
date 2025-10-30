@@ -38,20 +38,6 @@ public partial class BattleEmiterItemManager
 
     public EmitItemData createEmitItemData(BattleEmitItemDataCreateParam param)
     {
-        if (param.bulletId == 1) // 聂小倩普攻子弹
-        {
-            return new EmitItemData()
-            {
-                itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-                itemPos = param.firePos,
-                sourceUnit = param.unit,
-                targetUnit = param.targetUnit,
-                speed = param.moveSpeed,
-                damageType = param.damageType,
-                bulletId = param.bulletId,
-                isCreateBullet = false,
-            };
-        }
         if (param.bulletId == 2) // 聂小倩被动回旋
         {
             return new HxEmitItemData()
@@ -64,6 +50,7 @@ public partial class BattleEmiterItemManager
                 damageType = param.damageType,
                 bulletId = param.bulletId,
                 isCreateBullet = false,
+                atkRate = param.atkRate,
             };
         }
 
@@ -77,6 +64,7 @@ public partial class BattleEmiterItemManager
             damageType = param.damageType,
             bulletId = param.bulletId,
             isCreateBullet = false,
+            atkRate = param.atkRate,
         };;
     }
 }

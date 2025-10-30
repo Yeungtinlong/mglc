@@ -36,6 +36,7 @@ public partial class BaseUnit
             emiter.bulletId = skillConfig.bullet;
             emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
             emiter.skillObj = skillObj;
+            emiter.atkRate = skillConfig.physics;
             skillObj.emiter = emiter;
         }
 
@@ -118,6 +119,7 @@ public partial class BaseUnit
         {
             var emiter = EmiterManager.createEmiter(skillConfig.emiter);
             emiter.unit = this;
+            emiter.atkRate = skillConfig.physics;
             skillObj.emiter = emiter;
         }
 

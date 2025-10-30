@@ -44,7 +44,8 @@ public partial class BaseUnit : IPoolObject
 
     // 英雄数据
     public HeroUnitData heroData;
-    
+
+    public UnitDamageData damageData;
     // 是否死亡
     public bool isDie
     {

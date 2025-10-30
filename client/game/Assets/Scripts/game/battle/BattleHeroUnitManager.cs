@@ -69,8 +69,10 @@ public class BattleHeroUnitManager : BattleUnitManager
         }
         
         unit.heroData = new HeroUnitData();
-        unit.heroData.baseAtkVal = (int)pkg[GAttributeType.Physics];
-        
+
+        unit.damageData = new UnitDamageData();
+        unit.damageData.baseAtkVal = (int)pkg[GAttributeType.Physics];
+        unit.damageData.atkVal = unit.damageData.baseAtkVal;
         return unit;
     }
 

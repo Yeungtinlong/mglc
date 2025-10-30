@@ -5,9 +5,6 @@ using UnityEngine;
 /// </summary>
 public class HeroUnitData
 {
-    // 基础伤害值
-    public float baseAtkVal;
-    
     // 怒气值
     public int rageVal;
 

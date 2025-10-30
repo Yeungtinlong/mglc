@@ -492,6 +492,9 @@ public class DamageItemData
 
     // 攻击时间
     public float atkTime;
+
+    // 伤害比例
+    public float atkRate = 1F;
 }
 
 /// <summary>
@@ -543,6 +546,9 @@ public class BattleEmitItemDataCreateParam
 
     // 技能对象
     public UnitSkillObj skillObj;
+    
+    // 伤害比例
+    public float atkRate = 1F;
 }
 
 /// <summary>

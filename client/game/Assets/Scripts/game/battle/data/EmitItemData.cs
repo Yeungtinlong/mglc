@@ -60,6 +60,9 @@ public partial class EmitItemData
 
     // 技能对象
     public UnitSkillObj skillObj;
+
+    // 伤害比例
+    public float atkRate = 1F;
     
     public void onUpdate(float delay)
     {
@@ -259,6 +262,7 @@ public partial class EmitItemData
             defUnit = targetUnit,
             damageType = damageType,
             atkTime = bulletConfig.hitime,
+            atkRate = atkRate,
         });
     }
     
