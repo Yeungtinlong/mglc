@@ -1,4 +1,5 @@
 using System;
+using ShineEngine;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -61,7 +62,7 @@ public class PedestalUI : MonoBehaviour
     public void playIdleAni()
     {
         checkAni();
-        _ani.Play("idle_down");
+        _ani.Play("idle");
     }
 
     /// <summary>
