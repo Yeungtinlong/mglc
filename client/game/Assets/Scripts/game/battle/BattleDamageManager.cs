@@ -51,8 +51,9 @@ public class BattleDamageManager
         {
             atkPkg = atkUnit.pkg,
             defPkg = defUnit.pkg,
+            atkVal = atkUnit.damageData.atkVal,
         });
-        var damageVal = -(int)dhpResultData.damageVal;
+        var damageVal = -(int)(dhpResultData.damageVal * itemData.atkRate);
         defUnit.changeHp(damageVal);
         var isDie = tmpHp > 0 && defUnit.isDie;
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
@@ -70,7 +71,7 @@ public class BattleDamageManager
             // 普攻伤害
             if (BattleDamageType.isPg(itemData.damageType))
             {
-                var rageVal = (int)(Math.Abs(damageVal) / atkUnit.heroData.baseAtkVal * GConstant.Rage);
+                var rageVal = (int)(Math.Abs(damageVal) / (float)atkUnit.damageData.baseAtkVal * GConstant.Rage);
                 if (rageVal > 0)
                 {
                     atkUnit.heroData.addRageVal(rageVal);

@@ -59,6 +59,7 @@ public class SingleEmiter : BaseEmiter
             moveSpeed = moveSpeed,
             damageType = damageType,
             skillObj = skillObj,
+            atkRate = atkRate,
         });
     }
 

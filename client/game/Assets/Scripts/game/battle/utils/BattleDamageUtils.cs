@@ -22,11 +22,14 @@ public partial class BattleDamageUtils
         {
             //命中处理
             handleHit(dphResultData, defPkg);
-            if (!dphResultData.isHit) return;
+            if (!dphResultData.isHit)
+            {
+                dphResultData.damageVal = 0;
+                return;
+            }
             
             //计算伤害
-            dphResultData.damageVal = atkPkg[GAttributeType.Physics];
-            handleDef(dphResultData, defPkg);
+            dphResultData.damageVal = param.atkVal;
         }, AttributePackage.EnumAttributeOpposeMargeType.all, opposeFlags);
 
         return dphResultData;
@@ -76,4 +79,7 @@ public class DPHBattleDamageParam
 
     // 伤害源
     public int damageOrigin;
+
+    // 伤害值
+    public int atkVal;
 }

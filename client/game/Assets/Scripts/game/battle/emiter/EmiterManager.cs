@@ -72,21 +72,26 @@ public class EmiterManager
     {
         var emiterConfig = GBattleEmiterConfig.getG(id);
         var emiterType = emiterConfig.emitertype;
-        if (emiterType == EnumEmiterType.single) // 单发发射器
+        
+        // 单发
+        if (emiterType == EnumEmiterType.single) 
         {
             return createSingleEmiter(id);
         }
         
+        // 扇形
         if (emiterType == EnumEmiterType.fan)
         {
             return createFanEmiter(id);
         }
 
+        // 聂小倩大招
         if (emiterType == EnumEmiterType.nxqdz)
         {
             return createNxqDzEmiter(id);
         }
         
+        // 范围伤害
         if (emiterType == EnumEmiterType.damageRange)
         {
             return createDamageRangeEmiter(id);
