@@ -135,19 +135,6 @@ public class NxqdzEmiter : BaseEmiter
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         itemData.angle = angle;
         BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
-        
-        // 子弹发射特效
-        var bulletConfig = GBattleBulletConfig.getG(bulletId);
-        if (bulletConfig.effectid > 0 && !isBulletEffect)
-        {
-            isBulletEffect = true;
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.fireBulletEffect,
-                bulletId = bulletId,
-                pos = startPos,
-            });
-        }
     }
 
     public override void resetData()
