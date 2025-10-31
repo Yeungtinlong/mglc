@@ -46,6 +46,22 @@ public class FanEmiter : BaseEmiter
             
             if (nextWaveTime <= 0)
             {
+                if (currentWave == 0)
+                {
+                    // 子弹发射特效
+                    var bulletConfig = GBattleBulletConfig.getG(bulletId);
+                    if (bulletConfig.effectid > 0)
+                    {
+                        bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
+                        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                        {
+                            type = Battle2SceneType.fireBulletEffect,
+                            bulletId = bulletId,
+                            pos = firePos,
+                            bulletEffectSerialId = bulletEffectSerialId,
+                        });
+                    }
+                }
                 emitWave();
                 currentWave++;
                 nextWaveTime = waveInterval;
@@ -102,6 +118,7 @@ public class FanEmiter : BaseEmiter
                 skillObj = skillObj,
                 atkRate = atkRate,
                 direction = bulletDirection,
+                bulletEffectSerialId = bulletEffectSerialId,
             });
             
             // // 创建发射物数据

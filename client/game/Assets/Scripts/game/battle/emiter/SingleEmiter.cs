@@ -18,6 +18,22 @@ public class SingleEmiter : BaseEmiter
         nextFireTime -= delay;
         if (nextFireTime <= 0)
         {
+            if (curNum == 0)
+            {
+                // 子弹发射特效
+                var bulletConfig = GBattleBulletConfig.getG(bulletId);
+                if (bulletConfig.effectid > 0)
+                {
+                    bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.fireBulletEffect,
+                        bulletId = bulletId,
+                        pos = firePos,
+                        bulletEffectSerialId = bulletEffectSerialId,
+                    });
+                }
+            }
             curNum += 1;
             nextFireTime = fireRate;
             emit();
@@ -67,6 +83,7 @@ public class SingleEmiter : BaseEmiter
             damageType = damageType,
             skillObj = skillObj,
             atkRate = atkRate,
+            bulletEffectSerialId = bulletEffectSerialId,
         });
     }
 

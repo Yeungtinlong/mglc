@@ -552,6 +552,9 @@ public class BattleEmitItemDataCreateParam
      
     // 飞行方向（用于扇形发射等）
     public Vector2 direction;
+    
+    // 施法特效Id
+    public int bulletEffectSerialId;
 }
 
 /// <summary>
