@@ -198,6 +198,18 @@ public partial class BattleUIManager
                 instance.objDict.Remove(param.serialId);
                 BattleObjectPool.instance.backToPool(tmpObj);
                 
+                // 
+                if (param.soulNum > 0)
+                {
+                    var soulObj = getSoulObj();
+                    var soulComp = soulObj.GetComponent<UguiBattleItemSoul>();
+                    if (soulComp == null)
+                    {
+                        soulComp = soulObj.AddComponent<UguiBattleItemSoul>();
+                    }
+                    soulComp.show(tmpObj.transform.position, param.soulNum);
+                }
+                
                 // 播放死亡动画
             }
         }

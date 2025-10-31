@@ -135,4 +135,7 @@ public class Battle2SceneParam
 
     // 子弹施法特效Id
     public int bulletEffectSerialId;
+
+    // 灵魂球数
+    public int soulNum;
 }

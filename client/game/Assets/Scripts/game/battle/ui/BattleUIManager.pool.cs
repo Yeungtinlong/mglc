@@ -15,6 +15,9 @@ public partial class BattleUIManager
     [Tooltip("惊吓对象池")]
     public BattleGameObjectPool rageTextPool;
     
+    [Tooltip("灵魂球对象池")]
+    public BattleGameObjectPool soulPool;
+    
     /// <summary>
     /// 血条对象
     /// </summary>
@@ -59,6 +62,21 @@ public partial class BattleUIManager
     }
     
     /// <summary>
+    /// 灵魂球对象
+    /// </summary>
+    /// <returns></returns>
+    public GameObject getSoulObj()
+    {
+        var soulObj = soulPool.getFromPool();
+        soulObj.SetActive(false);
+        return soulObj;
+    }
+    public void backSoulObj(GameObject obj)
+    {
+        soulPool.backToPool(obj);
+    }
+    
+    /// <summary>
     /// 池对象销毁
     /// </summary>
     public void poolDestroyBattle()
@@ -66,5 +84,6 @@ public partial class BattleUIManager
         hpPool.destroy();
         popupTextPool.destroy();
         rageTextPool.destroy();
+        soulPool.destroy();
     }
 }

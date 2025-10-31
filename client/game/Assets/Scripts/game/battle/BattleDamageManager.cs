@@ -63,6 +63,7 @@ public class BattleDamageManager
             curHp = defUnit.hp,
             val = damageVal,
             isDie = isDie,
+            soulNum = defUnit.soulNum,
         });
         
         // 伤害来自英雄
