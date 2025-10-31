@@ -44,7 +44,13 @@ public partial class BattleUIManager
         loadPrefab(vfxConfig.effect, prefabObj =>
         {
             GameObject obj = BattleObjectPool.instance.getFromPool(prefabObj);
-            obj.transform.position = param.pos;
+
+            var pos = param.pos;
+            if (param.serialId > 0 && instance.objDict.TryGetValue(param.serialId, out var monsterObj))
+            {
+                pos = monsterObj.transform.position;
+            }
+            obj.transform.position = pos;
             obj.transform.localScale = new Vector3(vfxConfig.scale, vfxConfig.scale, vfxConfig.scale);
             var effectUI = obj.GetComponent<EffectUI>();
             if (effectUI == null)

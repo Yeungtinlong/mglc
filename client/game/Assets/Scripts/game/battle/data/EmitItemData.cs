@@ -254,6 +254,7 @@ public partial class EmitItemData
                         type = Battle2SceneType.bulletHitEffect,
                         bulletId = bulletId,
                         pos = itemPos,
+                        serialId = target.unitSerialId,
                     });
                 }
             }
