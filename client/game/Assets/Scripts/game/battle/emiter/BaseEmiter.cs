@@ -37,6 +37,9 @@ public class BaseEmiter : IEmiter
     // 伤害比例
     public float atkRate = 1F;
     
+    // 施法特效Id
+    public int bulletEffectSerialId;
+    
     /// <summary>
     /// 帧更新
     /// </summary>

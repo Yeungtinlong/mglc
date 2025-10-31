@@ -35,6 +35,22 @@ public class NxqdzEmiter : BaseEmiter
         // 检查是否需要发射下一波子弹
         if (currentWave < waveNum && (lastEmitTime == 0 || Time.time - lastEmitTime >= waveInterval))
         {
+            if (currentWave == 0)
+            {
+                // 子弹发射特效
+                var bulletConfig = GBattleBulletConfig.getG(bulletId);
+                if (bulletConfig.effectid > 0)
+                {
+                    bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.fireBulletEffect,
+                        bulletId = bulletId,
+                        pos = firePos,
+                        bulletEffectSerialId = bulletEffectSerialId,
+                    });
+                }
+            }
             emitWave();
             currentWave++;
             lastEmitTime = Time.time;
@@ -109,6 +125,7 @@ public class NxqdzEmiter : BaseEmiter
             bulletId = bulletId,
             isCreateBullet = false,
             isArcLeft = bulletIndex % 2 == 0,
+            bulletEffectSerialId = bulletEffectSerialId,
         };
         
         // 计算方向向量

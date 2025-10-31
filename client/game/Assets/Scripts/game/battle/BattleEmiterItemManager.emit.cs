@@ -29,21 +29,6 @@ public partial class BattleEmiterItemManager
             itemData.angle = angle;
         }
         addEmitItemData(itemData);
-        
-        // 子弹发射特效
-        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
-        if (bulletConfig.effectid > 0)
-        {
-            var bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
-            itemData.bulletEffectSerialId = bulletEffectSerialId;
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.fireBulletEffect,
-                bulletId = param.bulletId,
-                pos = startPos,
-                bulletEffectSerialId = bulletEffectSerialId,
-            });
-        }
     }
 
     public EmitItemData createEmitItemData(BattleEmitItemDataCreateParam param)
@@ -61,6 +46,7 @@ public partial class BattleEmiterItemManager
                 bulletId = param.bulletId,
                 isCreateBullet = false,
                 atkRate = param.atkRate,
+                bulletEffectSerialId = param.bulletEffectSerialId,
             };
         }
 
@@ -76,6 +62,7 @@ public partial class BattleEmiterItemManager
             isCreateBullet = false,
             atkRate = param.atkRate,
             direction = param.direction,
+            bulletEffectSerialId = param.bulletEffectSerialId,
         };;
     }
 }
