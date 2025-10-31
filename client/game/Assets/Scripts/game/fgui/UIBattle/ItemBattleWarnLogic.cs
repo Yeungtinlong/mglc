@@ -14,6 +14,7 @@ public partial class ItemBattleWarnLogic : ItemLogic
         
         model.openAni.SetHook("play", () => { 
             model.contentComp.t0.Play();
+            model.contentComp.renAni.Play(-1, 0, null);
         });
     }
 

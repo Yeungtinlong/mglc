@@ -29,7 +29,9 @@ public class ItemBattleWarnContent : BaseItemModel
 
     public FGUITextField warnLb;
     public FGUITextField numLb;
+    public FGUILoader renLoader;
     public Transition t0;
+    public Transition renAni;
 
     public ItemBattleWarnContent(string subName) : base(subName)
     {
@@ -55,7 +57,9 @@ public class ItemBattleWarnContent : BaseItemModel
             {
                 warnLb = (FGUITextField)GetChildAt(1);
                 numLb = (FGUITextField)GetChildAt(2);
+                renLoader = (FGUILoader)GetChildAt(3);
                 t0 = GetTransitionAt(0);
+                renAni = GetTransitionAt(1);
             }
         }
         catch (Exception e)
