@@ -48,7 +48,7 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.trainPrepareEnterStation)
         {
-            instance.cameraMoveUI.trainStop();
+            // instance.cameraMoveUI.trainStop();
         }
         else if (param.type == Battle2SceneType.trainCloseWindow) // 关窗
         {
