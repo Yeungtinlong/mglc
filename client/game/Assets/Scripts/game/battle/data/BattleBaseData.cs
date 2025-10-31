@@ -549,6 +549,9 @@ public class BattleEmitItemDataCreateParam
     
     // 伤害比例
     public float atkRate = 1F;
+     
+    // 飞行方向（用于扇形发射等）
+    public Vector2 direction;
 }
 
 /// <summary>
