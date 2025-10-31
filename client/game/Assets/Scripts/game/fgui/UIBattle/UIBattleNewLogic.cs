@@ -30,6 +30,11 @@ public partial class UIBattleNewLogic : BaseLogic
 
         // 选择基座
         onSelectPedestalShow();
+        
+        // 怪物过多警告位置
+        model.warnComp.logic.initPos(model.warnPosGra.position);
+        
+        addIntervalFunc(onUpdate, 16);
     }
 
     public override void onBindUIEvent()
@@ -70,5 +75,10 @@ public partial class UIBattleNewLogic : BaseLogic
             type = UI2BattleType.alterHelperState,
             helperState = EnumSysBattleState.inBattle
         });
+    }
+    
+    public void onUpdate(int delay)
+    {
+        model.warnComp.logic.onUpdate(delay);
     }
 }

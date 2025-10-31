@@ -104,6 +104,9 @@
     <image id="k7ei2m" name="bg_shibai.png" path="/textures/"/>
     <component id="k7ei2n" name="ItemBattleExitBtn.xml" path="/"/>
     <component id="k7ei2o" name="ItemBattleRetryBtn.xml" path="/"/>
+    <image id="mlww2p" name="ren_0.png" path="/textures/"/>
+    <image id="mlww2q" name="ren_1.png" path="/textures/"/>
+    <image id="mlww2r" name="ren_2.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
