@@ -24,7 +24,14 @@ public class SingleEmiter : BaseEmiter
 
             if (curNum >= num && skillObj != null && BattleSkillCastOverType.isEmitOver(skillObj.skillConfig.castOverType))
             {
-                skillObj.castOver();
+                if (skillObj.skillConfig.castOverTime > 0)
+                {
+                    TimeDriver.instance.setTimeOut(skillObj.castOver, skillObj.skillConfig.castOverTime);    
+                }
+                else
+                {
+                    skillObj.castOver();
+                }
             }
         }
     }
