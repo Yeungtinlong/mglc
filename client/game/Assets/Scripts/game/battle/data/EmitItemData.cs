@@ -193,7 +193,7 @@ public partial class EmitItemData
             
         // 子弹命中特效
         var bulletConfig = GBattleBulletConfig.getG(bulletId);
-        if (bulletConfig.effectid > 0)
+        if (bulletConfig.effectid2 > 0)
         {
             DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
             {
@@ -244,6 +244,18 @@ public partial class EmitItemData
                 createDamage();
                 // 设置为可销毁
                 canDestroy = true;
+                
+                // 命中特效
+                var bulletConfig = GBattleBulletConfig.getG(bulletId);
+                if (bulletConfig.effectid > 0)
+                {
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.bulletHitEffect,
+                        bulletId = bulletId,
+                        pos = itemPos,
+                    });
+                }
             }
         }
     }
