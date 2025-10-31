@@ -98,7 +98,7 @@ public partial class EmitItemData
             var dir = direction;
             pos += dir * (speed * delay);
             // 0F是暂时先这么传的，具体需要改
-            updateEmitItemDataPos(pos, 0F);
+            updateEmitItemDataPos(pos, angle);
 
             // 处理子弹运行方向是否发生碰撞
             handleDirection();

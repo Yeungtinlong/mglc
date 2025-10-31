@@ -13,11 +13,21 @@ public partial class BattleEmiterItemManager
         itemData.skillObj = param.skillObj;
         
         // 计算方向向量
-        var targetPos = param.targetUnit.posVec;
-        var direction = targetPos - startPos;
-        // 计算角度（弧度转角度）
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        itemData.angle = angle;
+        if (param.targetUnit != null)
+        {
+            var targetPos = param.targetUnit.posVec;
+            var direction = targetPos - startPos;
+            // 计算角度（弧度转角度）
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            itemData.angle = angle;    
+        }
+        else
+        {
+            // 计算角度（弧度转角度）
+            var direction = param.direction;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            itemData.angle = angle;
+        }
         addEmitItemData(itemData);
         
         // 子弹发射特效
@@ -65,6 +75,7 @@ public partial class BattleEmiterItemManager
             bulletId = param.bulletId,
             isCreateBullet = false,
             atkRate = param.atkRate,
+            direction = param.direction,
         };;
     }
 }

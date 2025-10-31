@@ -49,6 +49,18 @@ public class FanEmiter : BaseEmiter
                 emitWave();
                 currentWave++;
                 nextWaveTime = waveInterval;
+                
+                if (currentWave >= totalWaves && skillObj != null && BattleSkillCastOverType.isEmitOver(skillObj.skillConfig.castOverType))
+                {
+                    if (skillObj.skillConfig.castOverTime > 0)
+                    {
+                        TimeDriver.instance.setTimeOut(skillObj.castOver, skillObj.skillConfig.castOverTime);    
+                    }
+                    else
+                    {
+                        skillObj.castOver();
+                    }
+                }
             }
         }
     }
@@ -80,27 +92,39 @@ public class FanEmiter : BaseEmiter
             var bulletPos = targetDir;
             Vector2 bulletDirection = RotateVector(bulletPos, bulletAngle).normalized;
             
-            // 创建发射物数据
-            var itemData = new EmitItemData()
+            BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
             {
-                itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-                itemPos = firePos,
-                sourceUnit = unit,
-                targetUnit = null, // 扇形发射不需要目标
-                speed = moveSpeed,
-                direction = bulletDirection, // 添加方向信息
-                damageType = damageType, // 伤害类型
-            };
-            
-            BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
-            
-            // 创建子弹对象
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.createBullet,
-                serialId = itemData.itemSerialId,
+                firePos = firePos,
+                unit = unit,
                 bulletId = bulletId,
+                moveSpeed = moveSpeed,
+                damageType = damageType,
+                skillObj = skillObj,
+                atkRate = atkRate,
+                direction = bulletDirection,
             });
+            
+            // // 创建发射物数据
+            // var itemData = new EmitItemData()
+            // {
+            //     itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+            //     itemPos = firePos,
+            //     sourceUnit = unit,
+            //     targetUnit = null, // 扇形发射不需要目标
+            //     speed = moveSpeed,
+            //     direction = bulletDirection, // 添加方向信息
+            //     damageType = damageType, // 伤害类型
+            // };
+            //
+            // BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
+            //
+            // // 创建子弹对象
+            // DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            // {
+            //     type = Battle2SceneType.createBullet,
+            //     serialId = itemData.itemSerialId,
+            //     bulletId = bulletId,
+            // });
         }
     }
     
