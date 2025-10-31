@@ -23,7 +23,7 @@ public class UguiBattleItemSkill : MonoBehaviour
 
         this.heroId = heroId;
         var modelConfig = GModelConfig.getG(GHeroConfig.getG(heroId).model);
-        AssetControl.loadVersionAsset(modelConfig.icon1, (isSuccess, errorInfo, obj) =>
+        AssetControl.loadVersionAsset(modelConfig.icon, (isSuccess, errorInfo, obj) =>
         {
             if (!isSuccess || obj == null)
             {
