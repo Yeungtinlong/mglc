@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="590,424" designImage="ui://r6zxae87mlww1" designImageOffsetX="-84" designImageOffsetY="-415">
+  <displayList>
+    <image id="n0_mlww" name="n0" src="oexve" fileName="textures/bg_3j_diban.png" pkg="qqeb7ivj" xy="6,15" size="571,397"/>
+    <image id="n2_mlww" name="n2" src="oexvf" fileName="textures/bg_3j_dibant.png" pkg="qqeb7ivj" xy="7,13" size="577,74"/>
+    <component id="n1_mlww" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="508,6"/>
+    <text id="n6_mlww" name="titleLb" xy="255,31" pivot="0.5,0.5" size="70,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="钻石"/>
+    <loader id="n3_mlww" name="bgLoader" xy="209,128" size="200,200" scale="0.82,0.82" url="ui://qqeb7ivjkeruoy1olo" fill="scaleFree" clearOnPublish="true"/>
+    <loader id="n4_mlww" name="iconLoader" xy="231,149" size="144,144" scale="0.82,0.82" url="ui://qqeb7ivjkeruoy1olq" fill="scaleFree" clearOnPublish="true"/>
+    <text id="n5_mlww" name="descLb" xy="151,322" pivot="0.5,0.5" size="283,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#392e22" align="center" text="珍惜钻石，稀有货币"/>
+  </displayList>
+</component>

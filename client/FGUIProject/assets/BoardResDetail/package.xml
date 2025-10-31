@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="r6zxae87">
+  <resources>
+    <component id="mlww0" name="BoardResDetail.xml" path="/" exported="true"/>
+    <image id="mlww1" name="钻石.png" path="/textures/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

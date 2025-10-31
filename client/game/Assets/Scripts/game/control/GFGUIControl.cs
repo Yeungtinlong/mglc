@@ -202,6 +202,9 @@ public class GFGUIControl : FGUIControl
 		ItemTicketShop.KEYS.registFGUI();
 		BoardTicketBuy.KEYS.registFGUI();
 
+		// auto add pkg BoardResDetail
+		BoardResDetail.KEYS.registFGUI();
+
 		// auto add end
     }
 }
