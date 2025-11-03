@@ -34,7 +34,24 @@ public partial class LayerShopLogic : BaseLogic
         {
             var shopEvt = EventShopBuyData.create();
             shopEvt.type = 2;
-            shopEvt.dispatch(refreshDayRewardUI);
+            shopEvt.dispatch(() =>
+            {
+                if (shopEvt.code == ErrorCode.ERROR_CODE_OK)
+                {
+                    refreshDayRewardUI(); 
+                    if (shopEvt.rewardList.Count > 0)
+                    {
+                        BoardRewardGetLogic.show(new BoardRewardGetData()
+                        {
+                            rewardList = shopEvt.rewardList,
+                        });
+                    }
+                }
+                else
+                {
+                    TopTextInfoLogic.show(shopEvt.message);
+                }
+            });
         });
     }
 
@@ -240,6 +257,13 @@ public partial class LayerShopLogic : BaseLogic
             if (shopEvt.code == ErrorCode.ERROR_CODE_OK)
             {
                 refreshShopUI();
+                if (shopEvt.rewardList.Count > 0)
+                {
+                    BoardRewardGetLogic.show(new BoardRewardGetData()
+                    {
+                        rewardList = shopEvt.rewardList,
+                    });
+                }
             }
             else
             {

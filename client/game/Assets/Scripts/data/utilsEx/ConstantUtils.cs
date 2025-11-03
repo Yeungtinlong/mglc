@@ -109,7 +109,9 @@ public class ConstantUtils
     // 防御塔等级
     public static string turretLevelTxt => "$1级";
     // 未找到攻击目标
-    public static string noAtkTargetTxt => "未找到攻击目标";
+    public static string noAtkTargetTxt => "nomonster";
+    // 恭喜获得
+    public static string rewardGetTxt => "恭喜获得";
     #endregion
     
 
