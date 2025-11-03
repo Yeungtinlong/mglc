@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="500,100">
+  <displayList>
+    <loader id="n7_jyub" name="iconLoader" xy="0,0" size="100,100" url="ui://5oh1n2eujyub5"/>
+    <text id="n10_jyub" name="titleLb" xy="98,27" size="58,38" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#29140a" align="center" text="音乐"/>
+    <image id="n11_jyub" name="n11" src="jyub6" fileName="textures/ic_jdt1.png" xy="168,33"/>
+    <image id="n12_jyub" name="n12" src="jyub7" fileName="textures/ic_jdt2.png" xy="168,33" fillMethod="hz" fillAmount=""/>
+    <image id="n13_jyub" name="n13" src="jyub8" fileName="textures/icon_anniu.png" xy="475,24"/>
+  </displayList>
+  <customProperty target="iconLoader" propertyId="1"/>
+  <customProperty target="titleLb" propertyId="0"/>
+</component>

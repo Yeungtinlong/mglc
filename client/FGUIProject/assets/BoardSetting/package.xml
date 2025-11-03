@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="5oh1n2eu">
+  <resources>
+    <component id="jyub0" name="BoardSetting.xml" path="/"/>
+    <image id="jyub1" name="问题反馈字号.png" path="/textures/"/>
+    <image id="jyub2" name="设置.png" path="/textures/"/>
+    <image id="jyub3" name="ic_yijian.png" path="/textures/"/>
+    <image id="jyub4" name="icon_shengyin.png" path="/textures/"/>
+    <image id="jyub5" name="icon_yinyue.png" path="/textures/"/>
+    <image id="jyub6" name="ic_jdt1.png" path="/textures/"/>
+    <image id="jyub7" name="ic_jdt2.png" path="/textures/"/>
+    <image id="jyub8" name="icon_anniu.png" path="/textures/"/>
+    <component id="jyub9" name="ItemSettingBar.xml" path="/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

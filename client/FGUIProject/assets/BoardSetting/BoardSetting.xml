@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="650,562" designImage="ui://5oh1n2eujyub2" designImageOffsetX="-53" designImageOffsetY="-288">
+  <displayList>
+    <image id="n0_jyub" name="n0" src="jyuboy1oms" fileName="textures/bg_erjitk.png" pkg="qqeb7ivj" xy="21,21"/>
+    <text id="n17_jyub" name="idLb" xy="297,33" size="78,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="设置"/>
+    <component id="n1_jyub" name="n1" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="570,5"/>
+    <image id="n2_jyub" name="n2" src="sztfoy1ola" fileName="textures/bg_2j_diban.png" pkg="qqeb7ivj" xy="10,91" size="630,465"/>
+    <image id="n3_jyub" name="n3" src="jyuboy1omt" fileName="textures/bg_kuang.png" pkg="qqeb7ivj" xy="48,126" size="553,301"/>
+    <image id="n4_jyub" name="n4" src="jyub3" fileName="textures/ic_yijian.png" xy="432,192"/>
+    <text id="n5_jyub" name="idLb" xy="100,150" size="199,48" font="ui://qqeb7ivjta6eeaaa33" fontSize="35" color="#29140a" align="center" text="ID：114514"/>
+    <text id="n6_jyub" name="copyLb" xy="427,156" size="104,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#9dac2e" align="center" text="一键复制"/>
+    <component id="n7_jyub" name="n7" src="jyub9" fileName="ItemSettingBar.xml" xy="53,220">
+      <property target="iconLoader" propertyId="1" value="ui://5oh1n2eujyub5"/>
+      <property target="titleLb" propertyId="0" value="音乐"/>
+    </component>
+    <component id="n14_jyub" name="n14" src="jyub9" fileName="ItemSettingBar.xml" xy="53,313">
+      <property target="iconLoader" propertyId="1" value="ui://5oh1n2eujyub4"/>
+      <property target="titleLb" propertyId="0" value="音效"/>
+    </component>
+    <component id="n15_jyub" name="n15" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="91,445">
+      <Button title="兑换码" icon="ui://qqeb7ivjtyyioy1om5"/>
+    </component>
+    <component id="n16_jyub" name="n16" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="363,445">
+      <Button title="问题反馈" icon="ui://qqeb7ivjtyyioy1om6"/>
+    </component>
+  </displayList>
+</component>

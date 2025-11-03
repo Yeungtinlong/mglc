@@ -105,6 +105,8 @@
     <component id="mlwwt" name="ItemReward@style2.xml" path="/" exported="true"/>
     <image id="mlwwoy1omq" name="icon_bg1.png" path="/textures/" exported="true"/>
     <image id="mlwwoy1omr" name="icon_bg2.png" path="/textures/" exported="true" scale="9grid" scale9grid="26,26,52,52"/>
+    <image id="jyuboy1oms" name="bg_erjitk.png" path="/textures/" exported="true"/>
+    <image id="jyuboy1omt" name="bg_kuang.png" path="/textures/" exported="true" scale="9grid" scale9grid="11,9,9,7"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
