@@ -167,11 +167,6 @@ public partial class BaseUnit
         //技能冷却时间
         foreach (var skillObj in skillObjList)
         {
-            if (skillObj.unit.unitId == 1 || skillObj.isPg())
-            {
-                continue;
-            }
-            
             // 普攻
             if (skillObj.isPg())
             {
