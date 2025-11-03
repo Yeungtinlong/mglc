@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="5neh0xbo">
+  <resources>
+    <component id="jyub0" name="BoardRewardGet.xml" path="/" exported="true"/>
+    <image id="jyub1" name="恭喜获得字号.png" path="/textures/"/>
+    <image id="jyub2" name="bg_gxhd.png" path="/textures/"/>
+    <image id="jyub3" name="bg_gxhdbg.png" path="/textures/" scale="9grid" scale9grid="315,17,56,36"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

@@ -205,6 +205,9 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg BoardResDetail
 		BoardResDetail.KEYS.registFGUI();
 
+		// auto add pkg BoardRewardGet
+		BoardRewardGet.KEYS.registFGUI();
+
 		// auto add end
     }
 }
