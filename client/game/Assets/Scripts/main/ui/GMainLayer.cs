@@ -15,13 +15,6 @@ public class GMainLayer : MainLayer
     public GameObject loadLayer;
     public GameObject bar;
     public Button loginBtn;
-    public Button loginBtn1;
-    public Button loginBtn2;
-    public Button serviceBtn;
-    public GameObject servicePanel;
-    public Image infoBg;
-    public Button touchBg;
-    public Button closeServiceBtn;
     public Text pidText;
     public Text version;
     [Header("隐私政策单选按钮")] public Toggle privacyPolicyToggle;
@@ -101,46 +94,6 @@ public class GMainLayer : MainLayer
         base.onShowLoading();
         loadLayer.SetActive(true);
         bar.SetActive(false);
-
-        serviceBtn.onClick.AddListener((() =>
-        {
-            if (openTalk())
-            {
-                return;
-            }
-
-            servicePanel.SetActive(true);
-            if (infoBg.sprite == null)
-            {
-                string curUrl = Path.Combine(LocalSetting.config.cdnURL, LocalSetting.config.serverAppId,
-                    "other/serviceBg.png");
-                AssetControl.loadNetAsset(curUrl, EnumAssetType.Texture, ((success, s, arg3) =>
-                {
-                    if (servicePanel == null)
-                    {
-                        return;
-                    }
-
-                    if (success)
-                    {
-                        Texture2D texture = (Texture2D) arg3; // 创建一个空的Texture2D对象
-                        if (infoBg != null)
-                        {
-                            infoBg.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
-                                new Vector2());
-                        }
-                    }
-                    else
-                    {
-                        servicePanel.SetActive(false);
-                    }
-                }));
-            }
-        }));
-
-        touchBg.onClick.AddListener((() => { servicePanel.SetActive(false); }));
-
-        closeServiceBtn.onClick.AddListener((() => { servicePanel.SetActive(false); }));
     }
 
     private bool openTalk()
@@ -176,49 +129,9 @@ public class GMainLayer : MainLayer
         base.onShowLoginBtn(btnText, onClick, privacyPolicyAction, userAgreementAction);
         resName.gameObject.SetActive(false);
         loginBtn.transform.parent.gameObject.SetActive(true);
-#if SHINE_CHANNEL_DNIOS
-        loginBtn1.gameObject.SetActive(true);
-        loginBtn2.gameObject.SetActive(true);
         loginBtn.gameObject.SetActive(false);
-#else
-        loginBtn.gameObject.SetActive(true);
-        loginBtn1.gameObject.SetActive(false);
-        loginBtn2.gameObject.SetActive(false);
-#endif
-
         loginBtn.name = btnText;
-        loginBtn.onClick.AddListener((() =>
-        {
-            if (privacyPolicyAction != null && userAgreementAction != null && !privacyPolicyToggle.isOn)
-            {
-                showTipsItem("请点击同意后进入游戏");
-                return;
-            }
-
-            onClick?.Invoke(1);
-        }));
-
-        loginBtn1.onClick.AddListener((() =>
-        {
-            if (privacyPolicyAction != null && userAgreementAction != null && !privacyPolicyToggle.isOn)
-            {
-                showTipsItem("请点击同意后进入游戏");
-                return;
-            }
-
-            onClick?.Invoke(8);
-        }));
-
-        loginBtn2.onClick.AddListener((() =>
-        {
-            if (privacyPolicyAction != null && userAgreementAction != null && !privacyPolicyToggle.isOn)
-            {
-                showTipsItem("请点击同意后进入游戏");
-                return;
-            }
-
-            onClick?.Invoke(1);
-        }));
+        onClick?.Invoke(1);
 
         if (privacyPolicyAction != null && userAgreementAction != null)
         {

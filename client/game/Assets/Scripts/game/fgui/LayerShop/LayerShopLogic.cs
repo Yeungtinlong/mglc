@@ -108,17 +108,32 @@ public partial class LayerShopLogic : BaseLogic
             var itemReward = item as ItemShopDayReward;
             itemReward.iconLoader.url = shopConfig.icon;
 
+            var resId = 0;
             if (index <= 0)
             {
+                resId = rewardConfig.packShow[0][0];
                 itemReward.numLb.text = rewardConfig.packShow[0][1].ToString();    
             }
             else if (index <= 1)
             {
+                resId = rewardConfig.packShow[1][0];
                 itemReward.numLb.text = rewardConfig.packShow[1][1].ToString();
             }
             else if (index <= 2)
             {
+                resId = rewardConfig.packShow[2][0];
                 itemReward.numLb.text = rewardConfig.packShow[2][1].ToString();
+            }
+
+            if (resId > 0)
+            {
+                itemReward.onClick.Set(() =>
+                {
+                    BoardResDetailLogic.show(new BoardResDetailData()
+                    {
+                        resId = resId
+                    });
+                });
             }
         };
         model.dayRewardShopList.numItems = shopConfigList.Count;
@@ -199,6 +214,13 @@ public partial class LayerShopLogic : BaseLogic
             // 广告
             itemShop.shareBuyBtn.onClick.Set(() => { 
                 shopBuy(shopConfig);
+            });
+            
+            itemShop.iconLoader.onClick.Set(() => { 
+                BoardResDetailLogic.show(new BoardResDetailData()
+                {
+                    resId = rewardConfig.packShow[0][0]
+                });
             });
         };
         model.shopList.numItems = shopConfigList.Count;

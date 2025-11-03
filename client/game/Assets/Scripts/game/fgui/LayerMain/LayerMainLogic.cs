@@ -29,18 +29,15 @@ public partial class LayerMainLogic : BaseLogic
     {
         base.onBindUIEvent();
 
+        // 资源
+        onResBindUIEvent();
+        
         // 功能按钮
         initFuncBtnData();
         onFuncBtnBindUIEvent();
         
         // 章节
         onChapterBindUIEvent();
-        
-        // 售票处(体力)
-        model.energyComp.addBtn.onClick.Set(() =>
-        {
-            BoardTicketShopLogic.show();
-        });
         
         // 测试
         onTestBindUIEvent();

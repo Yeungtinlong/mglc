@@ -74,29 +74,13 @@ public partial class BoardTicketShopLogic : BaseLogic
             }
             itemShop.btnController.selectedIndex = selectIndex;
             itemShop.overBtn.priceLb.text = GLanguageConfig.getText("yishouqing");
-            
-            // 钻石
-            itemShop.diamondBtn.onClick.Set(() => { 
+
+            itemShop.onClick.Set(() =>
+            {
                 BoardTicketBuyLogic.show(new BoardTicketBuyData()
                 {
                     shopId = shopConfig.id
-                });
-            });
-            
-            // 广告
-            itemShop.adBtn.onClick.Set(() => { 
-                BoardTicketBuyLogic.show(new BoardTicketBuyData()
-                {
-                    shopId = shopConfig.id
-                });
-            });
-            
-            // 广告
-            itemShop.shareBtn.onClick.Set(() => { 
-                BoardTicketBuyLogic.show(new BoardTicketBuyData()
-                {
-                    shopId = shopConfig.id
-                });
+                }); 
             });
         };
         model.shopList.numItems = shopList.Count;
