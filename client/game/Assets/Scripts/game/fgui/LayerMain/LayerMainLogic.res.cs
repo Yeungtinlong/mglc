@@ -1,5 +1,26 @@
 public partial class LayerMainLogic : BaseLogic
 {
+    public void onResBindUIEvent()
+    {
+        // 钻石
+        model.diamondComp.onClick.Set(() =>
+        {
+            TopTextInfoLogic.show("钻石前往商店");
+        });  
+        
+        // 金币
+        model.goldComp.onClick.Set(() =>
+        {
+            TopTextInfoLogic.show("金币前往商店");
+        });  
+        
+        // 售票处(体力)
+        model.energyComp.onClick.Set(() =>
+        {
+            BoardTicketShopLogic.show();
+        });
+    }
+    
     /// <summary>
     /// 刷新资源
     /// </summary>
@@ -43,6 +64,7 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshStarUI()
     {
+        model.starComp.iconLoader.url = "ui://qqeb7ivjgaj6oy1oke";
         model.starComp.numLb.text = AdventureSystemUtils.totalStarCount.ToString();
     }
 }
