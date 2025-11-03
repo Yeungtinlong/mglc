@@ -519,6 +519,9 @@ public class BattleFindTargetType
     
     // 随机
     public const int random = 2;
+    
+    // 距离最远
+    public const int farthest = 3;
 }
 
 /// <summary>
@@ -555,6 +558,9 @@ public class BattleEmitItemDataCreateParam
     
     // 施法特效Id
     public int bulletEffectSerialId;
+    
+    // 弧度是否向左
+    public bool isArcLeft;
 }
 
 /// <summary>

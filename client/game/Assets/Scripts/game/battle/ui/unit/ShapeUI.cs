@@ -19,4 +19,14 @@ public class ShapeUI : MonoBehaviour
     
     [Tooltip("长方形高")]
     public float height;
+
+    public bool isRect()
+    {
+        return shapeType == ColliderShapeType.RECT;
+    }
+    
+    public bool isCircle()
+    {
+        return shapeType == ColliderShapeType.CIRCLE;
+    }
 }

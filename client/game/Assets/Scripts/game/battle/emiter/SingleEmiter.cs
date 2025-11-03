@@ -65,8 +65,17 @@ public class SingleEmiter : BaseEmiter
             Ctrl.log("发射器未找到目标对象");
             return;
         }
-        
-        var targetUnit = targetUnitList[0];
+
+        BaseUnit targetUnit;
+        var targetCount = targetUnitList.Count;
+        if (curNum > targetCount)
+        {
+            targetUnit = targetUnitList[MathUtils.randomRange2(0, targetCount - 1)];
+        }
+        else
+        {
+            targetUnit = targetUnitList[curNum - 1]; 
+        }
         if (targetUnit == null)
         {
             Ctrl.log("发射器未找到目标对象");
@@ -84,6 +93,7 @@ public class SingleEmiter : BaseEmiter
             skillObj = skillObj,
             atkRate = atkRate,
             bulletEffectSerialId = bulletEffectSerialId,
+            isArcLeft = curNum % 2 == 0,
         });
     }
 

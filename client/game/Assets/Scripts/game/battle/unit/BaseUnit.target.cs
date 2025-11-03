@@ -25,15 +25,15 @@ public partial class BaseUnit
         
         if (param.findTargetType == BattleFindTargetType.nearest) // 距离最近
         {
-            var targetUnit = findNearestUnit();
-            if (targetUnit != null)
-            {
-                targetList.Add(targetUnit);    
-            }
+            targetList = findNearestTargets(emiterConfig.num);
         }
         else if (param.findTargetType == BattleFindTargetType.random) // 随机目标
         {
             targetList = findRandomTargets(emiterConfig.num);
+        }
+        else if (param.findTargetType == BattleFindTargetType.farthest) // 距离最远
+        {
+            targetList = findFarthestTargets(emiterConfig.num);
         }
         else
         {
@@ -103,20 +103,69 @@ public partial class BaseUnit
     }
     
     /// <summary>
+    /// 寻找最近的N个目标
+    /// </summary>
+    /// <param name="count">需要寻找的目标数量</param>
+    /// <returns>最近的N个目标单位列表</returns>
+    private SList<BaseUnit> findNearestTargets(int count)
+    {
+        SList<BaseUnit> targets = new SList<BaseUnit>();
+        List<float> distances = new List<float>();
+    
+        // 获取所有怪物单位
+        var monsterUnits = BattleManager.instance.monsterUnitManager.unitMap;
+    
+        foreach (var kvp in monsterUnits)
+        {
+            var monster = kvp.Value;
+            if (monster == null || monster.isDie || !monster.isEntry) continue;
+        
+            // 检查目标是否在攻击范围内
+            float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
+            if (distanceSqr > dynamicData.sqrAtkRange) continue;
+        
+            // 插入排序，保持距离从小到大
+            int insertIndex = 0;
+            for (int i = 0; i < distances.Count; i++)
+            {
+                if (distanceSqr < distances[i])
+                {
+                    insertIndex = i + 1;
+                }
+                else
+                {
+                    break;
+                }
+            }
+        
+            targets.insert(insertIndex, monster);
+            distances.Insert(insertIndex, distanceSqr);
+        
+            // 保持列表长度不超过count
+            if (targets.Count > count)
+            {
+                targets.remove(0);
+                distances.RemoveAt(0);
+            }
+        }
+    
+        return targets;
+    }
+    
+    /// <summary>
     /// 寻找最远的N个目标
     /// </summary>
-    private List<BaseUnit> FindFarthestTargets(int count)
+    private SList<BaseUnit> findFarthestTargets(int count)
     {
-        List<BaseUnit> targets = new List<BaseUnit>();
+        SList<BaseUnit> targets = new SList<BaseUnit>();
         List<float> distances = new List<float>();
         
         // 获取所有怪物单位
         var monsterUnits = BattleManager.instance.monsterUnitManager.unitMap;
-        
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (monster == null || monster.isDie) continue;
+            if (monster == null || monster.isDie || !monster.isEntry) continue;
             
             float distance = Vector2.Distance(posVec, monster.posVec);
             
@@ -134,15 +183,17 @@ public partial class BaseUnit
                 }
             }
             
-            targets.Insert(insertIndex, monster);
+            targets.insert(insertIndex, monster);
             distances.Insert(insertIndex, distance);
             
             // 保持列表长度不超过count
             if (targets.Count > count)
             {
-                targets.RemoveAt(targets.Count - 1);
-                distances.RemoveAt(distances.Count - 1);
+                targets.remove(0);
+                distances.RemoveAt(0);
             }
+            
+            Ctrl.log("距离", monster.unitSerialId, "------", distance);
         }
         
         return targets;

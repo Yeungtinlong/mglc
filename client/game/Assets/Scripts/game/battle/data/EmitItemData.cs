@@ -209,7 +209,7 @@ public partial class EmitItemData
     /// <summary>
     /// 检查技能是否施法完成
     /// </summary>
-    public void checkSkillCastOver()
+    public virtual void checkSkillCastOver()
     {
         if (skillObj != null && BattleSkillCastOverType.isBulletArrive(skillObj.skillConfig.castOverType))
         {
@@ -267,6 +267,15 @@ public partial class EmitItemData
     /// <param name="itemData"></param>
     public void createDamage()
     {
+        createDamage(targetUnit);
+    }
+    
+    /// <summary>
+    /// 创建伤害
+    /// </summary>
+    /// <param name="itemData"></param>
+    public void createDamage(BaseUnit targetUnit)
+    {
         // 子弹命中特效
         var bulletConfig = GBattleBulletConfig.getG(bulletId);
         BattleManager.instance.damageManager.addDamage(new DamageItemData()
@@ -318,7 +327,7 @@ public partial class EmitItemData
     /// 检测是否超出屏幕
     /// </summary>
     /// <param name="itemData"></param>
-    public void checkScreenBounds()
+    public virtual void checkScreenBounds()
     {
         float screenLeft = BattleManager.instance.screenLeft;
         float screenRight = BattleManager.instance.screenRight;

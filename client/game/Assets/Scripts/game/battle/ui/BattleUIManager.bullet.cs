@@ -103,6 +103,17 @@ public partial class BattleUIManager
                     shapeComp.shapeType = ColliderShapeType.CIRCLE;
                     shapeComp.radius = 0.5F;
                 }
+
+                if (shapeComp.isCircle())
+                {
+                    shapeComp.radius *= vfxConfig.scale;
+                }
+                else if (shapeComp.isRect())
+                {
+                    shapeComp.width *= vfxConfig.scale;
+                    shapeComp.height *= vfxConfig.scale;
+                }
+                
                 var battleParam = new Scene2BattleParam()
                 {
                     type = Scene2BattleType.setBulletShape,

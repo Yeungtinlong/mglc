@@ -50,6 +50,24 @@ public partial class BattleEmiterItemManager
             };
         }
 
+        if (param.bulletId == 6) // 鬼脸大招
+        {
+            return new GldzEmitItemData()
+            {
+                itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+                itemPos = param.firePos,
+                sourceUnit = param.unit,
+                targetUnit = param.targetUnit,
+                speed = param.moveSpeed,
+                damageType = param.damageType,
+                bulletId = param.bulletId,
+                isCreateBullet = false,
+                atkRate = param.atkRate,
+                bulletEffectSerialId = param.bulletEffectSerialId,
+                isArcLeft = param.isArcLeft,
+            };
+        }
+        
         return new EmitItemData()
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
