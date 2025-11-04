@@ -66,6 +66,7 @@ public class SingleEmiter : BaseEmiter
             BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
             {
                 firePos = firePos,
+                bulletPos = bulletPos,
                 unit = unit,
                 targetUnit = null,
                 bulletId = bulletId,
@@ -104,6 +105,7 @@ public class SingleEmiter : BaseEmiter
         BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
         {
             firePos = firePos,
+            bulletPos = bulletPos,
             unit = unit,
             targetUnit = targetUnit,
             bulletId = bulletId,
@@ -113,6 +115,7 @@ public class SingleEmiter : BaseEmiter
             atkRate = atkRate,
             bulletEffectSerialId = bulletEffectSerialId,
             isArcLeft = curNum % 2 == 0,
+            emiterIndex = emitIndex,
         });
     }
 

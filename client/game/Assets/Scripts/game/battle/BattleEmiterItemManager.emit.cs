@@ -8,7 +8,7 @@ public partial class BattleEmiterItemManager
     /// <param name="param"></param>
     public void emitItemData(BattleEmitItemDataCreateParam param)
     {
-        var startPos = param.firePos;
+        var startPos = param.bulletPos;
         var itemData = createEmitItemData(param);
         itemData.skillObj = param.skillObj;
         
@@ -40,7 +40,8 @@ public partial class BattleEmiterItemManager
             return new HxEmitItemData()
             {
                 itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-                itemPos = param.firePos,
+                firePos = param.firePos,
+                itemPos = param.bulletPos,
                 sourceUnit = param.unit,
                 targetUnit = param.targetUnit,
                 speed = param.moveSpeed,
@@ -49,7 +50,8 @@ public partial class BattleEmiterItemManager
                 isCreateBullet = false,
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
-                ctCount = bulletConfig.ctCount + 1,
+                ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+                emiterIndex = param.emiterIndex,
             };
         }
 
@@ -58,7 +60,8 @@ public partial class BattleEmiterItemManager
             return new GldzEmitItemData()
             {
                 itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-                itemPos = param.firePos,
+                firePos = param.firePos,
+                itemPos = param.bulletPos,
                 sourceUnit = param.unit,
                 targetUnit = param.targetUnit,
                 speed = param.moveSpeed,
@@ -68,7 +71,8 @@ public partial class BattleEmiterItemManager
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
                 isArcLeft = param.isArcLeft,
-                ctCount = bulletConfig.ctCount + 1,
+                ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+                emiterIndex = param.emiterIndex,
             };
         }
         
@@ -80,7 +84,8 @@ public partial class BattleEmiterItemManager
         return new EmitItemData()
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-            itemPos = param.firePos,
+            firePos = param.firePos,
+            itemPos = param.bulletPos,
             sourceUnit = param.unit,
             targetUnit = param.targetUnit,
             speed = param.moveSpeed,
@@ -90,7 +95,8 @@ public partial class BattleEmiterItemManager
             atkRate = param.atkRate,
             direction = param.direction,
             bulletEffectSerialId = param.bulletEffectSerialId,
-            ctCount = bulletConfig.ctCount + 1,
+            ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+            emiterIndex = param.emiterIndex,
         };
     }
 
@@ -104,7 +110,8 @@ public partial class BattleEmiterItemManager
         return new TurretKbjqrEmitItemData()
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-            itemPos = param.firePos,
+            firePos = param.firePos,
+            itemPos = param.bulletPos,
             sourceUnit = param.unit,
             targetUnit = param.targetUnit,
             speed = param.moveSpeed,
@@ -113,7 +120,8 @@ public partial class BattleEmiterItemManager
             isCreateBullet = false,
             atkRate = param.atkRate,
             bulletEffectSerialId = param.bulletEffectSerialId,
-            ctCount = bulletConfig.ctCount + 1,
+            ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+            emiterIndex = param.emiterIndex,
         };
     }
 }

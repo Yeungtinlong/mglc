@@ -47,6 +47,9 @@ public class CreateTurretParam
     // 发射位置
     public Vector2[] firePosArr;
     
+    // 子弹发射位置
+    public Vector2[] bulletPosArr;
+    
     // 炮台位置
     public Vector2 pos;
 
@@ -68,6 +71,9 @@ public class CreateHeroParam
     // 发射位置
     public Vector2[] firePosArr;
     
+    // 子弹发射位置
+    public Vector2[] bulletPosArr;
+    
     // 普攻发射点
     public Vector2 pgFirePos;
 }
@@ -85,6 +91,9 @@ public class SkillLearnParam
     
     // 发射位置
     public Vector2[] firePosArr;
+    
+    // 子弹发射位置
+    public Vector2[] bulletPosArr;
 }
 
 /// <summary>
@@ -157,6 +166,9 @@ public class Scene2BattleParam
     // 开火点
     public Vector2[] firePosArr;
 
+    // 子弹发射点
+    public Vector2[] bulletPosArr;
+    
     // 普攻发射点
     public Vector2 pgFirePos;
     
@@ -547,6 +559,9 @@ public class BattleEmitItemDataCreateParam
     // 发射位置
     public Vector2 firePos;
 
+    // 子弹发射位置
+    public Vector2 bulletPos;
+    
     // 战斗单位
     public BaseUnit unit;
 
@@ -576,6 +591,9 @@ public class BattleEmitItemDataCreateParam
     
     // 弧度是否向左
     public bool isArcLeft;
+
+    // 发射器的索引
+    public int emiterIndex;
 }
 
 /// <summary>

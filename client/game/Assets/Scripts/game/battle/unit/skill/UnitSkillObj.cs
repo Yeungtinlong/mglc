@@ -14,6 +14,9 @@ public class UnitSkillObj
     // 发射器
     public BaseEmiter emiter;
 
+    // 发射器
+    public BaseEmiter[] emiterArr;
+    
     // 技能类型
     public int skillType;
 

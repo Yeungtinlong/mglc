@@ -46,6 +46,7 @@ public partial class BattleUnitUtils
             npcType = NPCType.turret,
             skillIdList = skillIdList,
             firePosArr = param.firePosArr,
+            bulletPosArr = param.bulletPosArr,
             pos = param.pos,
             atkRange = turretConfig.range,
         });
@@ -90,7 +91,6 @@ public partial class BattleUnitUtils
         {
             unitId = 0,
             attrKvList = attrKvList,
-            emiterArr = emiterList.toArray(),
             npcType = NPCType.turret,
         });
 
@@ -148,6 +148,7 @@ public partial class BattleUnitUtils
             skillIdList = skillIdList,
             pos = param.pos,
             firePosArr = param.firePosArr,
+            bulletPosArr = param.bulletPosArr,
             npcType = NPCType.hero,
             atkRange = heroConfig.range,
         });

@@ -20,6 +20,10 @@ public class PedestalUI : MonoBehaviour
     [Tooltip("开火点")]
     public Transform[] firePosArr;
 
+    // 子弹发射点
+    [Tooltip("子弹发射点")]
+    public Transform[] bulletPosArr;
+    
     // 动画
     private Animator _ani;
 
