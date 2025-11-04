@@ -549,6 +549,12 @@ public class BattleFindTargetType
     
     // 随机方向
     public const int randomDir = 4;
+    
+    // 血量最高
+    public const int hpHighest = 5;
+    
+    // 血量最低
+    public const int hpLowest = 6;
 }
 
 /// <summary>
