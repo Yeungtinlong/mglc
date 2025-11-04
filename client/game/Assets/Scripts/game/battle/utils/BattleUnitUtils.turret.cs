@@ -1,3 +1,5 @@
+using ShineEngine;
+
 public partial class BattleUnitUtils
 {
     /// <summary>
@@ -15,31 +17,22 @@ public partial class BattleUnitUtils
             {
                 if (cardConfig.skillId > 0)
                 {
-                    turretLearnSkill(unit, cardConfig);
+                    turretLearnCardSkill(unit, cardConfig);
                 }
             }
         }
     }
 
     /// <summary>
-    /// 炮台学习技能
+    /// 炮台学习卡牌技能
     /// </summary>
     /// <param name="unit"></param>
     /// <param name="cardConfig"></param>
-    public static void turretLearnSkill(BaseUnit unit, GCardConfig cardConfig)
+    public static void turretLearnCardSkill(BaseUnit unit, GCardConfig cardConfig)
     {
-        var skillId = cardConfig.skillId;
-        var skillObj = getTurretLearnSkillObj(skillId);
-        if (skillObj == null)
-        {
-            return;
-        }
-
-        skillObj.unit = unit;
-        skillObj.emiter.unit = unit;
         if (cardConfig.turret == TurretType.kbjqr)
         {
-            turretKbjqrLearnSkill(unit, skillObj);
+            turretKbjqrLearnCardSkill(unit, cardConfig.skillId);
         }
     }
 
@@ -47,17 +40,34 @@ public partial class BattleUnitUtils
     /// 恐怖机器人学习技能
     /// </summary>
     /// <param name="unit"></param>
-    /// <param name="skillObj"></param>
-    public static void turretKbjqrLearnSkill(BaseUnit unit, UnitSkillObj skillObj)
+    /// <param name="skillId"></param>
+    public static void turretKbjqrLearnCardSkill(BaseUnit unit, int skillId)
     {
-        var skillId = skillObj.skillConfig.id;
+        // 炮台本身技能
+        var skillObj = unit.skillObjList[0];
+
+        var emiterArr = skillObj.emiterArr;
+        if (emiterArr == null)
+        {
+            emiterArr = new [] {skillObj.emiter};
+        }
+
+        var cardSkillObjList = new SList<UnitSkillObj>();
+        for (int i = 0; i < emiterArr.Length; i++)
+        {
+            var cardSkillObj = getTurretLearnSkillObj(skillId);
+            cardSkillObj.unit = unit;
+            cardSkillObj.emiter.unit = unit;
+            cardSkillObjList.add(cardSkillObj);
+        }
+        
         if (skillId == SkillIdType.skill21201)
         {
-            unit.kbjqrUnitData.flSkillObj = skillObj;
+            unit.kbjqrUnitData.flSkillObjList = cardSkillObjList;
         }
         else if (skillId == SkillIdType.skill21301)
         {
-            unit.kbjqrUnitData.kbSkillObj = skillObj;
+            unit.kbjqrUnitData.kbSkillObjList = cardSkillObjList;
         }
     }
 
@@ -68,10 +78,6 @@ public partial class BattleUnitUtils
     public static UnitSkillObj getTurretLearnSkillObj(int skillId)
     {
         GBattleSkillConfig skillConfig = GBattleSkillConfig.getG(skillId);
-        if (skillConfig == null)
-        {
-            return null;
-        }
     
         var skillObj = new UnitSkillObj();
         skillObj.skillConfig = skillConfig;

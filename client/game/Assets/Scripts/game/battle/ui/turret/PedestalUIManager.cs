@@ -74,6 +74,13 @@ public class PedestalUIManager : MonoBehaviour
                 posArr[i] = pedestalComp.firePosArr[i].position;
             }
         
+            // 子弹发射点
+            var bulletArr = new Vector2[pedestalComp.bulletPosArr.Length];
+            for (int i = 0; i < pedestalComp.bulletPosArr.Length; i++)
+            {
+                bulletArr[i] = pedestalComp.bulletPosArr[i].position;
+            }
+            
             // 通知战斗建造炮台
             var param = new Scene2BattleParam()
             {
@@ -81,6 +88,7 @@ public class PedestalUIManager : MonoBehaviour
                 turretId = id,
                 turretType = turretType,
                 firePosArr = posArr,
+                bulletPosArr = bulletArr,
                 pos = turretObj.transform.position,
                 cardId = createParam.cardId,
             };

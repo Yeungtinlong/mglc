@@ -148,9 +148,6 @@ public class CreateBattleUnitParam
     // 位置
     public Vector2 pos;
     
-    // 发射器
-    public BaseEmiter[] emiterArr;
-    
     // 移动速度 
     public float moveSpeed;
 
@@ -163,6 +160,9 @@ public class CreateBattleUnitParam
     // 发射位置
     public Vector2[] firePosArr;
 
+    // 子弹发射位置
+    public Vector2[] bulletPosArr;
+    
     // npc类型
     public int npcType;
 

@@ -26,16 +26,6 @@ public class BattleHeroUnitManager : BattleUnitManager
         unit.dynamicData = new DynamicUnitData();
         unit.dynamicData.atkRange = unitParam.atkRange;
         
-        // 发射器
-        unit.emiterArr = unitParam.emiterArr;
-        if (unit.emiterArr != null)
-        {
-            foreach (var emiter in unit.emiterArr)
-            {
-                emiter.unit = unit;  
-            }    
-        }
-        
         UnitProperty unitProperty = new UnitProperty();
         unitProperty.npcType = unitParam.npcType;
         unitProperty.id = unitParam.unitId;
@@ -56,6 +46,7 @@ public class BattleHeroUnitManager : BattleUnitManager
                     skillId = skillId,
                     unit = unit,
                     firePosArr = unitParam.firePosArr,
+                    bulletPosArr = unitParam.bulletPosArr,
                 });
             }
         }

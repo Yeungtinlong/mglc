@@ -20,9 +20,6 @@ public partial class BaseUnit : IPoolObject
 
     // 目标位置参数
     public PathPosParam targetParam;
-
-    // 发射器
-    public BaseEmiter[] emiterArr;
     
     // 单位大小 
     public ObjShapeData shapeData;
@@ -114,15 +111,6 @@ public partial class BaseUnit : IPoolObject
         
         // 技能update
         skillUpdate(delay);
-        
-        // 发射器
-        if (emiterArr != null)
-        {
-            foreach (var emiter in emiterArr)
-            {
-                emiter?.update(delay);
-            }    
-        }
         
         // 异常状态
         dynamicData.controlState.updateStateTime(delay);
@@ -263,7 +251,6 @@ public partial class BaseUnit : IPoolObject
         posParam = null;
         posVec = Vector2.zero;
         targetParam = null;
-        emiterArr = null;
         shapeData = null;
         isEntry = false;
         rageState = 0;

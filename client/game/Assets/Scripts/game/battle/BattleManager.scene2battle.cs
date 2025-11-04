@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 /// <summary>
 /// 场景2战斗逻辑的交互
@@ -90,6 +91,7 @@ public partial class BattleManager
             id = param.turretId,
             turretType = param.turretType,
             firePosArr = param.firePosArr,
+            bulletPosArr = param.bulletPosArr,
             pos = param.pos,
             cardId = param.cardId,
         });
@@ -140,7 +142,7 @@ public partial class BattleManager
             heroId = param.heroId,
             pos = param.pos,
             firePosArr = param.firePosArr,
-            pgFirePos = param.pgFirePos,
+            bulletPosArr = new Vector2[] {param.pgFirePos},
         });
         param.unit = unit;
     }

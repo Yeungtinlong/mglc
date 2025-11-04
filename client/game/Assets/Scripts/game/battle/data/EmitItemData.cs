@@ -9,6 +9,9 @@ public partial class EmitItemData
     // 唯一标识
     public int itemSerialId;
 
+    // 发射位置(施法特效位置)
+    public Vector2 firePos;
+    
     // 发射对象位置
     public Vector2 itemPos;
     
@@ -67,6 +70,9 @@ public partial class EmitItemData
 
     // 穿透次数
     public int ctCount = 0;
+
+    // 发射器索引
+    public int emiterIndex;
     
     // 伤害单位
     public SMap<int, bool> damageUnitMap = new ();
@@ -104,6 +110,12 @@ public partial class EmitItemData
             // 直线飞行
             var dir = direction;
             pos += dir * (speed * delay);
+            
+            // 根据direction算出angle 
+            if (angle == 0)
+            {
+                angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;    
+            }
             updateEmitItemDataPos(pos, angle);
 
             // 处理子弹运行方向是否发生碰撞
@@ -174,10 +186,18 @@ public partial class EmitItemData
         
         if (distance <= moveDistance)
         {
-            // 直接命中目标
+            handleArriveTarget();
+
+            if (ctCount > 0)
+            {
+                // 子弹延当前继续飞行
+                targetUnit = null;
+                direction = (targetPos - pos).normalized;
+                this.angle = 0;
+            }
+            
             pos = targetPos;
             itemPos = pos;
-            handleArriveTarget();
         }
         else
         {
@@ -195,9 +215,16 @@ public partial class EmitItemData
         createDamage();
         
         // 设置为可销毁
-        ctCount -= 1;
-        canDestroy = ctCount <= 0;
-            
+        if (ctCount > 0)
+        {
+            ctCount -= 1;
+            canDestroy = ctCount <= 0;
+        }
+        else
+        {
+            canDestroy = true;    
+        }
+
         // 子弹命中特效
         var bulletConfig = GBattleBulletConfig.getG(bulletId);
         if (bulletConfig.effectid2 > 0)

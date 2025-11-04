@@ -6,6 +6,7 @@ public partial class BaseUnit
     // 炮台技能帧更新
     public void turretSkillUpdate(float delay)
     {
+        // 恐怖机器人
         turretKbjqrSkillData(delay);
     }
     
@@ -17,16 +18,22 @@ public partial class BaseUnit
     {
         if (kbjqrUnitData != null)
         {
-            // 分裂技能
-            if (kbjqrUnitData.flSkillObj != null)
+            // 分裂
+            if (kbjqrUnitData.flSkillObjList != null)
             {
-                kbjqrUnitData.flSkillObj?.emiter?.update(delay);
+                foreach (var tmpSkillObj in kbjqrUnitData.flSkillObjList)
+                {
+                    tmpSkillObj.emiter.update(delay);
+                }
             }
             
-            // 狂暴技能
-            if (kbjqrUnitData.kbSkillObj != null)
+            // 狂暴
+            if (kbjqrUnitData.kbSkillObjList != null)
             {
-                kbjqrUnitData.kbSkillObj?.emiter?.update(delay);
+                foreach (var tmpSkillObj in kbjqrUnitData.kbSkillObjList)
+                {
+                    tmpSkillObj.emiter?.update(delay);
+                }
             }    
         }
     }

@@ -105,12 +105,13 @@ public class FanEmiter : BaseEmiter
             // 计算当前子弹的角度
             float bulletAngle = -halfAngle + (i * angleStep);
             // 计算子弹方向
-            var bulletPos = targetDir;
-            Vector2 bulletDirection = RotateVector(bulletPos, bulletAngle).normalized;
+            var tmpBulletPos = targetDir;
+            Vector2 bulletDirection = RotateVector(tmpBulletPos, bulletAngle).normalized;
             
             BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
             {
                 firePos = firePos,
+                bulletPos = bulletPos,
                 unit = unit,
                 bulletId = bulletId,
                 moveSpeed = moveSpeed,

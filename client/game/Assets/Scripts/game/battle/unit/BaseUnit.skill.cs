@@ -28,16 +28,40 @@ public partial class BaseUnit
         skillObj.unit = this;
         skillObj.skillConfig = skillConfig;
         skillObj.cooldown = skillConfig.coolTime;
+        
+        // 技能发射器
         if (skillConfig.emiter > 0)
         {
-            var emiter = EmiterManager.createEmiter(skillConfig.emiter);
-            emiter.unit = this;
-            emiter.firePos = param.firePosArr[0];
-            emiter.bulletId = skillConfig.bullet;
-            emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
-            emiter.skillObj = skillObj;
-            emiter.atkRate = skillConfig.physics;
-            skillObj.emiter = emiter;
+            if (param.firePosArr.Length > 1)
+            {
+                var emiterArr = new BaseEmiter[param.firePosArr.Length];
+                for (int i = 0; i < param.firePosArr.Length; i++)
+                {
+                    var emiter = EmiterManager.createEmiter(skillConfig.emiter);
+                    emiter.unit = this;
+                    emiter.firePos = param.firePosArr[i];
+                    emiter.bulletPos = param.bulletPosArr[i];
+                    emiter.bulletId = skillConfig.bullet;
+                    emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
+                    emiter.skillObj = skillObj;
+                    emiter.atkRate = skillConfig.physics;
+                    emiter.emitIndex = i;
+                    emiterArr[i] = emiter;
+                }
+                skillObj.emiterArr = emiterArr;
+            }
+            else
+            {
+                var emiter = EmiterManager.createEmiter(skillConfig.emiter);
+                emiter.unit = this;
+                emiter.firePos = param.firePosArr[0];
+                emiter.bulletPos = param.bulletPosArr[0];
+                emiter.bulletId = skillConfig.bullet;
+                emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
+                emiter.skillObj = skillObj;
+                emiter.atkRate = skillConfig.physics;
+                skillObj.emiter = emiter;  
+            }
         }
 
         var damageType = BattleDamageType.none;
@@ -94,6 +118,13 @@ public partial class BaseUnit
         if (skillObj.emiter != null)
         {
             skillObj.emiter.damageType = damageType;
+        }
+        if (skillObj.emiterArr != null)
+        {
+            foreach (var emiter in skillObj.emiterArr)
+            {
+                emiter.damageType = damageType;
+            }
         }
         
         skillObjList.Add(skillObj);
@@ -181,18 +212,44 @@ public partial class BaseUnit
                 if (skillObj.cooldown <= 0)
                 {
                     skillObj.cooldown = skillObj.skillConfig.coolTime;
-                    var targetList = findTarget(new BattleFindTargetParam()
+
+                    if (skillObj.emiter != null)
                     {
-                        findTargetType = skillObj.skillConfig.targeting,
-                        emiter = skillObj.emiter,
-                    });
-                    if (targetList.Count == 0)
-                    {
-                        continue;
+                        var targetList = findTarget(new BattleFindTargetParam()
+                        {
+                            findTargetType = skillObj.skillConfig.targeting,
+                            emiter = skillObj.emiter,
+                        });
+                        if (targetList.Count == 0)
+                        {
+                            continue;
+                        }
+                        skillObj.emiter.targetUnitList = targetList;  
+                        skillCast(skillObj);
                     }
-                    
-                    skillObj.emiter.targetUnitList = targetList;
-                    skillCast(skillObj);
+                    else if (skillObj.emiterArr != null)
+                    {
+                        var flag = false;
+                        foreach (var emiter in skillObj.emiterArr)
+                        {
+                            var targetList = findTarget(new BattleFindTargetParam()
+                            {
+                                findTargetType = skillObj.skillConfig.targeting,
+                                emiter = emiter,
+                            });
+                            if (targetList.Count == 0)
+                            {
+                                continue;
+                            }
+
+                            flag = true;
+                            emiter.targetUnitList = targetList;
+                        }
+                        if (flag)
+                        {
+                            skillCast(skillObj);
+                        }
+                    }
                 }
             }
             else if (skillObj.isBd()) // 被动
@@ -210,7 +267,17 @@ public partial class BaseUnit
                         continue;
                     }
                     
-                    skillObj.emiter.targetUnitList = targetList;
+                    if (skillObj.emiter != null)
+                    {
+                        skillObj.emiter.targetUnitList = targetList;    
+                    }
+                    else if (skillObj.emiterArr != null)
+                    {
+                        foreach (var emiter in skillObj.emiterArr)
+                        {
+                            emiter.targetUnitList = targetList;
+                        }
+                    }
                     
                     skillCast(skillObj);
                     if (heroData != null)
@@ -231,12 +298,12 @@ public partial class BaseUnit
                     {
                         if (heroData != null && heroData.isCanCastDz() && skillObj.isCanCast())
                         {
-                            var targeList = findTarget(new BattleFindTargetParam()
+                            var targetList = findTarget(new BattleFindTargetParam()
                             {
                                 findTargetType = skillObj.skillConfig.targeting,
                                 emiter = skillObj.emiter,
                             });
-                            if (targeList.Count == 0)
+                            if (targetList.Count == 0)
                             {
                                 continue;
                             }
@@ -252,7 +319,18 @@ public partial class BaseUnit
                             // 检查被动
                             checkBdSkill();
                             
-                            skillObj.emiter.targetUnitList = targeList;
+                            if (skillObj.emiter != null)
+                            {
+                                skillObj.emiter.targetUnitList = targetList;    
+                            }
+                            else if (skillObj.emiterArr != null)
+                            {
+                                foreach (var emiter in skillObj.emiterArr)
+                                {
+                                    emiter.targetUnitList = targetList;
+                                }
+                            }
+                            
                             skillCast(skillObj);
                             skillObj.isManual = false;
                             if (heroData != null)
@@ -279,6 +357,13 @@ public partial class BaseUnit
             if (skillObj.emiter != null)
             {
                 skillObj.emiter.update(timePass);
+            }
+            else if (skillObj.emiterArr != null)
+            {
+                foreach (var emiter in skillObj.emiterArr)
+                {
+                    emiter.update(timePass);
+                }
             }
         }
         
@@ -315,6 +400,24 @@ public partial class BaseUnit
                 skillType = skillObj.skillType,
                 npcType = npcType,
             });
+        }
+        else if (skillObj.emiterArr != null)
+        {
+            for (int i = 0; i < skillObj.emiterArr.Length; i++)
+            {
+                skillObj.emiterArr[i].resetData();
+                
+                if (i == 0)
+                {
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.playUnitSkillAni,
+                        serialId = unitSerialId,
+                        skillType = skillObj.skillType,
+                        npcType = npcType,
+                    });
+                }
+            }
         }
     }
 

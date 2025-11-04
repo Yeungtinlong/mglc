@@ -10,6 +10,9 @@ public class BaseEmiter : IEmiter
     // 发射位置
     public Vector2 firePos;
     
+    // 子弹发射位置
+    public Vector2 bulletPos;
+    
     // 发射速度
     public float fireRate = 3f;
     
@@ -39,6 +42,9 @@ public class BaseEmiter : IEmiter
     
     // 施法特效Id
     public int bulletEffectSerialId;
+
+    // 如果是多发射器，该发射器的索引
+    public int emitIndex;
     
     /// <summary>
     /// 帧更新

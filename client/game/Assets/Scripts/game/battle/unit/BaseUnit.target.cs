@@ -84,14 +84,19 @@ public partial class BaseUnit
     /// <returns></returns>
     public BaseUnit randomOneUnit()
     {
+         // 在射程范围内随机一个目标
         var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
-
         var tmpList = new SList<BaseUnit>();
         foreach (var kv in unitMap)
         {
             if (kv.Value.isDie || !kv.Value.isEntry) continue;
             
-            tmpList.Add(kv.Value);
+            // 检查目标是否在攻击范围内
+            float distanceSqr = (kv.Value.posVec - posVec).sqrMagnitude;
+            if (distanceSqr <= dynamicData.sqrAtkRange)
+            {
+                tmpList.Add(kv.Value);
+            }
         }
 
         if (tmpList.Count > 0)
@@ -167,13 +172,15 @@ public partial class BaseUnit
             var monster = kvp.Value;
             if (monster == null || monster.isDie || !monster.isEntry) continue;
             
-            float distance = Vector2.Distance(posVec, monster.posVec);
+            // 检查目标是否在攻击范围内
+            float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
+            if (distanceSqr > dynamicData.sqrAtkRange) continue;
             
             // 插入排序，保持距离从大到小
             int insertIndex = 0;
             for (int i = 0; i < distances.Count; i++)
             {
-                if (distance > distances[i])
+                if (distanceSqr > distances[i])
                 {
                     insertIndex = i + 1;
                 }
@@ -184,7 +191,7 @@ public partial class BaseUnit
             }
             
             targets.insert(insertIndex, monster);
-            distances.Insert(insertIndex, distance);
+            distances.Insert(insertIndex, distanceSqr);
             
             // 保持列表长度不超过count
             if (targets.Count > count)
@@ -192,8 +199,6 @@ public partial class BaseUnit
                 targets.remove(0);
                 distances.RemoveAt(0);
             }
-            
-            Ctrl.log("距离", monster.unitSerialId, "------", distance);
         }
         
         return targets;

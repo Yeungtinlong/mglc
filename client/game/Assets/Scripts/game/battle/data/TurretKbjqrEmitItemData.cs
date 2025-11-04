@@ -9,18 +9,41 @@ public class TurretKbjqrEmitItemData : EmitItemData
 
         if (sourceUnit.kbjqrUnitData != null)
         {
-            // 分裂
-            if (sourceUnit.kbjqrUnitData.flSkillObj != null)
+            // 炮台本身技能
+            var skillObj = sourceUnit.skillObjList[0];
+
+            var emiterArr = skillObj.emiterArr;
+            if (emiterArr == null)
             {
-                sourceUnit.kbjqrUnitData.flSkillObj.emiter.firePos = itemPos;
-                sourceUnit.kbjqrUnitData.flSkillObj.emiter.resetData();
+                emiterArr = new [] {skillObj.emiter};
+            }
+            
+            // 分裂
+            if (sourceUnit.kbjqrUnitData.flSkillObjList != null)
+            {
+                var tmpSkillObj = sourceUnit.kbjqrUnitData.flSkillObjList[emiterIndex];
+                tmpSkillObj.emiter.firePos = itemPos;
+                tmpSkillObj.emiter.bulletPos = itemPos;
+                tmpSkillObj.emiter.targetUnitList = sourceUnit.findTarget(new BattleFindTargetParam()
+                {
+                    findTargetType = tmpSkillObj.skillConfig.targeting,
+                    emiter = emiterArr[0],
+                });
+                tmpSkillObj.emiter.resetData();
             }
             
             // 狂暴
-            if (sourceUnit.kbjqrUnitData.kbSkillObj != null)
+            if (sourceUnit.kbjqrUnitData.kbSkillObjList != null)
             {
-                sourceUnit.kbjqrUnitData.kbSkillObj.emiter.firePos = itemPos;
-                sourceUnit.kbjqrUnitData.kbSkillObj.emiter.resetData();
+                var tmpSkillObj = sourceUnit.kbjqrUnitData.kbSkillObjList[emiterIndex];
+                tmpSkillObj.emiter.firePos = itemPos;
+                tmpSkillObj.emiter.bulletPos = itemPos;
+                tmpSkillObj.emiter.targetUnitList = sourceUnit.findTarget(new BattleFindTargetParam()
+                {
+                    findTargetType = tmpSkillObj.skillConfig.targeting,
+                    emiter = emiterArr[0],
+                });
+                tmpSkillObj.emiter.resetData();
             }
         }
     }
