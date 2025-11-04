@@ -35,6 +35,14 @@ public partial class BaseUnit
         {
             targetList = findFarthestTargets(emiterConfig.num);
         }
+        else if (param.findTargetType == BattleFindTargetType.hpHighest) // 血量最高
+        {
+            targetList = findHpHighestTargets(emiterConfig.num);
+        }
+        else if (param.findTargetType == BattleFindTargetType.hpHighest) // 血量最低
+        {
+            targetList = findHpLowestTargets(emiterConfig.num);
+        }
         else
         {
             var targetUnit = randomOneUnit();
@@ -253,5 +261,107 @@ public partial class BaseUnit
         }
 
         return randomTargets;
+    }
+    
+    /// <summary>
+    /// 选取在射程范围内的血量最高的N个目标单位
+    /// </summary>
+    /// <param name="count">需要选取的目标数量</param>
+    /// <returns>随机选取的在射程范围内的目标单位列表</returns>
+    public SList<BaseUnit> findHpHighestTargets(int count)
+    {
+        SList<BaseUnit> targetList = new SList<BaseUnit>();
+        List<float> hpValues = new List<float>();
+    
+        // 获取所有怪物单位
+        var monsterUnits = BattleManager.instance.monsterUnitManager.unitMap;
+        foreach (var kvp in monsterUnits)
+        {
+            var monster = kvp.Value;
+            if (monster == null || monster.isDie || !monster.isEntry) continue;
+        
+            // 检查目标是否在攻击范围内
+            float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
+            if (distanceSqr > dynamicData.sqrAtkRange) continue;
+        
+            // 按血量从高到低排序
+            int insertIndex = 0;
+            for (int i = 0; i < hpValues.Count; i++)
+            {
+                if (monster.hp > hpValues[i])
+                {
+                    insertIndex = i;
+                    break;
+                }
+                else
+                {
+                    insertIndex = i + 1;
+                }
+            }
+        
+            targetList.insert(insertIndex, monster);
+            hpValues.Insert(insertIndex, monster.hp);
+        
+            Ctrl.log("选取攻击范围内血量最高的", monster.unitSerialId, monster.hp);
+            
+            // 保持列表长度不超过count
+            if (targetList.Count > count)
+            {
+                targetList.remove(targetList.Count - 1);
+                hpValues.RemoveAt(hpValues.Count - 1);
+            }
+        }
+    
+        return targetList;
+    }
+    
+    /// <summary>
+    /// 选取在射程范围内的血量最低的N个目标单位
+    /// </summary>
+    /// <param name="count">需要选取的目标数量</param>
+    /// <returns>随机选取的在射程范围内的目标单位列表</returns>
+    public SList<BaseUnit> findHpLowestTargets(int count)
+    {
+        SList<BaseUnit> targetList = new SList<BaseUnit>();
+        List<float> hpValues = new List<float>();
+
+        // 获取所有怪物单位
+        var monsterUnits = BattleManager.instance.monsterUnitManager.unitMap;
+        foreach (var kvp in monsterUnits)
+        {
+            var monster = kvp.Value;
+            if (monster == null || monster.isDie || !monster.isEntry) continue;
+
+            // 检查目标是否在攻击范围内
+            float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
+            if (distanceSqr > dynamicData.sqrAtkRange) continue;
+
+            // 按血量从低到高排序
+            int insertIndex = 0;
+            for (int i = 0; i < hpValues.Count; i++)
+            {
+                if (monster.hp < hpValues[i])
+                {
+                    insertIndex = i;
+                    break;
+                }
+                else
+                {
+                    insertIndex = i + 1;
+                }
+            }
+
+            targetList.insert(insertIndex, monster);
+            hpValues.Insert(insertIndex, monster.hp);
+
+            // 保持列表长度不超过count
+            if (targetList.Count > count)
+            {
+                targetList.remove(targetList.Count - 1);
+                hpValues.RemoveAt(hpValues.Count - 1);
+            }
+        }
+
+        return targetList;
     }
 }
