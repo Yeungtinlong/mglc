@@ -68,6 +68,11 @@ public partial class BattleEmiterItemManager
             };
         }
         
+        if (param.bulletId == 2101) // 恐怖机器人子弹
+        {
+            return createTurretKbjqrEmitItemData(param);
+        }
+        
         return new EmitItemData()
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
@@ -82,5 +87,27 @@ public partial class BattleEmiterItemManager
             direction = param.direction,
             bulletEffectSerialId = param.bulletEffectSerialId,
         };;
+    }
+
+    /// <summary>
+    /// 恐怖机器人子弹
+    /// </summary>
+    /// <param name="param"></param>
+    /// <returns></returns>
+    public EmitItemData createTurretKbjqrEmitItemData(BattleEmitItemDataCreateParam param)
+    {
+        return new TurretKbjqrEmitItemData()
+        {
+            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+            itemPos = param.firePos,
+            sourceUnit = param.unit,
+            targetUnit = param.targetUnit,
+            speed = param.moveSpeed,
+            damageType = param.damageType,
+            bulletId = param.bulletId,
+            isCreateBullet = false,
+            atkRate = param.atkRate,
+            bulletEffectSerialId = param.bulletEffectSerialId,
+        };
     }
 }

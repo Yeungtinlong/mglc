@@ -286,6 +286,8 @@ public partial class BaseUnit
         {
             heroData.hitSkillObj?.emiter?.update(timePass);
         }
+        
+        turretSkillUpdate(delay);
     }
 
     /// <summary>

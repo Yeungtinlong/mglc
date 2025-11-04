@@ -46,6 +46,10 @@ public partial class BaseUnit : IPoolObject
     public HeroUnitData heroData;
 
     public UnitDamageData damageData;
+
+    // 恐怖机器人
+    public TurretKbjqrUnitData kbjqrUnitData;
+    
     // 是否死亡
     public bool isDie
     {
@@ -69,6 +73,8 @@ public partial class BaseUnit : IPoolObject
     public bool isMonster => npcType == NPCType.monster;
     
     public bool isHero => npcType == NPCType.hero;
+    
+    public bool isTurret => npcType == NPCType.turret;
     
     public float exp => isMonster ? monsterData.exp : 0;
 

@@ -91,6 +91,7 @@ public partial class BattleManager
             turretType = param.turretType,
             firePosArr = param.firePosArr,
             pos = param.pos,
+            cardId = param.cardId,
         });
         param.unit = baseUnit;
     }

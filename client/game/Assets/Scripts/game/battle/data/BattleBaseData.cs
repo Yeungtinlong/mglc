@@ -27,6 +27,12 @@ public class TurretType
     public const int TestGun = 1000;
 }
 
+public class SkillIdType
+{
+    public const int skill21201 = 21201;
+    public const int skill21301 = 21301;
+}
+
 /// <summary>
 /// 创建炮台参数
 /// </summary>
@@ -43,6 +49,9 @@ public class CreateTurretParam
     
     // 炮台位置
     public Vector2 pos;
+
+    // 卡牌Id
+    public int cardId;
 }
 
 /// <summary>
@@ -189,6 +198,9 @@ public class Scene2BattleParam
 
     // 技能释放提示
     public string castSkillTips;
+
+    // 卡牌Id
+    public int cardId;
 }
 
 /// <summary>
@@ -522,6 +534,9 @@ public class BattleFindTargetType
     
     // 距离最远
     public const int farthest = 3;
+    
+    // 随机方向
+    public const int randomDir = 4;
 }
 
 /// <summary>

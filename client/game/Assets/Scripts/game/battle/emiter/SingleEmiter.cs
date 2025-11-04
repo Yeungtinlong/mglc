@@ -60,6 +60,25 @@ public class SingleEmiter : BaseEmiter
             return;
         }
 
+        // 随机一个方向
+        if (skillObj != null && skillObj.skillConfig.targeting == BattleFindTargetType.randomDir)
+        {
+            BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
+            {
+                firePos = firePos,
+                unit = unit,
+                targetUnit = null,
+                bulletId = bulletId,
+                moveSpeed = moveSpeed,
+                damageType = damageType,
+                skillObj = skillObj,
+                atkRate = atkRate,
+                bulletEffectSerialId = bulletEffectSerialId,
+                direction = randomDir(),
+            });
+            return;
+        }
+
         if (targetUnitList == null || targetUnitList.Count == 0)
         {
             Ctrl.log("发射器未找到目标对象");

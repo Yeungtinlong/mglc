@@ -95,4 +95,13 @@ public class BaseEmiter : IEmiter
         
         return null;
     }
+    
+    /// <summary>
+    /// 随机一个方向向量
+    /// </summary>
+    /// <returns></returns>
+    public static Vector2 randomDir()
+    {
+        return Random.insideUnitCircle.normalized;
+    }
 }

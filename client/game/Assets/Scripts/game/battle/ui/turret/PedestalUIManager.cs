@@ -82,6 +82,7 @@ public class PedestalUIManager : MonoBehaviour
                 turretType = turretType,
                 firePosArr = posArr,
                 pos = turretObj.transform.position,
+                cardId = createParam.cardId,
             };
             BattleManager.instance.scene2BattleAction?.Invoke(param);
         

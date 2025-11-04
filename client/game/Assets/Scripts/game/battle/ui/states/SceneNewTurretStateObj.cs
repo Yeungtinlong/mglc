@@ -13,6 +13,7 @@ public class SceneNewTurretStateObj : BaseUIBattleStateObj
         {
             id = dyData().selectPedestalId,
             turretType = cardConfig.turret,
+            cardId = cardConfig.id,
         });
 
         targetObject.uguiUIBattle.selectCardOver();

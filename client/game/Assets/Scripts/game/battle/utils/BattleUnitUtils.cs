@@ -31,12 +31,11 @@ public partial class BattleUnitUtils
         attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = 100});
 
         var turretConfig = GTurretConfig.getG(param.turretType);
+        var cardConfig = GCardConfig.getG(param.cardId);
         var skillIdList = new List<int>();
-        foreach (var baseSkillId in turretConfig.skillId)
+        if (cardConfig.skillId > 0)
         {
-            var skillLevel = 1;
-            var skillId = UserSystemUtils.getSkillId(baseSkillId, skillLevel);
-            skillIdList.Add(skillId);
+            skillIdList.Add(cardConfig.skillId);
         }
         
         // 创建一个战斗单位
@@ -51,6 +50,12 @@ public partial class BattleUnitUtils
             atkRange = turretConfig.range,
         });
 
+        // 恐怖机器人
+        if (param.turretType == TurretType.kbjqr)
+        {
+            unit.kbjqrUnitData = new TurretKbjqrUnitData();
+        }
+        
         return unit;
     }
     
