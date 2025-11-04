@@ -26,9 +26,6 @@ public class GldzEmitItemData : EmitItemData
     
     // 是否去
     public bool isGo;
-
-    // 伤害单位
-    public SMap<int, bool> damageUnitMap = new SMap<int, bool>();
     
     public override void createBullet()
     {

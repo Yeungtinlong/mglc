@@ -33,6 +33,8 @@ public partial class BattleEmiterItemManager
 
     public EmitItemData createEmitItemData(BattleEmitItemDataCreateParam param)
     {
+        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
+        
         if (param.bulletId == 2) // 聂小倩被动回旋
         {
             return new HxEmitItemData()
@@ -47,6 +49,7 @@ public partial class BattleEmiterItemManager
                 isCreateBullet = false,
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
+                ctCount = bulletConfig.ctCount + 1,
             };
         }
 
@@ -65,12 +68,13 @@ public partial class BattleEmiterItemManager
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
                 isArcLeft = param.isArcLeft,
+                ctCount = bulletConfig.ctCount + 1,
             };
         }
         
         if (param.bulletId == 2101) // 恐怖机器人子弹
         {
-            return createTurretKbjqrEmitItemData(param);
+            return createTurretKbjqrEmitItemData(param, bulletConfig);
         }
         
         return new EmitItemData()
@@ -86,7 +90,8 @@ public partial class BattleEmiterItemManager
             atkRate = param.atkRate,
             direction = param.direction,
             bulletEffectSerialId = param.bulletEffectSerialId,
-        };;
+            ctCount = bulletConfig.ctCount + 1,
+        };
     }
 
     /// <summary>
@@ -94,7 +99,7 @@ public partial class BattleEmiterItemManager
     /// </summary>
     /// <param name="param"></param>
     /// <returns></returns>
-    public EmitItemData createTurretKbjqrEmitItemData(BattleEmitItemDataCreateParam param)
+    public EmitItemData createTurretKbjqrEmitItemData(BattleEmitItemDataCreateParam param, GBattleBulletConfig bulletConfig)
     {
         return new TurretKbjqrEmitItemData()
         {
@@ -108,6 +113,7 @@ public partial class BattleEmiterItemManager
             isCreateBullet = false,
             atkRate = param.atkRate,
             bulletEffectSerialId = param.bulletEffectSerialId,
+            ctCount = bulletConfig.ctCount + 1,
         };
     }
 }

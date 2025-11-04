@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -63,6 +64,12 @@ public partial class EmitItemData
 
     // 伤害比例
     public float atkRate = 1F;
+
+    // 穿透次数
+    public int ctCount = 0;
+    
+    // 伤害单位
+    public SMap<int, bool> damageUnitMap = new ();
     
     public void onUpdate(float delay)
     {
@@ -97,7 +104,6 @@ public partial class EmitItemData
             // 直线飞行
             var dir = direction;
             pos += dir * (speed * delay);
-            // 0F是暂时先这么传的，具体需要改
             updateEmitItemDataPos(pos, angle);
 
             // 处理子弹运行方向是否发生碰撞
@@ -155,7 +161,7 @@ public partial class EmitItemData
             }
             else if (targetUnit.shapeData.isRect())
             {
-                targetPos.y += targetUnit.shapeData.size.y / 2;    
+                targetPos.y += targetUnit.shapeData.size.y / 2;  
             }
         }
         
@@ -189,7 +195,8 @@ public partial class EmitItemData
         createDamage();
         
         // 设置为可销毁
-        canDestroy = true;
+        ctCount -= 1;
+        canDestroy = ctCount <= 0;
             
         // 子弹命中特效
         var bulletConfig = GBattleBulletConfig.getG(bulletId);
@@ -231,7 +238,8 @@ public partial class EmitItemData
             if (target == null || target.isDie || !target.isEntry) continue;
             
             // 自身源单位不判定
-            if (sourceUnit != null && target.unitSerialId == sourceUnit.unitSerialId)
+            if (sourceUnit != null && target.unitSerialId == sourceUnit.unitSerialId || 
+                damageUnitMap.tryGetValue(target.unitSerialId, out var tmpFlag))
             {
                 continue;
             }
@@ -243,7 +251,8 @@ public partial class EmitItemData
                 createDamage(target);
                 
                 // 设置为可销毁
-                // canDestroy = true;
+                ctCount -= 1;
+                canDestroy = ctCount <= 0;
                 
                 // 命中特效
                 var bulletConfig = GBattleBulletConfig.getG(bulletId);
@@ -286,6 +295,7 @@ public partial class EmitItemData
             atkTime = bulletConfig.hitime,
             atkRate = atkRate,
         });
+        damageUnitMap[targetUnit.unitSerialId] = true;
     }
     
     /// <summary>
