@@ -170,9 +170,6 @@ public class Scene2BattleParam
     // 子弹发射点
     public Vector2[] bulletPosArr;
     
-    // 普攻发射点
-    public Vector2 pgFirePos;
-    
     // 单位
     public BaseUnit unit;
 

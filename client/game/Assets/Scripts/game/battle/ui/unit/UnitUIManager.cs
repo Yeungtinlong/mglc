@@ -66,8 +66,15 @@ public class UnitUIManager : MonoBehaviour
             
             // 发射点
             var unitUI = heroObj.GetComponent<UnitUI>();
-            var firePosArr = new Vector2[1];
-            firePosArr[0] = unitUI.firePos.transform.position;
+            var firePosArr = new Vector2[3];
+            firePosArr[0] = unitUI.pgFirePos.transform.position;
+            firePosArr[1] = unitUI.bdFirePos.transform.position;
+            firePosArr[2] = unitUI.dzFirePos.transform.position;
+            
+            var bulletPosArr = new Vector2[3];
+            bulletPosArr[0] = unitUI.pgBulletPos.transform.position;
+            bulletPosArr[1] = unitUI.bdBulletPos.transform.position;
+            bulletPosArr[2] = unitUI.dzBulletPos.transform.position;
             
             // 通知战斗创建英雄
             var param = new Scene2BattleParam()
@@ -76,7 +83,7 @@ public class UnitUIManager : MonoBehaviour
                 heroId = heroId,
                 pos = heroObj.transform.position,
                 firePosArr = firePosArr,
-                pgFirePos = unitUI.pgFirePos.transform.position, 
+                bulletPosArr = bulletPosArr,
             };
             BattleManager.instance.scene2BattleAction?.Invoke(param);
             

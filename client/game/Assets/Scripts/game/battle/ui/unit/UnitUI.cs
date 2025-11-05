@@ -3,12 +3,29 @@ using UnityEngine;
 
 public class UnitUI : MonoBehaviour
 {
-    [Header("发射点")]
-    // 发射点
-    public GameObject firePos;
-
     // 普攻发射点
+    [Tooltip("普攻发射点")]
     public GameObject pgFirePos;
+
+    // 普通子弹发射点
+    [Tooltip("普通子弹发射点")]
+    public GameObject pgBulletPos;
+    
+    // 被动发射点
+    [Tooltip("被动发射点")]
+    public GameObject bdFirePos;
+
+    // 被动子弹发射点
+    [Tooltip("被动子弹发射点")]
+    public GameObject bdBulletPos;
+    
+    // 大招发射点
+    [Tooltip("大招发射点")]
+    public GameObject dzFirePos;
+
+    // 大招子弹发射点
+    [Tooltip("大招子弹发射点")]
+    public GameObject dzBulletPos;
     
     // 英雄Id
     [HideInInspector]
