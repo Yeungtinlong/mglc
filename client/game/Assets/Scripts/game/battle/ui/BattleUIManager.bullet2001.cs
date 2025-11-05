@@ -25,6 +25,7 @@ public partial class BattleUIManager
                     effectUI = obj.AddComponent<EffectUI>();
                 }
                 effectUI.init();
+                effectUI.bulletId = param.bulletId;
                 effectUI.isAutoUse = false;
                 
                 var bulletComp = obj.GetComponent<Bullet>();
@@ -76,7 +77,7 @@ public partial class BattleUIManager
                 {
                     shejianObj.transform.position = itemData.itemPos;
                     effectUI.setLinePos2(shejianObj.gameObject);
-                    effectUI.setLineStartPos(itemData.itemPos);
+                    effectUI.setBullet2001StartPos(itemData.itemPos);
                     effectUI.lineManager.setPos0();
                     effectUI.lineManager.setPos1();
                 }

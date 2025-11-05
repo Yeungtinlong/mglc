@@ -15,6 +15,9 @@ public class EffectUI : MonoBehaviour
 
     public bool isInit;
 
+    // 子弹Id
+    public int bulletId;
+    
     private void Start()
     {
         init();
@@ -64,6 +67,18 @@ public class EffectUI : MonoBehaviour
     
     void Update()
     {
+        if (lineManager != null)
+        {
+            if (bulletId == 2001)
+            {
+                lineManager.bullet2001OnUpdate();
+            }
+            else
+            {
+                lineManager.onUpdate();
+            }
+        }
+        
         if (!isAutoUse)
         {
             return;
