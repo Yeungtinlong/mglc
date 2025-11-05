@@ -142,7 +142,7 @@ public partial class BattleManager
             heroId = param.heroId,
             pos = param.pos,
             firePosArr = param.firePosArr,
-            bulletPosArr = new Vector2[] {param.pgFirePos},
+            bulletPosArr = param.bulletPosArr,
         });
         param.unit = unit;
     }

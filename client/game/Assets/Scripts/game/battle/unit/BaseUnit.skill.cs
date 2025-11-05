@@ -32,7 +32,7 @@ public partial class BaseUnit
         // 技能发射器
         if (skillConfig.emiter > 0)
         {
-            if (param.firePosArr.Length > 1)
+            if (param.firePosArr.Length > 1 && isTurret)
             {
                 var emiterArr = new BaseEmiter[param.firePosArr.Length];
                 for (int i = 0; i < param.firePosArr.Length; i++)
@@ -60,7 +60,7 @@ public partial class BaseUnit
                 emiter.moveSpeed = GBattleBulletConfig.getG(skillConfig.bullet).speed;
                 emiter.skillObj = skillObj;
                 emiter.atkRate = skillConfig.physics;
-                skillObj.emiter = emiter;  
+                skillObj.emiter = emiter;
             }
         }
 
@@ -124,6 +124,25 @@ public partial class BaseUnit
             foreach (var emiter in skillObj.emiterArr)
             {
                 emiter.damageType = damageType;
+            }
+        }
+
+        if (isHero && skillObj.emiter != null)
+        {
+            if (skillObj.isPg())
+            {
+                skillObj.emiter.firePos = param.firePosArr[0];
+                skillObj.emiter.bulletPos = param.bulletPosArr[0];
+            }
+            else if (skillObj.isBd())
+            {
+                skillObj.emiter.firePos = param.firePosArr[1];
+                skillObj.emiter.bulletPos = param.bulletPosArr[1];
+            }
+            else if (skillObj.isDz())
+            {
+                skillObj.emiter.firePos = param.firePosArr[2];
+                skillObj.emiter.bulletPos = param.bulletPosArr[2];
             }
         }
         
