@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class EffectUI : MonoBehaviour
@@ -10,10 +11,22 @@ public class EffectUI : MonoBehaviour
     public bool isAutoUse = false;
 
     [HideInInspector]
-    public LineManager lineManager;
-    
+    public LineNewManager lineManager;
+
+    public bool isInit;
+
     private void Start()
     {
+        init();
+    }
+
+    public void init()
+    {
+        if (isInit)
+        {
+            return;
+        }
+        
         gameObject.layer = ConstantUtils.effectLayerId;
         if (particleSystems == null)
         {
@@ -32,8 +45,21 @@ public class EffectUI : MonoBehaviour
                 }
             }
         }
+
+        var lineArr = GetComponentsInChildren<LineRenderer>();
+        for (var i = 0; i < lineArr.Length; i++)
+        {
+            lineArr[i].gameObject.layer = ConstantUtils.effectLayerId;
+            lineArr[i].sortingLayerName = "Effect";
+        }
         
-        lineManager = GetComponentInChildren<LineManager>();
+        lineManager = GetComponentInChildren<LineNewManager>();
+        if (lineManager != null)
+        {
+            lineManager.init();    
+        }
+        
+        isInit = true;
     }
     
     void Update()
@@ -72,6 +98,14 @@ public class EffectUI : MonoBehaviour
         if (lineManager != null)
         {
             lineManager.pos2 = obj.transform;
+        }
+    }
+
+    public void setBullet2001StartPos(Vector2 startPos)
+    {
+        if (lineManager != null)
+        {
+            lineManager.startPos = startPos;
         }
     }
 }
