@@ -42,7 +42,7 @@ public class GKeyboardControl : KeyboardControl
             }
             case KeyCode.Q:
             {
-                BattleUnitUtils.turretCardUse(2005);
+                BattleUnitUtils.turretCardUse(1006);
                 break;
             }
             case KeyCode.Y:

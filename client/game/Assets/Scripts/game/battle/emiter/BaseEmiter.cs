@@ -45,6 +45,9 @@ public class BaseEmiter : IEmiter
 
     // 如果是多发射器，该发射器的索引
     public int emitIndex;
+
+    // 子弹飞行范围
+    public float bulletFlyMaxRange;
     
     /// <summary>
     /// 帧更新

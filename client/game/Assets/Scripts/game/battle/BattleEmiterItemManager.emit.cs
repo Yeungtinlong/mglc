@@ -52,6 +52,7 @@ public partial class BattleEmiterItemManager
                 bulletEffectSerialId = param.bulletEffectSerialId,
                 ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
                 emiterIndex = param.emiterIndex,
+                bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
         }
 
@@ -73,6 +74,7 @@ public partial class BattleEmiterItemManager
                 isArcLeft = param.isArcLeft,
                 ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
                 emiterIndex = param.emiterIndex,
+                bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
         }
         
@@ -99,6 +101,7 @@ public partial class BattleEmiterItemManager
                 bulletEffectSerialId = param.bulletEffectSerialId,
                 ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
                 emiterIndex = param.emiterIndex,
+                bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
         }
         
@@ -118,6 +121,7 @@ public partial class BattleEmiterItemManager
             bulletEffectSerialId = param.bulletEffectSerialId,
             ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
             emiterIndex = param.emiterIndex,
+            bulletFlyMaxRange = param.bulletFlyMaxRange,
         };
     }
 
@@ -143,6 +147,7 @@ public partial class BattleEmiterItemManager
             bulletEffectSerialId = param.bulletEffectSerialId,
             ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
             emiterIndex = param.emiterIndex,
+            bulletFlyMaxRange = param.bulletFlyMaxRange,
         };
     }
 }

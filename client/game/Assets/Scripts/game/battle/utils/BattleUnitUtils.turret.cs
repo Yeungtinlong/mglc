@@ -34,6 +34,10 @@ public partial class BattleUnitUtils
         {
             turretKbjqrLearnCardSkill(unit, cardConfig.skillId);
         }
+        else if (cardConfig.turret == TurretType.bxg)
+        {
+            turretBxgLearnCardSkill(unit, cardConfig.skillId);
+        }
     }
 
     /// <summary>
@@ -71,6 +75,30 @@ public partial class BattleUnitUtils
         }
     }
 
+    /// <summary>
+    /// 宝箱鬼学习卡牌技能
+    /// </summary>
+    /// <param name="unit"></param>
+    /// <param name="skillId"></param>
+    public static void turretBxgLearnCardSkill(BaseUnit unit, int skillId)
+    {
+        var skillConfig = GBattleSkillConfig.getG(skillId);
+        var cardSkillObj = getTurretLearnSkillObj(skillId);
+        cardSkillObj.unit = unit;
+        cardSkillObj.emiter.firePos = unit.posVec;
+        cardSkillObj.emiter.bulletPos = unit.posVec;
+        cardSkillObj.emiter.bulletFlyMaxRange = skillConfig.aoehit;
+        cardSkillObj.emiter.unit = unit;
+
+        if (skillId == SkillIdType.skill21201)
+        {
+        }
+        else if (skillId == SkillIdType.skill20301)
+        {
+            unit.bxgUnitData.egtxSkillObj = cardSkillObj;
+        }
+    }
+    
     /// <summary>
     /// 炮台学习技能
     /// </summary>

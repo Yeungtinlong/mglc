@@ -50,6 +50,11 @@ public partial class BaseUnit
         if (bxgUnitData != null)
         {
             bxgUnitData.update(delay);
+            
+            if (bxgUnitData.egtxSkillObj != null)
+            {
+                bxgUnitData.egtxSkillObj.emiter?.update(delay);
+            }
         }
     }
 }

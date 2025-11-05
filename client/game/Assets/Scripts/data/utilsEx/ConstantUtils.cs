@@ -59,8 +59,12 @@ public class ConstantUtils
 
     // 射程比例 
     public static float rangeRate = 0.406504065F; // 100/492 图片是492*492的
+
+    // 技能释放检查时间
+    public static float skillCastCheckTime = 1F;
     
-    
+    // 技能未找到攻击目标时间(如果该释放技能了，但未找到攻击目标，下次释放延迟时间，防止每帧都检查攻击目标)
+    public static float skillNoAtkTargetCheckTime = 1F;
     
     // 特效层
     public static int effectLayerId = LayerMask.NameToLayer("Effect");

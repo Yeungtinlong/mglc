@@ -1,4 +1,5 @@
 using ShineEngine;
+using UnityEngine;
 
 public class TurretBxgUnitData
 {
@@ -11,6 +12,16 @@ public class TurretBxgUnitData
     // 消化时间
     public float eatCd;
 
+    // 恶鬼突袭技能
+    public UnitSkillObj egtxSkillObj;
+    // 恶鬼突袭释放时间
+    public float egtxCastTime;
+    // 恶鬼突袭无目标时间
+    public float egtxNoTargetTime;
+
+    // 所属单位
+    public BaseUnit unit;
+    
     /// <summary>
     /// 是否可吞噬
     /// </summary>
@@ -35,6 +46,64 @@ public class TurretBxgUnitData
     
     public void update(float delay)
     {
+        // 吞噬
+        eatItemUpdate(delay);
+
+        // 恶鬼突袭
+        egtxSkillUpdate(delay);
+    }
+
+    /// <summary>
+    /// 恶鬼突袭技能
+    /// </summary>
+    /// <param name="delay"></param>
+    public void egtxSkillUpdate(float delay) {
+        if (egtxSkillObj == null)
+        {
+            return;
+        }
+
+        var timePass = delay;
+        if (egtxSkillObj.cooldown > 0)
+        {
+            egtxSkillObj.cooldown -= timePass;    
+        }
+
+        if (egtxSkillObj.cooldown <= 0)
+        {
+            if (egtxNoTargetTime > 0)
+            {
+                egtxNoTargetTime -= delay;
+            }
+
+            if (egtxNoTargetTime > 0)
+            {
+                return;
+            }
+
+            var targetList = unit.findTarget(new BattleFindTargetParam()
+            {
+                findTargetType = egtxSkillObj.skillConfig.targeting,
+                emiter = egtxSkillObj.emiter,
+            });
+            if (targetList.Count == 0)
+            {
+                egtxNoTargetTime = ConstantUtils.skillNoAtkTargetCheckTime;
+                return;
+            }
+            egtxSkillObj.emiter.targetUnitList = targetList;
+            egtxSkillObj.cooldown = egtxSkillObj.skillConfig.coolTime;
+            egtxCastTime = Time.time;
+            unit.skillCast(egtxSkillObj);
+        }
+    }
+    
+    /// <summary>
+    /// 吞噬帧更新
+    /// </summary>
+    /// <param name="delay"></param>
+    public void eatItemUpdate(float delay)
+    {
         for (int i = eatItemList.size() - 1; i >= 0; i--)
         {
             TurretBxgEatItemData item = eatItemList.get(i);
@@ -46,5 +115,19 @@ public class TurretBxgUnitData
                 BattleManager.instance.damageManager.eatOver(item.unit);
             }
         }
+    }
+    
+    /// <summary>
+    /// 是否释放中
+    /// </summary>
+    /// <returns></returns>
+    public bool isEgtxCasting()
+    {
+        if (egtxCastTime > 0 && egtxCastTime + ConstantUtils.skillCastCheckTime <= Time.time)
+        {
+            egtxCastTime = 0;
+        }
+
+        return egtxCastTime > 0;
     }
 }

@@ -31,6 +31,7 @@ public class SkillIdType
 {
     public const int skill21201 = 21201;
     public const int skill21301 = 21301;
+    public const int skill20301 = 20301;
 }
 
 /// <summary>
@@ -600,6 +601,9 @@ public class BattleEmitItemDataCreateParam
 
     // 发射器的索引
     public int emiterIndex;
+    
+    // 子弹飞行范围
+    public float bulletFlyMaxRange;
 }
 
 /// <summary>

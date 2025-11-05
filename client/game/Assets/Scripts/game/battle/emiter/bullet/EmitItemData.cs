@@ -77,6 +77,12 @@ public partial class EmitItemData
     // 伤害单位
     public SMap<int, bool> damageUnitMap = new ();
     
+    // 子弹飞行最大范围
+    public float bulletFlyMaxRange;
+    
+    // 子弹飞行范围
+    public float bulletFlyRange;
+    
     public void onUpdate(float delay)
     {
         checkCreateBullet();
@@ -95,6 +101,9 @@ public partial class EmitItemData
 
         // 检测是否超过屏幕
         checkScreenBounds();
+
+        // 检查飞行范围
+        checkFlyRange();
     }
     
     public virtual void updatePos(float delay)
@@ -109,7 +118,10 @@ public partial class EmitItemData
             Vector2 pos = itemPos;
             // 直线飞行
             var dir = direction;
-            pos += dir * (speed * delay);
+
+            var distance = speed * delay;
+            pos += dir * distance;
+            bulletFlyRange += distance;
             
             // 根据direction算出angle 
             if (angle == 0)
@@ -278,8 +290,15 @@ public partial class EmitItemData
                 createDamage(target);
                 
                 // 设置为可销毁
-                ctCount -= 1;
-                canDestroy = ctCount <= 0;
+                if (ctCount > 0)
+                {
+                    ctCount -= 1;
+                    canDestroy = ctCount <= 0;
+                }
+                else
+                {
+                    canDestroy = true;    
+                }
                 
                 // 命中特效
                 var bulletConfig = GBattleBulletConfig.getG(bulletId);
@@ -366,6 +385,10 @@ public partial class EmitItemData
     /// <param name="itemData"></param>
     public virtual void checkScreenBounds()
     {
+        if (canDestroy)
+        {
+            return;
+        }
         float screenLeft = BattleManager.instance.screenLeft;
         float screenRight = BattleManager.instance.screenRight;
         float screenTop = BattleManager.instance.screenTop;
@@ -379,6 +402,22 @@ public partial class EmitItemData
         }
     }
 
+    /// <summary>
+    /// 检查子弹飞行范围
+    /// </summary>
+    public virtual void checkFlyRange()
+    {
+        if (canDestroy)
+        {
+            return;
+        }
+        
+        if (bulletFlyMaxRange > 0)
+        {
+            canDestroy = bulletFlyRange >= bulletFlyMaxRange;
+        }
+    }
+    
     public virtual void destory()
     {
         // 销毁子弹

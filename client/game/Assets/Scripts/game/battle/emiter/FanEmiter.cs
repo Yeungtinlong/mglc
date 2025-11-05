@@ -97,7 +97,14 @@ public class FanEmiter : BaseEmiter
         float angleStep = 0;
         if (bulletsPerWave > 1)
         {
-            angleStep = fanAngle / (bulletsPerWave - 1);
+            if (fanAngle >= 360)
+            {
+                angleStep = fanAngle / bulletsPerWave;
+            }
+            else
+            {
+                angleStep = fanAngle / (bulletsPerWave - 1);
+            }
         }
         
         for (int i = 0; i < bulletsPerWave; i++)
@@ -120,6 +127,7 @@ public class FanEmiter : BaseEmiter
                 atkRate = atkRate,
                 direction = bulletDirection,
                 bulletEffectSerialId = bulletEffectSerialId,
+                bulletFlyMaxRange = bulletFlyMaxRange,
             });
             
             // // 创建发射物数据

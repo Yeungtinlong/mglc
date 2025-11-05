@@ -197,7 +197,12 @@ public partial class BaseUnit
         var timePass = delay;
         //技能冷却时间
         foreach (var skillObj in skillObjList)
-        {   
+        {
+            // if (skillObj.unit.isHero || (skillObj.unit.isTurret && skillObj.unit.unitId != 1))
+            // {
+            //     continue;
+            // }
+
             // 普攻
             if (skillObj.isPg())
             {
@@ -249,7 +254,7 @@ public partial class BaseUnit
             // 宝箱鬼可以吞噬
             if (isCd && bxgUnitData != null)
             {
-                isCd = bxgUnitData.isCanEat();
+                isCd = bxgUnitData.isCanEat() && !bxgUnitData.isEgtxCasting();
             }
             
             if (isCd)
@@ -261,7 +266,7 @@ public partial class BaseUnit
         if (skillObj.cooldown <= 0)
         {
             // 宝箱鬼不能释放普攻
-            if (bxgUnitData != null && !bxgUnitData.isCanEat())
+            if (bxgUnitData != null && (!bxgUnitData.isCanEat() || bxgUnitData.isEgtxCasting()))
             {
                 return;
             }

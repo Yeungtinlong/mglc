@@ -63,7 +63,8 @@ public partial class BattleUnitUtils
             {
                 var skillConfig = GBattleSkillConfig.getG(cardConfig.skillId);
                 unit.bxgUnitData.eatCd = skillConfig.digestcd;    
-                unit.bxgUnitData.eatMaxNum = skillConfig.digestmax;    
+                unit.bxgUnitData.eatMaxNum = skillConfig.digestmax;
+                unit.bxgUnitData.unit = unit;
             }
         }
         return unit;
