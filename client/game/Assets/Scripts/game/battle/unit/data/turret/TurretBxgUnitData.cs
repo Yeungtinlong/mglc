@@ -19,6 +19,11 @@ public class TurretBxgUnitData
     // 恶鬼突袭无目标时间
     public float egtxNoTargetTime;
 
+    // 口水有毒技能
+    public UnitSkillObj ksydSkillObj;
+    // 特效Id
+    public int ksydEffectId;
+    
     // 所属单位
     public BaseUnit unit;
     
@@ -129,5 +134,17 @@ public class TurretBxgUnitData
         }
 
         return egtxCastTime > 0;
+    }
+
+    /// <summary>
+    /// 口水有毒技能结束
+    /// </summary>
+    public void ksydSkillOver()
+    {
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.destroyBulletEffect,
+            bulletEffectSerialId = ksydEffectId,
+        });
     }
 }

@@ -39,6 +39,18 @@ public class DamageRangeEmiter : BaseEmiter
             if (curNum == num)
             {
                 emitOverCb?.Invoke();
+                
+                if (skillObj != null && BattleSkillCastOverType.isEmitOver(skillObj.skillConfig.castOverType))
+                {
+                    if (skillObj.skillConfig.castOverTime > 0)
+                    {
+                        TimeDriver.instance.setTimeOut(skillObj.castOver, skillObj.skillConfig.castOverTime);    
+                    }
+                    else
+                    {
+                        skillObj.castOver();
+                    }
+                }
             }
         }
     }

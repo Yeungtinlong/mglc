@@ -31,6 +31,7 @@ public class SkillIdType
 {
     public const int skill21201 = 21201;
     public const int skill21301 = 21301;
+    public const int skill20201 = 20201;
     public const int skill20301 = 20301;
 }
 
