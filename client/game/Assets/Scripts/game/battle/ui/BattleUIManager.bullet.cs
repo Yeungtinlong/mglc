@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 public partial class BattleUIManager
@@ -67,6 +68,12 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void handleCreateBullet(Battle2SceneParam param)
     {
+        if (param.bulletId == 2001)
+        {
+            handleCreateBullet2001(param);
+            return;
+        }
+        
         var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
         var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid1);
         
@@ -84,6 +91,7 @@ public partial class BattleUIManager
                 {
                     effectUI = obj.AddComponent<EffectUI>();
                 }
+                effectUI.init();
                 effectUI.isAutoUse = false;
                 
                 var bulletComp = obj.GetComponent<Bullet>();
@@ -92,6 +100,8 @@ public partial class BattleUIManager
                     bulletComp = obj.AddComponent<Bullet>();
                 }
                 bulletComp.serialId = param.serialId;
+                bulletComp.bulletId = param.bulletId;
+                bulletComp.effectUI = effectUI;
             
                 instance.objDict.Add(param.serialId, obj);
             

@@ -301,8 +301,6 @@ public partial class BaseUnit
         
             targetList.insert(insertIndex, monster);
             hpValues.Insert(insertIndex, monster.hp);
-        
-            Ctrl.log("选取攻击范围内血量最高的", monster.unitSerialId, monster.hp);
             
             // 保持列表长度不超过count
             if (targetList.Count > count)

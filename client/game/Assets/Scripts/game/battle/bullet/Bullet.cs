@@ -1,10 +1,18 @@
 using UnityEngine;
 
-public class Bullet : MonoBehaviour
+public partial class Bullet : MonoBehaviour
 {
     // 唯一标识
     [HideInInspector]
     public int serialId;
+
+    // 子弹Id
+    [HideInInspector]
+    public int bulletId;
+
+    // 特效组件
+    [HideInInspector]
+    public EffectUI effectUI;
     
     void Update()
     {
@@ -21,6 +29,11 @@ public class Bullet : MonoBehaviour
             return;
         }
 
+        if (bulletId == 2001)
+        {
+            updateBullet2001Pos();
+            return;
+        }
         if (DYBattleData.shareData().posMap.TryGetValue(serialId, out var posData))
         {
             transform.position = posData.pos;
