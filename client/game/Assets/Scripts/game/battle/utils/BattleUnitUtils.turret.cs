@@ -89,7 +89,11 @@ public partial class BattleUnitUtils
         cardSkillObj.emiter.bulletPos = unit.posVec;
         cardSkillObj.emiter.bulletFlyMaxRange = skillConfig.aoehit;
         cardSkillObj.emiter.unit = unit;
-
+        cardSkillObj.pgOverCb = () =>
+        {
+            unit.bxgUnitData.egtxCastTime = 0;
+            unit.playIdleAni();
+        };
         if (skillId == SkillIdType.skill21201)
         {
         }
