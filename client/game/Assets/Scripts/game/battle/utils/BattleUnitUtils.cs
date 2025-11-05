@@ -56,7 +56,16 @@ public partial class BattleUnitUtils
         {
             unit.kbjqrUnitData = new TurretKbjqrUnitData();
         }
-        
+        else if (param.turretType == TurretType.bxg) // 宝箱鬼
+        {
+            unit.bxgUnitData = new TurretBxgUnitData();
+            if (cardConfig.skillId > 0)
+            {
+                var skillConfig = GBattleSkillConfig.getG(cardConfig.skillId);
+                unit.bxgUnitData.eatCd = skillConfig.digestcd;    
+                unit.bxgUnitData.eatMaxNum = skillConfig.digestmax;    
+            }
+        }
         return unit;
     }
     

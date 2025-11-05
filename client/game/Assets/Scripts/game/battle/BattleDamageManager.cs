@@ -209,4 +209,91 @@ public class BattleDamageManager
         
         itemList.add(itemData);
     }
+
+    /// <summary>
+    /// 吞噬死亡
+    /// </summary>
+    /// <param name="defUnit"></param>
+    public void handleEatDie(BaseUnit defUnit)
+    {
+        defUnit.isEntry = false;
+
+        if (defUnit.isMonster)
+        {
+            DYBattleData.shareData().monsterNum -= 1;
+            if (DYBattleData.shareData().monsterNum < 0)
+            {
+                DYBattleData.shareData().monsterNum = 0;
+            }
+            
+            DYBattleData.shareData().killMonsterNum += 1;
+            
+            // 刷新经验
+            BattleDataUtil.updateBattleExpData(defUnit.exp);
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.refreshExp,
+            });
+                
+            // 刷新怪物数量
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.refreshMonsterNum,
+            });
+
+            // 灵魂球
+            if (defUnit.soulNum > 0)
+            {
+                DYBattleData.shareData().soulBallNum += defUnit.soulNum;
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.refreshRes,
+                });
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 添加吞噬单位
+    /// </summary>
+    /// <param name="eatUnit"></param>
+    public void addEatUnit(BaseUnit unit, BaseUnit eatUnit)
+    {
+        handleEatDie(eatUnit);
+        updateDamageStat(unit, eatUnit.hp);
+        eatUnit.canDestroy = false;
+    }
+
+    /// <summary>
+    /// 吞噬攻击结束
+    /// </summary>
+    /// <param name="eatUnit"></param>
+    public void eatAtkOver(BaseUnit eatUnit)
+    {
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.beAtk,
+            serialId = eatUnit.unitSerialId,
+            curHp = 0,
+            val = 0,
+            isDie = true,
+            soulNum = eatUnit.soulNum,
+            isEat = true,
+        });
+    }
+    
+    /// <summary>
+    /// 吞噬结束
+    /// </summary>
+    /// <param name="eatUnit"></param>
+    public void eatOver(BaseUnit eatUnit)
+    {
+        eatUnit.canDestroy = true;
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.showSoulNum,
+            pos = eatUnit.posVec,
+            soulNum = eatUnit.soulNum + 1,
+        });
+    }
 }

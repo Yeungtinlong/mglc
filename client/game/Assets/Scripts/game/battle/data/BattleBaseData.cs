@@ -649,3 +649,15 @@ public class BattleSkillCastOverType
     }
     
 }
+
+/// <summary>
+/// 宝箱鬼吞噬数据
+/// </summary>
+public class TurretBxgEatItemData
+{
+    // 吞噬完成时间
+    public float eatOverTime;
+
+    // 被吞噬的单位
+    public BaseUnit unit;
+}

@@ -47,6 +47,9 @@ public partial class BaseUnit : IPoolObject
     // 恐怖机器人
     public TurretKbjqrUnitData kbjqrUnitData;
     
+    // 宝箱鬼
+    public TurretBxgUnitData bxgUnitData;
+    
     // 是否死亡
     public bool isDie
     {
@@ -97,9 +100,8 @@ public partial class BaseUnit : IPoolObject
     /// </summary> 
     public void onUpdate(float delay)
     {
-        if (dynamicData.dead)
+        if (isDie)
         {
-            
             return;
         }
         
@@ -134,6 +136,12 @@ public partial class BaseUnit : IPoolObject
         // 如果是怪物，是否在排队进入列车中
         if (monsterData != null)
         {
+            if (monsterData.isEat)
+            {
+                updateEatPos();
+                return;
+            }
+            
             if (monsterData.isWaitEnterTrain || monsterData.isAtkFrozen)
             {
                 return;
@@ -225,6 +233,35 @@ public partial class BaseUnit : IPoolObject
         }
     }
 
+    /// <summary>
+    /// 更新怪物被吞噬时位置
+    /// </summary>
+    public void updateEatPos()
+    {
+        posVec = monsterData.emitItemData.itemPos;
+        
+        if (!DYBattleData.shareData().posMap.TryGetValue(unitSerialId, out var posData))
+        {
+            return;
+        }
+        posData.pos = posVec;
+        posData.dir = posParam.dir;
+    }
+    
+    /// <summary>
+    /// 怪物是否可被选择攻击
+    /// </summary>
+    /// <returns></returns>
+    public bool isMonsterCanSelect()
+    {
+        var flag = !isDie && isEntry;
+        if (flag && monsterData != null)
+        {
+            flag = !monsterData.isEat;
+        }
+        return flag;
+    }
+    
     /// <summary>
     /// 销毁战斗单位
     /// </summary>

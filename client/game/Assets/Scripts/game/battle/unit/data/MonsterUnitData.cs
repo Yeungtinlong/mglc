@@ -23,4 +23,10 @@ public class MonsterUnitData
 
     // 是否攻击冻结
     public bool isAtkFrozen;
+
+    // 是否吞噬
+    public bool isEat;
+
+    // 子弹对象
+    public EmitItemData emitItemData;
 }

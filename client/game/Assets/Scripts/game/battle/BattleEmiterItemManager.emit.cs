@@ -80,6 +80,27 @@ public partial class BattleEmiterItemManager
         {
             return createTurretKbjqrEmitItemData(param, bulletConfig);
         }
+
+        if (param.bulletId == 2001)
+        {
+            return new TurretBxgEmitItemData()
+            {
+                itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+                firePos = param.firePos,
+                itemPos = param.bulletPos,
+                sourceUnit = param.unit,
+                targetUnit = param.targetUnit,
+                speed = param.moveSpeed,
+                damageType = param.damageType,
+                bulletId = param.bulletId,
+                isCreateBullet = false,
+                atkRate = param.atkRate,
+                direction = param.direction,
+                bulletEffectSerialId = param.bulletEffectSerialId,
+                ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+                emiterIndex = param.emiterIndex,
+            };
+        }
         
         return new EmitItemData()
         {

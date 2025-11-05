@@ -101,6 +101,10 @@ public partial class BattleUIManager
         {
             handleDestroyBulletEffect(param);
         }
+        else if (param.type == Battle2SceneType.showSoulNum)
+        {
+            handleShowSoulNum(param);
+        }
     }
 
     /// <summary>
@@ -178,8 +182,13 @@ public partial class BattleUIManager
         {
             var monsterComp = tmpObj.GetComponent<Monster>();
             monsterComp.hpBar.changeHp(param.curHp);
-            var popupTextObj = getPopupTextObj();
-            popupTextObj.GetComponent<PopupText>().startFloating(tmpObj.transform.position, (int)param.val);
+
+            var atkVal = (int)param.val;
+            if (atkVal > 0)
+            {
+                var popupTextObj = getPopupTextObj();
+                popupTextObj.GetComponent<PopupText>().startFloating(tmpObj.transform.position, atkVal);    
+            }
 
             if (param.isDie)
             {
@@ -198,8 +207,8 @@ public partial class BattleUIManager
                 instance.objDict.Remove(param.serialId);
                 BattleObjectPool.instance.backToPool(tmpObj);
                 
-                // 
-                if (param.soulNum > 0)
+                // 灵魂球
+                if (param.soulNum > 0 && !param.isEat)
                 {
                     var soulObj = getSoulObj();
                     var soulComp = soulObj.GetComponent<UguiBattleItemSoul>();
@@ -209,8 +218,6 @@ public partial class BattleUIManager
                     }
                     soulComp.show(tmpObj.transform.position, param.soulNum);
                 }
-                
-                // 播放死亡动画
             }
         }
     }
@@ -266,5 +273,24 @@ public partial class BattleUIManager
         }
         rageTextUIComp.setText(talkArr[MathUtils.randomRange2(0, talkArr.Length - 1)]);
         rageTextUIComp.show();
+    }
+
+    /// <summary>
+    /// 显示灵魂球数
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleShowSoulNum(Battle2SceneParam param)
+    {
+        // 灵魂球
+        if (param.soulNum > 0)
+        {
+            var soulObj = getSoulObj();
+            var soulComp = soulObj.GetComponent<UguiBattleItemSoul>();
+            if (soulComp == null)
+            {
+                soulComp = soulObj.AddComponent<UguiBattleItemSoul>();
+            }
+            soulComp.show(param.pos, param.soulNum);
+        }
     }
 }

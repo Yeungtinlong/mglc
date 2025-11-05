@@ -136,7 +136,14 @@ public class PedestalUIManager : MonoBehaviour
         if (turretObjMap.tryGetValue(param.serialId, out var tmpObj))
         {
             var pedestalComp = tmpObj.GetComponentInChildren<PedestalUI>();
-            pedestalComp.playUnitSkillAni();
+            if (param.skillType == EnumBattleSkillType.idle)
+            {
+                pedestalComp.playIdleAni();
+            }
+            else
+            {
+                pedestalComp.playUnitSkillAni();    
+            }
         }
     }
     

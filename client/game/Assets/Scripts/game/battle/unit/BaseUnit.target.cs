@@ -69,7 +69,7 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (monster == null || monster.isDie || !monster.isEntry)
+            if (!monster.isMonsterCanSelect())
             {
                 continue;
             }
@@ -97,7 +97,10 @@ public partial class BaseUnit
         var tmpList = new SList<BaseUnit>();
         foreach (var kv in unitMap)
         {
-            if (kv.Value.isDie || !kv.Value.isEntry) continue;
+            if (!kv.Value.isMonsterCanSelect())
+            {
+                continue;
+            }
             
             // 检查目标是否在攻击范围内
             float distanceSqr = (kv.Value.posVec - posVec).sqrMagnitude;
@@ -131,7 +134,10 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (monster == null || monster.isDie || !monster.isEntry) continue;
+            if (!monster.isMonsterCanSelect())
+            {
+                continue;
+            }
         
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
@@ -178,7 +184,10 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (monster == null || monster.isDie || !monster.isEntry) continue;
+            if (!monster.isMonsterCanSelect())
+            {
+                continue;
+            }
             
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
@@ -226,7 +235,8 @@ public partial class BaseUnit
         foreach (var kv in unitMap)
         {
             var target = kv.Value;
-            if (target != null && !target.isDie && target.isEntry)
+            
+            if (target.isMonsterCanSelect())
             {
                 // 检查目标是否在攻击范围内
                 float distanceSqr = (target.posVec - posVec).sqrMagnitude;
@@ -278,7 +288,10 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (monster == null || monster.isDie || !monster.isEntry) continue;
+            if (!monster.isMonsterCanSelect())
+            {
+                continue;
+            }
         
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
@@ -328,7 +341,10 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (monster == null || monster.isDie || !monster.isEntry) continue;
+            if (!monster.isMonsterCanSelect())
+            {
+                continue;
+            }
 
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;

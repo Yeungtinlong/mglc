@@ -197,161 +197,19 @@ public partial class BaseUnit
         var timePass = delay;
         //技能冷却时间
         foreach (var skillObj in skillObjList)
-        {
+        {   
             // 普攻
             if (skillObj.isPg())
             {
-                if (skillObj.cooldown > 0)
-                {
-                    // 被动/大招释放中，CD不走
-                    if (heroData == null || (!heroData.isBdCasting() && !heroData.isDzCasting()))
-                    {
-                        skillObj.cooldown -= timePass;    
-                    }
-                }    
-                if (skillObj.cooldown <= 0)
-                {
-                    skillObj.cooldown = skillObj.skillConfig.coolTime;
-
-                    if (skillObj.emiter != null)
-                    {
-                        var targetList = findTarget(new BattleFindTargetParam()
-                        {
-                            findTargetType = skillObj.skillConfig.targeting,
-                            emiter = skillObj.emiter,
-                        });
-                        if (targetList.Count == 0)
-                        {
-                            continue;
-                        }
-                        skillObj.emiter.targetUnitList = targetList;  
-                        skillCast(skillObj);
-                    }
-                    else if (skillObj.emiterArr != null)
-                    {
-                        var flag = false;
-                        foreach (var emiter in skillObj.emiterArr)
-                        {
-                            var targetList = findTarget(new BattleFindTargetParam()
-                            {
-                                findTargetType = skillObj.skillConfig.targeting,
-                                emiter = emiter,
-                            });
-                            if (targetList.Count == 0)
-                            {
-                                continue;
-                            }
-
-                            flag = true;
-                            emiter.targetUnitList = targetList;
-                        }
-                        if (flag)
-                        {
-                            skillCast(skillObj);
-                        }
-                    }
-                }
+                pgSkillCast(skillObj, timePass);
             }
             else if (skillObj.isBd()) // 被动
             {
-                // 先检查是否满足释放条件
-                if (heroData != null && heroData.pgAtkCount >= skillObj.bdCastCount)
-                {
-                    var targetList = findTarget(new BattleFindTargetParam()
-                    {
-                        findTargetType = skillObj.skillConfig.targeting,
-                        emiter = skillObj.emiter,
-                    });
-                    if (targetList.Count == 0)
-                    {
-                        continue;
-                    }
-                    
-                    if (skillObj.emiter != null)
-                    {
-                        skillObj.emiter.targetUnitList = targetList;    
-                    }
-                    else if (skillObj.emiterArr != null)
-                    {
-                        foreach (var emiter in skillObj.emiterArr)
-                        {
-                            emiter.targetUnitList = targetList;
-                        }
-                    }
-                    
-                    skillCast(skillObj);
-                    if (heroData != null)
-                    {
-                        heroData.bdCastTime = Time.time;
-                        heroData.pgAtkCount = 0;
-                    }
-                    skillObj.isManual = false;
-                }
+                bdSkillCast(skillObj, timePass);
             }
             else if (skillObj.isDz()) // 大招
             {
-                // 先检查是否满足释放条件
-                if (isHero)
-                {
-                    // 自动释放
-                    if (skillObj.autoCast)
-                    {
-                        if (heroData != null && heroData.isCanCastDz() && skillObj.isCanCast())
-                        {
-                            var targetList = findTarget(new BattleFindTargetParam()
-                            {
-                                findTargetType = skillObj.skillConfig.targeting,
-                                emiter = skillObj.emiter,
-                            });
-                            if (targetList.Count == 0)
-                            {
-                                continue;
-                            }
-                            
-                            heroData.resetRageVal();
-                            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                            {
-                                type = Battle2SceneType.refreshHeroSkill,
-                                id = unitId,
-                                intVal = heroData.rageVal,
-                            });
-                            
-                            // 检查被动
-                            checkBdSkill();
-                            
-                            if (skillObj.emiter != null)
-                            {
-                                skillObj.emiter.targetUnitList = targetList;    
-                            }
-                            else if (skillObj.emiterArr != null)
-                            {
-                                foreach (var emiter in skillObj.emiterArr)
-                                {
-                                    emiter.targetUnitList = targetList;
-                                }
-                            }
-                            
-                            skillCast(skillObj);
-                            skillObj.isManual = false;
-                            if (heroData != null)
-                            {
-                                heroData.dzCastTime = Time.time;
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (skillObj.isCanCast())
-                        {
-                            skillCast(skillObj);
-                            skillObj.isManual = false;
-                            if (heroData != null)
-                            {
-                                heroData.dzCastTime = Time.time;
-                            }
-                        }
-                    }
-                }
+                dzSkillCast(skillObj, timePass);
             }
 
             if (skillObj.emiter != null)
@@ -375,6 +233,195 @@ public partial class BaseUnit
         turretSkillUpdate(delay);
     }
 
+    /// <summary>
+    /// 普通技能释放
+    /// </summary>
+    /// <param name="skillObj"></param>
+    /// <param name="delay"></param>
+    public void pgSkillCast(UnitSkillObj skillObj, float delay)
+    {
+        var timePass = delay;
+        if (skillObj.cooldown > 0)
+        {
+            // 被动/大招释放中，CD不走
+            var isCd = heroData == null || (!heroData.isBdCasting() && !heroData.isDzCasting());
+            
+            // 宝箱鬼可以吞噬
+            if (isCd && bxgUnitData != null)
+            {
+                isCd = bxgUnitData.isCanEat();
+            }
+            
+            if (isCd)
+            {
+                skillObj.cooldown -= timePass;    
+            }
+        }   
+        
+        if (skillObj.cooldown <= 0)
+        {
+            // 宝箱鬼不能释放普攻
+            if (bxgUnitData != null && !bxgUnitData.isCanEat())
+            {
+                return;
+            }
+            
+            skillObj.cooldown = skillObj.skillConfig.coolTime;
+
+            if (skillObj.emiter != null)
+            {
+                var targetList = findTarget(new BattleFindTargetParam()
+                {
+                    findTargetType = skillObj.skillConfig.targeting,
+                    emiter = skillObj.emiter,
+                });
+                if (targetList.Count == 0)
+                {
+                    return;
+                }
+                skillObj.emiter.targetUnitList = targetList;
+                skillCast(skillObj);
+            }
+            else if (skillObj.emiterArr != null)
+            {
+                var flag = false;
+                foreach (var emiter in skillObj.emiterArr)
+                {
+                    var targetList = findTarget(new BattleFindTargetParam()
+                    {
+                        findTargetType = skillObj.skillConfig.targeting,
+                        emiter = emiter,
+                    });
+                    if (targetList.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    flag = true;
+                    emiter.targetUnitList = targetList;
+                }
+                if (flag)
+                {
+                    skillCast(skillObj);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 被动技能
+    /// </summary>
+    /// <param name="skillObj"></param>
+    /// <param name="delay"></param>
+    public void bdSkillCast(UnitSkillObj skillObj, float delay)
+    {
+        // 先检查是否满足释放条件
+        if (heroData != null && heroData.pgAtkCount >= skillObj.bdCastCount)
+        {
+            var targetList = findTarget(new BattleFindTargetParam()
+            {
+                findTargetType = skillObj.skillConfig.targeting,
+                emiter = skillObj.emiter,
+            });
+            
+            if (targetList.Count == 0)
+            {
+                return;
+            }
+                    
+            if (skillObj.emiter != null)
+            {
+                skillObj.emiter.targetUnitList = targetList;    
+            }
+            else if (skillObj.emiterArr != null)
+            {
+                foreach (var emiter in skillObj.emiterArr)
+                {
+                    emiter.targetUnitList = targetList;
+                }
+            }
+                    
+            skillCast(skillObj);
+            if (heroData != null)
+            {
+                heroData.bdCastTime = Time.time;
+                heroData.pgAtkCount = 0;
+            }
+            skillObj.isManual = false;
+        }
+    }
+    
+    /// <summary>
+    /// 大招技能
+    /// </summary>
+    /// <param name="skillObj"></param>
+    /// <param name="delay"></param>
+    public void dzSkillCast(UnitSkillObj skillObj, float delay)
+    {
+        // 先检查是否满足释放条件
+        if (isHero)
+        {
+            // 自动释放
+            if (skillObj.autoCast)
+            {
+                if (heroData != null && heroData.isCanCastDz() && skillObj.isCanCast())
+                {
+                    var targetList = findTarget(new BattleFindTargetParam()
+                    {
+                        findTargetType = skillObj.skillConfig.targeting,
+                        emiter = skillObj.emiter,
+                    });
+                    if (targetList.Count == 0)
+                    {
+                        return;
+                    }
+                    
+                    heroData.resetRageVal();
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.refreshHeroSkill,
+                        id = unitId,
+                        intVal = heroData.rageVal,
+                    });
+                    
+                    // 检查被动
+                    checkBdSkill();
+                    
+                    if (skillObj.emiter != null)
+                    {
+                        skillObj.emiter.targetUnitList = targetList;    
+                    }
+                    else if (skillObj.emiterArr != null)
+                    {
+                        foreach (var emiter in skillObj.emiterArr)
+                        {
+                            emiter.targetUnitList = targetList;
+                        }
+                    }
+                    
+                    skillCast(skillObj);
+                    skillObj.isManual = false;
+                    if (heroData != null)
+                    {
+                        heroData.dzCastTime = Time.time;
+                    }
+                }
+            }
+            else
+            {
+                if (skillObj.isCanCast())
+                {
+                    skillCast(skillObj);
+                    skillObj.isManual = false;
+                    if (heroData != null)
+                    {
+                        heroData.dzCastTime = Time.time;
+                    }
+                }
+            }
+        }    
+    }
+    
     /// <summary>
     /// 释放大招需要检查被动是否释放中，如果释放中需要中断
     /// </summary>

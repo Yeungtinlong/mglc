@@ -78,6 +78,9 @@ public class Battle2SceneType
     
     // 销毁施法特效
     public const int destroyBulletEffect = 21;
+    
+    // 显示灵魂球
+    public const int showSoulNum = 22;
 }
 
 /// <summary>
@@ -138,4 +141,7 @@ public class Battle2SceneParam
 
     // 灵魂球数
     public int soulNum;
+
+    // 是否吞噬
+    public bool isEat;
 }

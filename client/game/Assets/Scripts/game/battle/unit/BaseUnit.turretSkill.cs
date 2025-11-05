@@ -8,6 +8,9 @@ public partial class BaseUnit
     {
         // 恐怖机器人
         turretKbjqrSkillData(delay);
+        
+        // 宝箱鬼
+        turretBxgSkillData(delay);
     }
     
     /// <summary>
@@ -35,6 +38,18 @@ public partial class BaseUnit
                     tmpSkillObj.emiter?.update(delay);
                 }
             }    
+        }
+    }
+
+    /// <summary>
+    /// 宝箱鬼
+    /// </summary>
+    /// <param name="delay"></param>
+    public void turretBxgSkillData(float delay)
+    {
+        if (bxgUnitData != null)
+        {
+            bxgUnitData.update(delay);
         }
     }
 }
