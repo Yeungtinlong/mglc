@@ -61,7 +61,7 @@ public class BattleDamageManager
             type = Battle2SceneType.beAtk,
             serialId = defUnit.unitSerialId,
             curHp = defUnit.hp,
-            val = damageVal,
+            val = Math.Abs(damageVal),
             isDie = isDie,
             soulNum = defUnit.soulNum,
         });
