@@ -48,7 +48,6 @@ SpriteAtlas:
     - 11c00c99ee398fd4c8329b89fa27aa6a: 21300000
     - 57ffe2c902138d24996d29eb5cd98c0a: 21300000
     - f6cd8d1b0b3296a49b95a2e4326c572f: 21300000
-    - ebb198db83c3b264b90863d1be95bafa: 21300000
     - ce750cfb34f059d40a9f1ed8cb0d24bc: 21300000
     - 4d85673c10259a8478e956238d908769: 21300000
     - a8b8faed02abaee4b9da9ec741f4c160: 21300000
@@ -67,7 +66,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 11c00c99ee398fd4c8329b89fa27aa6a, type: 3}
   - {fileID: 21300000, guid: 57ffe2c902138d24996d29eb5cd98c0a, type: 3}
   - {fileID: 21300000, guid: f6cd8d1b0b3296a49b95a2e4326c572f, type: 3}
-  - {fileID: 21300000, guid: ebb198db83c3b264b90863d1be95bafa, type: 3}
   - {fileID: 21300000, guid: ce750cfb34f059d40a9f1ed8cb0d24bc, type: 3}
   - {fileID: 21300000, guid: 4d85673c10259a8478e956238d908769, type: 3}
   - {fileID: 21300000, guid: a8b8faed02abaee4b9da9ec741f4c160, type: 3}
@@ -85,7 +83,6 @@ SpriteAtlas:
   - 3
   - 1
   - 1
-  - 3
   - 2
   - 1
   - 2
