@@ -59,6 +59,11 @@ public partial class BattleUIManager
                 effectUI = obj.AddComponent<EffectUI>();
             }
             effectUI.isAutoUse = true;
+
+            if (param.bulletEffectSerialId > 0)
+            {
+                effectObjDict[param.bulletEffectSerialId] = obj;
+            }
         });
     }
     

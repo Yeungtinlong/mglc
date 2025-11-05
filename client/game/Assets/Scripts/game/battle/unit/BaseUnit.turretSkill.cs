@@ -51,9 +51,16 @@ public partial class BaseUnit
         {
             bxgUnitData.update(delay);
             
+            // 恶鬼突袭
             if (bxgUnitData.egtxSkillObj != null)
             {
                 bxgUnitData.egtxSkillObj.emiter?.update(delay);
+            }
+            
+            // 口水有毒
+            if (bxgUnitData.ksydSkillObj != null)
+            {
+                bxgUnitData.ksydSkillObj.emiter?.update(delay);
             }
         }
     }

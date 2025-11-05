@@ -42,6 +42,9 @@ public class TurretBxgEmitItemData : EmitItemData
             speed = GBattleBulletConfig.getG(bulletId).speed1;
             
             isGo = false;
+
+            // 处理口水有毒技能
+            handleKsydSkill();
         }
         else
         {
@@ -58,6 +61,27 @@ public class TurretBxgEmitItemData : EmitItemData
         if (skillObj != null && BattleSkillCastOverType.isHxBulletArrive(skillObj.skillConfig.castOverType))
         {
             skillObj.castOver();
+        }
+    }
+
+    /// <summary>
+    /// 处理口水有毒
+    /// </summary>
+    public void handleKsydSkill()
+    {
+        if (sourceUnit.isTurret && sourceUnit.bxgUnitData != null && sourceUnit.bxgUnitData.ksydSkillObj != null)
+        {
+            var emiter = sourceUnit.bxgUnitData.ksydSkillObj.emiter as DamageRangeEmiter;
+            emiter.pos = itemPos;
+            emiter.resetData();
+            sourceUnit.bxgUnitData.ksydEffectId = BattleManager.instance.getAndIncrSerialId();
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bulletHitEffect,
+                bulletId = sourceUnit.bxgUnitData.ksydSkillObj.skillConfig.bullet,
+                pos = targetUnit.posVec,
+                bulletEffectSerialId = sourceUnit.bxgUnitData.ksydEffectId,
+            });
         }
     }
     

@@ -13,6 +13,8 @@ public partial class BattleUnitUtils
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
             var unit = kv.Value;
+            
+            // 炮台学习卡牌技能
             if (unit.npcType == NPCType.turret && cardConfig.turret == unit.unitId)
             {
                 if (cardConfig.skillId > 0)
@@ -30,11 +32,11 @@ public partial class BattleUnitUtils
     /// <param name="cardConfig"></param>
     public static void turretLearnCardSkill(BaseUnit unit, GCardConfig cardConfig)
     {
-        if (cardConfig.turret == TurretType.kbjqr)
+        if (cardConfig.turret == TurretType.kbjqr) // 恐怖机器人
         {
             turretKbjqrLearnCardSkill(unit, cardConfig.skillId);
         }
-        else if (cardConfig.turret == TurretType.bxg)
+        else if (cardConfig.turret == TurretType.bxg) // 宝箱鬼
         {
             turretBxgLearnCardSkill(unit, cardConfig.skillId);
         }
@@ -89,16 +91,24 @@ public partial class BattleUnitUtils
         cardSkillObj.emiter.bulletPos = unit.posVec;
         cardSkillObj.emiter.bulletFlyMaxRange = skillConfig.aoehit;
         cardSkillObj.emiter.unit = unit;
-        cardSkillObj.pgOverCb = () =>
+        
+        if (skillId == SkillIdType.skill20201)
         {
-            unit.bxgUnitData.egtxCastTime = 0;
-            unit.playIdleAni();
-        };
-        if (skillId == SkillIdType.skill21201)
-        {
+            var emiter = cardSkillObj.emiter as DamageRangeEmiter;
+            emiter.range = skillConfig.aoehit;
+            cardSkillObj.pgOverCb = () =>
+            {
+                unit.bxgUnitData.ksydSkillOver();
+            };
+            unit.bxgUnitData.ksydSkillObj = cardSkillObj;
         }
         else if (skillId == SkillIdType.skill20301)
         {
+            cardSkillObj.pgOverCb = () =>
+            {
+                unit.bxgUnitData.egtxCastTime = 0;
+                unit.playIdleAni();
+            };
             unit.bxgUnitData.egtxSkillObj = cardSkillObj;
         }
     }
