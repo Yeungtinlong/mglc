@@ -26,6 +26,9 @@ public partial class EmitItemData
     
     // 目标位置
     public Vector2 targetPos;
+
+    // 是否优先使用targetPos
+    public bool isUseTargetPos;
     
     // 飞行速度
     public float speed;
@@ -173,7 +176,7 @@ public partial class EmitItemData
         Vector2 pos = itemPos;
         // 目标位置
         var targetPos = this.targetPos;
-        if (trackTargetUnit != null && !trackTargetUnit.isDie)
+        if (trackTargetUnit != null && !trackTargetUnit.isDie && !isUseTargetPos)
         {
             targetPos = trackTargetUnit.posVec;
         }
