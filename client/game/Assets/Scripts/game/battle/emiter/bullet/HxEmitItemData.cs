@@ -69,7 +69,7 @@ public class HxEmitItemData : EmitItemData
             }
             
             trackTargetUnit = sourceUnit;
-            targetPos = sourceUnit.posVec;
+            targetPos = firePos;
             isUseTargetPos = true;
             speed = GBattleBulletConfig.getG(bulletId).speed1;
             
