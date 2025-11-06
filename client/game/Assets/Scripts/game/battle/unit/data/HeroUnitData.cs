@@ -24,6 +24,9 @@ public class HeroUnitData
 
     // 穿透加成
     public int ctAddCount;
+
+    // 伤害加成
+    public float damageAddVal;
     
     /// <summary>
     /// 加怒气值

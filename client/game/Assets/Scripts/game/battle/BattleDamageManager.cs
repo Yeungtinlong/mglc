@@ -53,7 +53,7 @@ public class BattleDamageManager
             defPkg = defUnit.pkg,
             atkVal = atkUnit.damageData.atkVal,
         });
-        var damageVal = -(int)(dhpResultData.damageVal * itemData.atkRate);
+        var damageVal = -(int)(dhpResultData.damageVal * itemData.atkRate * (1 + atkUnit.damageAddVal));
         defUnit.changeHp(damageVal);
         var isDie = tmpHp > 0 && defUnit.isDie;
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()

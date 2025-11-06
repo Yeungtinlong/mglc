@@ -58,7 +58,11 @@ public partial class BattleManager
             foreach (var attr in cardConfig.attribute)
             {
                 var cardType = attr[0];
-                if (cardType == CardAddType.ct)
+                if (cardType == CardAddType.damage)
+                {
+                    handleTurretCardDamage(cardConfig.turret);
+                }
+                else if (cardType == CardAddType.ct)
                 {
                     handleTurretCardCt(cardConfig.turret);
                 }
@@ -66,6 +70,25 @@ public partial class BattleManager
                 {
                     handleTurretCardBs1(param.cardId, cardConfig.turret);
                 }
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 处理卡牌伤害
+    /// </summary>
+    public void handleTurretCardDamage(int turretType)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+
+        foreach (var kv in heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                kv.Value.heroData.damageAddVal = itemData.damageAddVal;
             }
         }
     }
