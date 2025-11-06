@@ -50,7 +50,7 @@ public partial class BattleEmiterItemManager
                 isCreateBullet = false,
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
-                ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+                ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
@@ -72,7 +72,7 @@ public partial class BattleEmiterItemManager
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
                 isArcLeft = param.isArcLeft,
-                ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+                ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
@@ -83,6 +83,11 @@ public partial class BattleEmiterItemManager
             return createTurretKbjqrEmitItemData(param, bulletConfig);
         }
 
+        if (param.bulletId == 2201) // 鬼新娘子弹
+        {
+            return createTurretGxnEmitItemData(param, bulletConfig);
+        }
+        
         if (param.bulletId == 2001)
         {
             return new TurretBxgEmitItemData()
@@ -99,7 +104,7 @@ public partial class BattleEmiterItemManager
                 atkRate = param.atkRate,
                 direction = param.direction,
                 bulletEffectSerialId = param.bulletEffectSerialId,
-                ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+                ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
@@ -119,7 +124,7 @@ public partial class BattleEmiterItemManager
             atkRate = param.atkRate,
             direction = param.direction,
             bulletEffectSerialId = param.bulletEffectSerialId,
-            ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+            ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
         };
@@ -145,7 +150,33 @@ public partial class BattleEmiterItemManager
             isCreateBullet = false,
             atkRate = param.atkRate,
             bulletEffectSerialId = param.bulletEffectSerialId,
-            ctCount = bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0,
+            ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
+            emiterIndex = param.emiterIndex,
+            bulletFlyMaxRange = param.bulletFlyMaxRange,
+        };
+    }
+    
+    /// <summary>
+    /// 鬼新娘子弹
+    /// </summary>
+    /// <param name="param"></param>
+    /// <returns></returns>
+    public EmitItemData createTurretGxnEmitItemData(BattleEmitItemDataCreateParam param, GBattleBulletConfig bulletConfig)
+    {
+        return new TurretGxnEmitItemData()
+        {
+            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+            firePos = param.firePos,
+            itemPos = param.bulletPos,
+            sourceUnit = param.unit,
+            targetUnit = param.targetUnit,
+            speed = param.moveSpeed,
+            damageType = param.damageType,
+            bulletId = param.bulletId,
+            isCreateBullet = false,
+            atkRate = param.atkRate,
+            bulletEffectSerialId = param.bulletEffectSerialId,
+            ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
         };

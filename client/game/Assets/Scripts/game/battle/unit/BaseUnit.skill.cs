@@ -81,6 +81,8 @@ public partial class BaseUnit
                     
                     heroData.pgAtkCount += 1;
                 }
+
+                pgCastOver();
             };
         }
         else if (skillConfig.skillDescribe.Equals("beidong"))
@@ -217,7 +219,7 @@ public partial class BaseUnit
         //技能冷却时间
         foreach (var skillObj in skillObjList)
         {
-            // if (skillObj.unit.isHero || (skillObj.unit.isTurret && skillObj.unit.unitId != 1))
+            // if (skillObj.unit.isHero || (skillObj.unit.isTurret && skillObj.unit.unitId != 3))
             // {
             //     continue;
             // }
@@ -536,5 +538,24 @@ public partial class BaseUnit
             skillType = EnumBattleSkillType.idle,
             npcType = npcType,
         });
+    }
+
+    /// <summary>
+    /// 普攻释放完成
+    /// </summary>
+    public void pgCastOver()
+    {
+        if (isTurretGxn) 
+        {
+            var bulletEffectSerialId = skillObjList[0].emiter.bulletEffectSerialId;
+            if (bulletEffectSerialId > 0)
+            {
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.destroyBulletEffect,
+                    bulletEffectSerialId = bulletEffectSerialId,
+                });
+            }
+        }
     }
 }

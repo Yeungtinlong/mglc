@@ -17,31 +17,28 @@ public partial class BaseUnit
 
         if (param.count == 0)
         {
-            if (emiterConfig.emitertype == EnumEmiterType.nxqdz)
-            {
-                param.count = emiterConfig.num;
-            }    
+            param.count = emiterConfig.num; 
         }
         
         if (param.findTargetType == BattleFindTargetType.nearest) // 距离最近
         {
-            targetList = findNearestTargets(emiterConfig.num);
+            targetList = findNearestTargets(param.count);
         }
         else if (param.findTargetType == BattleFindTargetType.random) // 随机目标
         {
-            targetList = findRandomTargets(emiterConfig.num);
+            targetList = findRandomTargets(param.count);
         }
         else if (param.findTargetType == BattleFindTargetType.farthest) // 距离最远
         {
-            targetList = findFarthestTargets(emiterConfig.num);
+            targetList = findFarthestTargets(param.count);
         }
         else if (param.findTargetType == BattleFindTargetType.hpHighest) // 血量最高
         {
-            targetList = findHpHighestTargets(emiterConfig.num);
+            targetList = findHpHighestTargets(param.count);
         }
         else if (param.findTargetType == BattleFindTargetType.hpHighest) // 血量最低
         {
-            targetList = findHpLowestTargets(emiterConfig.num);
+            targetList = findHpLowestTargets(param.count);
         }
         else
         {
