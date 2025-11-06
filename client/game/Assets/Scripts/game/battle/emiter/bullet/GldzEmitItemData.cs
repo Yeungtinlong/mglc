@@ -189,14 +189,19 @@ public class GldzEmitItemData : EmitItemData
         if (!isGo)
         {
             canDestroy = true;
-            checkSkillCastOver();
             
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            sourceUnit.heroData.glDzBulletCount += 1;
+            if (sourceUnit.heroData.glDzBulletCount >= sourceUnit.heroData.glDzMaxBulletCount)
             {
-                type = Battle2SceneType.destroyBulletEffect,
-                bulletEffectSerialId = bulletEffectSerialId,
-            });
-            
+                checkSkillCastOver();
+                        
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.destroyBulletEffect,
+                    bulletEffectSerialId = bulletEffectSerialId,
+                });    
+            }
+
             return;
         }
         
@@ -204,6 +209,8 @@ public class GldzEmitItemData : EmitItemData
         targetPos = sourceUnit.posVec;
         speed = GBattleBulletConfig.getG(bulletId).speed1;
         isGo = false;
+
+        sourceUnit.heroData.glDzBulletCount = 0;
     }
     
     /// <summary>
