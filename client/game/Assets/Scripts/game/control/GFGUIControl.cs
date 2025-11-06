@@ -132,6 +132,8 @@ public class GFGUIControl : FGUIControl
 		ItemBattleDamageRank.KEYS.registFGUI();
 		ItemBattleTurretSelect.KEYS.registFGUI();
 		ItemBattleSkill.KEYS.registFGUI();
+		BoardBattleRelive.KEYS.registFGUI();
+		ItemBattleReliveBtn.KEYS.registFGUI();
 		UIBattle.KEYS.registFGUI();
 		ItemBattleContent.KEYS.registFGUI();
 		ItemBattleStat.KEYS.registFGUI();

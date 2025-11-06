@@ -2,7 +2,7 @@
 <component size="650,562" designImage="ui://5oh1n2eujyub2" designImageOffsetX="-53" designImageOffsetY="-288">
   <displayList>
     <image id="n0_jyub" name="n0" src="jyuboy1oms" fileName="textures/bg_erjitk.png" pkg="qqeb7ivj" xy="21,21"/>
-    <text id="n17_jyub" name="idLb" xy="297,33" size="78,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="设置"/>
+    <text id="n17_jyub" name="titleLb" xy="297,33" size="78,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="设置"/>
     <component id="n1_jyub" name="n1" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="570,5"/>
     <image id="n2_jyub" name="n2" src="sztfoy1ola" fileName="textures/bg_2j_diban.png" pkg="qqeb7ivj" xy="10,91" size="630,465"/>
     <image id="n3_jyub" name="n3" src="jyuboy1omt" fileName="textures/bg_kuang.png" pkg="qqeb7ivj" xy="48,126" size="553,301"/>

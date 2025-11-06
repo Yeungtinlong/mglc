@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="573,1089" designImage="ui://6xofei9fkib42t" designImageOffsetX="-90" designImageOffsetY="-89">
+  <displayList>
+    <image id="n0_kib4" name="n0" src="kib42u" fileName="textures/bg_fuhuo.png" xy="10,2"/>
+    <text id="n1_kib4" name="idLb" xy="235,246" size="112,72" font="ui://qqeb7ivjta6eeaaa33" fontSize="54" color="#ffedc1" align="center" strokeColor="#000000" strokeSize="3" text="复活"/>
+    <image id="n2_kib4" name="n2" src="keruj" fileName="textures/bg_zuobiaotiao2.png" xy="37,376" scale="0.9,0.9"/>
+    <image id="n3_kib4" name="n3" src="kerui" fileName="textures/bg_zuobiaotiao1.png" xy="45,386" scale="0.9,0.9" fillMethod="hz" fillAmount="25"/>
+    <image id="n4_kib4" name="n4" src="keruk" fileName="textures/icon_zuobiao.png" xy="342,354"/>
+    <text id="n5_kib4" name="timeLb" xy="138,419" size="307,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#d3b236" align="center" ubb="true" text="只差[color=#39d71f]33[/color]秒，就通关了"/>
+    <image id="n6_kib4" name="n6" src="kib42v" fileName="textures/icon_miaosha.png" xy="48,552"/>
+    <image id="n7_kib4" name="n7" src="kib42w" fileName="textures/icon_shuaguai.png" xy="337,552"/>
+    <text id="n8_kib4" name="msDescLb" xy="62,754" pivot="0.5,0.5" size="165,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="秒杀一半的怪物"/>
+    <text id="n9_kib4" name="ztsgDescLb" xy="358,754" pivot="0.5,0.5" size="146,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="刷怪暂停10秒"/>
+    <component id="n10_kib4" name="n10" src="kib42x" fileName="ItemBattleReliveBtn.xml" xy="182,916"/>
+    <text id="n13_kib4" name="thxLb" xy="214,1051" pivot="0.5,0.5" size="154,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" ubb="true" text="不用了，谢谢"/>
+  </displayList>
+</component>
