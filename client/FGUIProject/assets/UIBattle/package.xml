@@ -18,8 +18,8 @@
     <image id="keruf" name="bg_ren.png" path="/textures/"/>
     <image id="kerug" name="bg_renshutiao1.png" path="/textures/"/>
     <image id="keruh" name="bg_renshutiao2.png" path="/textures/"/>
-    <image id="kerui" name="bg_zuobiaotiao1.png" path="/textures/" scale="9grid" scale9grid="15,13,30,4"/>
-    <image id="keruj" name="bg_zuobiaotiao2.png" path="/textures/" scale="9grid" scale9grid="15,7,30,14"/>
+    <image id="kerui" name="bg_zuobiaotiao1.png" path="/textures/" scale9grid="15,13,30,-4"/>
+    <image id="keruj" name="bg_zuobiaotiao2.png" path="/textures/" scale9grid="15,7,30,14"/>
     <image id="keruk" name="icon_zuobiao.png" path="/textures/"/>
     <image id="kerul" name="icon_boss.png" path="/textures/"/>
     <image id="kerum" name="bg_tai1.png" path="/textures/"/>
@@ -107,6 +107,12 @@
     <image id="mlww2p" name="ren_0.png" path="/textures/"/>
     <image id="mlww2q" name="ren_1.png" path="/textures/"/>
     <image id="mlww2r" name="ren_2.png" path="/textures/"/>
+    <component id="kib42s" name="BoardBattleRelive.xml" path="/" exported="true"/>
+    <image id="kib42t" name="复活字号-1334.png" path="/textures/"/>
+    <image id="kib42u" name="bg_fuhuo.png" path="/textures/"/>
+    <image id="kib42v" name="icon_miaosha.png" path="/textures/"/>
+    <image id="kib42w" name="icon_shuaguai.png" path="/textures/"/>
+    <component id="kib42x" name="ItemBattleReliveBtn.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
