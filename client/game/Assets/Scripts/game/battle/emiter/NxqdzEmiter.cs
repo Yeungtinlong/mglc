@@ -126,6 +126,7 @@ public class NxqdzEmiter : BaseEmiter
             isCreateBullet = false,
             isArcLeft = bulletIndex % 2 == 0,
             bulletEffectSerialId = bulletEffectSerialId,
+            atkRate = atkRate,
         };
         
         // 计算方向向量

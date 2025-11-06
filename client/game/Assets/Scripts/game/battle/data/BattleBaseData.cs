@@ -602,6 +602,9 @@ public class BattleEmitItemDataCreateParam
     
     // 子弹飞行范围
     public float bulletFlyMaxRange;
+
+    // 穿透次数
+    public int ctCount;
 }
 
 /// <summary>
