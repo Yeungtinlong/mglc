@@ -17,6 +17,10 @@ public class HeroUnitData
     // 被动/大招释放时间
     public float bdCastTime;
     public float dzCastTime;
+
+    // 鬼脸大招返回子弹数
+    public int glDzBulletCount;
+    public int glDzMaxBulletCount = 2;
     
     /// <summary>
     /// 加怒气值
