@@ -606,6 +606,9 @@ public class BattleEmitItemDataCreateParam
 
     // 穿透次数
     public int ctCount;
+
+    // 是否穿透子弹
+    public bool isCt;
 }
 
 /// <summary>

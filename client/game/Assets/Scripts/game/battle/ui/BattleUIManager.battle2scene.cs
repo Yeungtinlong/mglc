@@ -105,6 +105,10 @@ public partial class BattleUIManager
         {
             handleShowSoulNum(param);
         }
+        else if (param.type == Battle2SceneType.turretBs)
+        {
+            handleTurretBs(param);
+        }
     }
 
     /// <summary>
@@ -292,5 +296,14 @@ public partial class BattleUIManager
             }
             soulComp.show(param.pos, param.soulNum);
         }
+    }
+
+    /// <summary>
+    /// 炮台变身
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleTurretBs(Battle2SceneParam param)
+    {
+        instance.pedestalUIManager.turretBs(param.serialId, param.id);
     }
 }

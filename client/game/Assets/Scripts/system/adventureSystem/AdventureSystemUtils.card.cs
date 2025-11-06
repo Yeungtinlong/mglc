@@ -13,6 +13,26 @@ public static partial class AdventureSystemUtils
     public static SList<int> getCardCanSelectList()
     {
         var cardData = DYBattleData.shareData().cardData;
+        // if (cardData.cardCount == 0)
+        // {
+        //     return new SList<int>() {1001, 2001, 3001};
+        // }
+        //
+        // if (cardData.cardCount == 1)
+        // {
+        //     return new SList<int>() {1001, 2001, 3001};
+        // }
+        //
+        // if (cardData.cardCount == 3)
+        // {
+        //     return new SList<int>() {1001, 2001, 3007};
+        // }
+        //
+        // if (cardData.cardCount == 2)
+        // {
+        //     return new SList<int>() {1001, 2001, 3001};
+        // }
+        
         // 前4次
         if (cardData.cardCount < GConstant.TurretRefresh)
         {
@@ -262,12 +282,61 @@ public static partial class AdventureSystemUtils
                 {
                     type = cardConfig.turret,
                     selectCount = 0,
+                    cardIdList = new SList<int>(),
+                    ctAddCount = 0,
+                    damageAddVal = 0,
+                    digestAddVal = 0,
+                    dsVal = 0,
                 };
                 cardData.turretItemMap[cardConfig.turret] = itemData;
             }
+
+            // 卡牌加成
+            handleCardAdd(itemData, cardConfig);
+            
+            DYBattleData.shareData().ui2BattleAction.Invoke(new UI2BattleParam()
+            {
+                type = UI2BattleType.updateTurretCardAdd,
+                cardId = cardConfig.id,
+            });
+            
             itemData.selectCount += 1;
         }
     }
+
+    /// <summary>
+    /// 处理卡牌加成
+    /// </summary>
+    /// <param name="itemData"></param>
+    /// <param name="cardConfig"></param>
+    public static void handleCardAdd(BattleTurretItemData itemData, GCardConfig cardConfig)
+    {
+        if (cardConfig.attribute.Length == 0)
+        {
+            return;
+        }
+        
+        for (int i = 0; i < cardConfig.attribute.Length; i++)
+        {
+            var addType = cardConfig.attribute[i][0];
+            if (addType == CardAddType.digest) // 消化速度
+            {
+                itemData.digestAddVal += cardConfig.attribute[i][1] / 100F;
+            }
+            else if (addType == CardAddType.damage) // 伤害增加
+            {
+                itemData.damageAddVal += cardConfig.attribute[i][1] / 100F;
+            }
+            else if (addType == CardAddType.ct) // 穿透次数
+            {
+                itemData.ctAddCount += cardConfig.attribute[i][1];
+            }
+            else if (addType == CardAddType.ds) // 定身
+            {
+                itemData.dsVal += cardConfig.attribute[i][1];
+            }
+        }
+    } 
     
     /// <summary>
     /// 是否显示高级刷新

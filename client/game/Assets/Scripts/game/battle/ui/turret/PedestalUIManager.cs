@@ -105,6 +105,56 @@ public class PedestalUIManager : MonoBehaviour
         });
     }
 
+    public void turretBs(int unitSerialId, int cardId)
+    {
+        var cardConfig = GCardConfig.getG(cardId);
+        if (cardConfig.model == 0)
+        {
+            return;
+        }
+        
+        if (turretObjMap.tryGetValue(unitSerialId, out var tmpTurretObj))
+        {
+            var turretConfig = GTurretConfig.getG(cardConfig.model);
+            var modelConfig = GModelConfig.getG(turretConfig.model);
+            
+            var pedestalComp = tmpTurretObj.GetComponentInChildren<PedestalUI>();
+            var pedestalId = pedestalComp.id;
+            if (DYBattleData.shareData().pedestalMap.tryGetValue(pedestalId, out var itemData))
+            {
+                BattleUIManager.instance.loadVersionAsset(modelConfig.model, (b, s, arg3) =>
+                {
+                    if (!b || arg3 == null)
+                    {
+                        Ctrl.log("战斗资源加载失败", modelConfig.model);
+                        return;
+                    }
+                    
+                    var prefabObj = arg3 as GameObject;
+                    var turretObj = Instantiate(prefabObj, transform);
+                    turretObj.transform.position = itemData.pos;
+                    turretObj.transform.localScale = new Vector3(turretConfig.scale, turretConfig.scale, turretConfig.scale);
+                    
+                    var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
+                    pedestalComp.id = itemData.id;
+                    pedestalComp.turretType = itemData.turretType;
+
+                    if (turretObjMap.contains(itemData.unitSerialId))
+                    {
+                        Destroy(turretObjMap[itemData.unitSerialId]);
+                    }
+                    
+                    // 炮台数据
+                    itemData.unitSerialId = unitSerialId;
+                    turretObjMap[unitSerialId] = turretObj; 
+                    
+                    // 休闲动画
+                    pedestalComp.playIdleAni();
+                });
+            }
+        }
+    }
+    
     /// <summary>
     /// 移除炮台
     /// </summary>

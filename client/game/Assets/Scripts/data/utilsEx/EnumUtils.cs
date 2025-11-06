@@ -359,3 +359,32 @@ public class EnumNavType
     // 英雄
     public const int hero = 5;
 }
+
+/// <summary>
+/// 卡牌加成类型
+/// </summary>
+public class CardAddType
+{
+    public const int none = 0;
+    
+    // 吞噬速度提升
+    public const int digest = 1;
+    
+    // 伤害增加
+    public const int damage = 2;
+    
+    // 穿透
+    public const int ct = 3;
+    
+    // 定身
+    public const int ds = 4;
+    
+    // 灵魂球
+    public const int soul = 5;
+    
+    // 变身1(模型替换)
+    public const int bs1 = 6;
+    
+    // 变身2(模型替换并重置技能)
+    public const int bs2 = 7;
+}

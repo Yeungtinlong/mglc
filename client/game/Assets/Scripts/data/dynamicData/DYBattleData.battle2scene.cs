@@ -81,6 +81,9 @@ public class Battle2SceneType
     
     // 显示灵魂球
     public const int showSoulNum = 22;
+    
+    // 炮台变身
+    public const int turretBs = 23;
 }
 
 /// <summary>

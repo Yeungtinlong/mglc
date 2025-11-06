@@ -50,7 +50,7 @@ public partial class BattleEmiterItemManager
                 isCreateBullet = false,
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
-                ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
+                ctCount = getCtCount(param, bulletConfig),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
@@ -72,7 +72,7 @@ public partial class BattleEmiterItemManager
                 atkRate = param.atkRate,
                 bulletEffectSerialId = param.bulletEffectSerialId,
                 isArcLeft = param.isArcLeft,
-                ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
+                ctCount = getCtCount(param, bulletConfig),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
@@ -104,7 +104,7 @@ public partial class BattleEmiterItemManager
                 atkRate = param.atkRate,
                 direction = param.direction,
                 bulletEffectSerialId = param.bulletEffectSerialId,
-                ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
+                ctCount = getCtCount(param, bulletConfig),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
             };
@@ -124,7 +124,7 @@ public partial class BattleEmiterItemManager
             atkRate = param.atkRate,
             direction = param.direction,
             bulletEffectSerialId = param.bulletEffectSerialId,
-            ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
+            ctCount = getCtCount(param, bulletConfig),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
         };
@@ -150,7 +150,7 @@ public partial class BattleEmiterItemManager
             isCreateBullet = false,
             atkRate = param.atkRate,
             bulletEffectSerialId = param.bulletEffectSerialId,
-            ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
+            ctCount = getCtCount(param, bulletConfig),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
         };
@@ -176,9 +176,24 @@ public partial class BattleEmiterItemManager
             isCreateBullet = false,
             atkRate = param.atkRate,
             bulletEffectSerialId = param.bulletEffectSerialId,
-            ctCount = param.ctCount > 0 ? param.ctCount : (bulletConfig.ctCount > 0 ? bulletConfig.ctCount + 1 : 0),
+            ctCount = getCtCount(param, bulletConfig),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
         };
+    }
+
+    /// <summary>
+    /// 获取穿透加成
+    /// </summary>
+    /// <param name="unit"></param>
+    /// <returns></returns>
+    public int getCtCount(BattleEmitItemDataCreateParam param, GBattleBulletConfig bulletConfig)
+    {
+        if (param.ctCount > 0 || param.isCt)
+        {
+            return param.ctCount;
+        }
+        
+        return bulletConfig.ctCount + param.unit.cdAddCount;
     }
 }

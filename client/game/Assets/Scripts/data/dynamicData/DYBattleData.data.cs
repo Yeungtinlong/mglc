@@ -156,6 +156,21 @@ public class BattleTurretItemData
     
     // 选择次数
     public int selectCount;
+
+    // 卡牌Id
+    public SList<int> cardIdList;
+
+    // 增加穿透
+    public int ctAddCount;
+
+    // 伤害加成
+    public float damageAddVal;
+    
+    // 吞噬速度加成
+    public float digestAddVal;
+
+    // 定身
+    public float dsVal;
 }
 
 /// <summary>

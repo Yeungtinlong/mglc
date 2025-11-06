@@ -209,7 +209,7 @@ public partial class UIBattleNewLogic : BaseLogic
             price = 0;
         }
 
-        if (DYBattleData.shareData().soulBallNum < price)
+        if (DYBattleData.shareData().soulBallNum < price && false)
         {
             TopTextInfoLogic.show(ConstantUtils.soulNumNotEnoughTxt);
             return;
