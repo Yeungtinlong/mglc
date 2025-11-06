@@ -71,7 +71,7 @@ public partial class BattleUIManager
                 };
                 BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
                 
-                bulletComp.shejianLeftObj = obj.transform.Find("Empty/shejian_zuo").gameObject;
+                bulletComp.shejianLeftObj = obj.transform.Find("Empty/shejian").gameObject;
                 var shejianObj = bulletComp.shejianLeftObj;
                 if (shejianObj != null)
                 {
