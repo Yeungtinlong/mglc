@@ -83,7 +83,7 @@ public partial class BattleEmiterItemManager
             return createTurretKbjqrEmitItemData(param, bulletConfig);
         }
 
-        if (param.bulletId == 2201) // 鬼新娘子弹
+        if (param.bulletId == 2201 || param.bulletId == 2202) // 鬼新娘子弹
         {
             return createTurretGxnEmitItemData(param, bulletConfig);
         }

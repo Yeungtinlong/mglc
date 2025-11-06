@@ -25,6 +25,7 @@ public class TurretGxnEmitItemData : EmitItemData
         
         startPos = itemPos;
         flightTime = 0f;
+        amplitude = Random.Range(0.1F, 0.35F);
     }
 
     /// <summary>
