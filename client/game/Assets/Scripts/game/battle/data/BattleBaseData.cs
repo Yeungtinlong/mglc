@@ -33,6 +33,7 @@ public class SkillIdType
     public const int skill21301 = 21301;
     public const int skill20201 = 20201;
     public const int skill20301 = 20301;
+    public const int skill22201 = 22201;
 }
 
 /// <summary>

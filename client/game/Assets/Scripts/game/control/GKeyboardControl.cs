@@ -52,8 +52,7 @@ public class GKeyboardControl : KeyboardControl
             }
             case KeyCode.R:
             {
-                var assetInfoStr = AssetControl.showLoadInfo();
-                Ctrl.log("[资源详情：]: 点击日志查看（引用变化） \n" + assetInfoStr);
+                BattleUnitUtils.turretCardUse(3006);
                 break;
             }
             case KeyCode.D:

@@ -40,6 +40,10 @@ public partial class BattleUnitUtils
         {
             turretBxgLearnCardSkill(unit, cardConfig.skillId);
         }
+        else if (cardConfig.turret == TurretType.gxn) // 鬼新娘
+        {
+            turretGxnLearnCardSkill(unit, cardConfig.skillId);
+        }
     }
 
     /// <summary>
@@ -110,6 +114,26 @@ public partial class BattleUnitUtils
                 unit.playIdleAni();
             };
             unit.bxgUnitData.egtxSkillObj = cardSkillObj;
+        }
+    }
+
+    /// <summary>
+    /// 鬼新娘学习卡牌技能
+    /// </summary>
+    /// <param name="unit"></param>
+    /// <param name="skillId"></param>
+    public static void turretGxnLearnCardSkill(BaseUnit unit, int skillId)
+    {
+        if (skillId == SkillIdType.skill22201)
+        {
+            var skillObj = unit.skillObjList[0];
+            unit.learnHeroSkill(new SkillLearnParam()
+            {
+                skillId = skillId,
+                firePosArr = new [] {skillObj.emiter.firePos},
+                bulletPosArr = new [] {skillObj.emiter.bulletPos},
+            });
+            unit.skillObjList.RemoveAt(0);
         }
     }
     
