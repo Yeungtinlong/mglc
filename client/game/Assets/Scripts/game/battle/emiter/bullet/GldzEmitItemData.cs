@@ -190,6 +190,13 @@ public class GldzEmitItemData : EmitItemData
         {
             canDestroy = true;
             checkSkillCastOver();
+            
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.destroyBulletEffect,
+                bulletEffectSerialId = bulletEffectSerialId,
+            });
+            
             return;
         }
         
