@@ -90,6 +90,9 @@ public partial class BaseUnit : IPoolObject
     // 是否鬼新娘
     public bool isTurretGxn => isTurret && unitId == 3;
 
+    // 穿透加成
+    public int cdAddCount => heroData == null ? 0 : heroData.ctAddCount;
+    
     /// <summary>
     /// 构造函数
     /// </summary>

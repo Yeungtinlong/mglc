@@ -21,6 +21,9 @@ public class UI2BattleType
 
     // 使用卡牌buff
     public const int selectCardUse = 2;
+
+    // 更新炮台加成
+    public const int updateTurretCardAdd = 3;
 }
 
 /// <summary>
@@ -32,4 +35,7 @@ public class UI2BattleParam
 
     // 战斗状态
     public int helperState;
+
+    // 卡牌Id
+    public int cardId;
 }

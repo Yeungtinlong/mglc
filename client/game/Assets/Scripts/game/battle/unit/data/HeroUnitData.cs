@@ -21,6 +21,9 @@ public class HeroUnitData
     // 鬼脸大招返回子弹数
     public int glDzBulletCount;
     public int glDzMaxBulletCount = 2;
+
+    // 穿透加成
+    public int ctAddCount;
     
     /// <summary>
     /// 加怒气值

@@ -127,40 +127,38 @@ public class TurretGxnEmitItemData : EmitItemData
         {
             ctCount -= 1;
             canDestroy = true;
-
-            if (ctCount > 0)
+            
+            var targetList = sourceUnit.findTarget(new BattleFindTargetParam()
             {
-                var targetList = sourceUnit.findTarget(new BattleFindTargetParam()
-                {
-                    findTargetType = sourceUnit.skillObjList[0].skillConfig.targeting,
-                    emiter = sourceUnit.skillObjList[0].emiter,
-                });
-                if (targetList.Count == 0)
-                {
-                    return;
-                }
-
-                TimeDriver.instance.setTimeOut(() =>
-                {
-                    var tmpTargetUnit = targetList[0];
-                    BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
-                    {
-                        firePos = firePos,
-                        bulletPos = targetUnit.posVec,
-                        unit = sourceUnit,
-                        targetUnit = tmpTargetUnit,
-                        bulletId = bulletId,
-                        moveSpeed = speed,
-                        damageType = damageType,
-                        skillObj = skillObj,
-                        atkRate = atkRate,
-                        bulletEffectSerialId = bulletEffectSerialId,
-                        isArcLeft = false,
-                        emiterIndex = 0,
-                        ctCount = ctCount,
-                    });
-                }, 1);
+                findTargetType = sourceUnit.skillObjList[0].skillConfig.targeting,
+                emiter = sourceUnit.skillObjList[0].emiter,
+            });
+            if (targetList.Count == 0)
+            {
+                return;
             }
+
+            TimeDriver.instance.setTimeOut(() =>
+            {
+                var tmpTargetUnit = targetList[0];
+                BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
+                {
+                    firePos = firePos,
+                    bulletPos = targetUnit.posVec,
+                    unit = sourceUnit,
+                    targetUnit = tmpTargetUnit,
+                    bulletId = bulletId,
+                    moveSpeed = speed,
+                    damageType = damageType,
+                    skillObj = skillObj,
+                    atkRate = atkRate,
+                    bulletEffectSerialId = bulletEffectSerialId,
+                    isArcLeft = false,
+                    emiterIndex = 0,
+                    ctCount = ctCount,
+                    isCt = true,
+                });
+            }, 1);
         }
         else
         {
