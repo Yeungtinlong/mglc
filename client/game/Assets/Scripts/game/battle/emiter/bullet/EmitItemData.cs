@@ -178,7 +178,11 @@ public partial class EmitItemData
         var targetPos = this.targetPos;
         if (trackTargetUnit != null && !trackTargetUnit.isDie && !isUseTargetPos)
         {
-            targetPos = trackTargetUnit.posVec;
+            if (trackTargetUnit.monsterData != null && !trackTargetUnit.monsterData.isEat)
+            {
+                targetPos = trackTargetUnit.posVec;
+                this.targetPos = targetPos;
+            }
         }
         if (targetUnit.shapeData != null)
         {
@@ -367,6 +371,30 @@ public partial class EmitItemData
         {
             posData.pos = pos;
             posData.angle = angle;
+        }
+    }
+    
+    /// <summary>
+    /// 更新目标位置
+    /// </summary>
+    public void UpdateTargetPosition()
+    {
+        if (targetUnit != null && !targetUnit.isDie && targetUnit.monsterData != null && !targetUnit.monsterData.isEat)
+        {
+            targetPos = targetUnit.posVec;
+            
+            // 考虑目标形状偏移
+            if (targetUnit.shapeData != null)
+            {
+                if (targetUnit.shapeData.isCircle())
+                {
+                    targetPos.y += targetUnit.shapeData.radius;
+                }
+                else if (targetUnit.shapeData.isRect())
+                {
+                    targetPos.y += targetUnit.shapeData.size.y / 2;
+                }
+            }
         }
     }
     

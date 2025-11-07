@@ -72,6 +72,7 @@ public partial class BattleUIManager
                 BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
                 
                 bulletComp.shejianLeftObj = obj.transform.Find("Empty/shejian").gameObject;
+                var growObj = obj.transform.Find("Empty/glow").gameObject;
                 var shejianObj = bulletComp.shejianLeftObj;
                 if (shejianObj != null)
                 {
@@ -80,6 +81,11 @@ public partial class BattleUIManager
                     effectUI.setBullet2001StartPos(itemData.itemPos);
                     effectUI.lineManager.setPos0();
                     effectUI.lineManager.setPos1();
+                }
+
+                if (growObj != null)
+                {
+                    growObj.transform.position = itemData.itemPos;
                 }
             }
         });

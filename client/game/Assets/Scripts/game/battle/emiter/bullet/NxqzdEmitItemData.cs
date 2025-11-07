@@ -88,30 +88,6 @@ public class NxqdzEmitItemData : EmitItemData
     }
 
     /// <summary>
-    /// 更新目标位置
-    /// </summary>
-    private void UpdateTargetPosition()
-    {
-        if (targetUnit != null && !targetUnit.isDie)
-        {
-            targetPos = targetUnit.posVec;
-            
-            // 考虑目标形状偏移
-            if (targetUnit.shapeData != null)
-            {
-                if (targetUnit.shapeData.isCircle())
-                {
-                    targetPos.y += targetUnit.shapeData.radius;
-                }
-                else if (targetUnit.shapeData.isRect())
-                {
-                    targetPos.y += targetUnit.shapeData.size.y / 2;
-                }
-            }
-        }
-    }
-
-    /// <summary>
     /// 计算贝塞尔控制点
     /// </summary>
     private void CalculateControlPoint()
