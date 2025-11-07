@@ -42,7 +42,7 @@ public class EffectUI : MonoBehaviour
                     particleSystems[i].gameObject.layer = ConstantUtils.effectLayerId;
                     if (renderer != null)
                     {
-                        renderer.sortingLayerName = "Effect" ;
+                        renderer.sortingLayerName = ConstantUtils.sortLayerEffect;
                     }
                     particleSystems[i].Play();
                 }

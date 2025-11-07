@@ -68,6 +68,9 @@ public class ConstantUtils
     
     // 特效层
     public static int effectLayerId = LayerMask.NameToLayer("Effect");
+
+    public static string sortLayerEffect = "Effect";
+    public static string sortLayerUISelectPedestal = "UISelectPedestal";
     
     #region 文本提示
     // 金币不足

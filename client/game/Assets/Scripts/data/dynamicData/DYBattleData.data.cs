@@ -187,6 +187,9 @@ public class BattlePedestalItemData
     // 位置
     public Vector2 pos;
 
+    // 炮台显示位置
+    public Vector2 turretPos;
+    
     // 卡牌显示的坐标
     public Vector2 cardPos;
     
