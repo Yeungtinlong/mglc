@@ -302,6 +302,9 @@ public static partial class AdventureSystemUtils
             
             itemData.selectCount += 1;
         }
+
+        cardData.cardSelectCountMap.tryGetValue(cardConfig.id, out var count);
+        cardData.cardSelectCountMap[cardConfig.id] = count + 1;
     }
 
     /// <summary>
