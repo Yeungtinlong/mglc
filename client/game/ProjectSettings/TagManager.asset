@@ -59,6 +59,9 @@ TagManager:
   - name: TrainCarriage
     uniqueID: 4217079129
     locked: 0
+  - name: UITurretInfo
+    uniqueID: 3060369801
+    locked: 0
   - name: unit
     uniqueID: 224129337
     locked: 0
