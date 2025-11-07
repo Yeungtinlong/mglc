@@ -147,17 +147,22 @@ public class UguiUIPedestalItem : MonoBehaviour
         var turretConfig = GTurretConfig.getG(cardConfig.turret);
         var tmpScale = turretConfig.range * ConstantUtils.rangeRate;
         range1Img.rectTransform.localScale = new Vector3(tmpScale, tmpScale, tmpScale);
+        var range1Obj = range1Img.gameObject;
         range1Img.gameObject.SetActive(true);
         var color = range1Img.color;
         color.a = 1F;
         range1Img.color = color;
+        
+        BattleUIManager.instance.rangeScale(range1Obj);
         if (addRange > 0)
         {
             color.a = 0.5F;
             range1Img.color = color;
             var tmpScale1 = turretConfig.range * (1 + addRange) * ConstantUtils.rangeRate;
             range2Img.rectTransform.localScale = new Vector3(tmpScale1, tmpScale1, tmpScale1);
-            range2Img.gameObject.SetActive(true);
+            var range2Obj = range2Img.gameObject;
+            range2Obj.SetActive(true);
+            BattleUIManager.instance.rangeScale(range2Obj);
         }
         else
         {
