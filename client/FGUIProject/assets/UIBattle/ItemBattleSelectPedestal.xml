@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334" designImage="ui://6xofei9ftyyi29">
   <displayList>
-    <component id="n0_tyyi" name="cardBtn" src="tyyi2g" fileName="ItemBattleSelectPedestalBtn.xml" xy="265,1184">
+    <component id="n0_tyyi" name="cardBtn" src="tyyi2g" fileName="ItemBattleSelectPedestalBtn.xml" xy="265,1204">
       <relation target="" sidePair="bottom-bottom"/>
     </component>
   </displayList>

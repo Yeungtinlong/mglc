@@ -215,6 +215,8 @@ public class PedestalUIManager : MonoBehaviour
         {
             Destroy(tmpTurretObj);
         }
+
+        tmpTurretObj = null;
     }
     
     /// <summary>
@@ -268,5 +270,12 @@ public class PedestalUIManager : MonoBehaviour
         {
             turretObjMap.clear();
         }
+
+        if (tmpTurretObj != null)
+        {
+            Destroy(tmpTurretObj);
+        }
+
+        tmpTurretObj = null;
     }
 }
