@@ -109,7 +109,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.222, y: 0.111, z: 0}
-  m_LocalScale: {x: 0.49063495, y: 0.49063495, z: 0.49063495}
+  m_LocalScale: {x: 0.40454218, y: 0.40454218, z: 0.40454218}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7916463312216087847}
@@ -305,7 +305,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.11764707, g: 0.2392157, b: 0, a: 0.65882355}
+      maxColor: {r: 0.11764707, g: 0.2392157, b: 0, a: 0.3254902}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -369,7 +369,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0.85
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -5270,7 +5270,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.19897762, g: 1, b: 0.08962262, a: 0.3882353}
+      maxColor: {r: 0.12068963, g: 1, b: 0, a: 0.14901961}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
