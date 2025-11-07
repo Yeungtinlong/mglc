@@ -28,6 +28,13 @@ public partial class LayerGameLogic : BaseLogic
                 LayerMainLogic.logic.model.contentComp.rewardInfoComp.logic.hideReward();
             }
         });
+        
+        GRoot.inst.onClick.Add(() => {
+            BattleUIManager.instance.hideTurretRange();    
+            BattleUIManager.instance.uguiUITurretInfo.hideInfo();
+            
+            DYBattleData.shareData().isTurretInfoClick = false;
+        });
     }
 
     /// <summary>

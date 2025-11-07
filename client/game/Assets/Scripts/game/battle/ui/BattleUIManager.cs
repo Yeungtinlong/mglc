@@ -17,6 +17,10 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     [Tooltip("建造炮台")]
     public UguiUIBattle uguiUIBattle;
     
+    // 炮台信息
+    [Tooltip("UGUI炮台信息")]
+    public UguiUITurretInfo uguiUITurretInfo;
+    
     // 基座
     public PedestalUIManager pedestalUIManager;
 

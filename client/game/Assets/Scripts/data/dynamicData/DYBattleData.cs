@@ -119,6 +119,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 战斗结果 0战斗中 1胜利 2失败
     public int battleResult = 0;
+
+    // 炮台信息是否点击了
+    public bool isTurretInfoClick;
     
     /// <summary>
     /// 销毁战斗

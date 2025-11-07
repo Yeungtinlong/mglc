@@ -50,12 +50,10 @@ public class PedestalUI : MonoBehaviour
         if (DYBattleData.shareData().pedestalMap.tryGetValue(id, out var pedestalItemData) && 
             pedestalItemData.turretType > 0)
         {
-            DYBattleData.shareData().updateScene2UIType(new Scene2UIParam()
-            {
-                type = Scene2UIType.tips,
-                msg = "这是炮台详情界面"
-            });
-            return;
+            DYBattleData.shareData().isTurretInfoClick = true;
+            
+            BattleUIManager.instance.showTurretRange(pedestalItemData.turretType, pedestalItemData.pos);
+            BattleUIManager.instance.uguiUITurretInfo.showInfo(pedestalItemData.turretType, pedestalItemData.pos);
         }
     }
     
