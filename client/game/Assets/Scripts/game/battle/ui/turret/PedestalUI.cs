@@ -23,6 +23,14 @@ public class PedestalUI : MonoBehaviour
     // 子弹发射点
     [Tooltip("子弹发射点")]
     public Transform[] bulletPosArr;
+
+    // 基座位置
+    [Tooltip("基座位置")]
+    public Transform pedestalPosObj;
+
+    // 炮台显示位置
+    [HideInInspector] 
+    public Vector2 turretPos;
     
     // 动画
     private Animator _ani;

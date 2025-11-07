@@ -20,12 +20,14 @@ public class PedestalUIManager : MonoBehaviour
             var pedestal = pedestalArr[i];
             var id = pedestal.id;
             var turretType = pedestal.turretType;
+            pedestal.turretPos = pedestal.pedestalPosObj.position;
             
             DYBattleData.shareData().pedestalMap.Add(id, new BattlePedestalItemData()
             {
                 id = id,
                 turretType = turretType,
                 pos = pedestal.transform.position,
+                turretPos = pedestal.turretPos,
             });
         }
     }
@@ -60,7 +62,7 @@ public class PedestalUIManager : MonoBehaviour
             
             var prefabObj = arg3 as GameObject;
             var turretObj = Instantiate(prefabObj, transform);
-            turretObj.transform.position = itemData.pos;
+            turretObj.transform.position = itemData.turretPos;
             turretObj.transform.localScale = new Vector3(turretConfig.scale, turretConfig.scale, turretConfig.scale);
             
             var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
@@ -89,7 +91,7 @@ public class PedestalUIManager : MonoBehaviour
                 turretType = turretType,
                 firePosArr = posArr,
                 bulletPosArr = bulletArr,
-                pos = turretObj.transform.position,
+                pos = itemData.pos,
                 cardId = createParam.cardId,
             };
             BattleManager.instance.scene2BattleAction?.Invoke(param);
@@ -132,7 +134,7 @@ public class PedestalUIManager : MonoBehaviour
                     
                     var prefabObj = arg3 as GameObject;
                     var turretObj = Instantiate(prefabObj, transform);
-                    turretObj.transform.position = itemData.pos;
+                    turretObj.transform.position = itemData.turretPos;
                     turretObj.transform.localScale = new Vector3(turretConfig.scale, turretConfig.scale, turretConfig.scale);
                     
                     var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
