@@ -42,10 +42,12 @@ public class UguiUIPedestalItem : MonoBehaviour
     {
         BattleUIManager.instance.uguiUIPedestal.cancelNewTurret();
 
+        // 非处于选择炮台状态
         if (!BattleUIManager.instance.stateHelper.isSelectPedestal())
         {
             return;
         }
+        
         startNewTurret();
         pedestalBtn.gameObject.SetActive(false);
     }
@@ -57,6 +59,9 @@ public class UguiUIPedestalItem : MonoBehaviour
     {
         buildObj.SetActive(false);
         pedestalBtn.gameObject.SetActive(true);
+        
+        // 移除临时炮台对象
+        BattleUIManager.instance.pedestalUIManager.removeTmpTurretObj(id);
     }
 
     /// <summary>
@@ -72,6 +77,9 @@ public class UguiUIPedestalItem : MonoBehaviour
             type = Scene2BattleType.helperState,
             helperState = EnumSysBattleState.newTurret,
         });
+        
+        // 移除临时炮台对象
+        BattleUIManager.instance.pedestalUIManager.removeTmpTurretObj(id);
     }
     
     /// <summary>
@@ -169,13 +177,10 @@ public class UguiUIPedestalItem : MonoBehaviour
     {
         showBuild();
 
-        var cardConfig = GCardConfig.getG(DYBattleData.shareData().cardData.selectCardId);
-        var modelConfig = GModelConfig.getG(GTurretConfig.getG(cardConfig.turret).model);
-        AssetControl.loadVersionAsset(modelConfig.icon1, (isSuccess, errorInfo, obj) =>
-        {
-            Texture2D texture = (Texture2D)obj;
-            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
-            turretImg.sprite = sprite;
-        });
+        turretImg.gameObject.SetActive(false);
+        
+        // 显示临时炮台
+        var cardId = DYBattleData.shareData().cardData.selectCardId;
+        BattleUIManager.instance.pedestalUIManager.createTmpTurretObj(id, cardId);
     }
 }

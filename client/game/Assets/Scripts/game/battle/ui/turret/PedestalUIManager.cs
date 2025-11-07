@@ -7,6 +7,10 @@ public class PedestalUIManager : MonoBehaviour
     [HideInInspector]
     public SMap<int, GameObject> turretObjMap = new();
 
+    // 临时炮台对象
+    [HideInInspector] 
+    public GameObject tmpTurretObj;
+    
     /// <summary>
     /// 初始化炮台数据
     /// </summary>
@@ -107,6 +111,11 @@ public class PedestalUIManager : MonoBehaviour
         });
     }
 
+    /// <summary>
+    /// 炮台变身
+    /// </summary>
+    /// <param name="unitSerialId"></param>
+    /// <param name="cardId"></param>
     public void turretBs(int unitSerialId, int cardId)
     {
         var cardConfig = GCardConfig.getG(cardId);
@@ -154,6 +163,57 @@ public class PedestalUIManager : MonoBehaviour
                     pedestalComp.playIdleAni();
                 });
             }
+        }
+    }
+
+    /// <summary>
+    /// 创建一个临时炮台
+    /// </summary>
+    /// <param name="pedestalId"></param>
+    /// <param name="cardId"></param>
+    public void createTmpTurretObj(int pedestalId, int cardId)
+    {
+        var cardConfig = GCardConfig.getG(cardId);
+        if (cardConfig == null)
+        {
+            return;
+        }
+        
+        if (DYBattleData.shareData().pedestalMap.tryGetValue(pedestalId, out var itemData))
+        {
+            var turretConfig = GTurretConfig.getG(cardConfig.turret);
+            var modelConfig = GModelConfig.getG(turretConfig.model);
+            BattleUIManager.instance.loadVersionAsset(modelConfig.model, (b, s, arg3) =>
+            {
+                if (!b || arg3 == null)
+                {
+                    Ctrl.log("战斗资源加载失败", modelConfig.model);
+                    return;
+                }
+                    
+                var prefabObj = arg3 as GameObject;
+                var turretObj = Instantiate(prefabObj, transform);
+                turretObj.transform.position = itemData.turretPos;
+                turretObj.transform.localScale = new Vector3(turretConfig.scale, turretConfig.scale, turretConfig.scale);
+                    
+                var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
+                pedestalComp.gameObject.GetComponent<SpriteRenderer>().sortingLayerName = ConstantUtils.sortLayerUISelectPedestal;
+                pedestalComp.playIdleAni();
+
+                tmpTurretObj = turretObj;
+            });
+        }
+    }
+
+    /// <summary>
+    /// 移除临时炮台
+    /// </summary>
+    /// <param name="id"></param>
+    public void removeTmpTurretObj(int pedestalId)
+    {
+        if (tmpTurretObj != null)
+        {
+            Destroy(tmpTurretObj);
         }
     }
     
