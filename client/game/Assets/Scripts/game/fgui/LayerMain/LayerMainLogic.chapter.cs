@@ -404,7 +404,18 @@ public partial class LayerMainLogic
             return;
         }
         
-        startBattle();
+        var goEvt = EventBattleLevelGoData.create();
+        goEvt.dispatch(() =>
+        {
+            if (goEvt.code == ErrorCode.ERROR_CODE_OK)
+            {
+                startBattle();
+            }
+            else
+            {
+                TopTextInfoLogic.show(GLanguageConfig.getText(goEvt.message));
+            }
+        });
     }
 
     /// <summary>

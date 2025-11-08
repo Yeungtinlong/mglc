@@ -10,7 +10,6 @@ public partial class BoardBattleReliveLogic : BaseLogic
     {
         model.titleLb.text = GLanguageConfig.getText("fuhuo");
         model.msDescLb.text = GLanguageConfig.getText("fuhuowenan1");
-        model.ztsgDescLb.text = GLanguageConfig.getText("fuhuowenan2");
         model.reliveBtn.titleLb.text = GLanguageConfig.getText("fuhuo");
 
         config.isNotFullScreen = false;
@@ -61,6 +60,9 @@ public partial class BoardBattleReliveLogic : BaseLogic
         
         // 进度条
         model.proImg.fillAmount = travelTime / totalTravelTime;
-        model.pro2Img.width = model.proImg.fillAmount * model.proImg.width;
+        model.pro2Img.width = model.proImg.fillAmount * model.proImg.width * model.proImg.scaleX;
+        
+        model.ztsgDescLb.text = GLanguageConfig.getText("fuhuowenan2");
+        model.ztsgDescLb.setTextParams(GConstant.ResurrectTime.ToString());
     }
 }

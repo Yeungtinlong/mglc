@@ -55,7 +55,11 @@ public partial class BoardLevelMonsterInfoLogic : BaseLogic
             
             itemInfo.onClick.Set(() =>
             {
-                TopTextInfoLogic.show("怪物信息");
+                BoardNewMonsterLogic.show(new BoardNewMonsterData()
+                {
+                    monsterId = monsterIdList[index],
+                    isInBattle = false
+                });
             });
         }; 
         model.monsterList.numItems = monsterIdList.Count;
@@ -91,7 +95,10 @@ public partial class BoardLevelMonsterInfoLogic : BaseLogic
             
             itemReward.onClick.Set(() =>
             {
-                TopTextInfoLogic.show("奖励信息");
+                BoardResDetailLogic.show(new BoardResDetailData()
+                {
+                    resId = itemId
+                });
             });
         };
         model.rewardList.numItems = rewardList.Count;

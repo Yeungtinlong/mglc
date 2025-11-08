@@ -3,6 +3,7 @@
   <displayList>
     <image id="n17_k7ei" name="n17" src="sztfoy1olg" fileName="textures/icon_zhuye.png" pkg="qqeb7ivj" xy="0,0"/>
     <text id="n18_k7ei" name="titleLb" xy="7,94" pivot="0.5,0.5" size="88,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#ffffff" align="center" ubb="true" text="退出战斗"/>
+    <image id="n19_ez21" name="n19" src="ez212y" fileName="textures/bg_sbdic.png" xy="7,6"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>
