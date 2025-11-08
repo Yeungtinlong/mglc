@@ -113,6 +113,7 @@
     <image id="kib42v" name="icon_miaosha.png" path="/textures/"/>
     <image id="kib42w" name="icon_shuaguai.png" path="/textures/"/>
     <component id="kib42x" name="ItemBattleReliveBtn.xml" path="/"/>
+    <image id="ez212y" name="bg_sbdic.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

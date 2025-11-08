@@ -76,4 +76,9 @@ public class EnumSysEvent
     /// 选择卡牌
     /// </summary>
     public const int selectCard = 10014;
+
+    /// <summary>
+    /// 关卡前往
+    /// </summary>
+    public const int battleLevelGo = 10015;
 }

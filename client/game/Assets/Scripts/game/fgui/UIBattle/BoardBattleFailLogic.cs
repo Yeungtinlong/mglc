@@ -106,7 +106,18 @@ public partial class BoardBattleFailLogic : BaseLogic
             return;
         }
         
-        dispose();
-        LayerMainLogic.logic.startBattle();
+        var goEvt = EventBattleLevelGoData.create();
+        goEvt.dispatch(() =>
+        {
+            if (goEvt.code == ErrorCode.ERROR_CODE_OK)
+            {
+                dispose();
+                LayerMainLogic.logic.startBattle();
+            }
+            else
+            {
+                TopTextInfoLogic.show(GLanguageConfig.getText(goEvt.message));
+            }
+        });
     }
 }
