@@ -32,6 +32,7 @@ public class PedestalUIManager : MonoBehaviour
                 turretType = turretType,
                 pos = pedestal.transform.position,
                 turretPos = pedestal.turretPos,
+                isFlipX = pedestal.isFlipX,
             });
         }
     }
@@ -72,19 +73,42 @@ public class PedestalUIManager : MonoBehaviour
             var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
             pedestalComp.id = id;
             pedestalComp.turretType = turretType;
+            pedestalComp.isFlipX = itemData.isFlipX;
 
             // 开火点
-            var posArr = new Vector2[pedestalComp.firePosArr.Length];
-            for (int i = 0; i < pedestalComp.firePosArr.Length; i++)
+            Vector2[] posArr;
+            Vector2[] bulletArr;
+            if (itemData.isFlipX)
             {
-                posArr[i] = pedestalComp.firePosArr[i].position;
+                TurretFirePosFlipX[] fireTransformArr = pedestalComp.GetComponentsInChildren<TurretFirePosFlipX>();
+                posArr = new Vector2[fireTransformArr.Length];
+                for (int i = 0; i < fireTransformArr.Length; i++)
+                {
+                    posArr[i] = fireTransformArr[i].transform.position;
+                }
+                
+                TurretBulletPosFlipX[] bulletTransformArr = pedestalComp.GetComponentsInChildren<TurretBulletPosFlipX>();
+                bulletArr = new Vector2[bulletTransformArr.Length];
+                for (int i = 0; i < bulletTransformArr.Length; i++)
+                {
+                    bulletArr[i] = bulletTransformArr[i].transform.position;
+                }
             }
-        
-            // 子弹发射点
-            var bulletArr = new Vector2[pedestalComp.bulletPosArr.Length];
-            for (int i = 0; i < pedestalComp.bulletPosArr.Length; i++)
+            else
             {
-                bulletArr[i] = pedestalComp.bulletPosArr[i].position;
+                TurretFirePos[] fireTransformArr = pedestalComp.GetComponentsInChildren<TurretFirePos>();
+                posArr = new Vector2[fireTransformArr.Length];
+                for (int i = 0; i < fireTransformArr.Length; i++)
+                {
+                    posArr[i] = fireTransformArr[i].transform.position;
+                }
+                
+                TurretBulletPos[] bulletTransformArr = pedestalComp.GetComponentsInChildren<TurretBulletPos>();
+                bulletArr = new Vector2[bulletTransformArr.Length];
+                for (int i = 0; i < bulletTransformArr.Length; i++)
+                {
+                    bulletArr[i] = bulletTransformArr[i].transform.position;
+                }
             }
             
             // 通知战斗建造炮台
@@ -149,6 +173,7 @@ public class PedestalUIManager : MonoBehaviour
                     var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
                     pedestalComp.id = itemData.id;
                     pedestalComp.turretType = itemData.turretType;
+                    pedestalComp.isFlipX = itemData.isFlipX;
 
                     if (turretObjMap.contains(itemData.unitSerialId))
                     {
@@ -197,6 +222,7 @@ public class PedestalUIManager : MonoBehaviour
                 turretObj.transform.localScale = new Vector3(turretConfig.scale, turretConfig.scale, turretConfig.scale);
                     
                 var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
+                pedestalComp.isFlipX = itemData.isFlipX;
                 pedestalComp.gameObject.GetComponent<SpriteRenderer>().sortingLayerName = ConstantUtils.sortLayerUISelectPedestal;
                 pedestalComp.playIdleAni();
 

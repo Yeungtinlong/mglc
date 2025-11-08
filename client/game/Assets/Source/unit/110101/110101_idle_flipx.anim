@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: 110102_atk_right
+  m_Name: 110101_idle_flipx
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -23,33 +23,6 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
-        inSlope: Infinity
-        outSlope: Infinity
-        tangentMode: 103
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.12585449
-        value: 1
-        inSlope: Infinity
-        outSlope: Infinity
-        tangentMode: 103
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.36999512
-        value: 1
-        inSlope: Infinity
-        outSlope: Infinity
-        tangentMode: 103
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.46240234
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -78,15 +51,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 21300000, guid: 06e2c77babd8b784fae662721bbdd0fd, type: 3}
+      value: {fileID: 21300000, guid: 59dae4e719c00dd44b7d455656f2c816, type: 3}
     - time: 0.125
-      value: {fileID: 21300000, guid: b46dad4726cbd044fa30443000604cb6, type: 3}
+      value: {fileID: 21300000, guid: 8525a711e4202da4a898c129477db0ee, type: 3}
     - time: 0.25
-      value: {fileID: 21300000, guid: f173d5f9a4f5db945b04f09a2d4dd675, type: 3}
+      value: {fileID: 21300000, guid: a2d77e09f97711f43a5fcfae9a1e2096, type: 3}
     - time: 0.375
-      value: {fileID: 21300000, guid: 585a1b0702ec86645b551087169b6f48, type: 3}
+      value: {fileID: 21300000, guid: f9b8dbde3b13a174abeddb0423c69c81, type: 3}
     - time: 0.5
-      value: {fileID: 21300000, guid: 81d8a46dee2e40f4689c09cf47c53d27, type: 3}
+      value: {fileID: 21300000, guid: 82ebbde3220866c4b9c178fac1326959, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -118,11 +91,11 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 21300000, guid: 06e2c77babd8b784fae662721bbdd0fd, type: 3}
-    - {fileID: 21300000, guid: b46dad4726cbd044fa30443000604cb6, type: 3}
-    - {fileID: 21300000, guid: f173d5f9a4f5db945b04f09a2d4dd675, type: 3}
-    - {fileID: 21300000, guid: 585a1b0702ec86645b551087169b6f48, type: 3}
-    - {fileID: 21300000, guid: 81d8a46dee2e40f4689c09cf47c53d27, type: 3}
+    - {fileID: 21300000, guid: 59dae4e719c00dd44b7d455656f2c816, type: 3}
+    - {fileID: 21300000, guid: 8525a711e4202da4a898c129477db0ee, type: 3}
+    - {fileID: 21300000, guid: a2d77e09f97711f43a5fcfae9a1e2096, type: 3}
+    - {fileID: 21300000, guid: f9b8dbde3b13a174abeddb0423c69c81, type: 3}
+    - {fileID: 21300000, guid: 82ebbde3220866c4b9c178fac1326959, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -133,7 +106,7 @@ AnimationClip:
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 0
+    m_LoopTime: 1
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0
@@ -150,33 +123,6 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
-        inSlope: Infinity
-        outSlope: Infinity
-        tangentMode: 103
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.12585449
-        value: 1
-        inSlope: Infinity
-        outSlope: Infinity
-        tangentMode: 103
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.36999512
-        value: 1
-        inSlope: Infinity
-        outSlope: Infinity
-        tangentMode: 103
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.46240234
         value: 1
         inSlope: Infinity
         outSlope: Infinity

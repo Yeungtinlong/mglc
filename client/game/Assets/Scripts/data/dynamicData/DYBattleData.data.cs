@@ -195,6 +195,9 @@ public class BattlePedestalItemData
     
     // 战斗单位唯一Id
     public int unitSerialId;
+
+    // 是否翻转
+    public bool isFlipX;
 }
 
 /// <summary>

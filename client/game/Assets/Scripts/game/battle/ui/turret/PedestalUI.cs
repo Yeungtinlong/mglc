@@ -16,18 +16,13 @@ public class PedestalUI : MonoBehaviour
     [Tooltip("炮台类型")]
     public int turretType;
 
-    // 开火点
-    [Tooltip("开火点")]
-    public Transform[] firePosArr;
-
-    // 子弹发射点
-    [Tooltip("子弹发射点")]
-    public Transform[] bulletPosArr;
-
     // 基座位置
     [Tooltip("基座位置")]
     public Transform pedestalPosObj;
 
+    [Tooltip("是否翻转")]
+    public bool isFlipX;
+    
     // 炮台显示位置
     [HideInInspector] 
     public Vector2 turretPos;
@@ -63,7 +58,14 @@ public class PedestalUI : MonoBehaviour
     public void playUnitSkillAni()
     {
         checkAni();
-        _ani.Play("atk_down");
+        if (isFlipX)
+        {
+            _ani.Play("atk_down_flipx");
+        }
+        else
+        {
+            _ani.Play("atk_down");
+        }
     }
     
     /// <summary>
@@ -72,7 +74,14 @@ public class PedestalUI : MonoBehaviour
     public void playIdleAni()
     {
         checkAni();
-        _ani.Play("idle");
+        if (isFlipX)
+        {
+            _ani.Play("idle_flipx");
+        }
+        else
+        {
+            _ani.Play("idle");    
+        }
     }
 
     /// <summary>

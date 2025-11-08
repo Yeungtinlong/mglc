@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: 110102_atk_left_down
+  m_Name: 1101021_atk_down_flipx
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -23,7 +23,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -32,7 +32,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 0.625
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -51,15 +51,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 21300000, guid: 665115332700e6947a6e5de67aa7c95b, type: 3}
+      value: {fileID: 21300000, guid: 24af1f4e56ebff94789041476c875f7c, type: 3}
     - time: 0.125
-      value: {fileID: 21300000, guid: cd56af6f18930724c9e8f08a5ac5635d, type: 3}
+      value: {fileID: 21300000, guid: 359099b1d74c16547a8ec8c1af81168f, type: 3}
     - time: 0.25
-      value: {fileID: 21300000, guid: cd9c29d9f3284eb42989deb1b99d3939, type: 3}
+      value: {fileID: 21300000, guid: 47c3174da03926242906f4331aa77d85, type: 3}
     - time: 0.375
-      value: {fileID: 21300000, guid: 719d0cb5a1275ce43b15b72943611485, type: 3}
+      value: {fileID: 21300000, guid: fefbeeafb0fb9304e9a4b549841468e7, type: 3}
     - time: 0.5
-      value: {fileID: 21300000, guid: a4dbe5c5e95ba7e45b6de6e4d23a6be3, type: 3}
+      value: {fileID: 21300000, guid: 60a40dcffb8fc6649aabb251aeef2906, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -91,11 +91,11 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 21300000, guid: 665115332700e6947a6e5de67aa7c95b, type: 3}
-    - {fileID: 21300000, guid: cd56af6f18930724c9e8f08a5ac5635d, type: 3}
-    - {fileID: 21300000, guid: cd9c29d9f3284eb42989deb1b99d3939, type: 3}
-    - {fileID: 21300000, guid: 719d0cb5a1275ce43b15b72943611485, type: 3}
-    - {fileID: 21300000, guid: a4dbe5c5e95ba7e45b6de6e4d23a6be3, type: 3}
+    - {fileID: 21300000, guid: 24af1f4e56ebff94789041476c875f7c, type: 3}
+    - {fileID: 21300000, guid: 359099b1d74c16547a8ec8c1af81168f, type: 3}
+    - {fileID: 21300000, guid: 47c3174da03926242906f4331aa77d85, type: 3}
+    - {fileID: 21300000, guid: fefbeeafb0fb9304e9a4b549841468e7, type: 3}
+    - {fileID: 21300000, guid: 60a40dcffb8fc6649aabb251aeef2906, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -106,7 +106,7 @@ AnimationClip:
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 0
+    m_LoopTime: 1
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0
@@ -123,7 +123,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -132,7 +132,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 0.625
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
