@@ -32,6 +32,7 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.level = AdventureSystemUtils.curLevelId;
         dyBattleData.battleResult = 0;
         dyBattleData.level = AdventureSystemUtils.curLevelId;
+        dyBattleData.reliveCount = 0;
         var platformList = GLevelPlatformConfigEx.levelPlatformMap[dyBattleData.level];
         BattleManager.instance.platformManager.initPlatformData(platformList);
     }

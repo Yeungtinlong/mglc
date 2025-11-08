@@ -100,6 +100,7 @@ public class GFGUIControl : FGUIControl
 
 		// auto add pkg Common
 		ItemRedPoint.KEYS.registFGUI();
+		NoThxBtn.KEYS.registFGUI();
 		ItemEffectObj.KEYS.registFGUI();
 		ItemRes.KEYS.registFGUI();
 		ItemResAdd.KEYS.registFGUI();

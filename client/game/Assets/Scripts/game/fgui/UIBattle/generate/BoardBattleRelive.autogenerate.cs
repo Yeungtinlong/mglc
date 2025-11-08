@@ -26,11 +26,15 @@ public class BoardBattleRelive : BaseModel
     }
     public BoardBattleReliveLogic logic => (BoardBattleReliveLogic) _logic;
 
-    public FGUITextField idLb;
+    public FGUITextField titleLb;
+    public GImage proImg;
+    public GImage pro2Img;
     public FGUITextField timeLb;
     public FGUITextField msDescLb;
     public FGUITextField ztsgDescLb;
-    public FGUITextField thxLb;
+    public ItemBattleReliveBtn reliveBtn;
+    public NoThxBtn thxBtn;
+    public GGroup gContent;
     public BoardBattleRelive(string subName) : base(subName)
     {
     }
@@ -43,11 +47,15 @@ public class BoardBattleRelive : BaseModel
         {
             if (subName == KEYS.none)
             {
-                idLb = (FGUITextField)GetChildAt(1);
-                timeLb = (FGUITextField)GetChildAt(5);
-                msDescLb = (FGUITextField)GetChildAt(8);
-                ztsgDescLb = (FGUITextField)GetChildAt(9);
-                thxLb = (FGUITextField)GetChildAt(11);
+                titleLb = (FGUITextField)GetChildAt(1);
+                proImg = (GImage)GetChildAt(3);
+                pro2Img = (GImage)GetChildAt(4);
+                timeLb = (FGUITextField)GetChildAt(6);
+                msDescLb = (FGUITextField)GetChildAt(9);
+                ztsgDescLb = (FGUITextField)GetChildAt(10);
+                reliveBtn = (ItemBattleReliveBtn)GetChildAt(11);
+                thxBtn = (NoThxBtn)GetChildAt(12);
+                gContent = (GGroup)GetChildAt(13);
             }
         }
         catch (Exception e)

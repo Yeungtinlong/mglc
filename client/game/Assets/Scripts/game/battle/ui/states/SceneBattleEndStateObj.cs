@@ -7,21 +7,33 @@ public class SceneBattleEndStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
 
-        DYBattleData.shareData().isUIBattleStart = false;
+        var dyBattleData = DYBattleData.shareData();
+        dyBattleData.isUIBattleStart = false;
         
-        if (DYBattleData.shareData().battleResult == 1)
+        // 胜利
+        if (dyBattleData.battleResult == 1)
         {
-            DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+            dyBattleData.scene2UIAction?.Invoke(new Scene2UIParam()
             {
                 type = Scene2UIType.showBattleWin
             });            
         }
-        else if (DYBattleData.shareData().battleResult == 2)
+        else if (dyBattleData.battleResult == 2) // 失败
         {
-            DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+            if (dyBattleData.reliveCount > 0)
             {
-                type = Scene2UIType.showBattleOver
-            });  
+                dyBattleData.scene2UIAction?.Invoke(new Scene2UIParam()
+                {
+                    type = Scene2UIType.showBattleOver
+                });
+            }
+            else { // 复活
+                dyBattleData.reliveCount += 1;
+                dyBattleData.scene2UIAction?.Invoke(new Scene2UIParam()
+                {
+                    type = Scene2UIType.showBattleRelive
+                });
+            }
         }
     }
 }

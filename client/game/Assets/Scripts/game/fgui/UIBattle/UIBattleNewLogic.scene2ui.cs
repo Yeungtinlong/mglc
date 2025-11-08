@@ -69,6 +69,10 @@ public partial class UIBattleNewLogic : BaseLogic
         {
             BoardBattleOverLogic.show();
         }
+        else if (param.type == Scene2UIType.showBattleRelive) // 复活 
+        {
+            BoardBattleReliveLogic.show();
+        }
     }
 
     /// <summary>

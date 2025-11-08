@@ -122,6 +122,12 @@ public partial class DYBattleData : BaseDynamicData
 
     // 炮台信息是否点击了
     public bool isTurretInfoClick;
+
+    // 复活次数
+    public int reliveCount;
+
+    // 复活时间
+    public float reliveTime;
     
     /// <summary>
     /// 销毁战斗

@@ -76,7 +76,19 @@ public partial class UIBattleNewLogic : BaseLogic
             helperState = EnumSysBattleState.inBattle
         });
     }
-    
+
+    /// <summary>
+    /// 复活
+    /// </summary>
+    public void relive()
+    {
+        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+        {
+            type = UI2BattleType.alterHelperState,
+            helperState = EnumSysBattleState.inBattle,
+            isRelive = true,
+        });
+    }
     public void onUpdate(int delay)
     {
         model.warnComp.logic.onUpdate(delay);

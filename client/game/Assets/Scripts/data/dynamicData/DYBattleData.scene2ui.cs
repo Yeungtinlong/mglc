@@ -69,6 +69,9 @@ public class Scene2UIType
     
     // 失败
     public const int showBattleOver = 14;
+    
+    // 复活
+    public const int showBattleRelive = 15;
 }
 
 /// <summary>
