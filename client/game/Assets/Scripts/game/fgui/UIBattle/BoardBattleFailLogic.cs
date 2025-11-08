@@ -4,6 +4,9 @@ public partial class BoardBattleFailData : IShowData
 }
 public partial class BoardBattleFailLogic : BaseLogic
 {
+    // 是否分享
+    public bool isShare = false;
+    
     public override void onShow()
     {
         base.onShow();
@@ -21,6 +24,7 @@ public partial class BoardBattleFailLogic : BaseLogic
         // 分享
         model.shareBtn.onClick.Set(() =>
         {
+            isShare = true;
             GPlayer.data.user.battleShareCount += 1;
             var rewardList = AdventureSystemUtils.getLevelPauseReward(AdventureSystemUtils.curLevelId);
             DYBattleData.shareData().rewardList.addAll(rewardList);
@@ -53,8 +57,9 @@ public partial class BoardBattleFailLogic : BaseLogic
         
         // 分享
         var shareLeftCount = GConstant.LevelShareMax - GPlayer.data.user.battleShareCount;
-        model.shareController.selectedIndex = shareLeftCount <= 0 ? 0 : 1;
-        if (shareLeftCount > 0)
+        var isCanShare = shareLeftCount > 0 && !isShare && model.rewardList.numChildren > 0;
+        model.shareController.selectedIndex = isCanShare ? 1 : 0;
+        if (isCanShare)
         {
             model.leftNumLb.text = GLanguageConfig.getText("shengyucishu");
             model.leftNumLb.setTextParams(shareLeftCount + "/" + GConstant.LevelShareMax);

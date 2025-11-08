@@ -35,7 +35,7 @@ public partial class BoardBattleReliveLogic : BaseLogic
         // 不用了，谢谢
         model.thxBtn.onClick.Set(() =>
         {
-            UIBattleNewLogic.logic.exitBattle();
+            BoardBattleFailLogic.show();
             dispose();
         });
     }

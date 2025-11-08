@@ -99,30 +99,30 @@ public partial class LayerMainLogic
             var itemLevel = item as ItemChapterLevelBtn;
             var level = chapterConfig.level[index];
             itemLevel.logic.level = level;
-            itemLevel.levelLb.text = (index + 1).ToString();
+            itemLevel.level1Lb.text = (index + 1).ToString();
+            itemLevel.level2Lb.text = (index + 1).ToString();
+            itemLevel.level3Lb.text = (index + 1).ToString();
+            itemLevel.level4Lb.text = (index + 1).ToString();
+            itemLevel.level5Lb.text = (index + 1).ToString();
             
             // 未通过
             if (level > maxUnlockLevelId)
             {
-                itemLevel.starShowController.selectedIndex = 0;
-                itemLevel.stateController.selectedIndex = 2;
+                itemLevel.stateController.selectedIndex = 4;
                 itemLevel.redPointComp.visible = false;
                 return;
             }
             
+            var itemData = AdventureSystemUtils.getLevelItemData(level);
+            var star = itemData == null ? 0 : itemData.star;
+            var rewardStar = itemData == null ? 0 : itemData.rewardStar;
+            
             if (level == maxUnlockLevelId)
             {
-                itemLevel.starShowController.selectedIndex = 0;
                 itemLevel.redPointComp.visible = false;
             }
             else
-            {
-                itemLevel.starShowController.selectedIndex = 1;
-                
-                var itemData = AdventureSystemUtils.getLevelItemData(level);
-                var star = itemData == null ? 0 : itemData.star;
-                var rewardStar = itemData == null ? 0 : itemData.rewardStar;
-                
+            {                
                 // 几星通过
                 itemLevel.starList.itemRenderer = (index, item) =>
                 {
@@ -133,8 +133,15 @@ public partial class LayerMainLogic
                 
                 itemLevel.redPointComp.visible = star > 0 && star > rewardStar;
             }
-            
-            itemLevel.stateController.selectedIndex = level == AdventureSystemUtils.curLevelId ? 1 : 0;
+
+            if (star == 3)
+            {
+                itemLevel.stateController.selectedIndex = level == AdventureSystemUtils.curLevelId ? 3 : 2;    
+            }
+            else
+            {
+                itemLevel.stateController.selectedIndex = level == AdventureSystemUtils.curLevelId ? 1 : 0;
+            }
         };
         model.contentComp.levelList.numItems = chapterConfig.level.Length;
     }
