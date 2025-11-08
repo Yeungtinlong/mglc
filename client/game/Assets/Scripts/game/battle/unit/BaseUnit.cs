@@ -142,6 +142,12 @@ public partial class BaseUnit : IPoolObject
             return;
         }
 
+        // 复活时间
+        if (DYBattleData.shareData().reliveTime > 0)
+        {
+            return;
+        }
+        
         // 如果是怪物，是否在排队进入列车中
         if (monsterData != null)
         {

@@ -23,7 +23,12 @@ public partial class BoardBattleReliveLogic : BaseLogic
         
         // 复活
         model.reliveBtn.onClick.Set(() => { 
-            UIBattleNewLogic.logic.exitBattle();
+            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            {
+                type = UI2BattleType.alterHelperState,
+                helperState = EnumSysBattleState.inBattle,
+                isRelive = true,
+            });
             dispose();
         });
         
