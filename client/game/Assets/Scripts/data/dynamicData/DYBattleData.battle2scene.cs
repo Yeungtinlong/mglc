@@ -147,4 +147,7 @@ public class Battle2SceneParam
 
     // 是否吞噬
     public bool isEat;
+
+    // 是否最后一个站台
+    public bool isLastPlatform;
 }

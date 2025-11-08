@@ -90,6 +90,7 @@ public class BattlePlatformManager
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
                     type = Battle2SceneType.trainPrepareEnterStation,
+                    isLastPlatform = platformIndex >= maxPlatformIndex,
                 });
                 trainState = BattleTrainState.prepareEnterStation;
                 stateTime = ConstantUtils.trainPrepareEnterStationTime;
