@@ -120,4 +120,17 @@ public partial class BoardBattleFailLogic : BaseLogic
             }
         });
     }
+
+    public override void onDispose()
+    {
+        base.onDispose();
+
+        var rewardList = DYBattleData.shareData().rewardList;
+        if (rewardList.Count > 0)
+        {
+            var rewardEvt = EventSendRewardData.create();
+            rewardEvt.rewardList = rewardList;
+            rewardEvt.dispatch();
+        }
+    }
 }

@@ -19,16 +19,7 @@ public partial class BoardBattleWinLogic : BaseLogic
         });
         
         // 确定
-        model.okBtn.onClick.Set(() =>
-        {
-            var rewardEvt = EventSendRewardData.create();
-            rewardEvt.rewardList = DYBattleData.shareData().rewardList;
-            rewardEvt.dispatch();
-            
-            dispose();
-            
-            UIBattleNewLogic.logic.exitBattle();
-        });
+        model.okBtn.onClick.Set(dispose);
     }
 
     public override void onShow()
@@ -65,5 +56,22 @@ public partial class BoardBattleWinLogic : BaseLogic
         model.star1Img.visible = starCount >= 1;
         model.star2Img.visible = starCount >= 2;
         model.star3Img.visible = starCount >= 3;
+    }
+
+    public override void onDispose()
+    {
+        base.onDispose();
+        
+        var rewardList = DYBattleData.shareData().rewardList;
+        if (rewardList.Count > 0)
+        {
+            var rewardEvt = EventSendRewardData.create();
+            rewardEvt.rewardList = rewardList;
+            rewardEvt.dispatch();
+        }
+            
+        dispose();
+            
+        UIBattleNewLogic.logic.exitBattle();
     }
 }
