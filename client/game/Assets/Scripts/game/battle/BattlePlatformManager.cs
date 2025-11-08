@@ -8,6 +8,8 @@ public class BattlePlatformManager
     public GLevelPlatformConfig platformConfig;
     // 站台索引
     public int platformIndex;
+    // 移动站台索引
+    public int movePlatformIndex;
     // 最大站台索引
     public int maxPlatformIndex;
     // 火车状态
@@ -23,6 +25,7 @@ public class BattlePlatformManager
     {
         platformConfigList = waveList;
         platformIndex = 0;
+        movePlatformIndex = 0;
         maxPlatformIndex = platformConfigList.size() - 1;
         platformConfig = platformConfigList[platformIndex];
         
@@ -83,6 +86,7 @@ public class BattlePlatformManager
                 BattleManager.instance.stationManager.enterData.setStateNone();
                 trainState = BattleTrainState.move;
                 stateTime = platformConfig.traveltime;
+                movePlatformIndex = platformIndex;
             }
             else if (trainState == BattleTrainState.move) // 行驶 -> 准备进站
             {

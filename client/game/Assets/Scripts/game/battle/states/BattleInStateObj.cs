@@ -3,6 +3,10 @@
 /// </summary>
 public class BattleInStateObj : BaseBattleStateObj
 {
+    // 每1000毫秒检查怪物是否被杀完
+    public int checkTime = 0;
+    public int maxCheckTime = 1000;
+    
     public BattleInStateObj(BaseBattleModelObj obj) : base(obj)
     {
     }
@@ -10,6 +14,8 @@ public class BattleInStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
+        
+        checkTime = maxCheckTime;
     }
 
     public override void doUpdate(int dt)
@@ -40,6 +46,44 @@ public class BattleInStateObj : BaseBattleStateObj
         {
             battleData.battleResult = 1;
             targetObject.stateHelper.alterState(EnumSysBattleState.endBattle);
+        }
+
+        if (BattleManager.instance.platformManager.movePlatformIndex >=
+            BattleManager.instance.platformManager.maxPlatformIndex)
+        {
+            checkMonsterKillOver(dt);    
+        }
+    }
+
+    /// <summary>
+    /// 检查怪物是否被杀完
+    /// </summary>
+    public void checkMonsterKillOver(int dt)
+    {
+        if (checkTime > 0)
+        {
+            checkTime -= dt;
+            return;
+        }
+        
+        bool isKillOver = true;
+        foreach (var kv in BattleManager.instance.getAllMonsterUnit())
+        {
+            if (kv.Value.isMonsterCanSelect())
+            {
+                isKillOver = false;
+                break;
+            }
+        }
+
+        if (isKillOver)
+        {
+            DYBattleData.shareData().battleResult = 1;
+            targetObject.stateHelper.alterState(EnumSysBattleState.endBattle);
+        }
+        else
+        {
+            checkTime = maxCheckTime;
         }
     }
 }
