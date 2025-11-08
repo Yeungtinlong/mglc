@@ -35,10 +35,62 @@ public partial class BattleManager
 
         if (param.isRelive)
         {
-                
+            handleRelive();
         }
         
         battleHandle.stateHelper.alterState(param.helperState);
+    }
+    
+    /// <summary>
+    /// 复活逻辑
+    /// </summary>
+    public void handleRelive()
+    {
+        // 1. 先杀怪
+        var monsterAliveNum = 0;
+        foreach (var kv in getAllMonsterUnit())
+        {
+            if (kv.Value.isMonsterCanSelect())
+            {
+                monsterAliveNum += 1;
+            }
+        }
+
+        var killMonsterNum = (int)(monsterAliveNum * GConstant.ResurrectKill / 100F);
+        if (killMonsterNum <= 0)
+        {
+            return;
+        }
+        
+        foreach (var kv in getAllMonsterUnit())
+        {
+            var unit = kv.Value;
+            if (unit.isMonsterCanSelect())
+            {
+                damageManager.handleDie(unit);
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.beAtk,
+                    serialId = unit.unitSerialId,
+                    curHp = 0,
+                    val = 0,
+                    isDie = true,
+                    soulNum = unit.soulNum,
+                    isEat = false,
+                });
+                killMonsterNum -= 1;
+            }
+
+            if (killMonsterNum <= 0)
+            {
+                break;
+            }
+        }
+        
+        // 2. 暂停刷怪
+        DYBattleData.shareData().reliveTime = GConstant.ResurrectTime;
+        
+        DYBattleData.shareData().reliveCount += 1;
     }
     
     /// <summary>

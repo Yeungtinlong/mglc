@@ -49,6 +49,11 @@ public class BattleMonsterSpawnManager
         {
             return;
         }
+
+        if (DYBattleData.shareData().reliveTime > 0)
+        {
+            return;
+        }
         
         spawnWaveMonster(delay);
     }

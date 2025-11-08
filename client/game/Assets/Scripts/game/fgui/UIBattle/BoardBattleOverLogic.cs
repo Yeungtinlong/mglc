@@ -23,8 +23,14 @@ public partial class BoardBattleOverLogic : BaseLogic
     public override void onDispose()
     {
         base.onDispose();
-        
-        // 战斗结束, 弹出结算界面
-        BoardBattleFailLogic.show();
+
+        if (DYBattleData.shareData().reliveCount > 0)
+        {
+            BoardBattleFailLogic.show();    
+        }
+        else
+        {
+            BoardBattleReliveLogic.show();
+        }
     }
 }

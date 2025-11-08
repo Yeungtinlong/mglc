@@ -24,6 +24,11 @@ public class BattleInStateObj : BaseBattleStateObj
         
         var dyData = targetObject.dyData();
         dyData.battleTime += dt;
+
+        if (dyData.reliveTime > 0)
+        {
+            dyData.reliveTime -= dt / 1000F;
+        }
         
         DYBattleData battleData = targetObject.dyData();
         if (battleData.monsterNum >= battleData.maxMonsterNum) // 超过最大怪物数量
