@@ -1,6 +1,9 @@
 public partial class BoardNewMonsterData : IShowData
 {
     public int monsterId;
+
+    // 是否这战斗内
+    public bool isInBattle = true;
 }
 public partial class BoardNewMonsterLogic : BaseLogic
 {
@@ -36,16 +39,21 @@ public partial class BoardNewMonsterLogic : BaseLogic
             itemMonster.descLb.text = GLanguageConfig.getText(monsterConfig.tag[index]);
         };
         model.tagList.numItems = monsterConfig.tag.Length;
+        
+        model.continueBtn.visible = showData.isInBattle;
     }
 
     public override void onDispose()
     {
         base.onDispose();
-        
-        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+
+        if (showData.isInBattle)
         {
-            type = UI2BattleType.alterHelperState,
-            helperState = EnumSysBattleState.inBattle
-        });
+            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            {
+                type = UI2BattleType.alterHelperState,
+                helperState = EnumSysBattleState.inBattle
+            });    
+        }
     }
 }
