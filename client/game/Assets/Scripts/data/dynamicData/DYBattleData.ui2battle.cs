@@ -38,4 +38,7 @@ public class UI2BattleParam
 
     // 卡牌Id
     public int cardId;
+
+    // 是否复活
+    public bool isRelive;
 }

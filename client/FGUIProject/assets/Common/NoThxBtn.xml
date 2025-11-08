@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="200,60" extention="Button">
+  <displayList>
+    <text id="n13_kib4" name="thxLb" xy="23,12" pivot="0.5,0.5" size="154,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" ubb="true" text="不用了，谢谢"/>
+  </displayList>
+  <Button/>
+</component>

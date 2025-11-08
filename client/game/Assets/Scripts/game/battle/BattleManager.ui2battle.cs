@@ -32,6 +32,11 @@ public partial class BattleManager
         {
             return;
         }
+
+        if (param.isRelive)
+        {
+                
+        }
         
         battleHandle.stateHelper.alterState(param.helperState);
     }
