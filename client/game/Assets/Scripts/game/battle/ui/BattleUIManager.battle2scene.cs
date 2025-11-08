@@ -175,7 +175,7 @@ public partial class BattleUIManager
             };
             BattleManager.instance.scene2BattleAction?.Invoke(battleParam);
             
-            monsterComp.offsetY = shapeComp.height * monsterConfig.scale / 2 - 0.3F * monsterConfig.scale; // 0.3是30/100 怪物有30像素的偏移
+            monsterComp.offsetY = shapeComp.height * monsterConfig.scale / 2 - 0.1F * monsterConfig.scale; // 0.1是10/100 怪物底部有30像素的偏移
         });
     }
 
