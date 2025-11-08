@@ -57,11 +57,12 @@ public partial class BoardMonsterLogic : BaseLogic
     public override void onDispose()
     {
         base.onDispose();
-        
+
+        var lastState = BattleManager.instance.battleHandle.stateHelper.lastState;
         DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
         {
             type = UI2BattleType.alterHelperState,
-            helperState = EnumSysBattleState.inBattle
-        });
+            helperState = lastState
+        }); 
     }
 }
