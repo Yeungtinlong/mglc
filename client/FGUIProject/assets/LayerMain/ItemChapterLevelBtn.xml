@@ -5,7 +5,7 @@
     <remark page="1" value="选中"/>
     <remark page="2" value="未通过"/>
   </controller>
-  <controller name="starShowController" pages="0,none,1,show" selected="0">
+  <controller name="starShowController" pages="0,none,1,show" selected="1">
     <remark page="0" value="不显示"/>
     <remark page="1" value="显示"/>
   </controller>
@@ -26,6 +26,7 @@
       <item/>
     </list>
     <component id="n28_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="56,-2" visible="false"/>
+    <text id="n29_ez21" name="levelLb" xy="36,26" pivot="1,0" size="28,54" font="ui://qqeb7ivjta6eeaaa33" fontSize="40" color="#496374" align="center" strokeColor="#a7bfcc" strokeSize="2" text="3"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>
