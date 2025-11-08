@@ -28,10 +28,13 @@ public class ItemChapterLevelBtn : BaseButtonModel
     public ItemChapterLevelBtnLogic logic => (ItemChapterLevelBtnLogic) _logic;
 
     public Controller stateController;
-    public Controller starShowController;
+    public FGUITextField level1Lb;
+    public FGUITextField level2Lb;
+    public FGUITextField level3Lb;
+    public FGUITextField level4Lb;
+    public FGUITextField level5Lb;
     public GList starList;
     public ItemRedPoint redPointComp;
-    public FGUITextField levelLb;
 
     public ItemChapterLevelBtn(string subName) : base(subName)
     {
@@ -56,10 +59,13 @@ public class ItemChapterLevelBtn : BaseButtonModel
             if (subName == KEYS.none)
             {
                 stateController = GetControllerAt(0);
-                starShowController = GetControllerAt(1);
-                starList = (GList)GetChildAt(3);
-                redPointComp = (ItemRedPoint)GetChildAt(4);
-                levelLb = (FGUITextField)GetChildAt(5);
+                level1Lb = (FGUITextField)GetChildAt(5);
+                level2Lb = (FGUITextField)GetChildAt(6);
+                level3Lb = (FGUITextField)GetChildAt(7);
+                level4Lb = (FGUITextField)GetChildAt(8);
+                level5Lb = (FGUITextField)GetChildAt(9);
+                starList = (GList)GetChildAt(11);
+                redPointComp = (ItemRedPoint)GetChildAt(12);
             }
         }
         catch (Exception e)
