@@ -31,6 +31,7 @@ public class ItemChapterLevelBtn : BaseButtonModel
     public Controller starShowController;
     public GList starList;
     public ItemRedPoint redPointComp;
+    public FGUITextField levelLb;
 
     public ItemChapterLevelBtn(string subName) : base(subName)
     {
@@ -58,6 +59,7 @@ public class ItemChapterLevelBtn : BaseButtonModel
                 starShowController = GetControllerAt(1);
                 starList = (GList)GetChildAt(3);
                 redPointComp = (ItemRedPoint)GetChildAt(4);
+                levelLb = (FGUITextField)GetChildAt(5);
             }
         }
         catch (Exception e)

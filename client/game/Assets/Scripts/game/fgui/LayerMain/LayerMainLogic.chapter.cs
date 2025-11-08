@@ -99,6 +99,7 @@ public partial class LayerMainLogic
             var itemLevel = item as ItemChapterLevelBtn;
             var level = chapterConfig.level[index];
             itemLevel.logic.level = level;
+            itemLevel.levelLb.text = (index + 1).ToString();
             
             // 未通过
             if (level > maxUnlockLevelId)
