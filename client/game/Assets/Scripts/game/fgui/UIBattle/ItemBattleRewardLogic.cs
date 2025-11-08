@@ -15,6 +15,14 @@ public partial class ItemBattleRewardLogic : ItemLogic
             itemReward.bgLoader.url = GQualityConfig.getG(itemConfig.quality).boxPath;
             itemReward.iconLoader.url = itemConfig.icon;
             itemReward.numLb.text = rewardList[index].rewardNum.ToString();
+            
+            itemReward.onClick.Set(() =>
+            {
+                BoardResDetailLogic.show(new BoardResDetailData()
+                {
+                    resId = itemConfig.id,
+                });
+            });
         };
         model.rewardList.numItems = rewardList.Count;
     }

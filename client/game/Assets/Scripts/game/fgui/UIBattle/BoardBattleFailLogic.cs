@@ -81,6 +81,14 @@ public partial class BoardBattleFailLogic : BaseLogic
             itemReward.iconLoader.url = itemConfig.icon;
             itemReward.numLb.text = rewardList[index].rewardNum.ToString();
             itemReward.pieceImg.visible = EnumResType.isHeroPiece(rewardData.rewardResId);
+            
+            itemReward.onClick.Set(() =>
+            {
+                BoardResDetailLogic.show(new BoardResDetailData()
+                {
+                    resId = rewardData.rewardResId,
+                });
+            });
         };
         model.rewardList.numItems = rewardList.Count;
     }
