@@ -84,6 +84,9 @@ public class Battle2SceneType
     
     // 炮台变身
     public const int turretBs = 23;
+    
+    // 炮台变身2
+    public const int turretBs2 = 24;
 }
 
 /// <summary>

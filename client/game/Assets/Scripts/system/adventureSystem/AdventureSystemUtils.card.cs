@@ -301,6 +301,12 @@ public static partial class AdventureSystemUtils
             });
             
             itemData.selectCount += 1;
+            if (itemData.bsCardId == 0 && cardConfig.model > 0)
+            {
+                itemData.bsCardId = cardConfig.model;
+            }
+            
+            itemData.cardIdList.add(cardConfig.id);
         }
 
         cardData.cardSelectCountMap.tryGetValue(cardConfig.id, out var count);

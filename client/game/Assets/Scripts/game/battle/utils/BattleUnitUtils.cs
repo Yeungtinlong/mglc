@@ -52,7 +52,7 @@ public partial class BattleUnitUtils
         });
 
         // 恐怖机器人
-        if (param.turretType == TurretType.kbjqr)
+        if (TurretType.isKbjqr(param.turretType))
         {
             unit.kbjqrUnitData = new TurretKbjqrUnitData();
         }
@@ -67,6 +67,20 @@ public partial class BattleUnitUtils
                 unit.bxgUnitData.unit = unit;
             }
         }
+        
+        if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData))
+        {
+            foreach (var cardId in turretItemData.cardIdList)
+            {
+                cardAddUse(new CardUseParam()
+                {
+                    cardId = cardId,
+                    isUseBs1 = false,
+                    isUseBs2 = false,
+                });
+            }
+        }
+
         return unit;
     }
     
