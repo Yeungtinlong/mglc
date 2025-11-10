@@ -231,6 +231,7 @@ public partial class BaseUnit
             var emiter = EmiterManager.createEmiter(skillConfig.emiter);
             emiter.unit = this;
             emiter.atkRate = skillConfig.physics;
+            emiter.skillObj = skillObj;
             skillObj.emiter = emiter;
         }
 

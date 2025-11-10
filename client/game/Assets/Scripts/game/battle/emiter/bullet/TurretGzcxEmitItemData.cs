@@ -138,6 +138,7 @@ public class TurretGzcxEmitItemData : EmitItemData
                     }
                     var tmpSkillObj = sourceUnit.gzcxUnitData.skillObjList[bulletNum - 1];
                     var damageEmiter = tmpSkillObj.emiter as DamageRangeEmiter;
+                    damageEmiter.targeUnitSerialId = targetUnit.unitSerialId;
                     damageEmiter.emitOverCb = () =>
                     {
                         isStay = false;

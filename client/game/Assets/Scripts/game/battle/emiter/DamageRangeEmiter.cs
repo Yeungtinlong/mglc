@@ -62,6 +62,12 @@ public class DamageRangeEmiter : BaseEmiter
             Ctrl.log("发射器未设置所属对象");
             return;
         }
+
+        if (unit.isTurretGzcx)
+        {
+            turretGzcxDamage();
+            return;
+        }
         
         var targetList = BattleUnitUtils.findRandomTargets(Int32.MaxValue, pos, range);
         foreach (var targetUnit in targetList)
@@ -77,6 +83,34 @@ public class DamageRangeEmiter : BaseEmiter
         }
     }
 
+    /// <summary>
+    /// 鬼蛛巢穴范围伤害
+    /// </summary>
+    public void turretGzcxDamage()
+    {
+        var targetList = BattleUnitUtils.findRandomTargets(Int32.MaxValue, pos, range);
+        foreach (var targetUnit in targetList)
+        {
+            var tmpAtkRate = atkRate;
+            if (skillObj != null)
+            {
+                tmpAtkRate = skillObj.skillConfig.physics1;
+                if (targeUnitSerialId == targetUnit.unitSerialId)
+                {
+                    tmpAtkRate = skillObj.skillConfig.physics;
+                }
+            }
+            BattleManager.instance.damageManager.addDamage(new DamageItemData()
+            {
+                atkUnit = unit,
+                defUnit = targetUnit,
+                damageType = damageType,
+                atkTime = 0,
+                atkRate = tmpAtkRate,
+            });
+        }
+    }
+    
     /// <summary>
     /// 重置数据
     /// </summary>
