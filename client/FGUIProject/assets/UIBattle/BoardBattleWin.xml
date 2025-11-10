@@ -5,11 +5,11 @@
     <remark page="1" value="显示"/>
   </controller>
   <displayList>
-    <image id="n0_kcus" name="n0" src="kcus3" fileName="textures/bg_shengli.png" xy="108,-168"/>
+    <image id="n0_kcus" name="n0" src="kcus3" fileName="textures/bg_shengli.png" xy="65,-168"/>
     <image id="n15_kcus" name="star1Img" src="kcus5" fileName="textures/icon_xingsl.png" xy="255,354"/>
     <image id="n16_kcus" name="star2Img" src="kcus5" fileName="textures/icon_xingsl.png" xy="338,354"/>
     <image id="n17_kcus" name="star3Img" src="kcus5" fileName="textures/icon_xingsl.png" xy="420,354"/>
-    <component id="n14_kcus" name="damageRankComp" src="kcus2h" fileName="ItemBattleDamageRankContent.xml" xy="119,498"/>
+    <component id="n14_kcus" name="damageRankComp" src="kcus2h" fileName="ItemBattleDamageRankContent.xml" xy="119,500"/>
     <component id="n9_kcus" name="rewardComp" src="kcus2i" fileName="ItemBattleReward.xml" xy="149,851"/>
     <component id="n1_kcus" name="okBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="275,1066">
       <gearXY controller="shareController" pages="0,1" values="275,1066|417,1066"/>
