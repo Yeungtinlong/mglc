@@ -357,6 +357,7 @@ public partial class BaseUnit
                 {
                     findTargetType = skillObj.skillConfig.targeting,
                     emiter = skillObj.emiter,
+                    count = GBattleEmiterConfig.getG(skillObj.emiter.id).num + bulletNum,
                 });
                 if (targetList.Count == 0)
                 {

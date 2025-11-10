@@ -387,4 +387,10 @@ public class CardAddType
     
     // 变身2(模型替换并重置技能)
     public const int bs2 = 7;
+
+    // 射程
+    public const int range = 8;
+    
+    // 子弹数
+    public const int bulletNum = 9;
 }

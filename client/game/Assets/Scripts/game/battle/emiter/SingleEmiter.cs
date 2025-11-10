@@ -128,5 +128,10 @@ public class SingleEmiter : BaseEmiter
     {
         nextFireTime = 0f;
         curNum = 0;
+
+        if (skillObj != null)
+        {
+            num = GBattleEmiterConfig.getG(skillObj.emiter.id).num + unit.bulletNum;
+        }
     }
 }

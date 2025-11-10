@@ -27,6 +27,9 @@ public class HeroUnitData
 
     // 伤害加成
     public float damageAddVal;
+
+    // 增加子弹数
+    public int bulletNum;
     
     /// <summary>
     /// 加怒气值

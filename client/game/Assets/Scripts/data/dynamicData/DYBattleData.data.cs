@@ -174,6 +174,9 @@ public class BattleTurretItemData
 
     // 变身卡牌Id
     public int bsCardId;
+
+    // 增加子弹数
+    public int bulletNum;
 }
 
 /// <summary>

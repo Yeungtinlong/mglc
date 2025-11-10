@@ -344,6 +344,13 @@ public static partial class AdventureSystemUtils
             {
                 itemData.dsVal += cardConfig.attribute[i][1];
             }
+            else if (addType == CardAddType.range) {
+                
+            }
+            else if (addType == CardAddType.bulletNum) // 增加子弹
+            {
+                itemData.bulletNum += cardConfig.attribute[i][1];
+            }
         }
     } 
     
