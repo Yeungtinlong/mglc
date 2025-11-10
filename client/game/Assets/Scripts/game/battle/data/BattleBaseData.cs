@@ -24,6 +24,9 @@ public class TurretType
     // 鬼新娘
     public const int gxn = 3;
     
+    // 鬼蛛巢穴
+    public const int gzcx = 4;
+    
     // 机枪
     public const int TestGun = 1000;
 
@@ -35,6 +38,16 @@ public class TurretType
     public static bool isKbjqr(int turretType)
     {
         return kbjqr == turretType || kbjqr_bs == turretType;
+    }
+
+    /// <summary>
+    /// 是否鬼蛛巢穴
+    /// </summary>
+    /// <param name="turretType"></param>
+    /// <returns></returns>
+    public static bool isGzcx(int turretType)
+    {
+        return gzcx == turretType;
     }
 }
 
@@ -566,6 +579,9 @@ public class BattleFindTargetType
     
     // 血量最低
     public const int hpLowest = 6;
+    
+    // 优先宠物单位, 随机选敌
+    public const int petFirstRandom = 7;
 }
 
 /// <summary>
@@ -620,6 +636,9 @@ public class BattleEmitItemDataCreateParam
 
     // 是否穿透子弹
     public bool isCt;
+
+    // 第几发子弹
+    public int bulletNum;
 }
 
 /// <summary>
@@ -667,7 +686,6 @@ public class BattleSkillCastOverType
     {
         return type == hxBulletArrive;
     }
-    
 }
 
 /// <summary>

@@ -34,7 +34,7 @@ public class HxEmitItemData : EmitItemData
             var bulletConfig = GBattleBulletConfig.getG(bulletId);
             
             // 命中特效
-            if (bulletConfig.effectid > 0)
+            if (bulletConfig.effectid2 > 0)
             {
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {

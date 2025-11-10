@@ -61,7 +61,15 @@ public class EffectUI : MonoBehaviour
         {
             lineManager.init();    
         }
-        
+        else
+        {
+            var tmpLineManager = GetComponentInChildren<LineManager>();
+            if (tmpLineManager != null)
+            {
+                lineManager = tmpLineManager.gameObject.AddComponent<LineNewManager>();
+                lineManager.init();
+            }
+        }
         isInit = true;
     }
     
@@ -116,7 +124,7 @@ public class EffectUI : MonoBehaviour
         }
     }
 
-    public void setBullet2001StartPos(Vector2 startPos)
+    public void setBulletStartPos(Vector2 startPos)
     {
         if (lineManager != null)
         {

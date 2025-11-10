@@ -11,6 +11,9 @@ public partial class BaseUnit
         
         // 宝箱鬼
         turretBxgSkillData(delay);
+        
+        // 鬼蛛巢穴
+        turretGzcxSkillData(delay);
     }
     
     /// <summary>
@@ -61,6 +64,21 @@ public partial class BaseUnit
             if (bxgUnitData.ksydSkillObj != null)
             {
                 bxgUnitData.ksydSkillObj.emiter?.update(delay);
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 鬼蛛巢穴
+    /// </summary>
+    /// <param name="delay"></param>
+    public void turretGzcxSkillData(float delay)
+    {
+        if (gzcxUnitData != null)
+        {
+            foreach (var skillObj in gzcxUnitData.skillObjList)
+            {
+                skillObj.emiter?.update(delay);
             }
         }
     }

@@ -48,6 +48,9 @@ public class BaseEmiter : IEmiter
 
     // 子弹飞行范围
     public float bulletFlyMaxRange;
+
+    // 目标Id
+    public int targeUnitSerialId;
     
     /// <summary>
     /// 帧更新

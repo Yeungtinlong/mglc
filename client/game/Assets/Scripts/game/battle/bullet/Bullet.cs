@@ -34,6 +34,13 @@ public partial class Bullet : MonoBehaviour
             updateBullet2001Pos();
             return;
         }
+
+        if (bulletId == 2301)
+        {
+            updateBullet2301Pos();
+            return;
+        }
+        
         if (DYBattleData.shareData().posMap.TryGetValue(serialId, out var posData))
         {
             transform.position = posData.pos;

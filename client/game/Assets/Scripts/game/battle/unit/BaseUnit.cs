@@ -50,6 +50,9 @@ public partial class BaseUnit : IPoolObject
     // 宝箱鬼
     public TurretBxgUnitData bxgUnitData;
     
+    // 鬼蛛巢穴
+    public TurretGzcxUnitData gzcxUnitData;
+    
     // 是否死亡
     public bool isDie
     {
@@ -88,8 +91,11 @@ public partial class BaseUnit : IPoolObject
     public float sqrAtkRange => dynamicData.sqrAtkRange;
     
     // 是否鬼新娘
-    public bool isTurretGxn => isTurret && unitId == 3;
+    public bool isTurretGxn => isTurret && unitId == TurretType.gxn;
 
+    // 是否鬼蛛巢穴
+    public bool isTurretGzcx => isTurret && unitId == TurretType.gzcx;
+    
     // 穿透加成
     public int cdAddCount => heroData == null ? 0 : heroData.ctAddCount;
     

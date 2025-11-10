@@ -86,6 +86,9 @@ public partial class EmitItemData
     // 子弹飞行范围
     public float bulletFlyRange;
     
+    // 第几发子弹
+    public int bulletNum;
+    
     public void onUpdate(float delay)
     {
         checkCreateBullet();

@@ -208,6 +208,63 @@ public partial class BaseUnit
             heroData.hitSkillObj = skillObj;
         }
     }
+
+    /// <summary>
+    /// 学习一个技能
+    /// </summary>
+    /// <param name="skillId"></param>
+    /// <returns></returns>
+    public UnitSkillObj learnBaseSkillObj(int skillId)
+    {
+        GBattleSkillConfig skillConfig = GBattleSkillConfig.getG(skillId);
+        if (skillConfig == null)
+        {
+            Ctrl.errorLog("找不到 GBattleSkillConfig 配置 key:" + skillId);
+            return null;
+        }
+
+        var skillObj = new UnitSkillObj();
+        skillObj.skillConfig = skillConfig;
+        skillObj.cooldown = skillConfig.coolTime;
+        if (skillConfig.emiter > 0)
+        {
+            var emiter = EmiterManager.createEmiter(skillConfig.emiter);
+            emiter.unit = this;
+            emiter.atkRate = skillConfig.physics;
+            emiter.skillObj = skillObj;
+            skillObj.emiter = emiter;
+        }
+
+        var damageType = BattleDamageType.none;
+        
+        // 技能类型
+        if (skillConfig.skillDescribe.Equals("pugong"))
+        {
+            skillObj.skillType = EnumBattleSkillType.pg;
+            damageType = BattleDamageType.pg;
+        }
+        else if (skillConfig.skillDescribe.Equals("beidong"))
+        {
+            skillObj.skillType = EnumBattleSkillType.bd;
+            damageType = BattleDamageType.bd;
+        }
+        else if (skillConfig.skillDescribe.Equals("dazhao"))
+        {
+            skillObj.skillType = EnumBattleSkillType.dz;
+            damageType = BattleDamageType.dz;
+        }
+
+        if (skillObj.emiter != null)
+        {
+            skillObj.emiter.damageType = damageType;
+            if (skillObj.emiter is DamageRangeEmiter emiter)
+            {
+                emiter.range = skillConfig.aoehit;
+            }
+        }
+
+        return skillObj;
+    }
     
     /// <summary>
     /// 技能帧更新
