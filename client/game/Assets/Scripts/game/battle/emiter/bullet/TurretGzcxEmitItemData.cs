@@ -133,8 +133,11 @@ public class TurretGzcxEmitItemData : EmitItemData
                     var skillObjList = sourceUnit.gzcxUnitData.skillObjList;
                     if (skillObjList.Count < bulletNum)
                     {
-                        var learnSkillObj = sourceUnit.learnBaseSkillObj(bulletConfig.skillid);
-                        skillObjList.Add(learnSkillObj);
+                        for (int i = skillObjList.Count; i <= bulletNum; i++)
+                        {
+                            var learnSkillObj = sourceUnit.learnBaseSkillObj(bulletConfig.skillid);
+                            skillObjList.Add(learnSkillObj);
+                        }
                     }
                     var tmpSkillObj = sourceUnit.gzcxUnitData.skillObjList[bulletNum - 1];
                     var damageEmiter = tmpSkillObj.emiter as DamageRangeEmiter;
@@ -146,6 +149,11 @@ public class TurretGzcxEmitItemData : EmitItemData
                     damageEmiter.pos = tmpPos;
                     damageEmiter.resetData();
                 }
+            }
+            
+            if (targetUnit.monsterData != null)
+            {
+                targetUnit.monsterData.isAtkFrozen = true;
             }
             
             trackTargetUnit = sourceUnit;
@@ -171,15 +179,26 @@ public class TurretGzcxEmitItemData : EmitItemData
         if (skillObj != null && BattleSkillCastOverType.isHxBulletArrive(skillObj.skillConfig.castOverType))
         {
             skillObj.castOver();
-            if (bulletEffectSerialId > 0)
-            {
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.destroyBulletEffect,
-                    bulletEffectSerialId = bulletEffectSerialId,
-                });
-                bulletEffectSerialId = 0;
-            }
         }
+    }
+    
+    public override void destory()
+    {
+        if (bulletEffectSerialId > 0)
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.destroyBulletEffect,
+                bulletEffectSerialId = bulletEffectSerialId,
+            });
+            bulletEffectSerialId = 0;
+        }
+
+        if (targetUnit != null)
+        {
+            targetUnit.monsterData.isAtkFrozen = false;
+        }
+        
+        base.destory();
     }
 }
