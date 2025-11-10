@@ -76,6 +76,7 @@ public class SingleEmiter : BaseEmiter
                 atkRate = atkRate,
                 bulletEffectSerialId = bulletEffectSerialId,
                 direction = randomDir(),
+                bulletNum = curNum,
             });
             return;
         }
@@ -116,6 +117,7 @@ public class SingleEmiter : BaseEmiter
             bulletEffectSerialId = bulletEffectSerialId,
             isArcLeft = curNum % 2 == 0,
             emiterIndex = emitIndex,
+            bulletNum = curNum,
         });
     }
 

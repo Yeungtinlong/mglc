@@ -78,7 +78,7 @@ public partial class BattleUIManager
                 {
                     shejianObj.transform.position = itemData.itemPos;
                     effectUI.setLinePos2(shejianObj.gameObject);
-                    effectUI.setBullet2001StartPos(itemData.itemPos);
+                    effectUI.setBulletStartPos(itemData.itemPos);
                     effectUI.lineManager.setPos0();
                     effectUI.lineManager.setPos1();
                 }

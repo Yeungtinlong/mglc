@@ -6,8 +6,7 @@ public partial class BattleUnitUtils
     /// <summary>
     /// 创建炮台战斗单位
     /// </summary>
-    /// <param name="id"></param>
-    /// <param name="turretType"></param>
+    /// <param name="param"></param>
     /// <returns></returns>
     public static BaseUnit createTurretBattleUnit(CreateTurretParam param)
     {
@@ -67,7 +66,11 @@ public partial class BattleUnitUtils
                 unit.bxgUnitData.unit = unit;
             }
         }
-        
+        else if (TurretType.isGzcx(param.turretType)) // 鬼蛛巢穴
+        {
+            unit.gzcxUnitData = new TurretGzcxUnitData();
+        }
+
         if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData))
         {
             foreach (var cardId in turretItemData.cardIdList)

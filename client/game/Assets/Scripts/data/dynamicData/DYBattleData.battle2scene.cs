@@ -153,4 +153,7 @@ public class Battle2SceneParam
 
     // 是否最后一个站台
     public bool isLastPlatform;
+
+    // 加载子弹完成
+    public Action<GameObject> loadBulletOver;
 }

@@ -50,6 +50,9 @@ public partial class BaseUnit : IPoolObject
     // 宝箱鬼
     public TurretBxgUnitData bxgUnitData;
     
+    // 鬼蛛巢穴
+    public TurretGzcxUnitData gzcxUnitData;
+    
     // 是否死亡
     public bool isDie
     {

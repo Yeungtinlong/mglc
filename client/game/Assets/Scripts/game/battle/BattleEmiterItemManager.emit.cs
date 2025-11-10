@@ -53,6 +53,7 @@ public partial class BattleEmiterItemManager
                 ctCount = getCtCount(param, bulletConfig),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
+                bulletNum = param.bulletNum,
             };
         }
 
@@ -75,6 +76,7 @@ public partial class BattleEmiterItemManager
                 ctCount = getCtCount(param, bulletConfig),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
+                bulletNum = param.bulletNum,
             };
         }
         
@@ -86,6 +88,11 @@ public partial class BattleEmiterItemManager
         if (param.bulletId == 2201 || param.bulletId == 2202) // 鬼新娘子弹
         {
             return createTurretGxnEmitItemData(param, bulletConfig);
+        }
+        
+        if (param.bulletId == 2301) // 鬼蛛巢穴
+        {
+            return createTurretGzcxEmitItemData(param, bulletConfig);
         }
         
         if (param.bulletId == 2001)
@@ -107,6 +114,7 @@ public partial class BattleEmiterItemManager
                 ctCount = getCtCount(param, bulletConfig),
                 emiterIndex = param.emiterIndex,
                 bulletFlyMaxRange = param.bulletFlyMaxRange,
+                bulletNum = param.bulletNum,
             };
         }
         
@@ -127,6 +135,7 @@ public partial class BattleEmiterItemManager
             ctCount = getCtCount(param, bulletConfig),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
+            bulletNum = param.bulletNum,
         };
     }
 
@@ -153,6 +162,7 @@ public partial class BattleEmiterItemManager
             ctCount = getCtCount(param, bulletConfig),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
+            bulletNum = param.bulletNum,
         };
     }
     
@@ -179,9 +189,37 @@ public partial class BattleEmiterItemManager
             ctCount = getCtCount(param, bulletConfig),
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
+            bulletNum = param.bulletNum,
         };
     }
 
+    /// <summary>
+    /// 鬼蛛巢穴
+    /// </summary>
+    /// <param name="param"></param>
+    /// <returns></returns>
+    public EmitItemData createTurretGzcxEmitItemData(BattleEmitItemDataCreateParam param, GBattleBulletConfig bulletConfig)
+    {
+        return new TurretGzcxEmitItemData()
+        {
+            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+            firePos = param.firePos,
+            itemPos = param.bulletPos,
+            sourceUnit = param.unit,
+            targetUnit = param.targetUnit,
+            speed = param.moveSpeed,
+            damageType = param.damageType,
+            bulletId = param.bulletId,
+            isCreateBullet = false,
+            atkRate = param.atkRate,
+            bulletEffectSerialId = param.bulletEffectSerialId,
+            ctCount = getCtCount(param, bulletConfig),
+            emiterIndex = param.emiterIndex,
+            bulletFlyMaxRange = param.bulletFlyMaxRange,
+            bulletNum = param.bulletNum,
+        };
+    }
+    
     /// <summary>
     /// 获取穿透加成
     /// </summary>

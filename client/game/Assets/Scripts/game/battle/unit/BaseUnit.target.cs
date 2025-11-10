@@ -36,9 +36,13 @@ public partial class BaseUnit
         {
             targetList = findHpHighestTargets(param.count);
         }
-        else if (param.findTargetType == BattleFindTargetType.hpHighest) // 血量最低
+        else if (param.findTargetType == BattleFindTargetType.hpLowest) // 血量最低
         {
             targetList = findHpLowestTargets(param.count);
+        }
+        else if (param.findTargetType == BattleFindTargetType.petFirstRandom) // 宠物优先, 随机选敌
+        {
+            targetList = findRandomTargets(param.count);
         }
         else
         {
