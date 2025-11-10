@@ -112,6 +112,10 @@ public partial class BattleUIManager
         {
             handleTurretBs(param);
         }
+        else if (param.type == Battle2SceneType.turretBs2)
+        {
+            handleTurretBs2(param);
+        }
     }
 
     /// <summary>
@@ -308,5 +312,14 @@ public partial class BattleUIManager
     public void handleTurretBs(Battle2SceneParam param)
     {
         instance.pedestalUIManager.turretBs(param.serialId, param.id);
+    }
+    
+    /// <summary>
+    /// 炮台变身2
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleTurretBs2(Battle2SceneParam param)
+    {
+        instance.pedestalUIManager.turretBs2(param.serialId, param.id);
     }
 }

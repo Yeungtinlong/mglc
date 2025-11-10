@@ -13,6 +13,11 @@ public partial class BattleUnitUtils
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
             var unit = kv.Value;
+
+            if (unit.canDestroy)
+            {
+                continue;
+            }
             
             // 炮台学习卡牌技能
             if (unit.npcType == NPCType.turret && cardConfig.turret == unit.unitId)
@@ -32,7 +37,7 @@ public partial class BattleUnitUtils
     /// <param name="cardConfig"></param>
     public static void turretLearnCardSkill(BaseUnit unit, GCardConfig cardConfig)
     {
-        if (cardConfig.turret == TurretType.kbjqr) // 恐怖机器人
+        if (TurretType.isKbjqr(cardConfig.turret)) // 恐怖机器人
         {
             turretKbjqrLearnCardSkill(unit, cardConfig.skillId);
         }
@@ -53,6 +58,11 @@ public partial class BattleUnitUtils
     /// <param name="skillId"></param>
     public static void turretKbjqrLearnCardSkill(BaseUnit unit, int skillId)
     {
+        if (skillId != SkillIdType.skill21201 && skillId != SkillIdType.skill21301)
+        {
+            return;
+        }
+
         // 炮台本身技能
         var skillObj = unit.skillObjList[0];
 
@@ -75,7 +85,7 @@ public partial class BattleUnitUtils
         {
             unit.kbjqrUnitData.flSkillObjList = cardSkillObjList;
         }
-        else if (skillId == SkillIdType.skill21301)
+        else
         {
             unit.kbjqrUnitData.kbSkillObjList = cardSkillObjList;
         }
@@ -186,5 +196,134 @@ public partial class BattleUnitUtils
         }
 
         return skillObj;
+    }
+
+    /// <summary>
+    /// 卡牌加成
+    /// </summary>
+    /// <param name="param"></param>
+    public static void cardAddUse(CardUseParam param)
+    {
+        var cardId = param.cardId;
+        var cardConfig = GCardConfig.getG(cardId);
+        if (cardConfig == null || cardConfig.build == 1)
+        {
+            return;
+        }
+
+        if (cardConfig.skillId > 0)
+        {
+            turretCardUse(cardId);
+        }
+
+        if (cardConfig.attribute.Length > 0)
+        {
+            foreach (var attr in cardConfig.attribute)
+            {
+                var cardType = attr[0];
+                if (cardType == CardAddType.damage)
+                {
+                    handleTurretCardDamage(cardConfig.turret);
+                }
+                else if (cardType == CardAddType.ct)
+                {
+                    handleTurretCardCt(cardConfig.turret);
+                }
+                else if (cardType == CardAddType.bs1 && param.isUseBs1)
+                {
+                    handleTurretCardBs1(cardId, cardConfig.turret);
+                }
+                else if (cardType == CardAddType.bs2 && param.isUseBs2)
+                {
+                    handleTurretCardBs2(cardId, cardConfig.turret);
+                }
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 处理卡牌伤害
+    /// </summary>
+    public static void handleTurretCardDamage(int turretType)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                kv.Value.heroData.damageAddVal = itemData.damageAddVal;
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 处理卡牌穿透
+    /// </summary>
+    public static void handleTurretCardCt(int turretType)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                kv.Value.heroData.ctAddCount = itemData.ctAddCount;
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 处理炮台变身
+    /// </summary>
+    public static void handleTurretCardBs1(int cardId, int turretType)
+    {
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.turretBs,
+                    id = cardId,
+                    serialId = kv.Value.unitSerialId 
+                });
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 处理炮台变身2
+    /// </summary>
+    public static void handleTurretCardBs2(int cardId, int turretType)
+    {
+        var serialIdList = new SList<int>();
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                serialIdList.add(kv.Value.unitSerialId);
+            }
+        }
+
+        foreach (var unitSerialId in serialIdList)
+        {
+            if (BattleManager.instance.heroUnitManager.unitMap.TryGetValue(unitSerialId, out var unit))
+            {
+                unit.canDestroy = true;
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.turretBs2,
+                    id = cardId,
+                    serialId = unitSerialId 
+                });
+            }
+        }
     }
 }

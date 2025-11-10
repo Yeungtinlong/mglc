@@ -24,7 +24,10 @@ public class BattleUnitManager : IManager
         {
             if (kv.Value.canDestroy)
             {
-                removeList.add(kv.Value);
+                if (kv.Value.isMonster)
+                {
+                    removeList.add(kv.Value);    
+                }
             }
             else
             {

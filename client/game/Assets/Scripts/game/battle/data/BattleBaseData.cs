@@ -19,12 +19,23 @@ public class TurretType
         
     // 恐怖机器人
     public const int kbjqr = 2;
+    public const int kbjqr_bs = 221;
     
     // 鬼新娘
     public const int gxn = 3;
     
     // 机枪
     public const int TestGun = 1000;
+
+    /// <summary>
+    /// 是否恐怖机器人
+    /// </summary>
+    /// <param name="turretType"></param>
+    /// <returns></returns>
+    public static bool isKbjqr(int turretType)
+    {
+        return kbjqr == turretType || kbjqr_bs == turretType;
+    }
 }
 
 public class SkillIdType
@@ -669,4 +680,19 @@ public class TurretBxgEatItemData
 
     // 被吞噬的单位
     public BaseUnit unit;
+}
+
+/// <summary>
+/// 卡牌使用参数
+/// </summary>
+public class CardUseParam
+{
+    // 卡牌Id
+    public int cardId;
+
+    // 变身
+    public bool isUseBs1 = true;
+
+    // 变身
+    public bool isUseBs2 = true;
 }

@@ -81,7 +81,7 @@ public partial class BaseUnit : IPoolObject
     public int soulNum => isMonster ? monsterData.soul : 0;
     
     // 单位Id
-    public int unitId => unitProperty.id;
+    public int unitId => isTurret && unitProperty.id > 100 ? unitProperty.id / 100 : unitProperty.id;
 
     // 射程
     public float atkRange => dynamicData.atkRange;

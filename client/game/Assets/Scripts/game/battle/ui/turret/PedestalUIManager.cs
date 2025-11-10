@@ -55,6 +55,10 @@ public class PedestalUIManager : MonoBehaviour
             return;
         }
 
+        if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var turretItemData) && turretItemData.bsCardId > 0)
+        {
+            turretType = turretItemData.bsCardId;
+        }
         var turretConfig = GTurretConfig.getG(turretType);
         var modelConfig = GModelConfig.getG(turretConfig.model);
         BattleUIManager.instance.loadVersionAsset(modelConfig.model, (b, s, arg3) =>
@@ -192,6 +196,39 @@ public class PedestalUIManager : MonoBehaviour
     }
 
     /// <summary>
+    /// 炮台变身2
+    /// </summary>
+    /// <param name="unitSerialId"></param>
+    /// <param name="cardId"></param>
+    public void turretBs2(int unitSerialId, int cardId)
+    {
+        var cardConfig = GCardConfig.getG(cardId);
+        if (cardConfig.model == 0)
+        {
+            return;
+        }
+
+        if (turretObjMap.tryGetValue(unitSerialId, out var turretObj))
+        {            
+            var pedestalComp = turretObj.GetComponentInChildren<PedestalUI>();
+            var pedestalId = pedestalComp.id;
+            if (DYBattleData.shareData().pedestalMap.tryGetValue(pedestalId, out var itemData))
+            {
+                itemData.turretType = 0;
+                createTurretObj(new CreateTurretParam()
+                {
+                    id = itemData.id,
+                    turretType = cardConfig.model,
+                    cardId = cardId,
+                });
+            }
+         
+            Destroy(turretObj);
+            turretObjMap.remove(unitSerialId);
+        }
+    }
+
+    /// <summary>
     /// 创建一个临时炮台
     /// </summary>
     /// <param name="pedestalId"></param>
@@ -206,7 +243,12 @@ public class PedestalUIManager : MonoBehaviour
         
         if (DYBattleData.shareData().pedestalMap.tryGetValue(pedestalId, out var itemData))
         {
-            var turretConfig = GTurretConfig.getG(cardConfig.turret);
+            var turretType = cardConfig.turret;
+            if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var turretItemData) && turretItemData.bsCardId > 0)
+            {
+                turretType = turretItemData.bsCardId;
+            }
+            var turretConfig = GTurretConfig.getG(turretType);
             var modelConfig = GModelConfig.getG(turretConfig.model);
             BattleUIManager.instance.loadVersionAsset(modelConfig.model, (b, s, arg3) =>
             {

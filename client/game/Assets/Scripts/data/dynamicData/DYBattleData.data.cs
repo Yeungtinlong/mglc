@@ -171,6 +171,9 @@ public class BattleTurretItemData
 
     // 定身
     public float dsVal;
+
+    // 变身卡牌Id
+    public int bsCardId;
 }
 
 /// <summary>
