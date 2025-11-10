@@ -25,13 +25,16 @@ public class SingleEmiter : BaseEmiter
                 if (bulletConfig.effectid > 0)
                 {
                     bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
-                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    TimeDriver.instance.setTimeOut(() =>
                     {
-                        type = Battle2SceneType.fireBulletEffect,
-                        bulletId = bulletId,
-                        pos = firePos,
-                        bulletEffectSerialId = bulletEffectSerialId,
-                    });
+                        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                        {
+                            type = Battle2SceneType.fireBulletEffect,
+                            bulletId = bulletId,
+                            pos = firePos,
+                            bulletEffectSerialId = bulletEffectSerialId,
+                        });
+                    }, (int)(bulletConfig.casttime * 1000));
                 }
             }
             curNum += 1;
