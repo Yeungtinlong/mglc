@@ -29,11 +29,10 @@ Transform:
   m_GameObject: {fileID: 5354325856687495369}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.78, z: 0}
+  m_LocalPosition: {x: 0, y: 0.987, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8886021159714651294}
   - {fileID: 2962037356341489230}
   - {fileID: 4100889010028307013}
   - {fileID: 2410767876709951171}
@@ -205,6 +204,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5375823179420487467}
+  - {fileID: 8886021159714651294}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8770166802020751161
@@ -233,11 +233,11 @@ Transform:
   m_GameObject: {fileID: 8770166802020751161}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.61, z: 0}
+  m_LocalPosition: {x: 0, y: 0.24899995, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 5375823179420487467}
+  m_Father: {fileID: 9004846398957033276}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8441963156602947137
 SpriteRenderer:
@@ -302,12 +302,12 @@ PrefabInstance:
     - target: {fileID: 3432193446536938279, guid: 1a0c18480d8634d5c802e603fd2320e1,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.01
+      value: -0.098
       objectReference: {fileID: 0}
     - target: {fileID: 3432193446536938279, guid: 1a0c18480d8634d5c802e603fd2320e1,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.79
+      value: 0.101
       objectReference: {fileID: 0}
     - target: {fileID: 3432193446536938279, guid: 1a0c18480d8634d5c802e603fd2320e1,
         type: 3}
@@ -386,7 +386,7 @@ PrefabInstance:
     - target: {fileID: 4404037506314931929, guid: 2b9d18faa301e4035b7881ad5cf3f26c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.343
+      value: 0.182
       objectReference: {fileID: 0}
     - target: {fileID: 4404037506314931929, guid: 2b9d18faa301e4035b7881ad5cf3f26c,
         type: 3}
