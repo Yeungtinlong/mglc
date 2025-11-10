@@ -84,7 +84,7 @@ public partial class BaseUnit : IPoolObject
     public int soulNum => isMonster ? monsterData.soul : 0;
     
     // 单位Id
-    public int unitId => isTurret && unitProperty.id > 100 ? unitProperty.id / 100 : unitProperty.id;
+    public int unitId => isTurret && unitProperty.id >= 1000 ? unitProperty.id / 1000 : unitProperty.id;
 
     // 射程
     public float atkRange => dynamicData.atkRange;
@@ -101,6 +101,9 @@ public partial class BaseUnit : IPoolObject
     
     // 伤害加成
     public float damageAddVal => heroData == null ? 0 : heroData.damageAddVal;
+    
+    // 增加子弹数
+    public int bulletNum => heroData == null ? 0 : heroData.bulletNum;
     
     /// <summary>
     /// 构造函数

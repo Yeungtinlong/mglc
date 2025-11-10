@@ -237,6 +237,14 @@ public partial class BattleUnitUtils
                 {
                     handleTurretCardBs2(cardId, cardConfig.turret);
                 }
+                else if (cardType == CardAddType.range)
+                {
+                    
+                }
+                else if (cardType == CardAddType.bulletNum) // 子弹数
+                {
+                    handleTurretBulletNum(cardConfig.turret);
+                }
             }
         }
     }
@@ -323,6 +331,25 @@ public partial class BattleUnitUtils
                     id = cardId,
                     serialId = unitSerialId 
                 });
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 处理增加子弹数据
+    /// </summary>
+    public static void handleTurretBulletNum(int turretType)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                kv.Value.heroData.bulletNum = itemData.bulletNum;
             }
         }
     }
