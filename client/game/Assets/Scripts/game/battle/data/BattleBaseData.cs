@@ -20,7 +20,7 @@ public class TurretType
         
     // 恐怖机器人
     public const int kbjqr = 2;
-    public const int kbjqr_bs = 221;
+    public const int kbjqr_bs = 2000;
     
     // 鬼新娘
     public const int gxn = 3;
@@ -59,6 +59,7 @@ public class SkillIdType
     public const int skill20201 = 20201;
     public const int skill20301 = 20301;
     public const int skill22201 = 22201;
+    public const int skill23201 = 23201;
     public const int skill23301 = 23301;
     public const int skill23402 = 23402;
 }
