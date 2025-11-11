@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -131,6 +132,10 @@ public class TurretGzcxEmitItemData : EmitItemData
                     }
                     
                     var skillObjList = sourceUnit.gzcxUnitData.skillObjList;
+                    if (skillObj.isBd())
+                    {
+                        skillObjList = sourceUnit.gzcxUnitData.bdSkillObjList; 
+                    }
                     if (skillObjList.Count < bulletNum)
                     {
                         for (int i = skillObjList.Count; i <= bulletNum; i++)
@@ -139,7 +144,7 @@ public class TurretGzcxEmitItemData : EmitItemData
                             skillObjList.Add(learnSkillObj);
                         }
                     }
-                    var tmpSkillObj = sourceUnit.gzcxUnitData.skillObjList[bulletNum - 1];
+                    var tmpSkillObj = skillObjList[bulletNum - 1];
                     var damageEmiter = tmpSkillObj.emiter as DamageRangeEmiter;
                     damageEmiter.targeUnitSerialId = targetUnit.unitSerialId;
                     damageEmiter.emitOverCb = () =>
@@ -198,6 +203,8 @@ public class TurretGzcxEmitItemData : EmitItemData
         {
             targetUnit.monsterData.isAtkFrozen = false;
         }
+        
+        overCb?.Invoke();
         
         base.destory();
     }

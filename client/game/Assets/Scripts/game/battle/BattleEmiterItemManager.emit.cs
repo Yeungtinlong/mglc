@@ -90,7 +90,7 @@ public partial class BattleEmiterItemManager
             return createTurretGxnEmitItemData(param, bulletConfig);
         }
         
-        if (param.bulletId == 2301) // 鬼蛛巢穴
+        if (param.bulletId == 2301 || param.bulletId == 2302 || param.bulletId == 2303) // 鬼蛛巢穴
         {
             return createTurretGzcxEmitItemData(param, bulletConfig);
         }
@@ -217,6 +217,7 @@ public partial class BattleEmiterItemManager
             emiterIndex = param.emiterIndex,
             bulletFlyMaxRange = param.bulletFlyMaxRange,
             bulletNum = param.bulletNum,
+            overCb = param.overCb,
         };
     }
     

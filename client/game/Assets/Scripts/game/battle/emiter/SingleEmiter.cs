@@ -1,12 +1,15 @@
 using ShineEngine;
 
-public class SingleEmiter : BaseEmiter
+public partial class SingleEmiter : BaseEmiter
 {
     // 发射数量
     public int num;
 
     // 已发射数量
     public int curNum;
+
+    // 已完成子弹(子弹达到目标)
+    public int overNum;
     
     public override void update(float delay)
     {
@@ -80,6 +83,7 @@ public class SingleEmiter : BaseEmiter
                 bulletEffectSerialId = bulletEffectSerialId,
                 direction = randomDir(),
                 bulletNum = curNum,
+                overCb = bulletOverCb,
             });
             return;
         }
@@ -121,7 +125,33 @@ public class SingleEmiter : BaseEmiter
             isArcLeft = curNum % 2 == 0,
             emiterIndex = emitIndex,
             bulletNum = curNum,
+            overCb = bulletOverCb,
         });
+    }
+
+    /// <summary>
+    /// 子弹完成回调
+    /// </summary>
+    public void bulletOverCb()
+    {
+        overNum += 1;
+
+        if (overNum == num)
+        {
+            if (skillObj != null)
+            {
+                if (skillObj.isPg())
+                {
+                    // 炮台--鬼蛛巢穴
+                    gzcxCastOverCb();    
+                }
+                else if (skillObj.isBd())
+                {
+                    // 炮台--鬼蛛巢穴
+                    gzcxBdCastOverCb();
+                }
+            }
+        }
     }
 
     /// <summary>
@@ -131,7 +161,7 @@ public class SingleEmiter : BaseEmiter
     {
         nextFireTime = 0f;
         curNum = 0;
-
+        overNum = 0;
         if (skillObj != null)
         {
             num = GBattleEmiterConfig.getG(skillObj.emiter.id).num + unit.bulletNum;

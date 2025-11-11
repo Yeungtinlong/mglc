@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
@@ -58,6 +59,8 @@ public class SkillIdType
     public const int skill20201 = 20201;
     public const int skill20301 = 20301;
     public const int skill22201 = 22201;
+    public const int skill23301 = 23301;
+    public const int skill23402 = 23402;
 }
 
 /// <summary>
@@ -639,6 +642,9 @@ public class BattleEmitItemDataCreateParam
 
     // 第几发子弹
     public int bulletNum;
+    
+    // 子弹完成回调
+    public Action overCb;
 }
 
 /// <summary>

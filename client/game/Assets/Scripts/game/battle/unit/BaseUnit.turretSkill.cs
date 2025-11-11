@@ -80,6 +80,17 @@ public partial class BaseUnit
             {
                 skillObj.emiter?.update(delay);
             }
+            
+            foreach (var skillObj in gzcxUnitData.bdSkillObjList)
+            {
+                skillObj.emiter?.update(delay);
+            }
+            
+            // 成群结队
+            if (gzcxUnitData.cqjdSkillObj != null)
+            {
+                gzcxUnitData.cqjdSkillObj.emiter?.update(delay);
+            }
         }
     }
 }

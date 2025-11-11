@@ -49,6 +49,10 @@ public partial class BattleUnitUtils
         {
             turretGxnLearnCardSkill(unit, cardConfig.skillId);
         }
+        else if (cardConfig.turret == TurretType.gzcx) // 鬼蛛巢穴
+        {
+            turretGzcxLearnCardSkill(unit, cardConfig.skillId);
+        }
     }
 
     /// <summary>
@@ -144,6 +148,28 @@ public partial class BattleUnitUtils
                 bulletPosArr = new [] {skillObj.emiter.bulletPos},
             });
             unit.skillObjList.RemoveAt(0);
+        }
+    }
+    
+    /// <summary>
+    /// 鬼蛛巢穴被动技能(每攻击2次召唤4个蜘蛛)
+    /// </summary>
+    /// <param name="unit"></param>
+    /// <param name="skillId"></param>
+    public static void turretGzcxLearnCardSkill(BaseUnit unit, int skillId) 
+    {
+        var skillConfig = GBattleSkillConfig.getG(skillId);
+        if (skillId == SkillIdType.skill23301)
+        {
+            var cardSkillObj = getTurretLearnSkillObj(skillId);
+            cardSkillObj.unit = unit;
+            cardSkillObj.emiter.firePos = unit.posVec;
+            cardSkillObj.emiter.bulletPos = unit.posVec;
+            cardSkillObj.emiter.bulletFlyMaxRange = skillConfig.aoehit;
+            cardSkillObj.emiter.unit = unit;
+            unit.gzcxUnitData.cqjdSkillObj = cardSkillObj;
+            unit.gzcxUnitData.pgAtkCount = 0;
+            unit.gzcxUnitData.maxPgAtkCount = skillConfig.conditionIdArr[1];
         }
     }
     

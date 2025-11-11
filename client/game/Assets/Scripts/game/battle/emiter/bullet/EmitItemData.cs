@@ -1,3 +1,4 @@
+using System;
 using ShineEngine;
 using UnityEngine;
 
@@ -88,6 +89,9 @@ public partial class EmitItemData
     
     // 第几发子弹
     public int bulletNum;
+
+    // 子弹完成回调
+    public Action overCb;
     
     public void onUpdate(float delay)
     {

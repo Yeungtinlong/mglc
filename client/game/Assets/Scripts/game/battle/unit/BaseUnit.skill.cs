@@ -334,6 +334,12 @@ public partial class BaseUnit
             {
                 isCd = bxgUnitData.isCanEat() && !bxgUnitData.isEgtxCasting();
             }
+
+            // 鬼蛛巢穴
+            if (isCd && gzcxUnitData != null)
+            {
+                isCd = !gzcxUnitData.isCqjdCasting();
+            }
             
             if (isCd)
             {
@@ -345,6 +351,12 @@ public partial class BaseUnit
         {
             // 宝箱鬼不能释放普攻
             if (bxgUnitData != null && (!bxgUnitData.isCanEat() || bxgUnitData.isEgtxCasting()))
+            {
+                return;
+            }
+
+            // 鬼蛛巢穴成群结队是否释放中
+            if (gzcxUnitData != null && gzcxUnitData.isCqjdCasting())
             {
                 return;
             }
