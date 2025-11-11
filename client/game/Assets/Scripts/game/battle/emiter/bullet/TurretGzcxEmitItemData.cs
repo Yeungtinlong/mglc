@@ -150,6 +150,20 @@ public class TurretGzcxEmitItemData : EmitItemData
                     damageEmiter.emitOverCb = () =>
                     {
                         isStay = false;
+                        if (bulletEffectSerialId > 0)
+                        {
+                            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                            {
+                                type = Battle2SceneType.destroyBulletEffect,
+                                bulletEffectSerialId = bulletEffectSerialId,
+                            });
+                            bulletEffectSerialId = 0;
+                        }
+
+                        if (targetUnit != null)
+                        {
+                            targetUnit.monsterData.isAtkFrozen = false;
+                        }
                     };
                     damageEmiter.pos = tmpPos;
                     damageEmiter.resetData();
@@ -189,23 +203,7 @@ public class TurretGzcxEmitItemData : EmitItemData
     
     public override void destory()
     {
-        if (bulletEffectSerialId > 0)
-        {
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.destroyBulletEffect,
-                bulletEffectSerialId = bulletEffectSerialId,
-            });
-            bulletEffectSerialId = 0;
-        }
-
-        if (targetUnit != null)
-        {
-            targetUnit.monsterData.isAtkFrozen = false;
-        }
-        
         overCb?.Invoke();
-        
         base.destory();
     }
 }

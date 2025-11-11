@@ -159,8 +159,23 @@ public partial class BattleUnitUtils
     public static void turretGzcxLearnCardSkill(BaseUnit unit, int skillId) 
     {
         var skillConfig = GBattleSkillConfig.getG(skillId);
-        if (skillId == SkillIdType.skill23301)
+        if (skillId == SkillIdType.skill23201)
         {
+            var skillObj = unit.skillObjList[0];
+            unit.learnHeroSkill(new SkillLearnParam()
+            {
+                skillId = skillId,
+                firePosArr = new [] {skillObj.emiter.firePos},
+                bulletPosArr = new [] {skillObj.emiter.bulletPos},
+            });
+            unit.skillObjList.RemoveAt(0);
+        }
+        else if (skillId == SkillIdType.skill23301)
+        {
+            if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData) && turretItemData.bsCardId > 0)
+            {
+                skillId = SkillIdType.skill23402;
+            }
             var cardSkillObj = getTurretLearnSkillObj(skillId);
             cardSkillObj.unit = unit;
             cardSkillObj.emiter.firePos = unit.posVec;

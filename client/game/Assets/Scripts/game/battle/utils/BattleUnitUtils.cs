@@ -66,7 +66,7 @@ public partial class BattleUnitUtils
                 unit.bxgUnitData.unit = unit;
             }
         }
-        else if (TurretType.isGzcx(param.turretType)) // 鬼蛛巢穴
+        else if (unit.unitId == TurretType.gzcx) // 鬼蛛巢穴
         {
             unit.gzcxUnitData = new TurretGzcxUnitData();
         }
