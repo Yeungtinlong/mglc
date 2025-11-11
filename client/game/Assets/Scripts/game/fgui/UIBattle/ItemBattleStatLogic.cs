@@ -4,6 +4,9 @@ using UnityEngine;
 
 public partial class ItemBattleStatLogic : ItemLogic
 {
+    // 是否初始化
+    public bool isInit = false;
+    
     public override void onBindUIEvent()
     {
         base.onBindUIEvent();
@@ -17,6 +20,15 @@ public partial class ItemBattleStatLogic : ItemLogic
                 type = UI2SceneType.closeStat,
             });
         });
+
+        addIntervalFunc(dt =>
+        {
+            if (!model.visible || !isInit)
+            {
+                return;
+            }
+            refreshUI(Vector2.zero);
+        }, 1000);
     }
 
     /// <summary>
@@ -24,10 +36,6 @@ public partial class ItemBattleStatLogic : ItemLogic
     /// </summary>
     public void refreshUI(Vector2 worldPosVec)
     {
-        Vector3 screenPos = Camera.main.WorldToScreenPoint(worldPosVec);
-        screenPos.y = Screen.height - screenPos.y; 
-        Vector2 posVec = GRoot.inst.GlobalToLocal(screenPos);
-        
         model.visible = true;
         model.titleLb.text = GLanguageConfig.getText("shanghaitongji");
         
@@ -43,7 +51,14 @@ public partial class ItemBattleStatLogic : ItemLogic
         refreshRankUI(rankList, totalVal);
         model.rankList.ResizeToFit();
 
-        model.position = new Vector3(posVec.x + 50, posVec.y - 40, 0);
+        if (!isInit)
+        {
+            isInit = true;
+            Vector3 screenPos = Camera.main.WorldToScreenPoint(worldPosVec);
+            screenPos.y = Screen.height - screenPos.y; 
+            Vector2 posVec = GRoot.inst.GlobalToLocal(screenPos);
+            model.position = new Vector3(posVec.x + 50, posVec.y - 40, 0);
+        }
     }
     
     /// <summary>
