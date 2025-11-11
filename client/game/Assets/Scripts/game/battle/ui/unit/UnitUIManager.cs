@@ -65,7 +65,7 @@ public class UnitUIManager : MonoBehaviour
             heroObj.transform.localScale = new Vector3(heroConfig.scale, heroConfig.scale, heroConfig.scale);
             
             // 发射点
-            var unitUI = heroObj.GetComponent<UnitUI>();
+            var unitUI = heroObj.GetComponentInChildren<UnitUI>();
             var firePosArr = new Vector2[3];
             firePosArr[0] = unitUI.pgFirePos.transform.position;
             firePosArr[1] = unitUI.bdFirePos.transform.position;

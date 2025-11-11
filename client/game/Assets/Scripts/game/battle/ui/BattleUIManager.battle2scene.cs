@@ -247,7 +247,7 @@ public partial class BattleUIManager
         {
             if (instance.objDict.TryGetValue(param.serialId, out var tmpObj))
             {
-                var unitComp = tmpObj.GetComponent<UnitUI>();
+                var unitComp = tmpObj.GetComponentInChildren<UnitUI>();
                 unitComp.playUnitSkillAni(param);
             }
         }

@@ -39,7 +39,7 @@ public class UnitUI : MonoBehaviour
     private Animator _ani;
     private void Awake()
     {
-        _ani = GetComponent<Animator>();
+        _ani = GetComponentInChildren<Animator>();
     }
     
     /// <summary>
