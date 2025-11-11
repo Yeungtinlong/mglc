@@ -187,6 +187,9 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg LayerTurret
 		ItemTurret.KEYS.registFGUI();
 		ImteTurretLevelBtn.KEYS.registFGUI();
+		BoardTurretInfo.KEYS.registFGUI();
+		ItemTurretDesc.KEYS.registFGUI();
+		ItemTurretAttr.KEYS.registFGUI();
 		LayerTurret.KEYS.registFGUI();
 
 		// auto add pkg LayerTrain

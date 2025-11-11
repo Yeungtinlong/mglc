@@ -72,6 +72,9 @@ public class Scene2UIType
     
     // 复活
     public const int showBattleRelive = 15;
+
+    // 显示炮塔信息
+    public const int showTurretInfo = 16;
 }
 
 /// <summary>

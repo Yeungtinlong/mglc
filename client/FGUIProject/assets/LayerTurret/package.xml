@@ -10,6 +10,17 @@
     <image id="k7ei7" name="110101.png" path="/textures/"/>
     <component id="k7ei8" name="ItemTurret.xml" path="/"/>
     <component id="k7ei9" name="ImteTurretLevelBtn.xml" path="/"/>
+    <component id="kh1la" name="BoardTurretInfo.xml" path="/" exported="true"/>
+    <image id="kh1lb" name="防御塔详情4.png" path="/textures/"/>
+    <image id="kh1lc" name="bg_fyt.png" path="/textures/"/>
+    <image id="kh1ld" name="110106.png" path="/textures/"/>
+    <image id="kh1le" name="icon_duidi.png" path="/textures/" exported="true"/>
+    <image id="kh1lf" name="icon_duik.png" path="/textures/" exported="true"/>
+    <component id="kh1lg" name="ItemTurretDesc.xml" path="/"/>
+    <image id="kh1lh" name="bg_xiangqingd.png" path="/textures/" scale="9grid" scale9grid="14,10,28,43"/>
+    <image id="kh1li" name="bg_xiangqingt2.png" path="/textures/"/>
+    <image id="kh1lj" name="bg_xiangqingt1.png" path="/textures/"/>
+    <component id="kh1lk" name="ItemTurretAttr.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

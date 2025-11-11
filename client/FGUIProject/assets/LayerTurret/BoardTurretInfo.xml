@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="603,416" designImage="ui://17jkdhz6kh1lb" designImageOffsetX="-76" designImageOffsetY="-520">
+  <displayList>
+    <image id="n0_kh1l" name="n0" src="oexve" fileName="textures/bg_3j_diban.png" pkg="qqeb7ivj" xy="14,19" size="571,382">
+      <relation target="n20_kh1l" sidePair="bottomext-bottom"/>
+    </image>
+    <image id="n1_kh1l" name="n1" src="oexvf" fileName="textures/bg_3j_dibant.png" pkg="qqeb7ivj" xy="15,17" size="577,74"/>
+    <component id="n2_kh1l" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="516,10"/>
+    <text id="n3_kh1l" name="titleLb" xy="263,35" pivot="0.5,0.5" size="70,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="钻石"/>
+    <image id="n4_kh1l" name="n4" src="kh1lc" fileName="textures/bg_fyt.png" xy="56,112"/>
+    <loader id="n5_kh1l" name="iconLoader" xy="44,82" size="195,195" url="ui://17jkdhz6kh1ld" fill="scaleFree" clearOnPublish="true"/>
+    <text id="n6_kh1l" name="levelLb" xy="123,244" pivot="0.5,0.5" size="33,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="13"/>
+    <list id="n9_kh1l" name="descList" xy="236,98" size="317,48" layout="row" colGap="-2" defaultItem="ui://17jkdhz6kh1lg" autoClearItems="true">
+      <item/>
+      <item/>
+    </list>
+    <image id="n10_kh1l" name="n10" src="kh1lh" fileName="textures/bg_xiangqingd.png" xy="230,140" size="324,141"/>
+    <list id="n19_kh1l" name="attrList" xy="233,143" size="316,138" overflow="scroll" defaultItem="ui://17jkdhz6kh1lk" autoClearItems="true">
+      <item/>
+      <item/>
+      <item/>
+    </list>
+    <text id="n20_kh1l" name="descLb" xy="63,304" size="487,64" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#2c1f12" autoSize="height" text="远距离单体高额伤害，优先攻击【高生命单位】远距离单体高额伤害，优先攻击【高生命单位】"/>
+  </displayList>
+  <relation target="n0_kh1l" sidePair="bottomext-bottom"/>
+</component>

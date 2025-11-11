@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="110,46">
+  <displayList>
+    <loader id="n7_kh1l" name="iconLoader" xy="0,0" size="48,46" url="ui://17jkdhz6kh1lf"/>
+    <text id="n8_kh1l" name="descLb" xy="50,8" size="52,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" align="center" text="对地"/>
+  </displayList>
+</component>
