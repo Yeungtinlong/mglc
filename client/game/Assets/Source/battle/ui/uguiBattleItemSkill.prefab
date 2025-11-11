@@ -170,7 +170,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1391512985355548787
 RectTransform:
   m_ObjectHideFlags: 0
@@ -265,6 +265,7 @@ MonoBehaviour:
   heroImg: {fileID: 1702921871657783602}
   proImg: {fileID: 6544796601846075372}
   effectObjPos: {fileID: 5433925918085856848}
+  newEffectObj: {fileID: 0}
   heroId: 0
 --- !u!114 &8070891255772423859
 MonoBehaviour:
