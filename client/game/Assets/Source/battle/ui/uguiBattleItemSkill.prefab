@@ -264,7 +264,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   heroImg: {fileID: 1702921871657783602}
   proImg: {fileID: 6544796601846075372}
+  bgImg: {fileID: 3816183106589521111}
   effectObjPos: {fileID: 5433925918085856848}
+  newEffectObj: {fileID: 0}
   heroId: 0
 --- !u!114 &8070891255772423859
 MonoBehaviour:

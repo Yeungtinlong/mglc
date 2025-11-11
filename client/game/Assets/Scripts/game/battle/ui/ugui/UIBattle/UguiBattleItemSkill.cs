@@ -10,6 +10,9 @@ public class UguiBattleItemSkill : MonoBehaviour
     [Tooltip("进度")]
     public Image proImg;
 
+    [Tooltip("背景")]
+    public Image bgImg;
+    
     [Tooltip("特效")]
     public GameObject effectObjPos;
 
@@ -27,7 +30,7 @@ public class UguiBattleItemSkill : MonoBehaviour
     public void setItemData(int heroId)
     {
         proImg.fillAmount = 0;
-
+        bgImg.gameObject.SetActive(true);
         this.heroId = heroId;
         var modelConfig = GModelConfig.getG(GHeroConfig.getG(heroId).model);
         AssetControl.loadVersionAsset(modelConfig.icon, (isSuccess, errorInfo, obj) =>
@@ -65,17 +68,20 @@ public class UguiBattleItemSkill : MonoBehaviour
                             effectUI = newEffectObj.AddComponent<EffectUI>();
                         }
                         effectUI.init();
+                        bgImg.gameObject.SetActive(false);
                         newEffectObj.SetActive(true);
                     }
                 });    
             }
             else
             {
+                bgImg.gameObject.SetActive(false);
                 newEffectObj.SetActive(true);
             }
         }
         else if (newEffectObj != null)
         {
+            bgImg.gameObject.SetActive(true);
             newEffectObj.SetActive(false);
         }
     }
@@ -103,6 +109,7 @@ public class UguiBattleItemSkill : MonoBehaviour
             if (newEffectObj != null)
             {
                 newEffectObj.SetActive(false);
+                bgImg.gameObject.SetActive(true);
             }
         }
     }
