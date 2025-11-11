@@ -21,6 +21,14 @@ public partial class ItemMainLevelRewardInfoLogic : ItemLogic
             itemReward.iconLoader.url = itemConfig.icon1;
             itemReward.bgLoader.url = GQualityConfig.getG(itemConfig.quality).boxPath;
             itemReward.numLb.text = rewardConfig.packShow[0][1].ToString();
+            
+            itemReward.onClick.Set(() =>
+            {
+                BoardResDetailLogic.show(new BoardResDetailData()
+                {
+                    resId = itemConfig.id,
+                });
+            });
         };
         model.rewardInfoList.numItems = rewardArr.Length;
         model.rewardInfoList.ResizeToFit();
