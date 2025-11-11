@@ -250,6 +250,17 @@ public partial class BaseUnit : IPoolObject
                     {
                         monsterData.isRageText = false;
                     }
+
+                    if (!GPlayer.data.adventure.monsterIdList.Contains(unitId) &&
+                        !DYBattleData.shareData().newMonsterIdList.contains(unitId))
+                    {
+                        GPlayer.data.adventure.monsterIdList.Add(unitId);
+                        DYBattleData.shareData().newMonsterIdList.add(unitId);
+                        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                        {
+                            type = Battle2SceneType.refreshNewMonster,
+                        });
+                    }
                 }
             }
             

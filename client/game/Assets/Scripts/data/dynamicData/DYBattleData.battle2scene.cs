@@ -87,6 +87,9 @@ public class Battle2SceneType
     
     // 炮台变身2
     public const int turretBs2 = 24;
+    
+    // 刷新新怪物
+    public const int refreshNewMonster = 25;
 }
 
 /// <summary>

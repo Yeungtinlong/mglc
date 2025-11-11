@@ -63,7 +63,7 @@ public class HeroUnitData
     /// <returns></returns>
     public bool isCanCastDz()
     {
-        return rageVal >= GConstant.RageMax || true;
+        return rageVal >= GConstant.RageMax;
     }
 
     /// <summary>

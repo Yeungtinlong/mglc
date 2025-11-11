@@ -116,6 +116,10 @@ public partial class BattleUIManager
         {
             handleTurretBs2(param);
         }
+        else if (param.type == Battle2SceneType.refreshNewMonster)
+        {
+            instance.uguiUIBattle.refreshNewMonster();
+        }
     }
 
     /// <summary>

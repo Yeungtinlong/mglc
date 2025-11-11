@@ -7,30 +7,6 @@ using ShineEngine;
 public static partial class AdventureSystemUtils
 {
     /// <summary>
-    /// 新怪物Id列表
-    /// </summary>
-    /// <returns></returns>
-    public static SList<int> getNewMonsterIdList()
-    {
-        var newMonsterIdList = new SList<int>();
-
-        var monsterIdList = getMonsterIdList(curLevelId);
-        var hasMonsterIdList = GPlayer.data.adventure.monsterIdList;
-        for (int i = 0; i < monsterIdList.size(); i++)
-        {
-            var monsterId = monsterIdList.get(i);
-            if (!hasMonsterIdList.Contains(monsterId))
-            {
-                newMonsterIdList.add(monsterId);
-                
-                // 只出现一次
-                hasMonsterIdList.Add(monsterId);
-            }
-        }
-        return newMonsterIdList;
-    }
-
-    /// <summary>
     /// 关卡怪物Id列表
     /// </summary>
     /// <param name="level"></param>

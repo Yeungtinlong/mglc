@@ -204,4 +204,40 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         // 先临时这么处理
         MainC.audio.playMusic(ConstantUtils.bgmMusic, true);
     }
+    
+    /// <summary>
+    /// 新怪物Id列表
+    /// </summary>
+    /// <returns></returns>
+    public SList<int> getNewMonsterIdList()
+    {
+        var monsterIdList = new SList<int>();
+        var level = AdventureSystemUtils.curLevelId;
+        var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
+        var platformIndex = BattleManager.instance.platformManager.platformIndex;
+        var platformConfig = platformList[platformIndex];
+        foreach (var waveId in platformConfig.waveid)
+        {
+            var waveConfig = GLevelWaveConfig.getG(waveId);
+            if (!monsterIdList.contains(waveConfig.monster))
+            {
+                monsterIdList.add(waveConfig.monster);
+            }
+        }
+        
+        var newMonsterIdList = new SList<int>();
+        var hasMonsterIdList = GPlayer.data.adventure.monsterIdList;
+        for (int i = 0; i < monsterIdList.size(); i++)
+        {
+            var monsterId = monsterIdList.get(i);
+            if (!hasMonsterIdList.Contains(monsterId))
+            {
+                newMonsterIdList.add(monsterId);
+                
+                // 只出现一次
+                hasMonsterIdList.Add(monsterId);
+            }
+        }
+        return newMonsterIdList;
+    }
 }
