@@ -25,7 +25,7 @@ public partial class UguiUIBattle : MonoBehaviour
 
         if (expData.isMaxLevel)
         {
-            levelLb.text = "";
+            levelLb.text = GLanguageConfig.getText("yimanji");
             proImg.fillAmount = 1;
         }
         else

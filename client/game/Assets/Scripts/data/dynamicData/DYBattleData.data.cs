@@ -142,6 +142,9 @@ public class BattleExpData
     // 经验值
     public float exp;
 
+    // 最大等级
+    public int maxLevel;
+    
     // 是否最大等级
     public bool isMaxLevel;
 }

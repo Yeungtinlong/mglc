@@ -12,15 +12,6 @@ public partial class UIBattleLogic : BaseLogic
     }
 
     /// <summary>
-    /// 刷新经验值
-    /// </summary>
-    /// <param name="param"></param>
-    public void handleRefreshExp(Battle2UIParam param)
-    {
-        refreshExp();
-    }
-
-    /// <summary>
     /// 刷新怪物数量
     /// </summary>
     /// <param name="param"></param>

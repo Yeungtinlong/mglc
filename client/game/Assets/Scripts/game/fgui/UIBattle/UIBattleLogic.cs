@@ -106,9 +106,6 @@ public partial class UIBattleLogic : BaseLogic
     {
         model.contentComp.visible = true;
         
-        // 刷新经验
-        refreshExp();
-        
         // 刷新怪物
         refreshMonsterNumPro();
         

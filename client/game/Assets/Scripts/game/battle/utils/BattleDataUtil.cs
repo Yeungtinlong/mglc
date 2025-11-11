@@ -27,7 +27,7 @@ public class BattleDataUtil
             BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.selectCard);
         }
 
-        if (expData.level > GLevelUpConfigEx.maxLevel)
+        if (expData.level > expData.maxLevel)
         {
             expData.isMaxLevel = true;
         }
