@@ -78,7 +78,7 @@ public partial class BattleUIManager
             handleCreateBullet2001(param);
             return;
         }
-        if (param.bulletId == 2301 || param.bulletId == 2302 || param.bulletId == 2303)
+        if (param.bulletId == 2301 || param.bulletId == 2302 || param.bulletId == 2303 || param.bulletId == 2304)
         {
             handleCreateBullet2301(param);
             return;

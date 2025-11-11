@@ -35,7 +35,7 @@ public partial class Bullet : MonoBehaviour
             return;
         }
 
-        if (bulletId == 2301 || bulletId == 2302 || bulletId == 2303)
+        if (bulletId == 2301 || bulletId == 2302 || bulletId == 2303 || bulletId == 2304)
         {
             updateBullet2301Pos();
             return;
