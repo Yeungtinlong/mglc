@@ -31,7 +31,6 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.soulBallNum = GConstant.InitialSoul;
         dyBattleData.isMonsterWaveOver = false;
         dyBattleData.rageVal = 0;
-        dyBattleData.expData = new BattleExpData();
         dyBattleData.monsterNum = 0;
         dyBattleData.maxMonsterNum = AdventureSystemUtils.getMaxMonsterNum();
         dyBattleData.warnMonsterNum = (int)(dyBattleData.maxMonsterNum * GConstant.Threshold / 100F);
@@ -44,6 +43,8 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.level = AdventureSystemUtils.curLevelId;
         dyBattleData.reliveCount = 0;
         dyBattleData.reliveTime = 0;
+        dyBattleData.expData = new BattleExpData();
+        dyBattleData.expData.maxLevel = GLevelConfig.getG(dyBattleData.level).levelupmax;
         var platformList = GLevelPlatformConfigEx.levelPlatformMap[dyBattleData.level];
         BattleManager.instance.platformManager.initPlatformData(platformList);
         // dyBattleData.newMonsterIdList = BattleUIManager.instance.getNewMonsterIdList();
