@@ -51,7 +51,8 @@ public static partial class AdventureSystemUtils
                 GCardConfig.getGDic().forEachValue(tmpConfig =>
                 {
                     cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
-                    if (cardData.turretIdList.contains(tmpConfig.turret) && selectCount < tmpConfig.nummax)
+                    if (isTurretUnlock(tmpConfig.turret) && 
+                        cardData.turretIdList.contains(tmpConfig.turret) && selectCount < tmpConfig.nummax)
                     {
                         cardConfigList.add(tmpConfig);
                     }
@@ -65,8 +66,9 @@ public static partial class AdventureSystemUtils
                 GCardConfig.getGDic().forEachValue(tmpConfig =>
                 {
                     cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
-                    if ((tmpConfig.build == 0 && cardData.turretIdList.contains(tmpConfig.turret) || tmpConfig.build == 1)
-                        && selectCount < tmpConfig.nummax)
+                    if (isTurretUnlock(tmpConfig.turret) && 
+                        (tmpConfig.build == 0 && cardData.turretIdList.contains(tmpConfig.turret) || tmpConfig.build == 1)
+                         && selectCount < tmpConfig.nummax)
                     {
                         cardConfigList.add(tmpConfig);  
                     }
@@ -80,7 +82,7 @@ public static partial class AdventureSystemUtils
             GCardConfig.getGDic().forEachValue(tmpConfig =>
             {
                 cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
-                if (tmpConfig.build == 0 && cardData.turretIdList.contains(tmpConfig.turret) && selectCount < tmpConfig.nummax)
+                if (isTurretUnlock(tmpConfig.turret) && tmpConfig.build == 0 && cardData.turretIdList.contains(tmpConfig.turret) && selectCount < tmpConfig.nummax)
                 {
                     cardConfigList.add(tmpConfig);
                 }
@@ -109,7 +111,7 @@ public static partial class AdventureSystemUtils
                 GCardConfig.getGDic().forEachValue(tmpConfig =>
                 {
                     cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
-                    if (tmpConfig.high == 1 && cardData.turretIdList.contains(tmpConfig.turret) && 
+                    if (isTurretUnlock(tmpConfig.turret) && tmpConfig.high == 1 && cardData.turretIdList.contains(tmpConfig.turret) && 
                         selectCount < tmpConfig.nummax)
                     {
                         cardConfigList.add(tmpConfig);
@@ -200,7 +202,11 @@ public static partial class AdventureSystemUtils
         var indexList = new SList<int>();
         for (int i = 0; i < newList.Count; i++)
         {
-            indexList.add(i);
+            var cardConfig = GCardConfig.getG(newList[i]);
+            if (isTurretUnlock(cardConfig.turret))
+            {
+                indexList.add(i);    
+            }
         }
 
         for (int i = 0; i < 3; i++)
@@ -392,5 +398,15 @@ public static partial class AdventureSystemUtils
             }
         }
         return false;
+    }
+
+    /// <summary>
+    /// 防御塔是否解锁
+    /// </summary>
+    /// <param name="turretType"></param>
+    /// <returns></returns>
+    public static bool isTurretUnlock(int turretType)
+    {
+        return DYBattleData.shareData().unlockTurretMap.tryGetValue(turretType, out var unlock);
     }
 }

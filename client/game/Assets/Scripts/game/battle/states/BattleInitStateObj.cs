@@ -13,6 +13,17 @@ public class BattleInitStateObj : BaseBattleStateObj
     {
         base.doEnter();
 
+        UserSystemUtils.initNewHeroData();
+
+        var level = AdventureSystemUtils.nextLevelId;
+        foreach (var arr in GConstant.UnlockTurret)
+        {
+            if (arr[0] <= level)
+            {
+                DYBattleData.shareData().unlockTurretMap[arr[1]] = true;
+            }
+        }
+        
         DYBattleData dyBattleData = targetObject.dyData();
         dyBattleData.isUIBattleStart = true;
         dyBattleData.battleTime = 0;

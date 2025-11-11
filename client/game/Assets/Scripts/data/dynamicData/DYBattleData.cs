@@ -128,6 +128,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 复活时间
     public float reliveTime;
+
+    // 解锁防御塔
+    public SMap<int, bool> unlockTurretMap = new SMap<int, bool>();
     
     /// <summary>
     /// 销毁战斗
@@ -153,5 +156,7 @@ public partial class DYBattleData : BaseDynamicData
         {
             cardData.destroyBattle();
         }
+        
+        unlockTurretMap.clear();
     }
 }

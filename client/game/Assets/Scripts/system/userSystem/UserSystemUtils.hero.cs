@@ -16,17 +16,23 @@ public static partial class UserSystemUtils
     /// </summary>
     public static void initNewHeroData()
     {
-        var heroId = getDefaultHeroId();
-        var heroItemData = getHeroItemData(heroId);
-        heroItemData.pos = 1;
+        var maxUnlockLevel = AdventureSystemUtils.nextLevelId;
         
-        heroId = 2;
-        heroItemData = getHeroItemData(heroId);
-        heroItemData.pos = 2;
+        var hero1UnlockLevel = GConstant.UnlockHero[1][0];
+        if (maxUnlockLevel >= hero1UnlockLevel)
+        {
+            var heroId = getDefaultHeroId();
+            var heroItemData = getHeroItemData(heroId);
+            heroItemData.pos = 1;    
+        }
         
-        heroId = 3;
-        heroItemData = getHeroItemData(heroId);
-        heroItemData.pos = 3;
+        var hero2UnlockLevel = GConstant.UnlockHero[0][0];
+        if (maxUnlockLevel >= hero2UnlockLevel)
+        {
+            var heroId = 2;
+            var heroItemData = getHeroItemData(heroId);
+            heroItemData.pos = 2; 
+        }
     }
 
     /// <summary>

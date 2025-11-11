@@ -1,3 +1,4 @@
+using System;
 using ShineEngine;
 
 public partial class SingleEmiter : BaseEmiter
@@ -28,7 +29,8 @@ public partial class SingleEmiter : BaseEmiter
                 if (bulletConfig.effectid > 0)
                 {
                     bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
-                    TimeDriver.instance.setTimeOut(() =>
+
+                    Action cb = () =>
                     {
                         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                         {
@@ -37,7 +39,14 @@ public partial class SingleEmiter : BaseEmiter
                             pos = firePos,
                             bulletEffectSerialId = bulletEffectSerialId,
                         });
-                    }, (int)(bulletConfig.casttime * 1000));
+                    };
+                    if (bulletConfig.casttime > 0) {
+                        TimeDriver.instance.setTimeOut(cb, (int)(bulletConfig.casttime * 1000));
+                    }
+                    else
+                    {
+                        cb.Invoke();
+                    }
                 }
             }
             curNum += 1;
