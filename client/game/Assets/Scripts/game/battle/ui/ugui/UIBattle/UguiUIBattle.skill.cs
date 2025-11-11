@@ -71,6 +71,15 @@ public partial class UguiUIBattle : MonoBehaviour
         
         skillHeroList.clear();
         skillHeroList = null;
+
+        foreach (var itemSkill in skillMap)
+        {
+            if (itemSkill.newEffectObj != null)
+            {
+                Destroy(itemSkill.newEffectObj);
+            }
+        }
+        
         skillMap.clear();
     }
 }

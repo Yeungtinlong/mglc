@@ -10,6 +10,13 @@ public class UguiBattleItemSkill : MonoBehaviour
     [Tooltip("进度")]
     public Image proImg;
 
+    [Tooltip("特效")]
+    public GameObject effectObjPos;
+
+    // 特效对象
+    [HideInInspector]
+    public GameObject newEffectObj;
+    
     [HideInInspector]
     public int heroId;
     
@@ -44,7 +51,32 @@ public class UguiBattleItemSkill : MonoBehaviour
         proImg.fillAmount = rageVal / (float)GConstant.RageMax;
         if (rageVal >= GConstant.RageMax)
         {
-                
+            if (newEffectObj == null)
+            {
+                BattleUIManager.instance.loadPrefab(ConstantUtils.effectHeroSkill, prefabObj =>
+                {
+                    if (newEffectObj == null)
+                    {
+                        newEffectObj = Instantiate(prefabObj, effectObjPos.transform);
+                        newEffectObj.transform.localScale = new Vector3(100, 100, 100);
+                        var effectUI = newEffectObj.GetComponent<EffectUI>();
+                        if (effectUI == null)
+                        {
+                            effectUI = newEffectObj.AddComponent<EffectUI>();
+                        }
+                        effectUI.init();
+                        newEffectObj.SetActive(true);
+                    }
+                });    
+            }
+            else
+            {
+                newEffectObj.SetActive(true);
+            }
+        }
+        else if (newEffectObj != null)
+        {
+            newEffectObj.SetActive(false);
         }
     }
 
@@ -65,6 +97,13 @@ public class UguiBattleItemSkill : MonoBehaviour
                 type = Scene2UIType.tips,
                 msg = GLanguageConfig.getText(param.castSkillTips)
             });
+        }
+        else
+        {
+            if (newEffectObj != null)
+            {
+                newEffectObj.SetActive(false);
+            }
         }
     }
 }

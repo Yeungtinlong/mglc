@@ -148,5 +148,10 @@ public class ConstantUtils
     public static readonly int idleLeft = Animator.StringToHash("idle_left");
     public static readonly int idleRight = Animator.StringToHash("idle_right");
     #endregion
-    
+
+
+    #region 特效
+    // 英雄大招可释放
+    public static string effectHeroSkill = "effect/Prefab/1403001.prefab";
+    #endregion
 }
