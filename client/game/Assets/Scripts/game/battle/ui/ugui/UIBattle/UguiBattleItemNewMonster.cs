@@ -18,7 +18,7 @@ public class UguiBattleItemNewMonster : MonoBehaviour
     {
         this.monsterId = monsterId;
         var modelConfig = GModelConfig.getG(GMonsterConfig.getG(monsterId).model);
-        AssetControl.loadVersionAsset(modelConfig.icon1, (isSuccess, errorInfo, obj) =>
+        AssetControl.loadVersionAsset(modelConfig.icon, (isSuccess, errorInfo, obj) =>
         {
             if (!isSuccess || obj == null)
             {
