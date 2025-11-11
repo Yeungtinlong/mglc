@@ -31,7 +31,7 @@ public static partial class UserSystemUtils
         {
             var heroId = 2;
             var heroItemData = getHeroItemData(heroId);
-            heroItemData.pos = 2; 
+            heroItemData.pos = 3; 
         }
     }
 
