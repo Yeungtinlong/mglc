@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334" pivot="0.5,0.5" designImage="ui://jnq181g9mlwwv">
   <displayList>
-    <image id="n0_gaj6" name="n0" src="gaj61" fileName="textures/bg_mdh.png" xy="0,-164" size="750,1667">
+    <image id="n0_gaj6" name="n0" src="gaj61" fileName="textures/bg_mdh.png" xy="0,-166" size="750,1667">
       <relation target="" sidePair="middle-middle%"/>
     </image>
     <component id="n1_gaj6" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="43,19" group="n19_rdox"/>
