@@ -16,11 +16,11 @@ public partial class ItemMainLevelRewardInfoLogic : ItemLogic
         model.rewardInfoList.itemRenderer = (index, item) =>
         {
             var rewardConfig = GRewardConfig.getG(rewardArr[index]);
-            var itemConfig = GItemConfig.getG(rewardConfig.pack[0][0]);
+            var itemConfig = GItemConfig.getG(rewardConfig.packShow[0][0]);
             var itemReward = item as ItemReward;
             itemReward.iconLoader.url = itemConfig.icon1;
             itemReward.bgLoader.url = GQualityConfig.getG(itemConfig.quality).boxPath;
-            itemReward.numLb.text = rewardConfig.pack[0][1].ToString();
+            itemReward.numLb.text = rewardConfig.packShow[0][1].ToString();
         };
         model.rewardInfoList.numItems = rewardArr.Length;
         model.rewardInfoList.ResizeToFit();

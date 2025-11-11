@@ -81,4 +81,9 @@ public class EnumSysEvent
     /// 关卡前往
     /// </summary>
     public const int battleLevelGo = 10015;
+
+    /// <summary>
+    /// 战斗结果
+    /// </summary>
+    public const int battleResult = 10016;
 }

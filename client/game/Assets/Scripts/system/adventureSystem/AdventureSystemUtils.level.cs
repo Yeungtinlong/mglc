@@ -136,4 +136,28 @@ public static partial class AdventureSystemUtils
         }
         return GConstant.StarLevel[2][1];
     }
+
+    /// <summary>
+    /// 关卡战斗结果
+    /// </summary>
+    public static void levelBattleResult()
+    {
+        var levelId = Math.Min(curLevelId, nextLevelId);
+        if (levelId >= maxLevelId)
+        {
+            return;
+        }
+
+        var star = DYBattleData.shareData().starCount;
+        var levelData = getLevelItemDataOrCreate(levelId);
+        levelData.star = star;
+        
+        // 更新星星总数
+        updateTotalStarCount(star);
+        
+        updateNextLevel(levelId);
+        curLevelId = nextLevelId;
+        
+        UserSystemUtils.initMainRedPoint();
+    }
 }

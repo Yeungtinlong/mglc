@@ -38,4 +38,14 @@ public partial class AdventureSystem
     public void onLevelBattleExit(EventBattleLevelExitData evt)
     {
     }
+    
+    /// <summary>
+    /// 战斗退出
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onBattleResult(EventBattleResultData evt)
+    {
+        AdventureSystemUtils.levelBattleResult();
+    }
 }

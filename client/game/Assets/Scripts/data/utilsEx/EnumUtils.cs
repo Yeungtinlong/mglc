@@ -54,6 +54,16 @@ public class EnumBattleMode
 
     // 关卡
     public const int level = 1;
+
+    /// <summary>
+    /// 是否关卡模式
+    /// </summary>
+    /// <param name="mode"></param>
+    /// <returns></returns>
+    public static bool isLevel(int mode)
+    {
+        return mode == level;
+    }
 }
 
 /// <summary>
