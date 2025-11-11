@@ -46,4 +46,13 @@ public partial class LayerMainLogic : BaseLogic
             refreshChapterUI();
         }
     }
+
+    [BindSysEvent]
+    public void onBattleResult(EventBattleResultData evt)
+    {
+        if (EnumBattleMode.isLevel(evt.mode))
+        {
+            refreshChapterUI();
+        }
+    }
 }

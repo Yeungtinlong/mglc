@@ -61,6 +61,10 @@
         {
             "key" : "battleLevelGo",
             "des" : "关卡前往"
+        },
+        {
+            "key" : "battleResult",
+            "des" : "战斗结果"
         }
     ]
 }

@@ -69,7 +69,11 @@ public partial class BoardBattleWinLogic : BaseLogic
             rewardEvt.rewardList = rewardList;
             rewardEvt.dispatch();
         }
-            
+           
+        var resultEvt = EventBattleResultData.create();
+        resultEvt.mode = EnumBattleMode.level;
+        resultEvt.dispatch();
+        
         dispose();
             
         UIBattleNewLogic.logic.exitBattle();
