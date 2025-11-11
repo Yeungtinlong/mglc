@@ -73,6 +73,13 @@ public partial class UIBattleNewLogic : BaseLogic
         {
             BoardBattleReliveLogic.show();
         }
+        else if (param.type == Scene2UIType.showTurretInfo) // 显示炮台信息 
+        {
+            BoardTurretInfoLogic.show(new BoardTurretInfoData()
+            {
+                turretId = param.id
+            });
+        }
     }
 
     /// <summary>

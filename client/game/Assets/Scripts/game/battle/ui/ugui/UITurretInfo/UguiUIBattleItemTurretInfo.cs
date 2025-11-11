@@ -9,6 +9,9 @@ public class UguiUIBattleItemTurretInfo : MonoBehaviour
     [Tooltip("射程")]
     public Image rangeImg;
 
+    [HideInInspector]
+    public int turretId;
+    
     /// <summary>
     /// 信息按钮
     /// </summary>
@@ -16,8 +19,8 @@ public class UguiUIBattleItemTurretInfo : MonoBehaviour
     {
         DYBattleData.shareData().updateScene2UIType(new Scene2UIParam()
         {
-            type = Scene2UIType.tips,
-            msg = "按钮被点击了"
+            type = Scene2UIType.showTurretInfo,
+            id = turretId,
         });
     }
 
@@ -26,6 +29,7 @@ public class UguiUIBattleItemTurretInfo : MonoBehaviour
     /// </summary>
     public void showInfo(int turretId)
     {
+        this.turretId = turretId;
         rangeImg.gameObject.SetActive(false);
     }
 }
