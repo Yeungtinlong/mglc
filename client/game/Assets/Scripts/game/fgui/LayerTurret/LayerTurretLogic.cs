@@ -36,7 +36,7 @@ public partial class LayerTurretLogic : BaseLogic
             var modelConfig = GModelConfig.getG(turretConfig.model);
             var itemTurretData = UserSystemUtils.getTurretItemData(turretConfig.id);
             var itemTurret = item as ItemTurret;
-            itemTurret.iconLoader.url = modelConfig.icon;
+            itemTurret.iconLoader.url = modelConfig.icon1;
             itemTurret.levelLb.text = ConstantUtils.turretLevelTxt;
             itemTurret.levelLb.setTextParams(itemTurretData.level.ToString());
             itemTurret.stateController.selectedIndex = 1;
