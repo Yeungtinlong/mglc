@@ -173,7 +173,10 @@ public partial class SingleEmiter : BaseEmiter
         overNum = 0;
         if (skillObj != null)
         {
-            num = GBattleEmiterConfig.getG(skillObj.emiter.id).num + unit.bulletNum;
+            if (skillObj.emiter != null)
+            {
+                num = GBattleEmiterConfig.getG(skillObj.emiter.id).num + unit.bulletNum;    
+            }
         }
     }
 }

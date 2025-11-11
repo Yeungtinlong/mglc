@@ -89,6 +89,15 @@ public partial class UguiUIBattle : MonoBehaviour
             type = Scene2BattleType.skillAutoCast,
             isSkillAutoCast = autoBtn.isOn,
         });
+
+        if (autoBtn.isOn)
+        {
+            TopTextInfoLogic.show(GLanguageConfig.getText("dazhaozidongkq"));
+        }
+        else
+        {
+            TopTextInfoLogic.show(GLanguageConfig.getText("dazhaozidonggb"));
+        }
     }
 
     /// <summary>
