@@ -30,6 +30,18 @@ public class HeroUnitData
 
     // 增加子弹数
     public int bulletNum;
+
+    // 射程增加
+    public float rangeAddVal;
+
+    // 基座伤害加成
+    public float pedestalDamageVal;
+
+    // 基座射程加成
+    public float pedetalRangeAddVal;
+
+    // 基座攻速加成
+    public float pedestalSpeedVal;
     
     /// <summary>
     /// 加怒气值

@@ -100,7 +100,7 @@ public partial class BaseUnit : IPoolObject
     public int cdAddCount => heroData == null ? 0 : heroData.ctAddCount;
     
     // 伤害加成
-    public float damageAddVal => heroData == null ? 0 : heroData.damageAddVal;
+    public float damageAddVal => heroData == null ? 0 : heroData.damageAddVal + heroData.pedestalDamageVal;
     
     // 增加子弹数
     public int bulletNum => heroData == null ? 0 : heroData.bulletNum;
