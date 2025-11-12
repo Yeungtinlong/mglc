@@ -262,7 +262,11 @@ public partial class BattleUnitUtils
             foreach (var attr in cardConfig.attribute)
             {
                 var cardType = attr[0];
-                if (cardType == CardAddType.damage)
+                if (cardType == CardAddType.digest)
+                {
+                    handleTurretDigest(cardConfig.turret);
+                }
+                else if (cardType == CardAddType.damage)
                 {
                     handleTurretCardDamage(cardConfig.turret);
                 }
@@ -278,14 +282,34 @@ public partial class BattleUnitUtils
                 {
                     handleTurretCardBs2(cardId, cardConfig.turret);
                 }
-                else if (cardType == CardAddType.range)
+                else if (cardType == CardAddType.range) // 射程
                 {
-                    
+                    handleTurretRange(cardConfig.turret);
                 }
                 else if (cardType == CardAddType.bulletNum) // 子弹数
                 {
                     handleTurretBulletNum(cardConfig.turret);
                 }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 消化加速
+    /// </summary>
+    /// <param name="turretType"></param>
+    public static void handleTurretDigest(int turretType)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+        
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType && kv.Value.bxgUnitData != null)
+            {
+                kv.Value.bxgUnitData.digestAddSpeed = itemData.digestAddVal;
             }
         }
     }
@@ -372,6 +396,26 @@ public partial class BattleUnitUtils
                     id = cardId,
                     serialId = unitSerialId 
                 });
+            }
+        }
+    }
+
+    /// <summary>
+    /// 射程增加
+    /// </summary>
+    /// <param name="turretType"></param>
+    public static void handleTurretRange(int turretType)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+        
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                kv.Value.heroData.rangeAddVal = itemData.rangeVal;
             }
         }
     }

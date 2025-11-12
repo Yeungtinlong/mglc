@@ -26,6 +26,12 @@ public class TurretBxgUnitData
     
     // 所属单位
     public BaseUnit unit;
+
+    // 消化加速
+    public float digestAddSpeed;
+    
+    // 灵魂球数
+    public int soulNum;
     
     /// <summary>
     /// 是否可吞噬
@@ -109,6 +115,10 @@ public class TurretBxgUnitData
     /// <param name="delay"></param>
     public void eatItemUpdate(float delay)
     {
+        if (digestAddSpeed > 0)
+        {
+            delay *= (1 + digestAddSpeed);
+        }
         for (int i = eatItemList.size() - 1; i >= 0; i--)
         {
             TurretBxgEatItemData item = eatItemList.get(i);
@@ -117,7 +127,7 @@ public class TurretBxgUnitData
             {
                 eatItemList.remove(i);
                 
-                BattleManager.instance.damageManager.eatOver(item.unit);
+                BattleManager.instance.damageManager.eatOver(unit,item.unit);
             }
         }
     }

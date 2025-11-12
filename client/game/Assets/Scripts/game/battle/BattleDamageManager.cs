@@ -240,16 +240,6 @@ public class BattleDamageManager
             {
                 type = Battle2SceneType.refreshMonsterNum,
             });
-
-            // 灵魂球
-            if (defUnit.soulNum > 0)
-            {
-                DYBattleData.shareData().soulBallNum += defUnit.soulNum;
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                {
-                    type = Battle2SceneType.refreshRes,
-                });
-            }
         }
     }
     
@@ -286,14 +276,24 @@ public class BattleDamageManager
     /// 吞噬结束
     /// </summary>
     /// <param name="eatUnit"></param>
-    public void eatOver(BaseUnit eatUnit)
+    public void eatOver(BaseUnit unit, BaseUnit eatUnit)
     {
+        // 灵魂球
+        var soulNum = eatUnit.soulNum + 1;
+        soulNum += unit.bxgUnitData.soulNum;
+        
+        DYBattleData.shareData().soulBallNum += soulNum;
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.refreshRes,
+        });
+        
         eatUnit.canDestroy = true;
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
             type = Battle2SceneType.showSoulNum,
             pos = eatUnit.posVec,
-            soulNum = eatUnit.soulNum + 1,
+            soulNum = soulNum,
         });
     }
 }

@@ -326,6 +326,11 @@ public partial class BaseUnit
         var timePass = delay;
         if (skillObj.cooldown > 0)
         {
+            if (heroData != null && heroData.pedestalSpeedVal > 0)
+            {
+                timePass *= (1 + heroData.pedestalSpeedVal);
+            }
+            
             // 被动/大招释放中，CD不走
             var isCd = heroData == null || (!heroData.isBdCasting() && !heroData.isDzCasting());
             

@@ -84,6 +84,29 @@ public partial class BattleUnitUtils
             }
         }
 
+        // 炮台基座加成
+        var level = DYBattleData.shareData().level;
+        if (GLevelPresetConfigEx.presetMap.tryGetValue(level, out var presetMap))
+        {
+            if (presetMap.tryGetValue(param.id, out var presetConfig))
+            {
+                var addType = presetConfig.buff[0];
+                var addVal = presetConfig.buff[2] / 100F;
+                if (addType == 1) // 攻速
+                {
+                    unit.heroData.pedestalSpeedVal = addVal;
+                }
+                else if (addType == 2) // 射程
+                {
+                    unit.heroData.pedetalRangeAddVal = addVal;
+                }
+                else if (addType == 3) // 伤害
+                {
+                    unit.heroData.pedestalDamageVal = addVal;
+                }
+            }
+        }
+        
         return unit;
     }
     
