@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// 炮台--鬼蛛巢穴
 /// </summary>
-public partial class SingleEmiter : BaseEmiter
+public partial class SingleEmiter
 {
     /// <summary>
     /// 鬼蛛巢穴技能施法完成

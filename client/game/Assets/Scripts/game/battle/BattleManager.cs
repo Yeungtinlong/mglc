@@ -114,6 +114,8 @@ public partial class BattleManager
             stationManager?.onUpdate(delay);
             damageManager?.onUpdate(delay);
             rageTextManager?.onUpdate(delay);
+            // 特效
+            effectUpdate(delay);
         }
     }
 
@@ -181,6 +183,7 @@ public partial class BattleManager
             battleHandle.dispose();
             battleHandle = null;
         }
+        effectDestoryBattle();
         
         // 英雄单位
         heroUnitManager.clear();

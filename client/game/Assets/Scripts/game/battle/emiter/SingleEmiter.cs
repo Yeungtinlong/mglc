@@ -24,30 +24,7 @@ public partial class SingleEmiter : BaseEmiter
         {
             if (curNum == 0)
             {
-                // 子弹发射特效
-                var bulletConfig = GBattleBulletConfig.getG(bulletId);
-                if (bulletConfig.effectid > 0)
-                {
-                    bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
-
-                    Action cb = () =>
-                    {
-                        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                        {
-                            type = Battle2SceneType.fireBulletEffect,
-                            bulletId = bulletId,
-                            pos = firePos,
-                            bulletEffectSerialId = bulletEffectSerialId,
-                        });
-                    };
-                    if (bulletConfig.casttime > 0) {
-                        TimeDriver.instance.setTimeOut(cb, (int)(bulletConfig.casttime * 1000));
-                    }
-                    else
-                    {
-                        cb.Invoke();
-                    }
-                }
+                bulletFireEffect();
             }
             curNum += 1;
             nextFireTime = fireRate;
@@ -139,6 +116,26 @@ public partial class SingleEmiter : BaseEmiter
     }
 
     /// <summary>
+    /// 子弹发射特效
+    /// </summary>
+    public void bulletFireEffect()
+    {
+        // 子弹发射特效
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        if (bulletConfig.effectid > 0)
+        {
+            if (unit.isHeroGl)
+            {
+                glBulletFireEffect(bulletConfig);
+                return;
+            }
+
+            bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
+            bulletFireEffect(bulletEffectSerialId, bulletConfig);
+        }
+    }
+    
+    /// <summary>
     /// 子弹完成回调
     /// </summary>
     public void bulletOverCb()
@@ -178,5 +175,7 @@ public partial class SingleEmiter : BaseEmiter
                 num = GBattleEmiterConfig.getG(skillObj.emiter.id).num + unit.bulletNum;    
             }
         }
+
+        resetHeroGlData();
     }
 }

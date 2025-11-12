@@ -208,6 +208,11 @@ public partial class BattleUnitUtils
             atkRange = heroConfig.range,
         });
 
+        if (unit.isHeroGl)
+        {
+            unit.glUnitData = new HeroGlUnitData();
+        }
+        
         return unit;
     }
 }
