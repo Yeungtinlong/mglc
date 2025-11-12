@@ -7,6 +7,9 @@ public class LadderUI : MonoBehaviour
     [Tooltip("入口Id")]
     public int entryId;
 
+    [Tooltip("是否右梯子")]
+    public bool isRight;
+    
     // x坐标
     private float _initPosX;
 
@@ -21,7 +24,12 @@ public class LadderUI : MonoBehaviour
     /// </summary>
     public void playOpenAni()
     {
-        transform.DOMoveX(_initPosX - _offsetX, 1f);
+        var tmpOffsetX = _offsetX;
+        if (isRight)
+        {
+            tmpOffsetX = -tmpOffsetX;
+        }
+        transform.DOMoveX(_initPosX - tmpOffsetX, 1f);
     }
     
     /// <summary>
