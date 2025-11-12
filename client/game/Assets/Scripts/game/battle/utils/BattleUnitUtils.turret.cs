@@ -416,6 +416,7 @@ public partial class BattleUnitUtils
             if (kv.Value.isTurret && kv.Value.unitId == turretType)
             {
                 kv.Value.heroData.rangeAddVal = itemData.rangeVal;
+                kv.Value.dynamicData.atkRange *= (1 + kv.Value.heroData.rangeAddVal);
             }
         }
     }

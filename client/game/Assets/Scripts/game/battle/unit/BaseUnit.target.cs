@@ -77,7 +77,7 @@ public partial class BaseUnit
             
             // 在攻击范围以内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr < minDistanceSqr && distanceSqr <= dynamicData.sqrAtkRange)
+            if (distanceSqr < minDistanceSqr && distanceSqr <= sqrAtkRange)
             {
                 minDistanceSqr = distanceSqr;
                 nearestUnit = monster;
@@ -105,7 +105,7 @@ public partial class BaseUnit
             
             // 检查目标是否在攻击范围内
             float distanceSqr = (kv.Value.posVec - posVec).sqrMagnitude;
-            if (distanceSqr <= dynamicData.sqrAtkRange)
+            if (distanceSqr <= sqrAtkRange)
             {
                 tmpList.Add(kv.Value);
             }
@@ -142,7 +142,7 @@ public partial class BaseUnit
         
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > dynamicData.sqrAtkRange) continue;
+            if (distanceSqr > sqrAtkRange) continue;
         
             // 插入排序，保持距离从小到大
             int insertIndex = 0;
@@ -192,7 +192,7 @@ public partial class BaseUnit
             
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > dynamicData.sqrAtkRange) continue;
+            if (distanceSqr > sqrAtkRange) continue;
             
             // 插入排序，保持距离从大到小
             int insertIndex = 0;
@@ -241,7 +241,7 @@ public partial class BaseUnit
             {
                 // 检查目标是否在攻击范围内
                 float distanceSqr = (target.posVec - posVec).sqrMagnitude;
-                if (distanceSqr <= dynamicData.sqrAtkRange)
+                if (distanceSqr <= sqrAtkRange)
                 {
                     targetList.Add(target);
                 }
@@ -296,7 +296,7 @@ public partial class BaseUnit
         
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > dynamicData.sqrAtkRange) continue;
+            if (distanceSqr > sqrAtkRange) continue;
         
             // 按血量从高到低排序
             int insertIndex = 0;
@@ -349,7 +349,7 @@ public partial class BaseUnit
 
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > dynamicData.sqrAtkRange) continue;
+            if (distanceSqr > sqrAtkRange) continue;
 
             // 按血量从低到高排序
             int insertIndex = 0;
