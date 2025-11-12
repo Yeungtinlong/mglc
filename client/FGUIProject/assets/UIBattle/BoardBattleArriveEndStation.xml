@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="637,265" designImage="ui://6xofei9fkh1l37">
+  <displayList>
+    <image id="n0_kh1l" name="n0" src="kh1l31" fileName="textures/bg_didazdz.png" xy="-2,0" group="n6_kh1l"/>
+    <text id="n1_kh1l" name="desc1Lb" xy="208,45" pivot="0.5,0.5" size="219,58" group="n6_kh1l" font="ui://qqeb7ivjta6eeaaa33" fontSize="43" color="#361c0f" align="center" text="抵达终点站"/>
+    <text id="n2_kh1l" name="desc2Lb" xy="261,167" pivot="0.5,0.5" size="133,35" group="n6_kh1l" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#361c0f" align="center" text="逃跑：50人"/>
+    <image id="n3_kh1l" name="n3" src="kh1l33" fileName="textures/ic_jwt1.png" xy="159,125" size="325,27" group="n6_kh1l"/>
+    <image id="n4_kh1l" name="n4" src="kh1l34" fileName="textures/ic_jwt2.png" xy="159,125" group="n6_kh1l"/>
+    <image id="n5_kh1l" name="n5" src="kh1l35" fileName="textures/icon_zhibiao.png" xy="457,78" group="n6_kh1l">
+      <relation target="n3_kh1l" sidePair="left-right"/>
+    </image>
+    <group id="n6_kh1l" name="gContent" xy="-2,0" size="639,265" advanced="true"/>
+  </displayList>
+</component>

@@ -121,6 +121,18 @@ public class ConstantUtils
     public static string noAtkTargetTxt => "nomonster";
     // 恭喜获得
     public static string rewardGetTxt => "恭喜获得";
+    
+    // 抵达终点站
+    public static string arriveTxt => "抵达终点站";
+
+    // 完美通关
+    public static string perfectTxt => "完美通关";
+    
+    // 逃跑
+    public static string monsterLeftTxt => "逃跑：$1人";
+    
+    // 消灭全部敌人
+    public static string killAllMonsterTxt => "消灭全部敌人";
     #endregion
     
 

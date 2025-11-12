@@ -114,6 +114,15 @@
     <image id="kib42w" name="icon_shuaguai.png" path="/textures/"/>
     <component id="kib42x" name="ItemBattleReliveBtn.xml" path="/"/>
     <image id="ez212y" name="bg_sbdic.png" path="/textures/"/>
+    <component id="kh1l2z" name="BoardBattleArriveEndStation.xml" path="/" exported="true"/>
+    <component id="kh1l30" name="BoardBattlePerfect.xml" path="/" exported="true"/>
+    <image id="kh1l31" name="bg_didazdz.png" path="/textures/"/>
+    <image id="kh1l32" name="bg_wanmeitg.png" path="/textures/"/>
+    <image id="kh1l33" name="ic_jwt1.png" path="/textures/"/>
+    <image id="kh1l34" name="ic_jwt2.png" path="/textures/"/>
+    <image id="kh1l35" name="icon_zhibiao.png" path="/textures/"/>
+    <image id="kh1l36" name="完美.png" path="/textures/"/>
+    <image id="kh1l37" name="抵达.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

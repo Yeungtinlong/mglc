@@ -13,10 +13,20 @@ public class SceneBattleEndStateObj : BaseUIBattleStateObj
         // 胜利
         if (dyBattleData.battleResult == 1)
         {
-            dyBattleData.scene2UIAction?.Invoke(new Scene2UIParam()
+            if (dyBattleData.starCount >= 3)
             {
-                type = Scene2UIType.showBattleWin
-            });            
+                dyBattleData.scene2UIAction?.Invoke(new Scene2UIParam()
+                {
+                    type = Scene2UIType.showPerfeceWin
+                });    
+            }
+            else
+            {
+                dyBattleData.scene2UIAction?.Invoke(new Scene2UIParam()
+                {
+                    type = Scene2UIType.showArriveWin
+                });  
+            }         
         }
         else if (dyBattleData.battleResult == 2) // 失败
         {

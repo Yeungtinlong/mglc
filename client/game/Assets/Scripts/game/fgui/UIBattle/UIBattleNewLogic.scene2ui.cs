@@ -80,6 +80,14 @@ public partial class UIBattleNewLogic : BaseLogic
                 turretId = param.id
             });
         }
+        else if (param.type == Scene2UIType.showPerfeceWin) // 完美通关
+        {
+            BoardBattlePerfectLogic.show();
+        }
+        else if (param.type == Scene2UIType.showArriveWin) // 抵达终点站
+        {
+            BoardBattleArriveEndStationLogic.show();
+        }
     }
 
     /// <summary>

@@ -20,7 +20,7 @@ public class BattleEndStateObj : BaseBattleStateObj
         if (battleData.battleResult == 1)
         {
             battleData.rewardList = AdventureSystemUtils.getLevelWinReward(DYBattleData.shareData().level);
-            battleData.starCount = AdventureSystemUtils.getLevelBattleStarCount();    
+            battleData.starCount = AdventureSystemUtils.getLevelBattleStarCount();   
         }
         else if (battleData.battleResult == 2) // 失败
         {

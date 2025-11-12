@@ -75,6 +75,12 @@ public class Scene2UIType
 
     // 显示炮塔信息
     public const int showTurretInfo = 16;
+    
+    // 显示完美通关
+    public const int showPerfeceWin = 17;
+    
+    // 显示抵达终点站
+    public const int showArriveWin = 18;
 }
 
 /// <summary>
