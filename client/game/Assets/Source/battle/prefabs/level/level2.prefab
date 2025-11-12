@@ -1935,7 +1935,7 @@ PrefabInstance:
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.369
+      value: -1.527
       objectReference: {fileID: 0}
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
@@ -10956,7 +10956,7 @@ PrefabInstance:
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.46
+      value: 3.611
       objectReference: {fileID: 0}
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
@@ -18317,7 +18317,7 @@ PrefabInstance:
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.38
+      value: -1.538
       objectReference: {fileID: 0}
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
@@ -18831,7 +18831,7 @@ PrefabInstance:
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.44
+      value: 3.598
       objectReference: {fileID: 0}
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
@@ -26160,7 +26160,7 @@ PrefabInstance:
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.401
+      value: -1.523
       objectReference: {fileID: 0}
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
@@ -29355,7 +29355,7 @@ PrefabInstance:
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.44
+      value: 3.605
       objectReference: {fileID: 0}
     - target: {fileID: 5880600382315343129, guid: a97bd2c3944304f5eb2467daae1a478e,
         type: 3}
