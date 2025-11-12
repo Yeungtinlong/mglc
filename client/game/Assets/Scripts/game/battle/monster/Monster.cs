@@ -233,6 +233,10 @@ public partial class Monster : MonoBehaviour
     public void playIdleAni()
     {
         int targetAnimation = ConstantUtils.idleRight;
+        if (_dir == PathPosDir.LEFT)
+        {
+            targetAnimation = ConstantUtils.idleLeft;
+        }
         _animator.CrossFade(targetAnimation, 0F);
     }
     
