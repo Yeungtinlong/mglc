@@ -12,7 +12,11 @@ public class SceneBattleInStateObj : BaseUIBattleStateObj
         {
             type = Scene2UIType.showBattleUI
         });
-        MainC.audio.playMusic(ConstantUtils.bgmBattleMusic, true);
+
+        if (BattleUIManager.instance.stateHelper.lastState == EnumBattleState.beginBattle)
+        {
+            MainC.audio.playMusic(ConstantUtils.bgmBattleMusic, true);
+        }
     }
 
     public override void onUpdate(int dt)
