@@ -30,9 +30,10 @@ public partial class BoardTicketBuyLogic : BaseLogic
     
         var shopItemData = UserSystemUtils.getShopItemData(shopConfig.id);
         var rewardConfig = GRewardConfig.getG(shopConfig.reward);
-        model.iconLoader.url = GItemConfig.getG(rewardConfig.pack[0][0]).icon;
+        var itemConfig = GItemConfig.getG(rewardConfig.pack[0][0]);
+        model.iconLoader.url = itemConfig.icon;
         model.numLb.text = rewardConfig.pack[0][1].ToString();
-
+        
         var selectIndex = 3;
         if (shopConfig.share == 1)
         {
@@ -78,7 +79,8 @@ public partial class BoardTicketBuyLogic : BaseLogic
             shopBuy(shopConfig);
         });
 
-        model.titleLb.text = GLanguageConfig.getText(GItemConfig.getG(rewardConfig.pack[0][0]).name);
+        model.titleLb.text = GLanguageConfig.getText(itemConfig.name);
+        model.descLb.text = GLanguageConfig.getText(itemConfig.desc);
     }
     
     /// <summary>
@@ -94,6 +96,10 @@ public partial class BoardTicketBuyLogic : BaseLogic
         {
             if (shopEvt.code == ErrorCode.ERROR_CODE_OK)
             {
+                BoardRewardGetLogic.show(new BoardRewardGetData()
+                {
+                    rewardList = shopEvt.rewardList,
+                });
                 refreshUI();
             }
             else

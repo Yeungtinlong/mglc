@@ -3,7 +3,7 @@
   <displayList>
     <image id="n1_jyub" name="n1" src="jyub3" fileName="textures/bg_gxhdbg.png" xy="-69,55" size="713,324"/>
     <image id="n0_jyub" name="n0" src="jyub2" fileName="textures/bg_gxhd.png" xy="2,6"/>
-    <list id="n4_jyub" name="rewardList" xy="42,118" size="480,238" layout="flow_hz" overflow="scroll" lineGap="22" colGap="20" defaultItem="ui://qqeb7ivjkeruoy1ols" autoClearItems="true">
+    <list id="n4_jyub" name="rewardList" xy="42,113" size="480,238" layout="flow_hz" overflow="scroll" lineGap="22" colGap="20" defaultItem="ui://qqeb7ivjkeruoy1ols" align="center" vAlign="middle" autoClearItems="true">
       <item/>
       <item/>
       <item/>
