@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class BaseEmiter : IEmiter
 {
@@ -115,5 +117,29 @@ public class BaseEmiter : IEmiter
     public static Vector2 randomDir()
     {
         return Random.insideUnitCircle.normalized;
+    }
+
+    /// <summary>
+    /// 子弹发射特效
+    /// </summary>
+    public void bulletFireEffect(int effectSerialId, GBattleBulletConfig bulletConfig)
+    {
+        Action cb = () =>
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.fireBulletEffect,
+                bulletId = bulletId,
+                pos = firePos,
+                bulletEffectSerialId = effectSerialId,
+            });
+        };
+        if (bulletConfig.casttime > 0) {
+            TimeDriver.instance.setTimeOut(cb, (int)(bulletConfig.casttime * 1000));
+        }
+        else
+        {
+            cb.Invoke();
+        }
     }
 }

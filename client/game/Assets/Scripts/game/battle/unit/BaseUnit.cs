@@ -52,6 +52,9 @@ public partial class BaseUnit : IPoolObject
     
     // 鬼蛛巢穴
     public TurretGzcxUnitData gzcxUnitData;
+
+    // 鬼脸
+    public HeroGlUnitData glUnitData;
     
     // 是否死亡
     public bool isDie
@@ -95,6 +98,9 @@ public partial class BaseUnit : IPoolObject
 
     // 是否鬼蛛巢穴
     public bool isTurretGzcx => isTurret && unitId == TurretType.gzcx;
+
+    // 是否鬼脸
+    public bool isHeroGl => isHero && unitId == HeroType.gl;
     
     // 穿透加成
     public int cdAddCount => heroData == null ? 0 : heroData.ctAddCount;

@@ -308,9 +308,18 @@ public partial class BaseUnit
             }
         }
         
-        if (heroData != null)
+        if (heroData != null && heroData.hitSkillObj != null)
         {
-            heroData.hitSkillObj?.emiter?.update(timePass);
+            heroData.hitSkillObj.emiter?.update(timePass);
+        }
+
+        // 鬼脸
+        if (glUnitData != null)
+        {
+            foreach (var skillObj in glUnitData.hitSkillObjList)
+            {
+                skillObj?.emiter?.update(timePass);
+            }
         }
         
         turretSkillUpdate(delay);

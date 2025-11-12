@@ -24,6 +24,9 @@ public class GldzEmitItemData : EmitItemData
     // 弧度是否向左
     public bool isArcLeft;
     
+    // 是否停留
+    public bool isStay;
+    
     // 是否去
     public bool isGo;
     
@@ -52,10 +55,16 @@ public class GldzEmitItemData : EmitItemData
 
         damageUnitMap.clear();
         isGo = true;
+        isStay = false;
     }
 
     public override void handleTarget(float delay)
     {
+        if (isStay)
+        {
+            return;
+        }
+        
         if (!isGo)
         {
             base.handleTarget(delay);
@@ -107,6 +116,11 @@ public class GldzEmitItemData : EmitItemData
     /// </summary>
     public void checkDamage()
     {
+        if (isStay)
+        {
+            return;
+        }
+        
         // 对经过的怪造成伤害
         var unitMap = BattleManager.instance.getAllMonsterUnit();
         foreach (var pair in unitMap)
@@ -166,27 +180,52 @@ public class GldzEmitItemData : EmitItemData
         {
             canDestroy = true;
             
-            sourceUnit.heroData.glDzBulletCount += 1;
-            if (sourceUnit.heroData.glDzBulletCount >= sourceUnit.heroData.glDzMaxBulletCount)
+            sourceUnit.glUnitData.dzBulletCount += 1;
+            if (sourceUnit.glUnitData.dzBulletCount >= sourceUnit.glUnitData.dzMaxBulletCount)
             {
                 checkSkillCastOver();
-                        
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+
+                if (sourceUnit.glUnitData.bulletFireEffectId > 0)
                 {
-                    type = Battle2SceneType.destroyBulletEffect,
-                    bulletEffectSerialId = bulletEffectSerialId,
-                });    
+                    BattleManager.instance.updateEffectToDestory(sourceUnit.glUnitData.bulletFireEffectId);
+                    sourceUnit.glUnitData.bulletFireEffectId = 0;
+                }   
             }
 
             return;
+        }
+
+        // 命中技能
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        if (bulletConfig.skillid > 0)
+        {
+            if (sourceUnit != null)
+            {
+                var skillList = sourceUnit.glUnitData.hitSkillObjList;
+                if (skillList.Count == 0)
+                {
+                    for (int i = 0; i < sourceUnit.glUnitData.dzMaxBulletCount; i++)
+                    {
+                        sourceUnit.learnHeroBulletHitSkill(bulletConfig.skillid);
+                        skillList.add(sourceUnit.heroData.hitSkillObj);
+                        sourceUnit.heroData.hitSkillObj = null;
+                    }
+                }
+                var emiter = skillList[bulletNum - 1].emiter as DamageRangeEmiter;
+                emiter.emitOverCb = () =>
+                {
+                    isStay = false;
+                };
+                emiter.pos = itemPos;
+                emiter.resetData();
+            }
         }
         
         trackTargetUnit = sourceUnit;
         targetPos = sourceUnit.posVec;
         speed = GBattleBulletConfig.getG(bulletId).speed1;
         isGo = false;
-
-        sourceUnit.heroData.glDzBulletCount = 0;
+        isStay = true;
     }
     
     /// <summary>
@@ -194,10 +233,7 @@ public class GldzEmitItemData : EmitItemData
     /// </summary>
     public override void checkSkillCastOver()
     {
-        if (skillObj != null && BattleSkillCastOverType.isHxBulletArrive(skillObj.skillConfig.castOverType))
-        {
-            skillObj.castOver();
-        }
+        skillObj.castOver();
     }
 
     public override void checkScreenBounds()

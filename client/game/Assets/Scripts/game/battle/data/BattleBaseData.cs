@@ -7,6 +7,17 @@ public class BattleBaseData
 {
 }
 
+public class HeroType
+{
+    public const int none = 0;
+    
+    // 聂小倩
+    public const int nxq = 1;
+    
+    // 鬼脸
+    public const int gl = 2;
+}
+
 /// <summary>
 /// 炮塔类型
 /// </summary>
@@ -720,4 +731,16 @@ public class CardUseParam
 
     // 变身
     public bool isUseBs2 = true;
+}
+
+public class BattleEffectData
+{
+    // 特效Id
+    public int serialId;
+
+    // 特效到期时间
+    public float expireTime;
+    
+    // 特效持续时间
+    public const float effectMaxTime = 10F;
 }
