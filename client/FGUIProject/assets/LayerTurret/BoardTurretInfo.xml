@@ -9,7 +9,7 @@
     <text id="n3_kh1l" name="titleLb" xy="263,35" pivot="0.5,0.5" size="70,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="钻石"/>
     <image id="n4_kh1l" name="n4" src="kh1lc" fileName="textures/bg_fyt.png" xy="56,112"/>
     <loader id="n5_kh1l" name="iconLoader" xy="44,82" size="195,195" url="ui://17jkdhz6kh1ld" fill="scaleFree" clearOnPublish="true"/>
-    <text id="n6_kh1l" name="levelLb" xy="123,244" pivot="0.5,0.5" size="33,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="13"/>
+    <text id="n6_kh1l" name="levelLb" xy="123,244" pivot="0.5,0.5" size="33,35" visible="false" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="13"/>
     <list id="n9_kh1l" name="descList" xy="236,98" size="317,48" layout="row" colGap="-2" defaultItem="ui://17jkdhz6kh1lg" autoClearItems="true">
       <item/>
       <item/>

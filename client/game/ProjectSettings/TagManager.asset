@@ -68,6 +68,9 @@ TagManager:
   - name: unit
     uniqueID: 224129337
     locked: 0
+  - name: TrainFence
+    uniqueID: 4047313573
+    locked: 0
   - name: hpBar
     uniqueID: 3174291955
     locked: 0
