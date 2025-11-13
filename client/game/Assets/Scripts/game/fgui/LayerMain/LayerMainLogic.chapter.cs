@@ -183,10 +183,25 @@ public partial class LayerMainLogic
                         var chapterEvt = EventChapterData.create();
                         chapterEvt.type = chapterEvt.receiveLevelRewardType();
                         chapterEvt.level = level;
-                        chapterEvt.dispatch(refreshChapterUI);
-                    }
-                    else
-                    {
+                        chapterEvt.dispatch(() =>
+                        {
+                            if (chapterEvt.code == ErrorCode.ERROR_CODE_OK)
+                            {
+                                refreshChapterUI();
+
+                                if (chapterEvt.rewardList.Count > 0)
+                                {
+                                    BoardRewardGetLogic.show(new BoardRewardGetData()
+                                    {
+                                        rewardList = chapterEvt.rewardList
+                                    });    
+                                }
+                            }
+                            else
+                            {
+                                TopTextInfoLogic.show(chapterEvt.message);
+                            }
+                        });
                     }
                 }
                 else // 未通过
