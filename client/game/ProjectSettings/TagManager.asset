@@ -62,6 +62,9 @@ TagManager:
   - name: UITurretInfo
     uniqueID: 3060369801
     locked: 0
+  - name: EffectUnitDown
+    uniqueID: 887459327
+    locked: 0
   - name: unit
     uniqueID: 224129337
     locked: 0
