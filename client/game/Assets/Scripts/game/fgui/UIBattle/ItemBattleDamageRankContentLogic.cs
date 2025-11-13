@@ -5,7 +5,6 @@ public partial class ItemBattleDamageRankContentLogic : ItemLogic
 {
     public override void onShow()
     {
-        model.statDescLb.text = GLanguageConfig.getText("shanghaipaihang");
     }
 
     /// <summary>

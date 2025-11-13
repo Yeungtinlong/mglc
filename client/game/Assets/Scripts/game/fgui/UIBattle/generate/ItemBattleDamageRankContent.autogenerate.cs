@@ -27,7 +27,6 @@ public class ItemBattleDamageRankContent : BaseItemModel
     }
     public ItemBattleDamageRankContentLogic logic => (ItemBattleDamageRankContentLogic) _logic;
 
-    public FGUITextField statDescLb;
     public GList rankList;
 
     public ItemBattleDamageRankContent(string subName) : base(subName)
@@ -52,8 +51,7 @@ public class ItemBattleDamageRankContent : BaseItemModel
         {
             if (subName == KEYS.none)
             {
-                statDescLb = (FGUITextField)GetChildAt(0);
-                rankList = (GList)GetChildAt(2);
+                rankList = (GList)GetChildAt(0);
             }
         }
         catch (Exception e)

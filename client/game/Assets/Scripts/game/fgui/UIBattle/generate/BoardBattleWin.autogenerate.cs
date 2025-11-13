@@ -30,6 +30,7 @@ public class BoardBattleWin : BaseModel
     public GImage star1Img;
     public GImage star2Img;
     public GImage star3Img;
+    public FGUITextField statDescLb;
     public ItemBattleDamageRankContent damageRankComp;
     public ItemBattleReward rewardComp;
     public GButton okBtn;
@@ -52,12 +53,13 @@ public class BoardBattleWin : BaseModel
                 star1Img = (GImage)GetChildAt(1);
                 star2Img = (GImage)GetChildAt(2);
                 star3Img = (GImage)GetChildAt(3);
-                damageRankComp = (ItemBattleDamageRankContent)GetChildAt(4);
-                rewardComp = (ItemBattleReward)GetChildAt(5);
-                okBtn = (GButton)GetChildAt(6);
-                shareBtn = (ItemShareBtn)GetChildAt(7);
-                leftNumLb = (FGUITextField)GetChildAt(8);
-                gShare = (GGroup)GetChildAt(9);
+                statDescLb = (FGUITextField)GetChildAt(4);
+                damageRankComp = (ItemBattleDamageRankContent)GetChildAt(6);
+                rewardComp = (ItemBattleReward)GetChildAt(7);
+                okBtn = (GButton)GetChildAt(8);
+                shareBtn = (ItemShareBtn)GetChildAt(9);
+                leftNumLb = (FGUITextField)GetChildAt(10);
+                gShare = (GGroup)GetChildAt(11);
             }
         }
         catch (Exception e)

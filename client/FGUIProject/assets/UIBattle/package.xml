@@ -123,6 +123,7 @@
     <image id="kh1l35" name="icon_zhibiao.png" path="/textures/"/>
     <image id="kh1l36" name="完美.png" path="/textures/"/>
     <image id="kh1l37" name="抵达.png" path="/textures/"/>
+    <component id="kh1l38" name="ItemBattleWinImg.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
