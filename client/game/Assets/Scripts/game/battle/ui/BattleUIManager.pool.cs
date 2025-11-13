@@ -9,6 +9,9 @@ public partial class BattleUIManager
     [Tooltip("血条对象池")]
     public BattleGameObjectPool hpPool;
     
+    [Tooltip("Boss血条对象池")]
+    public BattleGameObjectPool hpBossPool;
+    
     [Tooltip("飘字对象池")]
     public BattleGameObjectPool popupTextPool;
     
@@ -31,6 +34,21 @@ public partial class BattleUIManager
     public void backHpObj(GameObject obj)
     {
         hpPool.backToPool(obj);
+    }
+    
+    /// <summary>
+    /// Boss血条对象
+    /// </summary>
+    /// <returns></returns>
+    public GameObject getHpBossObj()
+    {
+        var hpObj = hpBossPool.getFromPool();
+        hpObj.SetActive(false);
+        return hpObj;
+    }
+    public void backHpBossObj(GameObject obj)
+    {
+        hpBossPool.backToPool(obj);
     }
     
     /// <summary>
