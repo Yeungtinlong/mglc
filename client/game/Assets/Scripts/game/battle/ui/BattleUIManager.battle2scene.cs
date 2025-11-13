@@ -148,7 +148,7 @@ public partial class BattleUIManager
             }
 
             // 创建血条
-            var hpObj = getHpObj();
+            var hpObj = monsterConfig.boss == 1 ? getHpBossObj() : getHpObj();
             var hpBarComp = hpObj.GetComponent<HpBar>();
             hpBarComp.unitSerialId = param.serialId;
             hpBarComp.setHp(param.curHp, param.maxHp);
@@ -210,7 +210,15 @@ public partial class BattleUIManager
                 // 血条
                 if (monsterComp.hpBar.gameObject)
                 {
-                    backHpObj(monsterComp.hpBar.gameObject);
+                    var monsterConfig = GMonsterConfig.getG(monsterComp.unitId);
+                    if (monsterConfig.boss == 1)
+                    {
+                        backHpBossObj(monsterComp.hpBar.gameObject);
+                    }
+                    else
+                    {
+                        backHpObj(monsterComp.hpBar.gameObject);    
+                    }
                 }
                 
                 // 惊吓
