@@ -31,10 +31,9 @@ public class BattleHeroUnitManager : BattleUnitManager
         unitProperty.id = unitParam.unitId;
         unitProperty.pkg = pkg;
         unitProperty.resourece = new UnitResource((int)pkg[GAttributeType.Hp]);
-        unitProperty.npcId = unitParam.npcType * 10000 + unitParam.unitId;
-        
         unit.unitProperty = unitProperty;
         unit.posVec = unitParam.pos;
+        unitProperty.npcId = unitParam.npcType * 10000 + unit.unitId;
         
         // 技能
         if (unitParam.skillIdList != null)
