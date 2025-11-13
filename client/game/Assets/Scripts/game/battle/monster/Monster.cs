@@ -98,7 +98,8 @@ public partial class Monster : MonoBehaviour
             var posObj = BattleUIManager.instance.trainUIManager.idObjMap[preMonsterPosId];
             if (posObj != null)
             {
-                playIdleAni();
+                var tmpDir = posObj.GetComponent<MonsterSpawnPosUI>().dir;
+                playIdleAni(tmpDir);
                 var tmpPos = posObj.transform.position;
                 transform.position = new Vector3(tmpPos.x, tmpPos.y + offsetY);
                 return;
@@ -230,10 +231,14 @@ public partial class Monster : MonoBehaviour
     /// <summary>
     /// 休闲动画
     /// </summary>
-    public void playIdleAni()
+    public void playIdleAni(PathPosDir dir = PathPosDir.NONE)
     {
         int targetAnimation = ConstantUtils.idleRight;
-        if (_dir == PathPosDir.LEFT)
+        if (dir == PathPosDir.LEFT)
+        {
+            targetAnimation = ConstantUtils.idleLeft;
+        }
+        else if (_dir == PathPosDir.LEFT)
         {
             targetAnimation = ConstantUtils.idleLeft;
         }
