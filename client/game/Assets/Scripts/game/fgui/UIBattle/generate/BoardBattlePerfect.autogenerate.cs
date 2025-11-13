@@ -28,6 +28,8 @@ public class BoardBattlePerfect : BaseModel
 
     public FGUITextField desc1Lb;
     public FGUITextField desc2Lb;
+    public GImage proImg;
+    public GImage bgImg;
     public GGroup gContent;
     public BoardBattlePerfect(string subName) : base(subName)
     {
@@ -43,6 +45,8 @@ public class BoardBattlePerfect : BaseModel
             {
                 desc1Lb = (FGUITextField)GetChildAt(1);
                 desc2Lb = (FGUITextField)GetChildAt(2);
+                proImg = (GImage)GetChildAt(3);
+                bgImg = (GImage)GetChildAt(4);
                 gContent = (GGroup)GetChildAt(6);
             }
         }
