@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="189,235">
+  <controller name="stateController" pages="0,has,1,can,2,no" selected="0">
+    <remark page="0" value="已签到"/>
+    <remark page="1" value="可签到"/>
+    <remark page="2" value="未签到"/>
+  </controller>
+  <displayList>
+    <image id="n18_kh1l" name="n18" src="kh1l7" fileName="textures/ic_lvdi.png" xy="0,0" group="n21_kh1l"/>
+    <image id="n19_kh1l" name="n19" src="kh1l8" fileName="textures/bg_klq.png" xy="60,200" group="n21_kh1l"/>
+    <text id="n20_kh1l" name="receiveLb" xy="67,202" pivot="0.5,0.5" size="55,25" group="n21_kh1l" font="ui://qqeb7ivjta6eeaaa33" fontSize="17" color="#78b155" align="center" text="可领取"/>
+    <group id="n21_kh1l" name="gCan" xy="0,0" size="189,235" advanced="true">
+      <gearDisplay controller="stateController" pages="1"/>
+    </group>
+    <image id="n13_kh1l" name="n13" src="kh1l4" fileName="textures/bg_yjdb.png" xy="15,11">
+      <gearDisplay controller="stateController" pages="0,2"/>
+    </image>
+    <text id="n14_kh1l" name="dayLb" xy="63,28" pivot="0.5,0.5" size="64,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="第1天"/>
+    <component id="n15_kh1l" name="rewardComp" src="oexvoy1om3" fileName="ItemReward@style1.xml" pkg="qqeb7ivj" xy="41,88"/>
+    <image id="n17_kh1l" name="n17" src="kh1l6" fileName="textures/ic_zhezhao.png" xy="15,11" group="n22_kh1l"/>
+    <image id="n16_kh1l" name="n16" src="kh1l5" fileName="textures/icon_duig.png" xy="132,182" group="n22_kh1l"/>
+    <group id="n22_kh1l" name="gHas" xy="15,11" size="167,213" advanced="true">
+      <gearDisplay controller="stateController" pages="0"/>
+    </group>
+  </displayList>
+</component>

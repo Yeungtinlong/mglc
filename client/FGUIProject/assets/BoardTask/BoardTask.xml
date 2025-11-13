@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="656,1009" designImage="ui://374je6k7kh1le" designImageOffsetX="-43" designImageOffsetY="-138">
+  <controller name="navController" pages="2,none,0,sign,1,task" selected="2">
+    <remark page="1" value="签到"/>
+    <remark page="2" value="任务"/>
+  </controller>
+  <displayList>
+    <image id="n1_kh1l" name="n1" src="jyuboy1oms" fileName="textures/bg_erjitk.png" pkg="qqeb7ivj" xy="25,23"/>
+    <text id="n6_kh1l" name="titleLb" xy="293,34" pivot="0.5,0.5" size="78,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="签到"/>
+    <image id="n2_kh1l" name="n2" src="rf5qoy1omx" fileName="textures/bg_2j_1.png" pkg="qqeb7ivj" xy="13,94" size="635,841"/>
+    <component id="n3_kh1l" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="575,1"/>
+    <image id="n4_kh1l" name="n4" src="kh1l2" fileName="textures/bg_qiandaodb.png" xy="48,121" size="561,785"/>
+    <component id="n5_kh1l" name="signPageComp" src="kh1ld" fileName="ItemSignPage.xml" xy="52,132">
+      <gearDisplay controller="navController" pages="0"/>
+    </component>
+    <component id="n26_kh1l" name="taskPageComp" src="kh1lp" fileName="ItemTaskPage.xml" xy="69,143">
+      <gearDisplay controller="navController" pages="1"/>
+    </component>
+    <component id="n22_kh1l" name="signNavBtn" src="kh1lc" fileName="ItemTaskNavBtn.xml" xy="81,926">
+      <Button controller="navController" page="0"/>
+    </component>
+    <component id="n25_kh1l" name="taskNavBtn" src="kh1lc" fileName="ItemTaskNavBtn.xml" xy="335,926">
+      <Button checked="true" controller="navController" page="1"/>
+    </component>
+  </displayList>
+</component>

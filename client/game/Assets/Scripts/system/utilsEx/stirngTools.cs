@@ -148,7 +148,7 @@ public class stringTools
         string hours = string.Format("{0:00}", (int) timeSpan.Hours);
         string minutes = string.Format("{0:00}", (int) timeSpan.Minutes);
         string seconds = string.Format("{0:00}", (int) timeSpan.Seconds);
-        return (timeSpan.Hours > 0 ? hours + ":" : "") + minutes + ":" + seconds;
+        return hours + ":" + minutes + ":" + seconds;
     }
 
     /// <summary>

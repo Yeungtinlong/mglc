@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="518,113">
+  <controller name="stateController" pages="0,no,1,can,2,yes" selected="0">
+    <remark page="0" value="不可领取"/>
+    <remark page="1" value="可领取"/>
+    <remark page="2" value="已领取"/>
+  </controller>
+  <displayList>
+    <image id="n37_kh1l" name="n37" src="kh1ll" fileName="textures/bg_rwdb.png" xy="0,0"/>
+    <image id="n38_kh1l" name="n38" src="kh1lg" fileName="textures/icon_rwx.png" xy="20,26"/>
+    <text id="n39_kh1l" name="expLb" xy="38,63" pivot="0.5,0.5" size="26,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="10"/>
+    <text id="n40_kh1l" name="nameLb" xy="121,21" size="88,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" align="center" text="登录游戏"/>
+    <image id="n41_kh1l" name="n41" src="kh1lm" fileName="textures/ic_rwt1.png" xy="108,65"/>
+    <image id="n42_kh1l" name="proImg" src="kh1ln" fileName="textures/ic_rwt2.png" xy="108,65" fillMethod="hz" fillAmount="27"/>
+    <text id="n43_kh1l" name="proLb" xy="229,64" pivot="0.5,0.5" size="31,25" font="ui://qqeb7ivjta6eeaaa33" fontSize="17" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="1/1"/>
+    <text id="n44_kh1l" name="receiveLb" xy="407,40" pivot="0.5,0.5" size="73,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#b5cc27" align="center" strokeColor="#4c5b0c" strokeSize="2" text="已领取">
+      <gearDisplay controller="stateController" pages="2"/>
+    </text>
+    <component id="n48_kh1l" name="receiveBtn" src="kh1loy1omw" fileName="ItemCommonBtn@style1.xml" pkg="qqeb7ivj" xy="393,35">
+      <gearDisplay controller="stateController" pages="1"/>
+    </component>
+    <component id="n49_kh1l" name="goBtn" src="kh1loy1omw" fileName="ItemCommonBtn@style1.xml" pkg="qqeb7ivj" xy="393,35">
+      <gearDisplay controller="stateController" pages="0"/>
+      <Button title="前往" icon="ui://qqeb7ivjtyyioy1oma"/>
+    </component>
+  </displayList>
+</component>

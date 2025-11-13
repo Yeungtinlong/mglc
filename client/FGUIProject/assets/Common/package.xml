@@ -40,7 +40,7 @@
     <component id="rdoxoy1ol7" name="ItemExplainBtn.xml" path="/" exported="true"/>
     <image id="sztfoy1ol8" name="ic_2j_lansean.png" path="/textures/btn/" exported="true"/>
     <image id="sztfoy1ol9" name="ic_2j_lvsean.png" path="/textures/btn/" exported="true"/>
-    <image id="sztfoy1ola" name="bg_2j_diban.png" path="/textures/" exported="true" scale="9grid" scale9grid="69,54,138,108"/>
+    <image id="sztfoy1ola" name="bg_2j_diban.png" path="/textures/" exported="true" scale="9grid" scale9grid="92,80,77,21"/>
     <image id="sztfoy1olb" name="bg_2j_dibant.png" path="/textures/" exported="true"/>
     <component id="sztfs" name="ItemCommonBtn.xml" path="/" exported="true"/>
     <image id="sztfoy1olc" name="bg_jianglid.png" path="/textures/" exported="true" scale="9grid" scale9grid="10,7,10,14"/>
@@ -108,6 +108,11 @@
     <image id="jyuboy1oms" name="bg_erjitk.png" path="/textures/" exported="true"/>
     <image id="jyuboy1omt" name="bg_kuang.png" path="/textures/" exported="true" scale="9grid" scale9grid="11,9,9,7"/>
     <component id="ez21oy1omu" name="NoThxBtn.xml" path="/" exported="true"/>
+    <component id="kh1loy1omv" name="TestBtn1.xml" path="/"/>
+    <component id="kh1loy1omw" name="ItemCommonBtn@style1.xml" path="/" exported="true"/>
+    <image id="rf5qoy1omx" name="bg_2j_1.png" path="/textures/" exported="true" scale="9grid" scale9grid="158,320,316,162"/>
+    <image id="rf5qoy1omy" name="bg_2j_2.png" path="/textures/" exported="true"/>
+    <image id="rf5qoy1omz" name="bg_2j_3.png" path="/textures/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
