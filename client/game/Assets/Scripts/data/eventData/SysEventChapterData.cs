@@ -1,3 +1,5 @@
+using ShineEngine;
+
 public partial class EventChapterData : BaseSystemEvt
 {
     // 类型 1前往最新章节 2领取关卡奖励
@@ -8,6 +10,10 @@ public partial class EventChapterData : BaseSystemEvt
 
     // 关卡
     public int level;
+    
+    // 奖励
+    public SList<RewardData> rewardList;
+    
     public override void onUse()
     {
         base.onUse();
@@ -15,6 +21,7 @@ public partial class EventChapterData : BaseSystemEvt
         type = 0;
         id = 0;
         level = 0;
+        rewardList = null;
     }
 
     /// <summary>

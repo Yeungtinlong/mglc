@@ -120,7 +120,7 @@ public class ConstantUtils
     // 未找到攻击目标
     public static string noAtkTargetTxt => "nomonster";
     // 恭喜获得
-    public static string rewardGetTxt => "恭喜获得";
+    public static string rewardGetTxt => GLanguageConfig.getText("gongxihuode");
     
     // 抵达终点站
     public static string arriveTxt => GLanguageConfig.getText("tongguandz1");
