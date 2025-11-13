@@ -28,6 +28,8 @@ public class BoardBattleArriveEndStation : BaseModel
 
     public FGUITextField desc1Lb;
     public FGUITextField desc2Lb;
+    public GImage proImg;
+    public GImage bgImg;
     public GGroup gContent;
     public BoardBattleArriveEndStation(string subName) : base(subName)
     {
@@ -43,6 +45,8 @@ public class BoardBattleArriveEndStation : BaseModel
             {
                 desc1Lb = (FGUITextField)GetChildAt(1);
                 desc2Lb = (FGUITextField)GetChildAt(2);
+                proImg = (GImage)GetChildAt(3);
+                bgImg = (GImage)GetChildAt(4);
                 gContent = (GGroup)GetChildAt(6);
             }
         }

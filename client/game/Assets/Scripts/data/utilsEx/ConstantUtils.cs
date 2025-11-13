@@ -123,16 +123,16 @@ public class ConstantUtils
     public static string rewardGetTxt => "恭喜获得";
     
     // 抵达终点站
-    public static string arriveTxt => "抵达终点站";
+    public static string arriveTxt => GLanguageConfig.getText("tongguandz1");
 
     // 完美通关
-    public static string perfectTxt => "完美通关";
+    public static string perfectTxt => GLanguageConfig.getText("tongguantq1");
     
     // 逃跑
-    public static string monsterLeftTxt => "逃跑：$1人";
+    public static string monsterLeftTxt => GLanguageConfig.getText("tongguandz2");
     
     // 消灭全部敌人
-    public static string killAllMonsterTxt => "消灭全部敌人";
+    public static string killAllMonsterTxt => GLanguageConfig.getText("tongguantq2");
     #endregion
     
 
