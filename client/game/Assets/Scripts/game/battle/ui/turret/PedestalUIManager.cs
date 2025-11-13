@@ -10,6 +10,10 @@ public class PedestalUIManager : MonoBehaviour
     // 临时炮台对象
     [HideInInspector] 
     public GameObject tmpTurretObj;
+
+    // 基座数据
+    [HideInInspector]
+    public PedestalUI[] pedestalArr;
     
     /// <summary>
     /// 初始化炮台数据
@@ -18,7 +22,7 @@ public class PedestalUIManager : MonoBehaviour
     {
         BattleUIManager.instance.pedestalUIManager = this;
                 
-        var pedestalArr = GetComponentsInChildren<PedestalUI>();
+        pedestalArr = GetComponentsInChildren<PedestalUI>();
         for (int i = 0; i < pedestalArr.Length; i++)
         {
             var pedestal = pedestalArr[i];
@@ -34,6 +38,23 @@ public class PedestalUIManager : MonoBehaviour
                 turretPos = pedestal.turretPos,
                 isFlipX = pedestal.isFlipX,
             });
+        }
+
+        showOrHidePedestal(true);
+    }
+
+    /// <summary>
+    /// 隐藏或显示基座
+    /// </summary>
+    /// <param name="show"></param>
+    public void showOrHidePedestal(bool show)
+    {
+        for (int i = 0; i < pedestalArr.Length; i++)
+        {
+            var pedestal = pedestalArr[i];
+            var id = pedestal.id;
+            DYBattleData.shareData().pedestalMap.tryGetValue(id, out var itemData);
+            pedestalArr[i].GetComponent<SpriteRenderer>().enabled = show && itemData.turretType == 0;
         }
     }
     
@@ -345,5 +366,6 @@ public class PedestalUIManager : MonoBehaviour
         }
 
         tmpTurretObj = null;
+        pedestalArr = null;
     }
 }

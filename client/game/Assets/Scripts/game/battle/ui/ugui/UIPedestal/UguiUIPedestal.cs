@@ -50,15 +50,31 @@ public class UguiUIPedestal : MonoBehaviour
         });
         
         bgObj.SetActive(false);
+        showOrHidePedestalBtn(false);
     }
 
+    /// <summary>
+    /// 显示或隐藏基座按钮
+    /// </summary>
+    /// <param name="show"></param>
+    public void showOrHidePedestalBtn(bool show)
+    {
+        foreach (var itemComp in pedestalMap)
+        {
+            DYBattleData.shareData().pedestalMap.tryGetValue(itemComp.id, out var itemData);
+            itemComp.pedestalBtn.gameObject.SetActive(show && itemData.turretType == 0);
+        }
+    }
+    
     /// <summary>
     /// 开始选择基座
     /// </summary>
     public void selectPedestalStart()
     {
         bgObj.SetActive(true);
-
+        showOrHidePedestalBtn(true);
+        BattleUIManager.instance.pedestalUIManager.showOrHidePedestal(false);
+        
         foreach (var kv in pedestalMap)
         {
             if (DYBattleData.shareData().pedestalMap.tryGetValue(kv.id, out var itemData))
@@ -77,6 +93,9 @@ public class UguiUIPedestal : MonoBehaviour
     public void selectPedestalOver()
     {
         bgObj.SetActive(false);
+        showOrHidePedestalBtn(false);
+        BattleUIManager.instance.pedestalUIManager.showOrHidePedestal(true);
+        
         foreach (var kv in pedestalMap)
         {
             kv.hideBuild();
@@ -133,6 +152,8 @@ public class UguiUIPedestal : MonoBehaviour
     public void hideBgObj()
     {
         bgObj.SetActive(false);
+        showOrHidePedestalBtn(false);
+        BattleUIManager.instance.pedestalUIManager.showOrHidePedestal(true);
     }
 
     /// <summary>
