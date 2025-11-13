@@ -8,6 +8,16 @@ using ShineEngine;
 public static partial class ResSystemUtils
 {
     /// <summary>
+    /// 新用户初始化资源
+    /// </summary>
+    public static void initNewResData()
+    {
+        resUpdate(EnumResType.gold, GConstant.InitialGold);
+        resUpdate(EnumResType.diamond, GConstant.InitialGems);
+        resUpdate(EnumResType.adTicket, GConstant.InitialNoAd);
+    }
+    
+    /// <summary>
     /// 发放奖励
     /// </summary>
     /// <param name="evt">奖励事件</param>

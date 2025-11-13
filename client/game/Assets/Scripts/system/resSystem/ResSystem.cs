@@ -18,6 +18,8 @@ public partial class ResSystem : BaseSystem<SDResData>
     public override void onRegist()
     {
         base.onRegist();
+        
+        ResSystemUtils.initNewResData();
     }
 
     /// <summary>
