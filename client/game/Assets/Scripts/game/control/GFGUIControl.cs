@@ -216,6 +216,14 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg BoardRewardGet
 		BoardRewardGet.KEYS.registFGUI();
 
+		// auto add pkg BoardTask
+		BoardTask.KEYS.registFGUI();
+		ItemSign.KEYS.registFGUI();
+		ItemSignPage.KEYS.registFGUI();
+		ItemTaskExp.KEYS.registFGUI();
+		ItemTask.KEYS.registFGUI();
+		ItemTaskPage.KEYS.registFGUI();
+
 		// auto add end
     }
 }

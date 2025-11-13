@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="374je6k7">
+  <resources>
+    <component id="kh1l0" name="BoardTask.xml" path="/" exported="true"/>
+    <image id="kh1l1" name="签到.png" path="/textures/"/>
+    <image id="kh1l2" name="bg_qiandaodb.png" path="/textures/" scale="9grid" scale9grid="29,28,58,56"/>
+    <image id="kh1l3" name="bg_diqitian.png" path="/textures/"/>
+    <image id="kh1l4" name="bg_yjdb.png" path="/textures/" scale="9grid" scale9grid="29,67,58,13"/>
+    <image id="kh1l5" name="icon_duig.png" path="/textures/"/>
+    <image id="kh1l6" name="ic_zhezhao.png" path="/textures/"/>
+    <image id="kh1l7" name="ic_lvdi.png" path="/textures/"/>
+    <image id="kh1l8" name="bg_klq.png" path="/textures/"/>
+    <component id="kh1l9" name="ItemSign.xml" path="/"/>
+    <image id="kh1la" name="icon_yeqian1.png" path="/textures/"/>
+    <image id="kh1lb" name="icon_yeqian2.png" path="/textures/"/>
+    <component id="kh1lc" name="ItemTaskNavBtn.xml" path="/"/>
+    <component id="kh1ld" name="ItemSignPage.xml" path="/"/>
+    <image id="kh1le" name="任务.png" path="/textures/"/>
+    <image id="kh1lf" name="bg_rwdb1.png" path="/textures/"/>
+    <image id="kh1lg" name="icon_rwx.png" path="/textures/"/>
+    <image id="kh1lh" name="ic_rwct1.png" path="/textures/"/>
+    <image id="kh1li" name="ic_rwct2.png" path="/textures/"/>
+    <image id="kh1lj" name="icon_gc.png" path="/textures/"/>
+    <component id="kh1lk" name="ItemTaskExp.xml" path="/" exported="true"/>
+    <image id="kh1ll" name="bg_rwdb.png" path="/textures/"/>
+    <image id="kh1lm" name="ic_rwt1.png" path="/textures/"/>
+    <image id="kh1ln" name="ic_rwt2.png" path="/textures/"/>
+    <component id="kh1lo" name="ItemTask.xml" path="/"/>
+    <component id="kh1lp" name="ItemTaskPage.xml" path="/"/>
+  </resources>
+  <publish name=""/>
+</packageDescription>

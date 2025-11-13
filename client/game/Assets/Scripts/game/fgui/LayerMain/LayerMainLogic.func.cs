@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using FairyGUI;
 
@@ -48,7 +49,15 @@ public partial class LayerMainLogic : BaseLogic
     {
         var itemBtn = ctx.data as ItemFuncBtn;
         var itemParam = getItemFuncItemParam(itemBtn.logic.id);
-        TopTextInfoLogic.show(itemParam?.title);
+
+        if (itemParam.clickCb != null)
+        {
+            itemParam.clickCb.Invoke();
+        }
+        else
+        {
+            TopTextInfoLogic.show(itemParam?.title);    
+        }
     }
     
     /// <summary>
@@ -112,6 +121,10 @@ public partial class LayerMainLogic : BaseLogic
             id = 4,
             icon = "ui://qqeb7ivjrdoxoy1oks",
             title = ConstantUtils.taskTxt,
+            clickCb = () =>
+            {
+                BoardTaskLogic.show();
+            },
         });
         
         // 挑战赛
@@ -204,4 +217,6 @@ public class ItemFuncItemParam
     public string icon;
     // 标题
     public string title;
+    // 点击
+    public Action clickCb;
 }
