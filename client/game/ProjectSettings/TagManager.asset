@@ -65,6 +65,9 @@ TagManager:
   - name: EffectUnitDown
     uniqueID: 887459327
     locked: 0
+  - name: UIPedestal
+    uniqueID: 3249378027
+    locked: 0
   - name: unit
     uniqueID: 224129337
     locked: 0
@@ -85,9 +88,6 @@ TagManager:
     locked: 0
   - name: UI
     uniqueID: 4279738455
-    locked: 0
-  - name: UIPedestal
-    uniqueID: 3249378027
     locked: 0
   - name: UISelectPedestal
     uniqueID: 377334141
