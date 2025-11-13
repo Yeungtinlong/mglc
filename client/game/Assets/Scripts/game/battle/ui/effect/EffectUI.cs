@@ -17,6 +17,9 @@ public class EffectUI : MonoBehaviour
 
     // 子弹Id
     public int bulletId;
+
+    // 特效Id
+    public int effectId;
     
     private void Start()
     {
@@ -30,6 +33,15 @@ public class EffectUI : MonoBehaviour
             return;
         }
         
+        var sortingEffectLayer = ConstantUtils.sortLayerEffect;
+        if (effectId > 0)
+        {
+            var vfxConfig = GVfxTypeConfig.getG(effectId);
+            if (!string.IsNullOrEmpty(vfxConfig.layer))
+            {
+                sortingEffectLayer = vfxConfig.layer;
+            }
+        }
         gameObject.layer = ConstantUtils.effectLayerId;
         if (particleSystems == null)
         {
@@ -42,7 +54,7 @@ public class EffectUI : MonoBehaviour
                     particleSystems[i].gameObject.layer = ConstantUtils.effectLayerId;
                     if (renderer != null)
                     {
-                        renderer.sortingLayerName = ConstantUtils.sortLayerEffect;
+                        renderer.sortingLayerName = sortingEffectLayer;
                     }
                     particleSystems[i].Play();
                 }
@@ -53,7 +65,7 @@ public class EffectUI : MonoBehaviour
         for (var i = 0; i < lineArr.Length; i++)
         {
             lineArr[i].gameObject.layer = ConstantUtils.effectLayerId;
-            lineArr[i].sortingLayerName = "Effect";
+            lineArr[i].sortingLayerName = sortingEffectLayer;
         }
         
         lineManager = GetComponentInChildren<LineNewManager>();

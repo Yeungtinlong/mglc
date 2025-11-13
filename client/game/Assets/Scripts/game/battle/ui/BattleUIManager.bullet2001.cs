@@ -24,9 +24,10 @@ public partial class BattleUIManager
                 {
                     effectUI = obj.AddComponent<EffectUI>();
                 }
-                effectUI.init();
                 effectUI.bulletId = param.bulletId;
+                effectUI.effectId = vfxConfig.id;
                 effectUI.isAutoUse = false;
+                effectUI.init();
                 
                 var bulletComp = obj.GetComponent<Bullet>();
                 if (bulletComp == null)

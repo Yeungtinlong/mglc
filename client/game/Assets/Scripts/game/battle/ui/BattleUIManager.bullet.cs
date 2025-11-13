@@ -22,8 +22,10 @@ public partial class BattleUIManager
             {
                 effectUI = obj.AddComponent<EffectUI>();
             }
+            effectUI.effectId = vfxConfig.id;
             effectUI.isAutoUse = true;
-
+            effectUI.init();
+            
             if (AdventureSystemUtils.noAutoUseEffectIdList.contains(bulletConfig.effectid))
             {
                 effectUI.isAutoUse = false;
@@ -58,8 +60,10 @@ public partial class BattleUIManager
             {
                 effectUI = obj.AddComponent<EffectUI>();
             }
+            effectUI.effectId = vfxConfig.id;
             effectUI.isAutoUse = true;
-
+            effectUI.init();
+            
             if (param.bulletEffectSerialId > 0)
             {
                 effectObjDict[param.bulletEffectSerialId] = obj;
@@ -101,6 +105,7 @@ public partial class BattleUIManager
                     effectUI = obj.AddComponent<EffectUI>();
                 }
                 effectUI.bulletId = param.bulletId;
+                effectUI.effectId = vfxConfig.id;
                 effectUI.init();
                 effectUI.isAutoUse = false;
                 
@@ -182,9 +187,10 @@ public partial class BattleUIManager
                 {
                     effectUI = obj.AddComponent<EffectUI>();
                 }
-                effectUI.init();
                 effectUI.bulletId = param.bulletId;
+                effectUI.effectId = vfxConfig.id;
                 effectUI.isAutoUse = false;
+                effectUI.init();
                 
                 var bulletComp = obj.GetComponent<Bullet>();
                 if (bulletComp == null)
