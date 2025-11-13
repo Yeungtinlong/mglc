@@ -2,11 +2,11 @@
 <component size="649,391" designImage="ui://6xofei9fkh1l36">
   <displayList>
     <image id="n0_kh1l" name="n0" src="kh1l32" fileName="textures/bg_wanmeitg.png" xy="-50,-112" group="n6_kh1l"/>
-    <text id="n1_kh1l" name="desc1Lb" xy="240,108" pivot="0.5,0.5" size="176,58" group="n6_kh1l" font="ui://qqeb7ivjta6eeaaa33" fontSize="43" color="#361c0f" align="center" text="完美通关"/>
-    <text id="n2_kh1l" name="desc2Lb" xy="248,241" pivot="0.5,0.5" size="166,38" group="n6_kh1l" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#361c0f" align="center" text="消灭全部敌人"/>
+    <text id="n1_kh1l" name="desc1Lb" xy="236,108" pivot="0.5,0.5" size="176,58" group="n6_kh1l" font="ui://qqeb7ivjta6eeaaa33" fontSize="43" color="#361c0f" align="center" text="完美通关"/>
+    <text id="n2_kh1l" name="desc2Lb" xy="241,241" pivot="0.5,0.5" size="166,38" group="n6_kh1l" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#361c0f" align="center" text="消灭全部敌人"/>
     <image id="n3_kh1l" name="proImg" src="kh1l33" fileName="textures/ic_jwt1.png" xy="169,189" size="325,27" group="n6_kh1l"/>
     <image id="n4_kh1l" name="bgImg" src="kh1l34" fileName="textures/ic_jwt2.png" xy="169,189" group="n6_kh1l"/>
-    <image id="n5_kh1l" name="n5" src="kh1l35" fileName="textures/icon_zhibiao.png" xy="481,165" group="n6_kh1l" scale="0.6,0.6">
+    <image id="n5_kh1l" name="n5" src="kh1l35" fileName="textures/icon_zhibiao.png" xy="481,169" group="n6_kh1l" scale="0.6,0.6">
       <relation target="n3_kh1l" sidePair="left-right"/>
     </image>
     <group id="n6_kh1l" name="gContent" xy="-50,-112" size="750,633" advanced="true"/>
