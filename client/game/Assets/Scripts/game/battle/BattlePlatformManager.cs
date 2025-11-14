@@ -142,6 +142,7 @@ public class BattlePlatformManager
                 });
                 trainState = BattleTrainState.station;
                 stateTime = platformConfig.stoptime;
+                BattleManager.instance.monsterUnitManager.resetWaitDataFirst();
                 BattleManager.instance.monsterUnitManager.setMonsterCanMove();
             }
         }

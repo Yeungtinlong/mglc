@@ -513,6 +513,9 @@ public class BattleMonsterWaitData
 
     // 单位标识Id
     public SList<int> unitSerialIdList;
+
+    // 是否第一个进入
+    public bool isFirst;
 }
 
 /// <summary>
