@@ -53,7 +53,22 @@ public class BattleDamageManager
             defPkg = defUnit.pkg,
             atkVal = atkUnit.damageData.atkVal,
         });
-        var damageVal = -(int)(dhpResultData.damageVal * itemData.atkRate * (1 + atkUnit.damageAddVal));
+        var baseRate = 1F;
+        if (atkUnit.isHero)
+        {
+            var expData = DYBattleData.shareData().expData;
+            var level = expData.level;
+            if (level > expData.maxLevel)
+            {
+                level = expData.maxLevel;
+            }
+            var levelConfig = GLevelUpConfig.getG(level);
+            if (levelConfig != null)
+            {
+                baseRate = levelConfig.physics;
+            }
+        }
+        var damageVal = -(int)(dhpResultData.damageVal * itemData.atkRate * baseRate * (1 + atkUnit.damageAddVal));
         defUnit.changeHp(damageVal);
         var isDie = tmpHp > 0 && defUnit.isDie;
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
