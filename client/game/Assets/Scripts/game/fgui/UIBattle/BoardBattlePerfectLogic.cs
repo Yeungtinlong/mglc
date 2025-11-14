@@ -30,7 +30,7 @@ public partial class BoardBattlePerfectLogic : BaseLogic
         var maxPro = 1F;
         if (totalTravelTime > 0)
         {
-            maxPro = travelTime / totalTravelTime;
+            // maxPro = travelTime / totalTravelTime;
         }
         Tween.normal.create(0F, maxPro, 500, val =>
         {
