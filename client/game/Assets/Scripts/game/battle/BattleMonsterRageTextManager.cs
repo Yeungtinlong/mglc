@@ -57,13 +57,17 @@ public class BattleMonsterRageTextManager
                 }
                 tmpData.canShow = false;
                 var tmpUnit = tmpList[MathUtils.randomRange2(0, tmpList.size() - 1)];
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+
+                TimeDriver.instance.setTimeOut(() =>
                 {
-                    type = Battle2SceneType.showRageText,
-                    serialId = tmpUnit.unitSerialId, 
-                    unitId = tmpUnit.unitId,
-                    isStation = true,
-                });
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.showRageText,
+                        serialId = tmpUnit.unitSerialId, 
+                        unitId = tmpUnit.unitId,
+                        isStation = true,
+                    });
+                }, 200);
             }
         }
     }
