@@ -171,9 +171,9 @@
     [
         "Platformtime",
         "cs",
-        "int",
+        "float",
         "首发站显示站台怪物时间，镜头移动到正常（单位：秒）",
-        "2"
+        "1"
     ],
     [
         "ChapterShowMax",
