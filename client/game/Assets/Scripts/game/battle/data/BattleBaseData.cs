@@ -435,6 +435,9 @@ public class EnumEmiterType
 
     // 伤害范围
     public const int damageRange = 4;
+    
+    // 旋转发射器
+    public const int rotate = 5;
 }
 
 /// <summary>
