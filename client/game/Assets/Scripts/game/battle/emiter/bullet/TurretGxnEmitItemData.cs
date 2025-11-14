@@ -151,7 +151,7 @@ public class TurretGxnEmitItemData : EmitItemData
                     moveSpeed = speed,
                     damageType = damageType,
                     skillObj = skillObj,
-                    atkRate = atkRate,
+                    atkRate = skillObj.skillConfig.physics1,
                     bulletEffectSerialId = bulletEffectSerialId,
                     isArcLeft = false,
                     emiterIndex = 0,
