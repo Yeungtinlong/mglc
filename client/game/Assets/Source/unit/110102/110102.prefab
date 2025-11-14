@@ -71,7 +71,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 224129337
-  m_SortingLayer: 8
+  m_SortingLayer: 10
   m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: cf9ca02b070c64466b471d62e60f805c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -195,7 +195,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 224129337
-  m_SortingLayer: 8
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 7d288afac667caa4e9dfdc776324509d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -381,7 +381,7 @@ PrefabInstance:
     - target: {fileID: 6384767778411605604, guid: 6a4c5fc77c4f342378677e425cc499fb,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.602
+      value: -0.422
       objectReference: {fileID: 0}
     - target: {fileID: 6384767778411605604, guid: 6a4c5fc77c4f342378677e425cc499fb,
         type: 3}
@@ -455,7 +455,7 @@ PrefabInstance:
     - target: {fileID: 5581382844047834527, guid: 1751a0455847f45b9811a5d2bd42ba0d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.631
+      value: 0.504
       objectReference: {fileID: 0}
     - target: {fileID: 5581382844047834527, guid: 1751a0455847f45b9811a5d2bd42ba0d,
         type: 3}
