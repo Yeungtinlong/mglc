@@ -15,22 +15,17 @@ public static partial class AdventureSystemUtils
         var cardData = DYBattleData.shareData().cardData;
         // if (cardData.cardCount == 0)
         // {
-        //     return new SList<int>() {1001, 2001, 3001};
+        //     return new SList<int>() {1001, 3001, 5001};
         // }
         //
         // if (cardData.cardCount == 1)
         // {
-        //     return new SList<int>() {1001, 2001, 3001};
-        // }
-        //
-        // if (cardData.cardCount == 3)
-        // {
-        //     return new SList<int>() {1001, 2001, 3007};
+        //     return new SList<int>() {1001, 3005, 5001};
         // }
         //
         // if (cardData.cardCount == 2)
         // {
-        //     return new SList<int>() {1001, 2001, 3001};
+        //     return new SList<int>() {1001, 2001, 5001};
         // }
         
         // 前4次
