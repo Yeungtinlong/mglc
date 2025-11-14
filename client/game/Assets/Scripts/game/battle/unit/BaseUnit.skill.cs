@@ -332,6 +332,11 @@ public partial class BaseUnit
     /// <param name="delay"></param>
     public void pgSkillCast(UnitSkillObj skillObj, float delay)
     {
+        if (skillObj.unit.isTurretBx)
+        {
+            return;
+        }
+        
         var timePass = delay;
         if (skillObj.cooldown > 0)
         {

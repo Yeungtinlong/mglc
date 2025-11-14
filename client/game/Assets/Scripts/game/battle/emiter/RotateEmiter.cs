@@ -27,30 +27,43 @@ public class RotateEmiter : BaseEmiter
     /// <summary>大刀宽度</summary>
     public float bladeWidth = 0.6f;
 
-    private readonly List<int> _bladeSerialIds = new List<int>();
-    private bool _hasEmitted;
+    private readonly List<int> bulletSerialIds = new List<int>();
+    private bool isInit;
 
-    public override void emit()
+    // 是否启动
+    public bool isStart = false;
+    
+    public override void update(float delay)
     {
-        if (unit == null)
+        if (!isStart)
         {
-            Debug.Log("旋转发射器未设置所属对象");
+            range = 2.5F;
+            resetData();
+            isStart = true;
+        }
+        
+        if (isInit)
+        {
             return;
         }
-
-        if (_hasEmitted)
-        {
-            return;
-        }
-        _hasEmitted = true;
-
-        for (int i = 0; i < bulletNum; i++)
-        {
-            emitSingleBlade(i);
-        }
+        isInit = true;
+        
+        emit();
     }
 
-    private void emitSingleBlade(int index)
+    public void emit()
+    {
+        for (int i = 0; i < bulletNum; i++)
+        {
+            emitBullet(i);
+        }
+    }
+    
+    /// <summary>
+    /// 发射子弹
+    /// </summary>
+    /// <param name="index"></param>
+    private void emitBullet(int index)
     {
         float angleStep = 360f / Mathf.Max(1, bulletNum);
         float initialAngle = angleStep * index;
@@ -58,7 +71,7 @@ public class RotateEmiter : BaseEmiter
         float rad = initialAngle * Mathf.Deg2Rad;
         Vector2 startPos = ownerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * range;
 
-        var bladeData = new RotateBladeEmitItemData
+        var itemData = new RotateBladeEmitItemData
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
             firePos = ownerPos,
@@ -79,14 +92,25 @@ public class RotateEmiter : BaseEmiter
             bladeWidth = bladeWidth
         };
 
-        _bladeSerialIds.Add(bladeData.itemSerialId);
-        BattleManager.instance.emiterItemManager.addEmitItemData(bladeData);
+        bulletSerialIds.Add(itemData.itemSerialId);
+        BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
+        itemData.maxLifeTime = int.MaxValue;
     }
 
     public override void resetData()
     {
         base.resetData();
-        _hasEmitted = false;
-        _bladeSerialIds.Clear();
+        isInit = false;
+
+        // 线销毁原来子弹
+        foreach (var bulletSerialId in bulletSerialIds)
+        {
+            var itemData = BattleManager.instance.emiterItemManager.getEmitItemData(bulletSerialId);
+            if (itemData != null)
+            {
+                itemData.canDestroy = true;
+            }
+        }
+        bulletSerialIds.Clear();
     }
 }

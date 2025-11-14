@@ -99,6 +99,9 @@ public partial class BaseUnit : IPoolObject
     // 是否鬼蛛巢穴
     public bool isTurretGzcx => isTurret && unitId == TurretType.gzcx;
 
+    // 是否笔仙
+    public bool isTurretBx => isTurret && unitId == TurretType.bx;
+    
     // 是否鬼脸
     public bool isHeroGl => isHero && unitId == HeroType.gl;
     

@@ -70,11 +70,9 @@ public class EmiterManager
     public static BaseEmiter createRotateEmiter(int id)
     {
         var emiterConfig = GBattleEmiterConfig.getG(id);
-        var emiter = new DamageRangeEmiter();
+        var emiter = new RotateEmiter();
         emiter.id = id;
-        emiter.num = emiterConfig.wavenum; // 子弹数
-        emiter.curNum = 0; // 当前波数
-        emiter.fireRate = emiterConfig.coolTime; // 波间隔
+        emiter.bulletNum = emiterConfig.num; // 子弹数
         return emiter;
     }
     
@@ -115,7 +113,7 @@ public class EmiterManager
         // 旋转发射器
         if (emiterType == EnumEmiterType.rotate)
         {
-            return createDamageRangeEmiter(id);
+            return createRotateEmiter(id);
         }
         
         return new SingleEmiter();

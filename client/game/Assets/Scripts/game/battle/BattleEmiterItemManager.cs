@@ -40,6 +40,21 @@ public partial class BattleEmiterItemManager
     }
 
     /// <summary>
+    /// 获取发射物数据
+    /// </summary>
+    /// <param name="serialId"></param>
+    /// <returns></returns>
+    public EmitItemData getEmitItemData(int serialId)
+    {
+        if (emitItemDict.TryGetValue(serialId, out var itemData))
+        {
+            return itemData;
+        }
+
+        return null;
+    }
+    
+    /// <summary>
     /// 帧更新子弹位置
     /// </summary>
     /// <param name="delay"></param>

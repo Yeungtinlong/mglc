@@ -26,12 +26,6 @@ public class RotateBladeEmitItemData : EmitItemData
 
     public override void updatePos(float delay)
     {
-        if (sourceUnit == null || sourceUnit.isDie)
-        {
-            canDestroy = true;
-            return;
-        }
-
         _currentAngle += rotateSpeed * delay;
         if (_currentAngle >= 360f) _currentAngle -= 360f;
         if (_currentAngle < 0f) _currentAngle += 360f;
@@ -45,12 +39,12 @@ public class RotateBladeEmitItemData : EmitItemData
         angle = _currentAngle + 90f;
         updateEmitItemDataPos(newPos, angle);
 
-        _damageTimer -= delay;
-        if (_damageTimer <= 0f)
-        {
-            _damageTimer = Mathf.Max(0.05f, damageInterval);
-            applyDamageInRange();
-        }
+        // _damageTimer -= delay;
+        // if (_damageTimer <= 0f)
+        // {
+        //     _damageTimer = Mathf.Max(0.05f, damageInterval);
+        //     applyDamageInRange();
+        // }
     }
 
     private void applyDamageInRange()
@@ -81,5 +75,10 @@ public class RotateBladeEmitItemData : EmitItemData
             }
         }
     }
+
+    public override void checkScreenBounds()
+    {
+    }
 }
+
 
