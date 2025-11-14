@@ -30,7 +30,14 @@ public partial class BattleMonsterUnitManager : BattleUnitManager
                 continue;
             }
         
-            var maxTime = unit.monsterData.waitEnterTrainTime <= 0 ? 1F : unit.monsterData.waitEnterTrainTime;
+            var maxTime = unit.monsterData.waitEnterTrainTime;
+            
+            // 如果是第一个直接进入，无需排队
+            if (waitData.isFirst)
+            {
+                maxTime = 0;
+                waitData.isFirst = false;
+            }
             if (waitData.lastTime < maxTime)
             {
                 continue;
@@ -52,14 +59,27 @@ public partial class BattleMonsterUnitManager : BattleUnitManager
         {
             waitData = new BattleMonsterWaitData()
             {
+                isFirst = true,
                 lastTime = 0,
                 unitSerialIdList = new SList<int>()
             };
             entryMap[entryId] = waitData;
         }
+        
         waitData.unitSerialIdList.Add(unitSerialId);
     }
 
+    /// <summary>
+    /// 重置等待数据
+    /// </summary>
+    public void resetWaitDataFirst()
+    {
+        foreach (var waitData in entryMap)
+        {
+            waitData.isFirst = true;
+        }
+    }
+    
     public void entryClear()
     {
         entryMap.clear();
