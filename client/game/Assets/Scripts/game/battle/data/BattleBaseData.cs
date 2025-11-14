@@ -39,6 +39,9 @@ public class TurretType
     // 鬼蛛巢穴
     public const int gzcx = 4;
     
+    // 笔仙
+    public const int bx = 5;
+    
     // 机枪
     public const int TestGun = 1000;
 

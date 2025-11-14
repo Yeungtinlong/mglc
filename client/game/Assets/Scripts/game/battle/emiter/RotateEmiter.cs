@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -9,56 +10,73 @@ public class RotateEmiter : BaseEmiter
     // 子弹数
     public int bulletNum;
     
-    /// <summary>旋转半径</summary>
-    public float range = 2.5f;
+    // 射程
+    public float range;
 
-    /// <summary>旋转速度（度/秒）</summary>
-    public float rotateSpeed = 120f;
-
-    /// <summary>大刀命中一次后的伤害间隔</summary>
-    public float damageInterval = 0.25f;
-
-    /// <summary>大刀命中半径</summary>
+    /// 旋转速度（度/秒）
+    public float rotateSpeed;
+    
+    // 离防御塔的距离
+    public float distance = 0.25f;
+    
     public float damageRadius = 1.0f;
 
-    /// <summary>大刀长度（用于可视化/碰撞计算）</summary>
     public float bladeLength = 2.2f;
 
-    /// <summary>大刀宽度</summary>
     public float bladeWidth = 0.6f;
 
-    private readonly List<int> _bladeSerialIds = new List<int>();
-    private bool _hasEmitted;
+    private readonly List<int> bulletSerialIds = new List<int>();
+    private bool isInit;
 
-    public override void emit()
+    // 是否启动
+    public bool isStart = false;
+
+    // 下次检查怪物时间
+    public float nextCheckTime;
+    
+    public override void update(float delay)
     {
-        if (unit == null)
+        if (!isStart)
         {
-            Debug.Log("旋转发射器未设置所属对象");
+            resetData();
+            isStart = true;
+        }
+        
+        if (isInit)
+        {
+            checkMonster();
             return;
         }
 
-        if (_hasEmitted)
+        var targetList = getTargetList();
+        if (targetList.Count > 0)
         {
-            return;
-        }
-        _hasEmitted = true;
-
-        for (int i = 0; i < bulletNum; i++)
-        {
-            emitSingleBlade(i);
+            isInit = true;
+            emit();    
         }
     }
 
-    private void emitSingleBlade(int index)
+    public void emit()
+    {
+        for (int i = 0; i < bulletNum; i++)
+        {
+            emitBullet(i);
+        }
+    }
+    
+    /// <summary>
+    /// 发射子弹
+    /// </summary>
+    /// <param name="index"></param>
+    private void emitBullet(int index)
     {
         float angleStep = 360f / Mathf.Max(1, bulletNum);
         float initialAngle = angleStep * index;
         Vector2 ownerPos = unit.posVec;
         float rad = initialAngle * Mathf.Deg2Rad;
-        Vector2 startPos = ownerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * range;
+        Vector2 startPos = ownerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * distance;
 
-        var bladeData = new RotateBladeEmitItemData
+        var itemData = new RotateEmitItemData
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
             firePos = ownerPos,
@@ -70,23 +88,75 @@ public class RotateEmiter : BaseEmiter
             isCreateBullet = false,
             atkRate = atkRate,
             bulletEffectSerialId = bulletEffectSerialId,
-            rotateRadius = range,
+            range = range,
+            distance = distance,
             rotateSpeed = rotateSpeed,
             initialAngle = initialAngle,
-            damageInterval = damageInterval,
+            damageInterval = 1F,
             damageRadius = damageRadius,
             bladeLength = bladeLength,
             bladeWidth = bladeWidth
         };
 
-        _bladeSerialIds.Add(bladeData.itemSerialId);
-        BattleManager.instance.emiterItemManager.addEmitItemData(bladeData);
+        bulletSerialIds.Add(itemData.itemSerialId);
+        BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
+        itemData.maxLifeTime = int.MaxValue;
     }
 
+    /// <summary>
+    /// 检查怪物
+    /// </summary>
+    public void checkMonster()
+    {
+        if (Time.time >= nextCheckTime)
+        {
+            nextCheckTime = Time.time + 0.2F;
+            var targetList = getTargetList();
+            
+            if (targetList.Count == 0)
+            {
+                destoryBullet();
+            }
+            else if (bulletSerialIds.Count == 0)
+            {
+                resetData();
+            }
+        }
+    }
+
+    public void destoryBullet()
+    {
+        // 线销毁原来子弹
+        foreach (var bulletSerialId in bulletSerialIds)
+        {
+            var itemData = BattleManager.instance.emiterItemManager.getEmitItemData(bulletSerialId);
+            if (itemData != null)
+            {
+                itemData.canDestroy = true;
+            }
+        }
+        bulletSerialIds.Clear();
+    }
+
+    /// <summary>
+    /// 获取目标
+    /// </summary>
+    /// <returns></returns>
+    public SList<BaseUnit> getTargetList()
+    {
+        return unit.findTarget(new BattleFindTargetParam()
+        {
+            findTargetType = skillObj.skillConfig.targeting,
+            emiter = skillObj.emiter,
+            count = 1,
+        });
+    }
+    
     public override void resetData()
     {
         base.resetData();
-        _hasEmitted = false;
-        _bladeSerialIds.Clear();
+        isInit = false;
+
+        destoryBullet();
     }
 }
