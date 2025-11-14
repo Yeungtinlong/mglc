@@ -1,19 +1,27 @@
 using UnityEngine;
-using ShineEngine;
 
 /// <summary>
-/// 旋转大刀子弹：围绕主角旋转，对范围内敌人造成伤害
+/// 旋转子弹：围绕主角旋转，对范围内敌人造成伤害
 /// </summary>
-public class RotateBladeEmitItemData : EmitItemData
+public class RotateEmitItemData : EmitItemData
 {
-    public float rotateRadius = 2.5f;
-    public float rotateSpeed = 120f;
+    // 射程
+    public float range;
+    
+    // 距离(防御塔)
+    public float distance;
+    
+    // 旋转速度
+    public float rotateSpeed;
+    
+    // 初始角度
     public float initialAngle;
     public float damageInterval = 0.25f;
     public float damageRadius = 1.0f;
     public float bladeLength = 2.2f;
     public float bladeWidth = 0.6f;
 
+    // 当前角度
     private float _currentAngle;
     private float _damageTimer;
 
@@ -32,11 +40,11 @@ public class RotateBladeEmitItemData : EmitItemData
 
         Vector2 center = sourceUnit.posVec;
         float rad = _currentAngle * Mathf.Deg2Rad;
-        Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * rotateRadius;
+        Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * distance;
         Vector2 newPos = center + offset;
 
         itemPos = newPos;
-        angle = _currentAngle + 90f;
+        angle = _currentAngle - 90f;
         updateEmitItemDataPos(newPos, angle);
 
         // _damageTimer -= delay;

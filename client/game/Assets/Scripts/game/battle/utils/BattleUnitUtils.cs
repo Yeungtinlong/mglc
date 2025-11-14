@@ -104,6 +104,7 @@ public partial class BattleUnitUtils
         {
             var emiter = unit.skillObjList[0].emiter as RotateEmiter;
             emiter.range = turretConfig.range;
+            emiter.rotateSpeed = 360 / GBattleEmiterConfig.getG(emiter.id).rotational;
         }
 
         if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData))

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -9,22 +10,19 @@ public class RotateEmiter : BaseEmiter
     // 子弹数
     public int bulletNum;
     
-    /// <summary>旋转半径</summary>
-    public float range = 2.5f;
+    // 射程
+    public float range;
 
-    /// <summary>旋转速度（度/秒）</summary>
-    public float rotateSpeed = 120f;
-
-    /// <summary>大刀命中一次后的伤害间隔</summary>
-    public float damageInterval = 0.25f;
-
-    /// <summary>大刀命中半径</summary>
+    /// 旋转速度（度/秒）
+    public float rotateSpeed;
+    
+    // 离防御塔的距离
+    public float distance = 0.25f;
+    
     public float damageRadius = 1.0f;
 
-    /// <summary>大刀长度（用于可视化/碰撞计算）</summary>
     public float bladeLength = 2.2f;
 
-    /// <summary>大刀宽度</summary>
     public float bladeWidth = 0.6f;
 
     private readonly List<int> bulletSerialIds = new List<int>();
@@ -32,23 +30,30 @@ public class RotateEmiter : BaseEmiter
 
     // 是否启动
     public bool isStart = false;
+
+    // 下次检查怪物时间
+    public float nextCheckTime;
     
     public override void update(float delay)
     {
         if (!isStart)
         {
-            range = 2.5F;
             resetData();
             isStart = true;
         }
         
         if (isInit)
         {
+            checkMonster();
             return;
         }
-        isInit = true;
-        
-        emit();
+
+        var targetList = getTargetList();
+        if (targetList.Count > 0)
+        {
+            isInit = true;
+            emit();    
+        }
     }
 
     public void emit()
@@ -69,9 +74,9 @@ public class RotateEmiter : BaseEmiter
         float initialAngle = angleStep * index;
         Vector2 ownerPos = unit.posVec;
         float rad = initialAngle * Mathf.Deg2Rad;
-        Vector2 startPos = ownerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * range;
+        Vector2 startPos = ownerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * distance;
 
-        var itemData = new RotateBladeEmitItemData
+        var itemData = new RotateEmitItemData
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
             firePos = ownerPos,
@@ -83,10 +88,11 @@ public class RotateEmiter : BaseEmiter
             isCreateBullet = false,
             atkRate = atkRate,
             bulletEffectSerialId = bulletEffectSerialId,
-            rotateRadius = range,
+            range = range,
+            distance = distance,
             rotateSpeed = rotateSpeed,
             initialAngle = initialAngle,
-            damageInterval = damageInterval,
+            damageInterval = 1F,
             damageRadius = damageRadius,
             bladeLength = bladeLength,
             bladeWidth = bladeWidth
@@ -97,11 +103,29 @@ public class RotateEmiter : BaseEmiter
         itemData.maxLifeTime = int.MaxValue;
     }
 
-    public override void resetData()
+    /// <summary>
+    /// 检查怪物
+    /// </summary>
+    public void checkMonster()
     {
-        base.resetData();
-        isInit = false;
+        if (Time.time >= nextCheckTime)
+        {
+            nextCheckTime = Time.time + 0.2F;
+            var targetList = getTargetList();
+            
+            if (targetList.Count == 0)
+            {
+                destoryBullet();
+            }
+            else if (bulletSerialIds.Count == 0)
+            {
+                resetData();
+            }
+        }
+    }
 
+    public void destoryBullet()
+    {
         // 线销毁原来子弹
         foreach (var bulletSerialId in bulletSerialIds)
         {
@@ -112,5 +136,27 @@ public class RotateEmiter : BaseEmiter
             }
         }
         bulletSerialIds.Clear();
+    }
+
+    /// <summary>
+    /// 获取目标
+    /// </summary>
+    /// <returns></returns>
+    public SList<BaseUnit> getTargetList()
+    {
+        return unit.findTarget(new BattleFindTargetParam()
+        {
+            findTargetType = skillObj.skillConfig.targeting,
+            emiter = skillObj.emiter,
+            count = 1,
+        });
+    }
+    
+    public override void resetData()
+    {
+        base.resetData();
+        isInit = false;
+
+        destoryBullet();
     }
 }

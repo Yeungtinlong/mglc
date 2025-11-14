@@ -13,10 +13,10 @@ public partial class BaseUnit
     public SList<BaseUnit> findTarget(BattleFindTargetParam param)
     {
         var targetList = new SList<BaseUnit>();
-        var emiterConfig = GBattleEmiterConfig.getG(param.emiter.id);
-
-        if (param.count == 0)
+        
+        if (param.count == 0 && param.emiter != null)
         {
+            var emiterConfig = GBattleEmiterConfig.getG(param.emiter.id);
             param.count = emiterConfig.num; 
         }
         
