@@ -25,11 +25,13 @@ public partial class BattleUnitUtils
     /// <returns></returns>
     public static BaseUnit newTurretBattleUnit(CreateTurretParam param)
     {
-        var attrKvList = new List<AttributeKVData>();
-        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Physics, value = 20});
-        attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = 100});
-
         var turretConfig = GTurretConfig.getG(param.turretType);
+        var attrKvList = new List<AttributeKVData>();
+        foreach (var attrArr in turretConfig.attribute)
+        {
+            attrKvList.Add(new AttributeKVData() {tag = attrArr[0], value = attrArr[1]});    
+        }
+        
         var cardConfig = GCardConfig.getG(param.cardId);
         var skillIdList = new List<int>();
         if (cardConfig.skillId > 0)
