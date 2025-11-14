@@ -168,7 +168,7 @@ public static partial class UserSystemUtils
     /// <returns></returns>
     public static int getEnergyInitCount()
     {
-        return 30;
+        return GConstant.InitialTicket;
     }
 
     /// <summary>
@@ -177,7 +177,7 @@ public static partial class UserSystemUtils
     /// <returns></returns>
     public static int getEnergyMaxCount()
     {
-        return 30;
+        return GConstant.TicketMax;
     }
 
     /// <summary>
@@ -186,7 +186,7 @@ public static partial class UserSystemUtils
     /// <returns></returns>
     public static int getEnergyRecoverTime()
     {
-        return 60000;
+        return GConstant.TicketCD;
     }
 
     /// <summary>
@@ -195,6 +195,6 @@ public static partial class UserSystemUtils
     /// <returns></returns>
     public static int getEnergyRecoverCount()
     {
-        return 1;
+        return GConstant.CDNum;
     }
 }
