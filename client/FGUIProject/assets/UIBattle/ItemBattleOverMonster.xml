@@ -4,6 +4,12 @@
     <image id="n3_nej2" name="n3" src="keruh" fileName="textures/bg_renshutiao2.png" xy="64,33"/>
     <image id="n4_nej2" name="n4" src="kerug" fileName="textures/bg_renshutiao1.png" xy="64,33"/>
     <text id="n5_nej2" name="numLb" xy="138,34" pivot="0.5,0.5" size="102,35" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="100/100"/>
-    <image id="n2_nej2" name="n2" src="nej21q" fileName="textures/ic_jibaoren.png" xy="0,0"/>
+    <loader id="n6_k2ix" name="icon" xy="28,21" size="73,73" scale="0.8,0.8" url="ui://6xofei9fk2ix39"/>
   </displayList>
+  <transition name="t0" autoPlay="true" autoPlayRepeat="-1">
+    <item time="0" type="Icon" target="n6_k2ix" value="ui://6xofei9fk2ix39"/>
+    <item time="4" type="Icon" target="n6_k2ix" value="ui://6xofei9fk2ix3a"/>
+    <item time="8" type="Icon" target="n6_k2ix" value="ui://6xofei9fk2ix3b"/>
+    <item time="11" type="Icon" target="n6_k2ix" value="ui://6xofei9fk2ix39"/>
+  </transition>
 </component>

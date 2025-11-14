@@ -28,6 +28,8 @@ public class ItemBattleOverMonster : BaseItemModel
     public ItemBattleOverMonsterLogic logic => (ItemBattleOverMonsterLogic) _logic;
 
     public FGUITextField numLb;
+    public FGUILoader icon;
+    public Transition t0;
 
     public ItemBattleOverMonster(string subName) : base(subName)
     {
@@ -52,6 +54,8 @@ public class ItemBattleOverMonster : BaseItemModel
             if (subName == KEYS.none)
             {
                 numLb = (FGUITextField)GetChildAt(2);
+                icon = (FGUILoader)GetChildAt(3);
+                t0 = GetTransitionAt(0);
             }
         }
         catch (Exception e)
