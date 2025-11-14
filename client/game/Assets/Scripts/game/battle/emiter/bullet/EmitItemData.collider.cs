@@ -37,6 +37,7 @@ public partial class EmitItemData
         }
         else if (itemShapeData.isRect() && targetShapeData.isRect()) // 判断方形是否相交
         { 
+            return isRectRectCollider(targetUnit);
         }
         return false;
     }
@@ -79,5 +80,17 @@ public partial class EmitItemData
         // 判断是否相交：距离小于等于圆的半径
         var radius = shapeData.radius;
         return distanceSquared <= radius * radius;
+    }
+    
+    /// <summary>
+    /// 矩形和矩形是否相交
+    /// </summary>
+    /// <param name="targetUnit"></param>
+    /// <returns></returns>
+    public bool isRectRectCollider(BaseUnit targetUnit)
+    {
+        // shapeData 是 带旋转角度的矩形  size 是矩形的宽高，targetUnit 中的 shapeData是矩形，不带旋转角度 如何判断这两个矩形是否相交 
+         
+        return false;
     }
 }
