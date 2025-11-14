@@ -33,6 +33,8 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
             addStateObject(EnumSysBattleState.selectPedestal, new BattleSelectPedestalStateObj(null));
             addStateObject(EnumSysBattleState.showMonster, new BattleShowMonsterStateObj(null));
             addStateObject(EnumSysBattleState.showNewMonster, new BattleShowNewMonsterStateObj(null));
+            addStateObject(EnumSysBattleState.startStationView, new BattleStartStationViewStateObj(null));
+            addStateObject(EnumSysBattleState.startStationViewCameraMove, new BattleStartStationViewMoveCameraStateObj(null));
         }
     }
 

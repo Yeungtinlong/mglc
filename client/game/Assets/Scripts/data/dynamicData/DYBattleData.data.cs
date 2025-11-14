@@ -47,6 +47,12 @@ public class EnumSysBattleState
     
     // 显示新怪
     public const int showNewMonster = 14;
+    
+    // 起始站台查看
+    public const int startStationView = 15;
+    
+    // 起始站台查看结束，移动相机
+    public const int startStationViewCameraMove = 16;
 }
 
 

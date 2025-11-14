@@ -50,5 +50,13 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.showNewMonster);
         }
+        else if (sysState == EnumSysBattleState.startStationView) // 起始站台查看
+        {
+            _stateHelper.alterState(EnumBattleState.startStationView);
+        }
+        else if (sysState == EnumSysBattleState.startStationViewCameraMove) // 起始站台查看结束，移动相机
+        {
+            _stateHelper.alterState(EnumBattleState.startStationCameraMove);
+        }
     }
 }
