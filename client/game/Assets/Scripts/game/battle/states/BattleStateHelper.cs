@@ -46,4 +46,13 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
     {
         return curState == EnumSysBattleState.inBattle;
     }
+
+    /// <summary>
+    /// 是否起始站台查看
+    /// </summary>
+    /// <returns></returns>
+    public bool isStartStationView()
+    {
+        return curState == EnumSysBattleState.startStationView;
+    }
 }

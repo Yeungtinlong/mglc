@@ -102,26 +102,39 @@ public partial class BattleManager
             battleHandle.stateHelper.update(dt);
         }
         
-        if (battleHandle != null && battleHandle.stateHelper != null && isBattle())
+        if (battleHandle != null && battleHandle.stateHelper != null)
         {
             if (dt >= 3000) return;
-            heroUnitManager?.onUpdate(delay);
-            monsterUnitManager?.onUpdate(delay);
-            battleDataManager?.onUpdate(delay);    
-            monsterSpawnManager?.onUpdate(delay);
-            emiterItemManager?.onUpdate(delay);
-            platformManager?.onUpdate(delay);
-            stationManager?.onUpdate(delay);
-            damageManager?.onUpdate(delay);
-            rageTextManager?.onUpdate(delay);
-            // 特效
-            effectUpdate(delay);
+
+            if (isBattle())
+            {
+                heroUnitManager?.onUpdate(delay);
+                monsterUnitManager?.onUpdate(delay);
+                battleDataManager?.onUpdate(delay);    
+                monsterSpawnManager?.onUpdate(delay);
+                emiterItemManager?.onUpdate(delay);
+                platformManager?.onUpdate(delay);
+                stationManager?.onUpdate(delay);
+                damageManager?.onUpdate(delay);
+                rageTextManager?.onUpdate(delay);
+                // 特效
+                effectUpdate(delay);    
+            }
+            else if (isStartStationView())
+            {
+                rageTextManager?.onUpdate(delay);
+            }
         }
     }
 
     public bool isBattle()
     {
         return battleHandle.stateHelper.isBattleing();    
+    }
+
+    public bool isStartStationView()
+    {
+        return battleHandle.stateHelper.isStartStationView();
     }
     
     /// <summary>
