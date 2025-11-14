@@ -17,22 +17,12 @@ public class BattleBeginStateObj : BaseBattleStateObj
         var platformList = GLevelPlatformConfigEx.levelPlatformMap[battleData.level];
         BattleManager.instance.monsterSpawnManager.initMonsterSpawnData(platformList);
         
-        targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
+        targetObject.stateHelper.alterState(EnumSysBattleState.startStationView);
     }
 
     public override void doUpdate(int dt)
     {
         base.doUpdate(dt);
-        var maxBeginTime = targetObject.dyData().defaultBeginBattleTime;
-        if (targetObject.dyData().beginBattleTime < maxBeginTime)
-        {
-            targetObject.dyData().beginBattleTime += dt;
-            if (targetObject.dyData().beginBattleTime >= maxBeginTime)
-            {
-                targetObject.dyData().beginBattleTime = maxBeginTime;
-                targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
-            }
-        }
     }
 
     public override void doExit()

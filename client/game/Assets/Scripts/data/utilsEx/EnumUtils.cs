@@ -116,6 +116,12 @@ public static class EnumBattleState
     
     // 显示新怪物
     public const int showNewMonster = 17;
+    
+    // 起始站台查看
+    public const int startStationView = 18;
+    
+    // 起始站台查看结束，移动相机
+    public const int startStationCameraMove = 19;
 }
 
 #if UNITY_EDITOR

@@ -23,6 +23,8 @@ public class SceneBattleStateHelper : ASingleStateHelper<BattleUIManager>
         addStateObject(EnumBattleState.pauseBattle, new ScenePauseStateObj());
         addStateObject(EnumBattleState.showMonster, new SceneShowMonsterStateObj());
         addStateObject(EnumBattleState.showNewMonster, new SceneShowNewMonsterStateObj());
+        addStateObject(EnumBattleState.startStationView, new SceneBattleStartStationViewStateObj());
+        addStateObject(EnumBattleState.startStationCameraMove, new SceneBattleStartStationCameraMoveStateObj());
         
         alterState(EnumBattleState.none);
     }
