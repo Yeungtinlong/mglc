@@ -12,7 +12,7 @@ public class BattleStartStationViewStateObj : BaseBattleStateObj
     public override void doEnter()
     {
         base.doEnter();
-        viewLeftTime = GConstant.Platformtime * 1000;
+        viewLeftTime = (int)(GConstant.Platformtime * 1000);
     }
 
     public override void doUpdate(int dt)
