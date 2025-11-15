@@ -20,7 +20,10 @@ public partial class UguiUIBattle : MonoBehaviour
 
     // 底部对象
     public GameObject bottomObj;
-    
+
+    // 自动按钮是否初始化
+    [HideInInspector] 
+    public bool isAutoBtnInit;
     private void Start()
     {
         stationStart();
@@ -84,6 +87,11 @@ public partial class UguiUIBattle : MonoBehaviour
     /// </summary>
     public void onAutoClick()
     {
+        if (!isAutoBtnInit)
+        {
+            return;
+        }
+        
         BattleManager.instance.scene2BattleAction?.Invoke(new Scene2BattleParam()
         {
             type = Scene2BattleType.skillAutoCast,
@@ -170,8 +178,11 @@ public partial class UguiUIBattle : MonoBehaviour
     public void initBattle()
     {
         uiCanClick(true);
-        
+
+        isAutoBtnInit = false;
+        // 这样设置会触发onAutoClick方法执行
         autoBtn.isOn = false;
+        isAutoBtnInit = true;
     }
     
     /// <summary>

@@ -2,6 +2,7 @@
 <packageDescription id="xfoacvrq">
   <resources>
     <component id="ta6e0" name="TopTextInfo.xml" path="/" exported="true"/>
+    <image id="k2ix1" name="bg_tishit.png" path="/textures/" scale="9grid" scale9grid="2,15,3,30"/>
   </resources>
   <publish name=""/>
 </packageDescription>
