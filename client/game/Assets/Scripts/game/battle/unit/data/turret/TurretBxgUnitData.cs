@@ -30,8 +30,8 @@ public class TurretBxgUnitData
     // 消化加速
     public float digestAddSpeed;
     
-    // 灵魂球数
-    public int soulNum;
+    // 消化上限增加
+    public int digestAddMax;
     
     /// <summary>
     /// 是否可吞噬
@@ -39,7 +39,7 @@ public class TurretBxgUnitData
     /// <returns></returns>
     public bool isCanEat()
     {
-        return eatItemList.size() < eatMaxNum;
+        return eatItemList.size() < eatMaxNum + digestAddMax;
     }
 
     /// <summary>

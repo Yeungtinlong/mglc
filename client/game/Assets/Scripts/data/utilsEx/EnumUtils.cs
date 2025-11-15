@@ -395,8 +395,8 @@ public class CardAddType
     // 定身
     public const int ds = 4;
     
-    // 灵魂球
-    public const int soul = 5;
+    // 消化上限
+    public const int digestMax = 5;
     
     // 变身1(模型替换)
     public const int bs1 = 6;

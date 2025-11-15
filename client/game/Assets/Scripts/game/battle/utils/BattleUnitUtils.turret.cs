@@ -274,6 +274,10 @@ public partial class BattleUnitUtils
                 {
                     handleTurretCardCt(cardConfig.turret);
                 }
+                else if (cardType == CardAddType.digestMax)
+                {
+                    handleTurretDigestMax(cardConfig.turret);
+                }
                 else if (cardType == CardAddType.bs1 && param.isUseBs1)
                 {
                     handleTurretCardBs1(cardId, cardConfig.turret);
@@ -310,6 +314,26 @@ public partial class BattleUnitUtils
             if (kv.Value.isTurret && kv.Value.unitId == turretType && kv.Value.bxgUnitData != null)
             {
                 kv.Value.bxgUnitData.digestAddSpeed = itemData.digestAddVal;
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 消化上限
+    /// </summary>
+    /// <param name="turretType"></param>
+    public static void handleTurretDigestMax(int turretType)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+        
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (kv.Value.isTurret && kv.Value.unitId == turretType && kv.Value.bxgUnitData != null)
+            {
+                kv.Value.bxgUnitData.digestAddMax = itemData.digestMax;
             }
         }
     }
