@@ -95,3 +95,6 @@ TagManager:
   - name: UISelectPedestal
     uniqueID: 377334141
     locked: 0
+  - name: ReliveEffect
+    uniqueID: 3502203041
+    locked: 0
