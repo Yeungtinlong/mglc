@@ -120,6 +120,10 @@ public partial class BattleUIManager
         {
             instance.uguiUIBattle.refreshNewMonster();
         }
+        else if (param.type == Battle2SceneType.turretPlayIdleRedAni)
+        {
+            instance.pedestalUIManager.playUnitIdleRedAni(param);
+        }
     }
 
     /// <summary>

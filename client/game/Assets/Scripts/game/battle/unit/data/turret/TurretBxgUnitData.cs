@@ -42,6 +42,11 @@ public class TurretBxgUnitData
         return eatItemList.size() < eatMaxNum + digestAddMax;
     }
 
+    public int getEatMax()
+    {
+        return eatMaxNum + digestAddMax;
+    }
+    
     /// <summary>
     /// 添加吞噬单位
     /// </summary>
@@ -120,6 +125,7 @@ public class TurretBxgUnitData
             delay *= (1 + digestAddSpeed);
         }
         
+        var maxCount = getEatMax();
         var atkVal = (int)(unit.damageData.atkVal * unit.skillObjList[0].skillConfig.physics * (1 + unit.damageAddVal));
         for (int i = eatItemList.size() - 1; i >= 0; i--)
         {
@@ -131,8 +137,15 @@ public class TurretBxgUnitData
                 item.unit.changeHp(-atkVal);
                 if (item.unit.isDie)
                 {
+                    var beforeCount = eatItemList.Count;
                     eatItemList.remove(i);
+                    var afterCount = eatItemList.Count;
                     BattleManager.instance.damageManager.eatOver(unit,item.unit);
+
+                    if (beforeCount >= maxCount && afterCount < maxCount)
+                    {
+                        playIdleAni();
+                    }
                 }
             }
         }
@@ -162,5 +175,13 @@ public class TurretBxgUnitData
             type = Battle2SceneType.destroyBulletEffect,
             bulletEffectSerialId = ksydEffectId,
         });
+    }
+    
+    /// <summary>
+    /// 播放休闲动画
+    /// </summary>
+    public void playIdleAni()
+    {
+         unit.playIdleAni();
     }
 }

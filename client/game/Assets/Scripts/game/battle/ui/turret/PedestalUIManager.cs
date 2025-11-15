@@ -349,6 +349,15 @@ public class PedestalUIManager : MonoBehaviour
             }
         }
     }
+
+    public void playUnitIdleRedAni(Battle2SceneParam param)
+    {
+        if (turretObjMap.tryGetValue(param.serialId, out var tmpObj))
+        {
+            var pedestalComp = tmpObj.GetComponentInChildren<PedestalUI>();
+            pedestalComp.playIdleRedAni();
+        }
+    }
     
     /// <summary>
     /// 销毁战斗
