@@ -93,6 +93,9 @@ public partial class BaseUnit : IPoolObject
     public float atkRange => dynamicData.atkRange;
     public float sqrAtkRange => dynamicData.sqrAtkRange;
     
+    // 是否宝箱鬼
+    public bool isTurretBxg => isTurret && unitId == TurretType.bxg;
+    
     // 是否鬼新娘
     public bool isTurretGxn => isTurret && unitId == TurretType.gxn;
 

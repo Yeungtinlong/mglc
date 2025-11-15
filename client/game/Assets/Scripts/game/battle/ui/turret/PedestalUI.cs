@@ -85,6 +85,22 @@ public class PedestalUI : MonoBehaviour
     }
 
     /// <summary>
+    /// 播放休闲状态
+    /// </summary>
+    public void playIdleRedAni()
+    {
+        checkAni();
+        if (isFlipX)
+        {
+            _ani.Play("idle_red_flipx");
+        }
+        else
+        {
+            _ani.Play("idle_red");    
+        }
+    }
+    
+    /// <summary>
     /// 攻击动画播放结束
     /// </summary>
     public void onAniOverEvent()

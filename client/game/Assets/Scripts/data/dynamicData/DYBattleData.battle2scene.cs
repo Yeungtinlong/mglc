@@ -90,6 +90,9 @@ public class Battle2SceneType
     
     // 刷新新怪物
     public const int refreshNewMonster = 25;
+    
+    // 防御塔播放idle动画
+    public const int turretPlayIdleRedAni = 26;
 }
 
 /// <summary>

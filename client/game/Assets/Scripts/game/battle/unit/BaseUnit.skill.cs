@@ -619,6 +619,16 @@ public partial class BaseUnit
     /// </summary>
     public void playIdleAni()
     {
+        if (isTurretBxg && !bxgUnitData.isCanEat())
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.turretPlayIdleRedAni,
+                serialId = unitSerialId,
+            });
+            return;
+        }
+        
         // 播放技能动画
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
