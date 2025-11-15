@@ -2047,14 +2047,14 @@
     [
         "gbjqrdescfld",
         "防御塔-三选一能力描述【恐怖机器人-分裂弹】",
-        "命中目标后释放[color=#c00b0b]2[/color]个次级飞弹",
+        "命中目标后释放[color=#c00b0b]1[/color]个次级飞弹",
         "",
         ""
     ],
     [
         "gbjqrdesckbzt",
         "防御塔-三选一能力描述【恐怖机器人-狂暴状态】",
-        "伤害[color=#c00b0b]+100%[/color]，命中目标后释放[color=#c00b0b]3[/color]个次级飞弹",
+        "伤害[color=#c00b0b]+100%[/color]，命中目标后释放[color=#c00b0b]1[/color]个次级飞弹",
         "",
         ""
     ],
