@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -38,6 +39,9 @@ public class HeroUnitData
 
     // 基座攻速加成
     public float pedestalSpeedVal;
+
+    // 不能被攻击的单位
+    public SMap<int, bool> noAtkUnitMap = new SMap<int, bool>();
     
     /// <summary>
     /// 加怒气值
