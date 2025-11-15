@@ -393,7 +393,7 @@
     ],
     [
         "50",
-        "monster1",
+        "boss1",
         "120101",
         "1",
         "0",
@@ -401,16 +401,16 @@
         "1",
         "0.4",
         "0.3",
-        "monstertype1,monstertag3",
-        "monsterdesc1",
+        "monstertype1,bosstag1",
+        "bossdesc1",
         "",
-        "talk1_1,talk1_2,talk1_3,talk1_4,talk1_5",
+        "",
         "talk1_6,talk1_7,talk1_8",
         "上班族BOSS"
     ],
     [
         "51",
-        "monster2",
+        "boss2",
         "120102",
         "1",
         "0",
@@ -418,10 +418,10 @@
         "1",
         "0.3",
         "0.2",
-        "monstertype1,monstertag1",
-        "monsterdesc2",
+        "monstertype1,bosstag1",
+        "bossdesc2",
         "",
-        "talk2_1,talk2_2,talk2_3,talk2_4,talk2_5",
+        "",
         "talk2_6,talk2_7,talk2_8",
         "醉汉BOSS"
     ]
