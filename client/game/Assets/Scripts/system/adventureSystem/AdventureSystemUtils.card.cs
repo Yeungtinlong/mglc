@@ -345,9 +345,9 @@ public static partial class AdventureSystemUtils
             {
                 itemData.dsVal += cardConfig.attribute[i][1];
             }
-            else if (addType == CardAddType.soul) // 灵魂球
+            else if (addType == CardAddType.digestMax) // 消化上限
             {
-                itemData.soulNum += cardConfig.attribute[i][1];
+                itemData.digestMax += cardConfig.attribute[i][1];
             }
             else if (addType == CardAddType.range) { // 射程
                 itemData.rangeVal += cardConfig.attribute[i][1] / 100F;
