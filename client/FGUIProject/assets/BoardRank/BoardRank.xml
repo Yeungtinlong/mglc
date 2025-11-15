@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1334" designImage="ui://s1yamwmok2ix0">
+  <displayList>
+    <image id="n0_k2ix" name="n0" src="jyuboy1oms" fileName="textures/bg_erjitk.png" pkg="qqeb7ivj" xy="70,150"/>
+    <text id="n1_k2ix" name="titleLb" xy="246,161" pivot="0.5,0.5" size="263,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="微信好友排行榜"/>
+    <image id="n2_k2ix" name="n2" src="rf5qoy1omx" fileName="textures/bg_2j_1.png" pkg="qqeb7ivj" xy="58,221" size="635,1050"/>
+    <component id="n3_k2ix" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="623,129"/>
+    <image id="n4_k2ix" name="n4" src="k2ixoy1on0" fileName="textures/bg_erjibg2.png" pkg="qqeb7ivj" xy="108,259" size="537,879"/>
+    <image id="n5_k2ix" name="n5" src="k2ixoy1on1" fileName="textures/icon_phb1.png" xy="127,274"/>
+  </displayList>
+</component>
