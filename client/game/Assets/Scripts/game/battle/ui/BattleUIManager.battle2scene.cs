@@ -157,6 +157,7 @@ public partial class BattleUIManager
             var obj = arg3 as GameObject;
             var monsterObj = BattleObjectPool.instance.getFromPool(obj);
             var monsterComp = monsterObj.GetComponent<Monster>();
+            monsterComp.initMonsterData();
             monsterComp.unitId = param.unitId;
             monsterComp.unitSerialId = param.serialId;
             monsterComp.preMonsterPosId = param.preMonsterPosId;
