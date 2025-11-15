@@ -25,8 +25,7 @@ public partial class BoardBattleReliveLogic : BaseLogic
             DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
             {
                 type = UI2BattleType.alterHelperState,
-                helperState = EnumSysBattleState.inBattle,
-                isRelive = true,
+                helperState = EnumSysBattleState.relive,
             });
             dispose();
         });

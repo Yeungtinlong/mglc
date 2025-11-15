@@ -235,6 +235,7 @@ public class BattleMonsterSpawnManager
         baseUnit.monsterData.waitEnterTrainTime = waveConfig.speed;
         baseUnit.monsterData.entryId = waveConfig.entry;
         baseUnit.monsterData.isRageText = false;
+        baseUnit.monsterData.isBoss = monsterConfig.boss == 1;
         
         // 创建怪物对象
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()

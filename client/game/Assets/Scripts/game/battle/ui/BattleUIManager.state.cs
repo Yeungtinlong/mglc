@@ -58,5 +58,9 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.startStationCameraMove);
         }
+        else if (sysState == EnumSysBattleState.relive) // 复活
+        {
+            _stateHelper.alterState(EnumBattleState.relive);
+        }
     }
 }

@@ -53,6 +53,9 @@ public class EnumSysBattleState
     
     // 起始站台查看结束，移动相机
     public const int startStationViewCameraMove = 16;
+    
+    // 复活
+    public const int relive = 17;
 }
 
 
