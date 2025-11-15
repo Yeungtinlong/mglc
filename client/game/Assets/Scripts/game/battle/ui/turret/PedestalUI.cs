@@ -47,7 +47,7 @@ public class PedestalUI : MonoBehaviour
         {
             DYBattleData.shareData().isTurretInfoClick = true;
             
-            BattleUIManager.instance.showTurretRange(pedestalItemData.turretType, pedestalItemData.pos);
+            BattleUIManager.instance.showTurretRange(pedestalItemData.unitSerialId, pedestalItemData.turretType, pedestalItemData.pos);
             BattleUIManager.instance.uguiUITurretInfo.showInfo(pedestalItemData.turretType, pedestalItemData.pos);
         }
     }

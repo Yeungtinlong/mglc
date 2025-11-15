@@ -10,12 +10,18 @@ public partial class BattleUIManager
     /// 显示炮台射程
     /// </summary>
     /// <param name="turretId"></param>
-    public void showTurretRange(int turretId, Vector2 pos)
+    public void showTurretRange(int unitSerialId, int turretId, Vector2 pos)
     { 
         turretRangeObj.transform.position = pos;
         turretRangeObj.SetActive(true);
         var turretConfig = GTurretConfig.getG(turretId);
-        var tmpScale = turretConfig.range * ConstantUtils.rangeRate;
+        var atkRange = turretConfig.range;
+        var unit = BattleManager.instance.heroUnitManager.getUnitBySerialId(unitSerialId);
+        if (unit != null)
+        {
+            atkRange = unit.atkRange;
+        }
+        var tmpScale = atkRange * ConstantUtils.rangeRate;
         turretRangeObj.transform.localScale = new Vector3(tmpScale, tmpScale, 1);
 
         rangeScale(turretRangeObj);
