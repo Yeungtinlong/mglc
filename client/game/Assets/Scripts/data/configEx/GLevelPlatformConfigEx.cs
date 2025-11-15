@@ -22,6 +22,15 @@ public class GLevelPlatformConfigEx : IConfigEx
             }
         });
         
+        var levelList = GLevelConfig.getGDic().getSortedKeyList();
+        foreach (var level in levelList)
+        {
+            if (levelPlatformMap[level] == null)
+            {
+                levelPlatformMap[level] = levelPlatformMap[111];
+            }
+        }
+        
         levelPlatformMap.forEachValue(list =>
         {
             list.sort((o1, o2) => o1.wave - o2.wave);
