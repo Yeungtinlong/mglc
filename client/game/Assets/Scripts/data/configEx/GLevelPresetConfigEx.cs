@@ -9,7 +9,7 @@ public class GLevelPresetConfigEx : IConfigEx
     {
         GLevelPresetConfig.getGDic().forEachValue(tmpConfig =>
         {
-            if (tmpConfig.baseid == 0)
+            if (tmpConfig.baseid == 0 || tmpConfig.level == 0)
             {
                 return;
             }
