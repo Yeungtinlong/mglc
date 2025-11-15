@@ -295,7 +295,6 @@ public class BattleDamageManager
     {
         // 灵魂球
         var soulNum = eatUnit.soulNum + 1;
-        soulNum += unit.bxgUnitData.soulNum;
         
         DYBattleData.shareData().soulBallNum += soulNum;
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()

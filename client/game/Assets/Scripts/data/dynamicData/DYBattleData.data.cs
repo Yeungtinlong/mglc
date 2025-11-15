@@ -187,8 +187,8 @@ public class BattleTurretItemData
     // 增加子弹数
     public int bulletNum;
 
-    // 灵魂球
-    public int soulNum;
+    // 宝箱鬼--吞噬上限
+    public int digestMax;
 
     // 射程
     public float rangeVal;
