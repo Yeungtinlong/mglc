@@ -70,10 +70,13 @@ public partial class Monster : MonoBehaviour
         // 显示怪物显示层级
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
+    }
 
+    public void initMonsterData()
+    {
         hpOffsetTransform = transform.Find("hpOffsetObj");
     }
-    
+
     void Update()
     {
         updatePos();
