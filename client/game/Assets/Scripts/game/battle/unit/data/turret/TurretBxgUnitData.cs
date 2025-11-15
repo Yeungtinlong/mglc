@@ -119,15 +119,21 @@ public class TurretBxgUnitData
         {
             delay *= (1 + digestAddSpeed);
         }
+        
+        var atkVal = (int)(unit.damageData.atkVal * unit.skillObjList[0].skillConfig.physics * (1 + unit.damageAddVal));
         for (int i = eatItemList.size() - 1; i >= 0; i--)
         {
             TurretBxgEatItemData item = eatItemList.get(i);
             item.eatOverTime -= delay;
             if (item.eatOverTime <= 0)
-            {
-                eatItemList.remove(i);
-                
-                BattleManager.instance.damageManager.eatOver(unit,item.unit);
+            { 
+                item.eatOverTime = eatCd;
+                item.unit.changeHp(-atkVal);
+                if (item.unit.isDie)
+                {
+                    eatItemList.remove(i);
+                    BattleManager.instance.damageManager.eatOver(unit,item.unit);
+                }
             }
         }
     }
