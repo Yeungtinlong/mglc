@@ -78,7 +78,7 @@ public class BattleDamageManager
             curHp = defUnit.hp,
             val = Math.Abs(damageVal),
             isDie = isDie,
-            soulNum = defUnit.soulNum,
+            soulNum = 0,
         });
         
         // 伤害来自英雄

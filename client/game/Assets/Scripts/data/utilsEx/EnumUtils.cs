@@ -122,6 +122,9 @@ public static class EnumBattleState
     
     // 起始站台查看结束，移动相机
     public const int startStationCameraMove = 19;
+    
+    // 复活
+    public const int relive = 20;
 }
 
 #if UNITY_EDITOR

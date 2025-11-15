@@ -72,6 +72,7 @@ public class ConstantUtils
     public static int effectLayerId = LayerMask.NameToLayer("Effect");
 
     public static string sortLayerEffect = "Effect";
+    public static string sortLayerReliveEffect = "ReliveEffect";
     public static string sortLayerUISelectPedestal = "UISelectPedestal";
     
     #region 文本提示
@@ -165,5 +166,8 @@ public class ConstantUtils
     #region 特效
     // 英雄大招可释放
     public static string effectHeroSkill = "effect/Prefab/1403001.prefab";
+    
+    // 复活
+    public static string effectRelive = "effect/Prefab/1401020.prefab";
     #endregion
 }

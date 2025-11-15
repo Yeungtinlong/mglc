@@ -29,4 +29,7 @@ public class MonsterUnitData
 
     // 子弹对象
     public EmitItemData emitItemData;
+
+    // 是否boss
+    public bool isBoss;
 }

@@ -52,7 +52,7 @@ public partial class BattleManager
         var monsterAliveNum = 0;
         foreach (var kv in getAllMonsterUnit())
         {
-            if (kv.Value.isMonsterCanSelect())
+            if (kv.Value.isMonsterCanSelect() && !kv.Value.monsterData.isBoss)
             {
                 monsterAliveNum += 1;
             }
@@ -67,7 +67,7 @@ public partial class BattleManager
         foreach (var kv in getAllMonsterUnit())
         {
             var unit = kv.Value;
-            if (unit.isMonsterCanSelect())
+            if (unit.isMonsterCanSelect() && !unit.monsterData.isBoss)
             {
                 damageManager.handleDie(unit);
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
@@ -75,9 +75,9 @@ public partial class BattleManager
                     type = Battle2SceneType.beAtk,
                     serialId = unit.unitSerialId,
                     curHp = 0,
-                    val = 0,
+                    val = unit.hp,
                     isDie = true,
-                    soulNum = unit.soulNum,
+                    soulNum = 0,
                     isEat = false,
                 });
                 killMonsterNum -= 1;
