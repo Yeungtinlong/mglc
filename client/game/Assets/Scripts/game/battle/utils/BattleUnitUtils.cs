@@ -119,6 +119,12 @@ public partial class BattleUnitUtils
                 });
             }
         }
+
+        // 不能被攻击的单位
+        foreach (var tmpUnitId in turretConfig.untargetable)
+        {
+            unit.heroData.noAtkUnitMap[tmpUnitId] = true;
+        }
         
         return unit;
     }

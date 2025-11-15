@@ -137,7 +137,7 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (!monster.isMonsterCanSelect())
+            if (!monster.isMonsterCanSelect() || heroData.noAtkUnitMap.tryGetValue(monster.unitId, out var _))
             {
                 continue;
             }
@@ -195,7 +195,7 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (!monster.isMonsterCanSelect())
+            if (!monster.isMonsterCanSelect() || heroData.noAtkUnitMap.tryGetValue(monster.unitId, out var _))
             {
                 continue;
             }
@@ -256,7 +256,7 @@ public partial class BaseUnit
         {
             var target = kv.Value;
             
-            if (target.isMonsterCanSelect())
+            if (target.isMonsterCanSelect() && !heroData.noAtkUnitMap.tryGetValue(target.unitId, out var _))
             {
                 if (param.isMaxRange)
                 {
@@ -317,7 +317,7 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (!monster.isMonsterCanSelect())
+            if (!monster.isMonsterCanSelect() || heroData.noAtkUnitMap.tryGetValue(monster.unitId, out var _))
             {
                 continue;
             }
@@ -377,7 +377,7 @@ public partial class BaseUnit
         foreach (var kvp in monsterUnits)
         {
             var monster = kvp.Value;
-            if (!monster.isMonsterCanSelect())
+            if (!monster.isMonsterCanSelect() || heroData.noAtkUnitMap.tryGetValue(monster.unitId, out var _))
             {
                 continue;
             }
