@@ -3,4 +3,10 @@
 /// </summary>
 public class SceneBattleStartStationViewStateObj : BaseUIBattleStateObj
 {
+    public override void onEnter()
+    {
+        base.onEnter();
+        
+        MainC.audio.playMusic(ConstantUtils.bgmBattleMusic, true);
+    }
 }

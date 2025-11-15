@@ -12,11 +12,6 @@ public class SceneBattleInStateObj : BaseUIBattleStateObj
         {
             type = Scene2UIType.showBattleUI
         });
-
-        if (BattleUIManager.instance.stateHelper.lastState == EnumBattleState.startStationCameraMove)
-        {
-            MainC.audio.playMusic(ConstantUtils.bgmBattleMusic, true);
-        }
     }
 
     public override void onUpdate(int dt)
