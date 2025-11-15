@@ -31,15 +31,15 @@
     <graph id="n54_rdox" name="bottom1Gra" xy="840,750" size="100,238" type="rect">
       <relation target="n52_rdox" sidePair="height-height%,top-top"/>
     </graph>
-    <component id="n59_rdox" name="go1Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,938" size="304,120" scale="0.5,0.5">
+    <component id="n59_rdox" name="go1Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,938" size="304,120" scale="0.5,0.5" visible="false">
       <relation target="" sidePair="bottom-bottom"/>
       <Button title="1星发车"/>
     </component>
-    <component id="n60_rdox" name="go2Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1012" size="304,120" scale="0.5,0.5">
+    <component id="n60_rdox" name="go2Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1012" size="304,120" scale="0.5,0.5" visible="false">
       <relation target="" sidePair="bottom-bottom"/>
       <Button title="2星发车"/>
     </component>
-    <component id="n61_rdox" name="go3Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1090" size="304,120" scale="0.5,0.5">
+    <component id="n61_rdox" name="go3Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1090" size="304,120" scale="0.5,0.5" visible="false">
       <relation target="" sidePair="bottom-bottom"/>
       <Button title="3星发车"/>
     </component>
