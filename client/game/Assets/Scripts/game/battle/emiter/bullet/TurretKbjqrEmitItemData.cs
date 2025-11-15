@@ -28,6 +28,7 @@ public class TurretKbjqrEmitItemData : EmitItemData
                 {
                     findTargetType = tmpSkillObj.skillConfig.targeting,
                     emiter = emiterArr[0],
+                    isMaxRange = true,
                 });
                 tmpSkillObj.emiter.resetData();
             }
@@ -42,6 +43,7 @@ public class TurretKbjqrEmitItemData : EmitItemData
                 {
                     findTargetType = tmpSkillObj.skillConfig.targeting,
                     emiter = emiterArr[0],
+                    isMaxRange = true,
                 });
                 tmpSkillObj.emiter.resetData();
             }

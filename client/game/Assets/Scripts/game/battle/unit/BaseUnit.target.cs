@@ -22,27 +22,27 @@ public partial class BaseUnit
         
         if (param.findTargetType == BattleFindTargetType.nearest) // 距离最近
         {
-            targetList = findNearestTargets(param.count);
+            targetList = findNearestTargets(param);
         }
         else if (param.findTargetType == BattleFindTargetType.random) // 随机目标
         {
-            targetList = findRandomTargets(param.count);
+            targetList = findRandomTargets(param);
         }
         else if (param.findTargetType == BattleFindTargetType.farthest) // 距离最远
         {
-            targetList = findFarthestTargets(param.count);
+            targetList = findFarthestTargets(param);
         }
         else if (param.findTargetType == BattleFindTargetType.hpHighest) // 血量最高
         {
-            targetList = findHpHighestTargets(param.count);
+            targetList = findHpHighestTargets(param);
         }
         else if (param.findTargetType == BattleFindTargetType.hpLowest) // 血量最低
         {
-            targetList = findHpLowestTargets(param.count);
+            targetList = findHpLowestTargets(param);
         }
         else if (param.findTargetType == BattleFindTargetType.petFirstRandom) // 宠物优先, 随机选敌
         {
-            targetList = findRandomTargets(param.count);
+            targetList = findRandomTargets(param);
         }
         else
         {
@@ -124,8 +124,10 @@ public partial class BaseUnit
     /// </summary>
     /// <param name="count">需要寻找的目标数量</param>
     /// <returns>最近的N个目标单位列表</returns>
-    private SList<BaseUnit> findNearestTargets(int count)
+    private SList<BaseUnit> findNearestTargets(BattleFindTargetParam param)
     {
+        int count = param.count;
+        
         SList<BaseUnit> targets = new SList<BaseUnit>();
         List<float> distances = new List<float>();
     
@@ -142,7 +144,13 @@ public partial class BaseUnit
         
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > sqrAtkRange) continue;
+            if (!param.isMaxRange)
+            {
+                if (distanceSqr > sqrAtkRange)
+                {
+                    continue;
+                }    
+            }
         
             // 插入排序，保持距离从小到大
             int insertIndex = 0;
@@ -175,8 +183,10 @@ public partial class BaseUnit
     /// <summary>
     /// 寻找最远的N个目标
     /// </summary>
-    private SList<BaseUnit> findFarthestTargets(int count)
+    private SList<BaseUnit> findFarthestTargets(BattleFindTargetParam param)
     {
+        var count = param.count;
+        
         SList<BaseUnit> targets = new SList<BaseUnit>();
         List<float> distances = new List<float>();
         
@@ -192,7 +202,14 @@ public partial class BaseUnit
             
             // 检查目标是否在攻击范围内
             float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > sqrAtkRange) continue;
+
+            if (!param.isMaxRange)
+            {
+                if (distanceSqr > sqrAtkRange)
+                {
+                    continue;   
+                }    
+            }
             
             // 插入排序，保持距离从大到小
             int insertIndex = 0;
@@ -227,8 +244,10 @@ public partial class BaseUnit
     /// </summary>
     /// <param name="count">需要选取的目标数量</param>
     /// <returns>随机选取的在射程范围内的目标单位列表</returns>
-    private SList<BaseUnit> findRandomTargets(int count)
+    private SList<BaseUnit> findRandomTargets(BattleFindTargetParam param)
     {
+        var count = param.count;
+        
         var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
         var targetList = new SList<BaseUnit>();
 
@@ -239,11 +258,18 @@ public partial class BaseUnit
             
             if (target.isMonsterCanSelect())
             {
-                // 检查目标是否在攻击范围内
-                float distanceSqr = (target.posVec - posVec).sqrMagnitude;
-                if (distanceSqr <= sqrAtkRange)
+                if (param.isMaxRange)
                 {
                     targetList.Add(target);
+                }
+                else
+                {
+                    // 检查目标是否在攻击范围内
+                    float distanceSqr = (target.posVec - posVec).sqrMagnitude;
+                    if (distanceSqr <= sqrAtkRange)
+                    {
+                        targetList.Add(target);
+                    }
                 }
             }
         }
@@ -279,8 +305,10 @@ public partial class BaseUnit
     /// </summary>
     /// <param name="count">需要选取的目标数量</param>
     /// <returns>随机选取的在射程范围内的目标单位列表</returns>
-    public SList<BaseUnit> findHpHighestTargets(int count)
+    public SList<BaseUnit> findHpHighestTargets(BattleFindTargetParam param)
     {
+        var count = param.count;
+        
         SList<BaseUnit> targetList = new SList<BaseUnit>();
         List<float> hpValues = new List<float>();
     
@@ -295,8 +323,14 @@ public partial class BaseUnit
             }
         
             // 检查目标是否在攻击范围内
-            float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > sqrAtkRange) continue;
+            if (!param.isMaxRange)
+            {
+                float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
+                if (distanceSqr > sqrAtkRange)
+                {
+                    continue;
+                }    
+            }
         
             // 按血量从高到低排序
             int insertIndex = 0;
@@ -332,8 +366,9 @@ public partial class BaseUnit
     /// </summary>
     /// <param name="count">需要选取的目标数量</param>
     /// <returns>随机选取的在射程范围内的目标单位列表</returns>
-    public SList<BaseUnit> findHpLowestTargets(int count)
+    public SList<BaseUnit> findHpLowestTargets(BattleFindTargetParam param)
     {
+        var count = param.count;
         SList<BaseUnit> targetList = new SList<BaseUnit>();
         List<float> hpValues = new List<float>();
 
@@ -348,8 +383,14 @@ public partial class BaseUnit
             }
 
             // 检查目标是否在攻击范围内
-            float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
-            if (distanceSqr > sqrAtkRange) continue;
+            if (!param.isMaxRange)
+            {
+                float distanceSqr = (monster.posVec - posVec).sqrMagnitude;
+                if (distanceSqr > sqrAtkRange)
+                {
+                    continue;
+                }    
+            }
 
             // 按血量从低到高排序
             int insertIndex = 0;

@@ -582,6 +582,9 @@ public class BattleFindTargetParam
 
     // 发射器
     public BaseEmiter emiter;
+
+    // 最大射程
+    public bool isMaxRange;
 }
 
 public class BattleFindTargetType
