@@ -44,8 +44,11 @@ public class BattleTrainStationManager
         if (enterData.enterState == 1)
         {
             enterData.enterState = 2;
-            DYBattleData.shareData().stationPosY = DYBattleData.shareData().initStationPosY + GConstant.DrivingSpeed * 
-                (ConstantUtils.trainEnterStationTime + ConstantUtils.trainPrepareEnterStationTime);
+            if (DYBattleData.shareData().isLastPlatform)
+            {
+                DYBattleData.shareData().stationPosY = DYBattleData.shareData().initStationPosY + GConstant.DrivingSpeed * 
+                    (ConstantUtils.trainEnterStationTime + ConstantUtils.trainPrepareEnterStationTime);    
+            }
         }
         
         if (enterData.enterState == 3)
