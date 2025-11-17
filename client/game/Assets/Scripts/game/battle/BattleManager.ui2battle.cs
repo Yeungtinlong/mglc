@@ -71,6 +71,21 @@ public partial class BattleManager
             if (unit.isMonsterCanSelect() && !unit.monsterData.isBoss)
             {
                 damageManager.handleReliveKillMonster(unit);
+                
+                // 命中特效
+                var bulletId = 100;
+                var bulletConfig = GBattleBulletConfig.getG(bulletId);
+                if (bulletConfig.effectid2 > 0)
+                {
+                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                    {
+                        type = Battle2SceneType.bulletHitEffect,
+                        bulletId = bulletId,
+                        pos = unit.posVec,
+                        serialId = unit.unitSerialId,
+                    });
+                }
+                
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
                     type = Battle2SceneType.beAtk,
