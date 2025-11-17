@@ -169,8 +169,13 @@ public partial class BattleUnitUtils
                 bulletPosArr = new [] {skillObj.emiter.bulletPos},
             });
             unit.skillObjList.RemoveAt(0);
+
+            if (unit.gzcxUnitData.cqjdSkillObj != null)
+            {
+                turretGzcxLearnCardSkill(unit, SkillIdType.skill23402);
+            }
         }
-        else if (skillId == SkillIdType.skill23301)
+        else if (skillId == SkillIdType.skill23301 || skillId == SkillIdType.skill23402)
         {
             if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData) && turretItemData.bsCardId > 0)
             {
