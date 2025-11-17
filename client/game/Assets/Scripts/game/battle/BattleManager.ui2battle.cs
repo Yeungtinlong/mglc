@@ -63,13 +63,14 @@ public partial class BattleManager
         {
             return;
         }
-        
+
+        var unitList = new SList<BaseUnit>();
         foreach (var kv in getAllMonsterUnit())
         {
             var unit = kv.Value;
             if (unit.isMonsterCanSelect() && !unit.monsterData.isBoss)
             {
-                damageManager.handleDie(unit);
+                damageManager.handleReliveKillMonster(unit);
                 DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
                     type = Battle2SceneType.beAtk,
@@ -81,6 +82,8 @@ public partial class BattleManager
                     isEat = false,
                 });
                 killMonsterNum -= 1;
+                
+                unitList.add(unit);
             }
 
             if (killMonsterNum <= 0)
@@ -91,8 +94,21 @@ public partial class BattleManager
         
         // 2. 暂停刷怪
         DYBattleData.shareData().reliveTime = GConstant.ResurrectTime;
-        
         DYBattleData.shareData().reliveCount += 1;
+
+        // 延迟更新经验
+        TimeDriver.instance.setTimeOut(() =>
+        {
+            foreach (var unit in unitList)
+            {
+                // 刷新经验
+                BattleDataUtil.updateBattleExpData(unit.exp);
+            }
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.refreshExp,
+            });
+        }, 1000);
     }
     
     /// <summary>

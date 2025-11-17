@@ -179,6 +179,32 @@ public class BattleDamageManager
             }
         }
     }
+
+    /// <summary>
+    /// 复活杀怪
+    /// </summary>
+    public void handleReliveKillMonster(BaseUnit defUnit)
+    {
+        defUnit.isEntry = false;
+        defUnit.canDestroy = true;
+
+        if (defUnit.isMonster)
+        {
+            DYBattleData.shareData().monsterNum -= 1;
+            if (DYBattleData.shareData().monsterNum < 0)
+            {
+                DYBattleData.shareData().monsterNum = 0;
+            }
+            
+            DYBattleData.shareData().killMonsterNum += 1;
+                
+            // 刷新怪物数量
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.refreshMonsterNum,
+            });
+        }
+    }
     
     /// <summary>
     /// 伤害统计
