@@ -69,18 +69,32 @@ public class TurretBxgEmitItemData : EmitItemData
     /// </summary>
     public void handleKsydSkill()
     {
-        if (sourceUnit.isTurret && sourceUnit.bxgUnitData != null && sourceUnit.bxgUnitData.ksydSkillObj != null)
+        if (sourceUnit.isTurretBxg && sourceUnit.bxgUnitData.ksydSkillObj != null)
         {
-            var emiter = sourceUnit.bxgUnitData.ksydSkillObj.emiter as DamageRangeEmiter;
+            var skillObjData = sourceUnit.bxgUnitData.getKsydSkillObjData();
+            if (skillObjData == null)
+            {
+                BattleUnitUtils.turretBxgLearnCardSkill(sourceUnit,
+                    sourceUnit.bxgUnitData.ksydSkillObj.skillConfig.id);
+                skillObjData = new UnitSkillObjData()
+                {
+                    isValid = true,
+                    skillObj = sourceUnit.bxgUnitData.ksydSkillObj,
+                    effectSerialId = 0,
+                };
+                sourceUnit.bxgUnitData.ksydSkillObjList.add(skillObjData);
+            }
+            skillObjData.isValid = true;
+            skillObjData.effectSerialId = BattleManager.instance.getAndIncrSerialId();
+            var emiter = skillObjData.skillObj.emiter as DamageRangeEmiter;
             emiter.pos = itemPos;
             emiter.resetData();
-            sourceUnit.bxgUnitData.ksydEffectId = BattleManager.instance.getAndIncrSerialId();
             DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
             {
                 type = Battle2SceneType.bulletHitEffect,
                 bulletId = sourceUnit.bxgUnitData.ksydSkillObj.skillConfig.bullet,
                 pos = targetUnit.posVec,
-                bulletEffectSerialId = sourceUnit.bxgUnitData.ksydEffectId,
+                bulletEffectSerialId = skillObjData.effectSerialId,
             });
         }
     }

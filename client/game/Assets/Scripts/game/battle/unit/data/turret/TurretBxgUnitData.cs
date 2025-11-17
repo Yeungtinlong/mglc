@@ -21,8 +21,6 @@ public class TurretBxgUnitData
 
     // 口水有毒技能
     public UnitSkillObj ksydSkillObj;
-    // 特效Id
-    public int ksydEffectId;
     
     // 所属单位
     public BaseUnit unit;
@@ -32,6 +30,9 @@ public class TurretBxgUnitData
     
     // 消化上限增加
     public int digestAddMax;
+    
+    // 口水有毒
+    public SList<UnitSkillObjData> ksydSkillObjList = new SList<UnitSkillObjData>();
     
     /// <summary>
     /// 是否可吞噬
@@ -168,13 +169,37 @@ public class TurretBxgUnitData
     /// <summary>
     /// 口水有毒技能结束
     /// </summary>
-    public void ksydSkillOver()
+    public void ksydSkillOver(UnitSkillObj skillObj)
     {
-        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        foreach (var tmpData in ksydSkillObjList)
         {
-            type = Battle2SceneType.destroyBulletEffect,
-            bulletEffectSerialId = ksydEffectId,
-        });
+            if (tmpData.skillObj == skillObj)
+            {
+                tmpData.isValid = false;
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                {
+                    type = Battle2SceneType.destroyBulletEffect,
+                    bulletEffectSerialId = tmpData.effectSerialId,
+                });
+                tmpData.effectSerialId = 0;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 口水有毒技能对象
+    /// </summary>
+    /// <returns></returns>
+    public UnitSkillObjData getKsydSkillObjData()
+    {
+        foreach (var tmpData in ksydSkillObjList)
+        {
+            if (!tmpData.isValid)
+            {
+                return tmpData;
+            }
+        }
+        return null;
     }
     
     /// <summary>

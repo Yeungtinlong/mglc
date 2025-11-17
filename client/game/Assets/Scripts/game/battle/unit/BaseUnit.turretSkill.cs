@@ -59,11 +59,14 @@ public partial class BaseUnit
             {
                 bxgUnitData.egtxSkillObj.emiter?.update(delay);
             }
-            
+
             // 口水有毒
-            if (bxgUnitData.ksydSkillObj != null)
+            foreach (var skillObjData in bxgUnitData.ksydSkillObjList)
             {
-                bxgUnitData.ksydSkillObj.emiter?.update(delay);
+                if (skillObjData.isValid)
+                {
+                    skillObjData.skillObj.emiter?.update(delay);    
+                }
             }
         }
     }

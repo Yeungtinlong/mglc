@@ -756,3 +756,15 @@ public class BattleEffectData
     // 特效持续时间
     public const float effectMaxTime = 10F;
 }
+
+/// <summary>
+/// 技能对象数据
+/// </summary>
+public class UnitSkillObjData
+{
+    public UnitSkillObj skillObj;
+
+    public bool isValid;
+
+    public int effectSerialId;
+}

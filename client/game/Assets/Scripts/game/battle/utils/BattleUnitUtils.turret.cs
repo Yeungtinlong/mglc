@@ -116,7 +116,7 @@ public partial class BattleUnitUtils
             emiter.range = skillConfig.aoehit;
             cardSkillObj.pgOverCb = () =>
             {
-                unit.bxgUnitData.ksydSkillOver();
+                unit.bxgUnitData.ksydSkillOver(cardSkillObj);
             };
             unit.bxgUnitData.ksydSkillObj = cardSkillObj;
         }
