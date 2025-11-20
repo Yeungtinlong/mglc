@@ -267,7 +267,7 @@
             "isUse" : false
         },
         "elkSDK"     : {
-            "isUse" : true
+            "isUse" : false
         },
         "groMore"    : {
             "isUse" : false
@@ -291,7 +291,7 @@
             "isUse" : false
         },
         "taSDK"      : {
-            "isUse" : true
+            "isUse" : false
         }
     },
     "buildAlias"            : "",
@@ -300,8 +300,8 @@
     "aliasPassword"         : "",
     "buildAppBundle"        : false,
     "exportProject"         : false,
-    "serverAppId"           : "ancientwar",
-    "gameVersion"           : "1.0.6",
+    "serverAppId"           : "mglc",
+    "gameVersion"           : "0.0.1",
     "tsUrl"                 : "",
     "cdnURL"                : "https://skyres.youwanshe.cn",
     "appVersion"            : 28,
