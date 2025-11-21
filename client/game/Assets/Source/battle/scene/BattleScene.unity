@@ -1574,10 +1574,10 @@ RectTransform:
   - {fileID: 869922184}
   m_Father: {fileID: 1005725263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 750, y: 1334}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &589053600
 MonoBehaviour:
@@ -1597,6 +1597,7 @@ MonoBehaviour:
   autoBtn: {fileID: 908674303}
   pauseBtn: {fileID: 1305713946}
   bottomObj: {fileID: 869922183}
+  isAutoBtnInit: 0
   expObj: {fileID: 0}
   proImg: {fileID: 1163984262}
   levelLb: {fileID: 23706666}

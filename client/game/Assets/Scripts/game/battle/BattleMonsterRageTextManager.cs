@@ -67,7 +67,7 @@ public class BattleMonsterRageTextManager
                         unitId = tmpUnit.unitId,
                         isStation = true,
                     });
-                }, 200);
+                }, 1000);
             }
         }
     }
