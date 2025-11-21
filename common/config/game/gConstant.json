@@ -281,6 +281,13 @@
         "1.5"
     ],
     [
+        "LevelSpeedUpNum",
+        "cs",
+        "int",
+        "永久解锁需要看视频总次数",
+        "10"
+    ],
+    [
         "DrivingSpeed",
         "cs",
         "float",
