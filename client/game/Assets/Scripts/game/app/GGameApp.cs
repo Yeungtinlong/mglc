@@ -41,10 +41,10 @@ public class GGameApp : GameApp
 #endif
 
 #if !UNITY_EDITOR && (SHINE_SDK_WECHATMINI || SHINE_SDK_DNSDK)
-        Application.targetFrameRate = 60;
+        Application.targetFrameRate = 30;
         WeChatWASM.WX.SetPreferredFramesPerSecond(Application.targetFrameRate); 
 #else
-        Application.targetFrameRate = 60;
+        Application.targetFrameRate = 30;
 #endif
 
         //开启推送
