@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="601,419" designImage="ui://5oh1n2eudymlb" designImageOffsetX="-76" designImageOffsetY="-408">
+  <displayList>
+    <image id="n3_dyml" name="n3" src="oexve" fileName="textures/bg_3j_diban.png" pkg="qqeb7ivj" xy="18,66" size="565,353"/>
+    <image id="n4_dyml" name="n4" src="oexvf" fileName="textures/bg_3j_dibant.png" pkg="qqeb7ivj" xy="16,21"/>
+    <component id="n5_dyml" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="516,10"/>
+    <text id="n6_dyml" name="titleLb" xy="245,37" size="103,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="兑换码"/>
+    <image id="n7_dyml" name="n7" src="dymlc" fileName="textures/bg_1.png" xy="52,112" size="494,186"/>
+    <image id="n8_dyml" name="n8" src="dymld" fileName="textures/bg_2.png" xy="67,170" size="464,71"/>
+    <text id="n9_dyml" name="codeLb" xy="69,186" size="460,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#d8cbb9" align="center" autoSize="none" text="" input="true" prompt="输入兑换码"/>
+    <component id="n10_dyml" name="okBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="198,314">
+      <Button title="确定"/>
+    </component>
+  </displayList>
+</component>

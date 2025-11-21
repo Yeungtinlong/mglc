@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <packageDescription id="5oh1n2eu">
   <resources>
-    <component id="jyub0" name="BoardSetting.xml" path="/"/>
+    <component id="jyub0" name="BoardSetting.xml" path="/" exported="true"/>
     <image id="jyub1" name="问题反馈字号.png" path="/textures/"/>
     <image id="jyub2" name="设置.png" path="/textures/"/>
     <image id="jyub3" name="ic_yijian.png" path="/textures/"/>
@@ -11,6 +11,15 @@
     <image id="jyub7" name="ic_jdt2.png" path="/textures/"/>
     <image id="jyub8" name="icon_anniu.png" path="/textures/"/>
     <component id="jyub9" name="ItemSettingBar.xml" path="/"/>
+    <component id="dymla" name="BoardGiftCode.xml" path="/" exported="true"/>
+    <image id="dymlb" name="兑换码.png" path="/textures/"/>
+    <image id="dymlc" name="bg_1.png" path="/textures/" scale="9grid" scale9grid="2,2,4,4"/>
+    <image id="dymld" name="bg_2.png" path="/textures/" scale="9grid" scale9grid="8,6,4,6"/>
+    <component id="dymle" name="BoardFeedback.xml" path="/" exported="true"/>
+    <image id="dymlg" name="bg_kuang.png" path="/textures/"/>
+    <image id="dymlh" name="icon_xk.png" path="/textures/"/>
+    <image id="dymli" name="icon_xd.png" path="/textures/"/>
+    <component id="dymlj" name="ItemFeedbackBtn.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

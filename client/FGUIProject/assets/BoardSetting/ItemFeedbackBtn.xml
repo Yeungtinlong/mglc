@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="164,45" extention="Button">
+  <controller name="button" pages="0,up,1,down,2,over,3,selectedOver" selected="0"/>
+  <displayList>
+    <image id="n9_dyml" name="n9" src="dymlh" fileName="textures/icon_xk.png" xy="0,0"/>
+    <image id="n10_dyml" name="n10" src="dymli" fileName="textures/icon_xd.png" xy="0,0">
+      <gearDisplay controller="button" pages="1,3"/>
+    </image>
+    <text id="n11_dyml" name="title" xy="52,4" size="112,38" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#392e22" align="center" text="数据丢失"/>
+  </displayList>
+  <Button mode="Check"/>
+  <relation target="n11_dyml" sidePair="rightext-right"/>
+</component>

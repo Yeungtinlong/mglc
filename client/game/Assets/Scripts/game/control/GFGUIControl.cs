@@ -224,6 +224,12 @@ public class GFGUIControl : FGUIControl
 		ItemTask.KEYS.registFGUI();
 		ItemTaskPage.KEYS.registFGUI();
 
+		// auto add pkg BoardSetting
+		BoardGiftCode.KEYS.registFGUI();
+		BoardFeedback.KEYS.registFGUI();
+		BoardSetting.KEYS.registFGUI();
+		ItemSettingBar.KEYS.registFGUI();
+
 		// auto add end
     }
 }

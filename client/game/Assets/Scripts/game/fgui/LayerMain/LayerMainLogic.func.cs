@@ -38,7 +38,7 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void onSettingBtn()
     {
-        TopTextInfoLogic.show("设置");
+        BoardSettingLogic.show();
     }
     
     /// <summary>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="580,673" designImage="ui://5oh1n2eujyub1">
+  <displayList>
+    <image id="n0_dyml" name="n0" src="oexve" fileName="textures/bg_3j_diban.png" pkg="qqeb7ivj" xy="5,48" size="565,625"/>
+    <image id="n1_dyml" name="n1" src="oexvf" fileName="textures/bg_3j_dibant.png" pkg="qqeb7ivj" xy="2,3"/>
+    <component id="n2_dyml" name="closeBtn" src="nej2oy1olv" fileName="CloseBtn.xml" pkg="qqeb7ivj" xy="507,-8"/>
+    <text id="n3_dyml" name="titleLb" xy="217,18" pivot="0.5,0.5" size="136,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="问题反馈"/>
+    <image id="n4_dyml" name="n4" src="dymlc" fileName="textures/bg_1.png" xy="40,95" size="494,443"/>
+    <image id="n5_dyml" name="n5" src="dymld" fileName="textures/bg_2.png" xy="53,339" size="464,178"/>
+    <text id="n16_dyml" name="feedbackLb" xy="56,294" pivot="0.5,0.5" size="121,38" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="问题描述:"/>
+    <text id="n6_dyml" name="descLb" xy="66,354" size="443,147" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#d8cbb9" autoSize="shrink" text="" input="true" prompt="留下联系方式方便我们找到您!"/>
+    <component id="n7_dyml" name="submitBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="188,557">
+      <Button title="提交" icon="ui://qqeb7ivjtyyioy1om5"/>
+    </component>
+    <component id="n9_dyml" name="xjxcBtn" src="dymlj" fileName="ItemFeedbackBtn.xml" xy="74,130">
+      <Button title="虚假宣传"/>
+    </component>
+    <component id="n12_dyml" name="sjdsBtn" src="dymlj" fileName="ItemFeedbackBtn.xml" xy="296,130"/>
+    <component id="n13_dyml" name="yxksBtn" src="dymlj" fileName="ItemFeedbackBtn.xml" xy="74,198">
+      <Button title="游戏卡死"/>
+    </component>
+    <component id="n14_dyml" name="wfkggBtn" src="dymlj" fileName="ItemFeedbackBtn.xml" xy="296,198" size="191,45">
+      <Button title="无法看广告"/>
+    </component>
+  </displayList>
+</component>
