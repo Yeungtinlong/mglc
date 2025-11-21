@@ -1,69 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,893" opaque="false" designImage="ui://jnq181g9mlwws" designImageOffsetY="-883">
+<component size="750,1163" opaque="false" designImage="ui://jnq181g9mlwwv">
   <displayList>
-    <component id="n21_rdox" name="chapterIconComp" src="upueo" fileName="ItemMainChapterIcon.xml" xy="0,0" group="n45_rdox"/>
-    <component id="n8_rdox" name="rankBtn" src="rdoxoy1okr" fileName="ItemRankBtn.xml" pkg="qqeb7ivj" xy="605,55" size="118,129" group="n13_rdox"/>
-    <image id="n7_rdox" name="n7" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="608,197" size="118,246" group="n13_rdox">
+    <component id="n64_dyml" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="43,19" group="n67_dyml"/>
+    <component id="n65_dyml" name="goldComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="254,19" group="n67_dyml"/>
+    <component id="n66_dyml" name="adComp" src="kcusl" fileName="ItemResNew@style1.xml" pkg="qqeb7ivj" xy="464,19" group="n67_dyml"/>
+    <group id="n67_dyml" name="gResTop1" xy="43,19" size="566,51" group="n71_dyml" advanced="true"/>
+    <component id="n68_dyml" name="energyComp" src="rdoxoy1ol0" fileName="ItemResEnergyAdd.xml" pkg="qqeb7ivj" xy="43,73" group="n70_dyml"/>
+    <component id="n69_dyml" name="starComp" src="kcusoy1omj" fileName="ItemResNew.xml" pkg="qqeb7ivj" xy="254,73" group="n70_dyml"/>
+    <group id="n70_dyml" name="gResTop2" xy="43,73" size="398,77" group="n71_dyml" advanced="true"/>
+    <group id="n71_dyml" name="gTop" xy="43,19" size="566,131" advanced="true"/>
+    <component id="n21_rdox" name="chapterIconComp" src="upueo" fileName="ItemMainChapterIcon.xml" xy="0,56" group="n45_rdox"/>
+    <component id="n8_rdox" name="rankBtn" src="rdoxoy1okr" fileName="ItemRankBtn.xml" pkg="qqeb7ivj" xy="605,111" size="118,129" group="n13_rdox"/>
+    <image id="n7_rdox" name="n7" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="608,253" size="118,246" group="n13_rdox">
       <relation target="n14_rdox" sidePair="bottomext-bottom"/>
     </image>
-    <list id="n14_rdox" name="rightFuncBtnList" xy="618,189" size="107,241" group="n13_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
+    <list id="n14_rdox" name="rightFuncBtnList" xy="618,245" size="107,241" group="n13_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
       <item/>
       <item/>
     </list>
-    <group id="n13_rdox" name="gRightBtn" xy="605,55" size="121,388" group="n45_rdox" advanced="true"/>
-    <image id="n15_rdox" name="n15" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="24,197" size="118,373" group="n17_rdox">
+    <group id="n13_rdox" name="gRightBtn" xy="605,111" size="121,388" group="n45_rdox" advanced="true"/>
+    <image id="n15_rdox" name="n15" src="gaj6oy1okp" fileName="textures/ic_db.png" pkg="qqeb7ivj" xy="24,253" size="118,373" group="n17_rdox">
       <relation target="n16_rdox" sidePair="bottomext-bottom"/>
     </image>
-    <component id="n12_rdox" name="settingBtn" src="gaj6oy1oko" fileName="ItemSettingBtn.xml" pkg="qqeb7ivj" xy="22,95" size="100,100" group="n17_rdox"/>
-    <list id="n16_rdox" name="leftFuncBtnList" xy="34,189" size="107,368" group="n17_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
+    <component id="n12_rdox" name="settingBtn" src="gaj6oy1oko" fileName="ItemSettingBtn.xml" pkg="qqeb7ivj" xy="22,151" size="100,100" group="n17_rdox"/>
+    <list id="n16_rdox" name="leftFuncBtnList" xy="34,245" size="107,368" group="n17_rdox" lineGap="9" defaultItem="ui://qqeb7ivjrdoxoy1oku" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <group id="n17_rdox" name="gLeftBtn" xy="22,95" size="120,475" group="n45_rdox" advanced="true"/>
-    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="84,604" size="55,78" group="n45_rdox" controller="dirController,0"/>
-    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="611,604" size="55,78" group="n45_rdox" controller="dirController,1"/>
-    <list id="n27_rdox" name="levelList" xy="208,642" size="335,128" group="n45_rdox" layout="row" colGap="14" defaultItem="ui://jnq181g9rdox7" align="center" autoClearItems="true">
+    <group id="n17_rdox" name="gLeftBtn" xy="22,151" size="120,475" group="n45_rdox" advanced="true"/>
+    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="84,660" size="55,78" group="n45_rdox" controller="dirController,0"/>
+    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="611,660" size="55,78" group="n45_rdox" controller="dirController,1"/>
+    <list id="n27_rdox" name="levelList" xy="208,698" size="335,128" group="n45_rdox" layout="row" colGap="14" defaultItem="ui://jnq181g9rdox7" align="center" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <image id="n30_rdox" name="proBgImg" src="rdoxa" fileName="textures/ic_tiao1.png" xy="183,813" size="414,31" group="n38_rdox"/>
-    <image id="n36_rdox" name="proImg" src="rdoxc" fileName="textures/ic_tiao2.png" xy="183,813" size="414,31" group="n38_rdox"/>
-    <list id="n37_rdox" name="rewardList" xy="130,767" size="489,126" group="n38_rdox" layout="row" colGap="55" defaultItem="ui://jnq181g9rdoxd" autoClearItems="true">
+    <image id="n30_rdox" name="proBgImg" src="rdoxa" fileName="textures/ic_tiao1.png" xy="183,869" size="414,31" group="n38_rdox"/>
+    <image id="n36_rdox" name="proImg" src="rdoxc" fileName="textures/ic_tiao2.png" xy="183,869" size="414,31" group="n38_rdox"/>
+    <list id="n37_rdox" name="rewardList" xy="130,823" size="489,126" group="n38_rdox" layout="row" colGap="55" defaultItem="ui://jnq181g9rdoxd" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <group id="n38_rdox" name="gReward" xy="130,767" size="489,126" group="n45_rdox" advanced="true"/>
-    <text id="n56_rdox" name="titleLb" xy="263,133" pivot="0.5,0.5" size="213,62" group="n62_rdox" font="ui://qqeb7ivjta6eeaaa33" fontSize="46" color="#dbf1f4" align="center" strokeColor="#000000" strokeSize="5" text="1-3 墓地号"/>
-    <component id="n57_rdox" name="explainBtn" src="rdoxoy1ol7" fileName="ItemExplainBtn.xml" pkg="qqeb7ivj" xy="495,141" group="n62_rdox">
+    <group id="n38_rdox" name="gReward" xy="130,823" size="489,126" group="n45_rdox" advanced="true"/>
+    <text id="n56_rdox" name="titleLb" xy="263,189" pivot="0.5,0.5" size="213,62" group="n62_rdox" font="ui://qqeb7ivjta6eeaaa33" fontSize="46" color="#dbf1f4" align="center" strokeColor="#000000" strokeSize="5" text="1-3 墓地号"/>
+    <component id="n57_rdox" name="explainBtn" src="rdoxoy1ol7" fileName="ItemExplainBtn.xml" pkg="qqeb7ivj" xy="495,197" group="n62_rdox">
       <relation target="n56_rdox" sidePair="left-right"/>
     </component>
-    <group id="n62_rdox" name="gTitle" xy="263,133" size="285,62" group="n45_rdox" advanced="true"/>
-    <group id="n45_rdox" name="gContent" xy="0,0" size="749,893" advanced="true"/>
-    <component id="n63_mlww" name="rewardInfoComp" src="mlwwu" fileName="ItemMainLevelRewardInfo.xml" xy="484,649" visible="false"/>
+    <group id="n62_rdox" name="gTitle" xy="263,189" size="285,62" group="n45_rdox" advanced="true"/>
+    <group id="n45_rdox" name="gContent" xy="0,56" size="749,893" advanced="true"/>
+    <component id="n63_mlww" name="rewardInfoComp" src="mlwwu" fileName="ItemMainLevelRewardInfo.xml" xy="197,831" visible="false"/>
+    <component id="n72_dyml" name="goBtn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="221,969" size="304,120" group="n74_dyml"/>
+    <component id="n73_dyml" name="goChapterBtn" src="rdoxi" fileName="ItemMainGoNewChapterBtn.xml" xy="259,1099" size="227,53" group="n74_dyml"/>
+    <group id="n74_dyml" name="gBottom" xy="221,969" size="304,182" advanced="true"/>
   </displayList>
-  <transition name="chapterAni">
-    <item time="0" type="Alpha" target="n27_rdox" tween="true" startValue="0" endValue="1" duration="12" ease="Quad.In"/>
-    <item time="0" type="Alpha" target="n38_rdox" tween="true" startValue="0" endValue="1" duration="12" ease="Quad.In"/>
-    <item time="0" type="Alpha" target="n62_rdox" tween="true" startValue="0" endValue="1" duration="12" ease="Quad.In"/>
-    <item time="0" type="Visible" target="n27_rdox" value="true"/>
-    <item time="0" type="Visible" target="n38_rdox" value="true"/>
-    <item time="0" type="Visible" target="n62_rdox" value="true"/>
-    <item time="0" type="XY" target="n27_rdox" tween="true" startValue="208,734" endValue="208,642" duration="12" ease="Elastic.InOut"/>
-    <item time="0" type="XY" target="n38_rdox" tween="true" startValue="130,910" endValue="130,767" duration="12" ease="Elastic.InOut"/>
-    <item time="0" type="XY" target="n62_rdox" tween="true" startValue="263,20" endValue="263,133" duration="12" ease="Elastic.InOut"/>
-    <item time="12" type="Visible" target="n27_rdox" value="true"/>
-    <item time="12" type="Visible" target="n38_rdox" value="true"/>
-    <item time="12" type="Visible" target="n62_rdox" value="true"/>
-  </transition>
-  <transition name="entryAni">
-    <item time="0" type="Visible" target="n13_rdox" value="true"/>
-    <item time="0" type="Visible" target="n17_rdox" value="true"/>
-    <item time="0" type="XY" target="n13_rdox" tween="true" startValue="750,55" endValue="605,55" duration="18" ease="Elastic.InOut"/>
-    <item time="0" type="XY" target="n17_rdox" tween="true" startValue="-120,-" endValue="22,95" duration="18" ease="Elastic.InOut"/>
-    <item time="18" type="Visible" target="n13_rdox" value="true"/>
-    <item time="18" type="Visible" target="n17_rdox" value="true"/>
-  </transition>
 </component>

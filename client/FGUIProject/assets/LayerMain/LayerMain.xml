@@ -4,54 +4,8 @@
     <image id="n0_gaj6" name="n0" src="gaj61" fileName="textures/bg_mdh.png" xy="0,-166" size="750,1667">
       <relation target="" sidePair="middle-middle%"/>
     </image>
-    <component id="n1_gaj6" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="43,19" group="n19_rdox"/>
-    <component id="n2_gaj6" name="goldComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="254,19" group="n19_rdox"/>
-    <component id="n5_gaj6" name="adComp" src="kcusl" fileName="ItemResNew@style1.xml" pkg="qqeb7ivj" xy="464,19" group="n19_rdox"/>
-    <group id="n19_rdox" name="gResTop1" xy="43,19" size="566,51" group="n46_rdox" advanced="true"/>
-    <component id="n18_rdox" name="energyComp" src="rdoxoy1ol0" fileName="ItemResEnergyAdd.xml" pkg="qqeb7ivj" xy="43,73" group="n20_rdox"/>
-    <component id="n6_gaj6" name="starComp" src="kcusoy1omj" fileName="ItemResNew.xml" pkg="qqeb7ivj" xy="254,73" group="n20_rdox"/>
-    <group id="n20_rdox" name="gResTop2" xy="43,73" size="398,77" group="n46_rdox" advanced="true"/>
-    <group id="n46_rdox" name="gTop" xy="43,19" size="566,131" advanced="true">
-      <relation target="n53_rdox" sidePair="bottom-bottom"/>
-    </group>
-    <component id="n8_rdox" name="contentComp" src="rdoxn" fileName="ItemMainContent.xml" xy="0,56">
-      <relation target="n54_rdox" sidePair="bottom-bottom"/>
-    </component>
-    <component id="n44_rdox" name="goBtn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="224,967" size="304,120" group="n55_rdox"/>
-    <component id="n40_rdox" name="goChapterBtn" src="rdoxi" fileName="ItemMainGoNewChapterBtn.xml" xy="262,1097" size="227,53" group="n55_rdox"/>
-    <group id="n55_rdox" name="gBottom" xy="224,967" size="304,182" advanced="true">
-      <relation target="" sidePair="bottom-bottom"/>
-    </group>
-    <graph id="n53_rdox" name="topGra" xy="740,0" size="100,750" type="rect">
-      <relation target="" sidePair="bottomext-bottom%"/>
-    </graph>
-    <graph id="n52_rdox" name="bottomGra" xy="740,750" size="100,584" type="rect">
-      <relation target="n53_rdox" sidePair="height-height%,top-bottom"/>
-    </graph>
-    <graph id="n54_rdox" name="bottom1Gra" xy="840,750" size="100,238" type="rect">
-      <relation target="n52_rdox" sidePair="height-height%,top-top"/>
-    </graph>
-    <component id="n59_rdox" name="go1Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,938" size="304,120" scale="0.5,0.5" visible="false">
-      <relation target="" sidePair="bottom-bottom"/>
-      <Button title="1星发车"/>
-    </component>
-    <component id="n60_rdox" name="go2Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1012" size="304,120" scale="0.5,0.5" visible="false">
-      <relation target="" sidePair="bottom-bottom"/>
-      <Button title="2星发车"/>
-    </component>
-    <component id="n61_rdox" name="go3Btn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="495,1090" size="304,120" scale="0.5,0.5" visible="false">
-      <relation target="" sidePair="bottom-bottom"/>
-      <Button title="3星发车"/>
+    <component id="n8_rdox" name="contentComp" src="rdoxn" fileName="ItemMainContent.xml" xy="0,-1">
+      <relation target="" sidePair="middle-middle"/>
     </component>
   </displayList>
-  <transition name="entryAni">
-    <item time="0" type="Alpha" target="n55_rdox" tween="true" startValue="0" endValue="1" duration="18" ease="Circ.In"/>
-    <item time="0" type="Visible" target="n55_rdox" value="true"/>
-    <item time="0" type="XY" target="n55_rdox" tween="true" startValue="224,1151,0.299,0.863" endValue="224,967.828" duration="18" ease="Elastic.InOut"/>
-  </transition>
-  <transition name="topAni">
-    <item time="0" type="Visible" target="n46_rdox" value="true"/>
-    <item time="0" type="XY" target="n46_rdox" tween="true" startValue="30,-115" endValue="30,17.967" duration="12" ease="Elastic.InOut"/>
-    <item time="12" type="Visible" target="n46_rdox" value="true"/>
-  </transition>
 </component>

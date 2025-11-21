@@ -1,3 +1,4 @@
+using FairyGUI;
 using UnityEngine;
 
 /// <summary>
@@ -8,6 +9,8 @@ public partial class LayerMainLogic
     public int curChapterId = 0;
     public int minChapterId;
     public int maxChapterId;
+
+    public float initRewardPosY;
     public void onChapterBindUIEvent()
     {
         // 向左箭头
@@ -23,10 +26,10 @@ public partial class LayerMainLogic
         });
         
         // 发车
-        model.goBtn.onClick.Set(onGo);
+        model.contentComp.goBtn.onClick.Set(onGo);
         
         // 前往最新章节
-        model.goChapterBtn.onClick.Set(goNewChapterBtn);
+        model.contentComp.goChapterBtn.onClick.Set(goNewChapterBtn);
         
         // 说明
         model.contentComp.explainBtn.onClick.Set(() =>
@@ -206,9 +209,9 @@ public partial class LayerMainLogic
                 }
                 else // 未通过
                 {
-                    var posVec = itemReward.TransformPoint(Vector2.zero, model);
+                    var posVec = itemReward.LocalToGlobal(Vector2.zero);
                     posVec.x += itemReward.width / 2;
-                    posVec.y -= 40;
+                    posVec.y = initRewardPosY;
                     model.contentComp.rewardInfoComp.logic.showReward(level, index + 1, posVec);
                 }
             });
@@ -235,26 +238,26 @@ public partial class LayerMainLogic
     {
         if (curChapterId > AdventureSystemUtils.nextChapterId)
         {
-            model.goBtn.visible = false;
+            model.contentComp.goBtn.visible = false;
         }
         else
         {
-            model.goBtn.visible = true;
+            model.contentComp.goBtn.visible = true;
 
             if (AdventureSystemUtils.curLevelId == AdventureSystemUtils.nextLevelId)
             {
-                model.goBtn.text = GLanguageConfig.getText("fachele");    
+                model.contentComp.goBtn.text = GLanguageConfig.getText("fachele");    
             }
             else
             {
                 var itemData = AdventureSystemUtils.getLevelItemData(AdventureSystemUtils.curLevelId);
                 if (itemData == null || itemData.star < 3)
                 {
-                    model.goBtn.text = GLanguageConfig.getText("fachele");
+                    model.contentComp.goBtn.text = GLanguageConfig.getText("fachele");
                 }
                 else
                 {
-                    model.goBtn.text = GLanguageConfig.getText("zaicitiaozhan");
+                    model.contentComp.goBtn.text = GLanguageConfig.getText("zaicitiaozhan");
                 }
             }
         }
@@ -269,17 +272,17 @@ public partial class LayerMainLogic
         var nextChapterId = AdventureSystemUtils.nextChapterId;
         if (this.curChapterId > nextChapterId)
         {
-            model.goChapterBtn.visible = false;
+            model.contentComp.goChapterBtn.visible = false;
         }
         else if (curChapterId == nextChapterId)
         {
-            model.goChapterBtn.visible = AdventureSystemUtils.curLevelId < AdventureSystemUtils.nextLevelId;
+            model.contentComp.goChapterBtn.visible = AdventureSystemUtils.curLevelId < AdventureSystemUtils.nextLevelId;
         }
         else
         {
-            model.goChapterBtn.visible = true;
+            model.contentComp.goChapterBtn.visible = true;
         }
-        model.goChapterBtn.text = GLanguageConfig.getText("qianwangzuixin");
+        model.contentComp.goChapterBtn.text = GLanguageConfig.getText("qianwangzuixin");
     }
     
     /// <summary>
@@ -326,17 +329,11 @@ public partial class LayerMainLogic
     /// </summary>
     public void playChapterAni()
     {
-        model.contentComp.chapterAni.invalidateBatchingEveryFrame = true;
-        model.entryAni.Play();
-        model.contentComp.chapterAni.Play();
     }
 
     public void playEntryAni()
     {
-        model.entryAni.Play();
-        model.contentComp.entryAni.Play();
         playChapterAni();
-        model.topAni.Play();
     }
     
     /// <summary>
@@ -344,10 +341,6 @@ public partial class LayerMainLogic
     /// </summary>
     public void hideChapterAniItem()
     {
-        model.gBottom.visible = false;
-        model.contentComp.gTitle.visible = false;
-        model.contentComp.gReward.visible = false;
-        model.contentComp.levelList.visible = false;
     }
     
     /// <summary>
@@ -355,9 +348,6 @@ public partial class LayerMainLogic
     /// </summary>
     public void hideEntryAniItem()
     {
-        model.contentComp.gLeftBtn.visible = false;
-        model.contentComp.gRightBtn.visible = false;
-        model.gTop.visible = false;
         hideChapterAniItem();
     }
     

@@ -3,19 +3,19 @@ public partial class LayerMainLogic : BaseLogic
     public void onResBindUIEvent()
     {
         // 钻石
-        model.diamondComp.onClick.Set(() =>
+        model.contentComp.diamondComp.onClick.Set(() =>
         {
             TopTextInfoLogic.show("钻石前往商店");
         });  
         
         // 金币
-        model.goldComp.onClick.Set(() =>
+        model.contentComp.goldComp.onClick.Set(() =>
         {
             TopTextInfoLogic.show("金币前往商店");
         });  
         
         // 售票处(体力)
-        model.energyComp.onClick.Set(() =>
+        model.contentComp.energyComp.onClick.Set(() =>
         {
             BoardTicketShopLogic.show();
         });
@@ -37,8 +37,8 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshGoldUI()
     {
-        model.goldComp.resComp.iconLoader.url = GItemConfig.getG(EnumResType.gold).icon1;
-        model.goldComp.resComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.gold));
+        model.contentComp.goldComp.resComp.iconLoader.url = GItemConfig.getG(EnumResType.gold).icon1;
+        model.contentComp.goldComp.resComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.gold));
     }
 
     /// <summary>
@@ -46,8 +46,8 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshDiamondUI()
     {
-        model.diamondComp.resComp.iconLoader.url = GItemConfig.getG(EnumResType.diamond).icon1;
-        model.diamondComp.resComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.diamond));
+        model.contentComp.diamondComp.resComp.iconLoader.url = GItemConfig.getG(EnumResType.diamond).icon1;
+        model.contentComp.diamondComp.resComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.diamond));
     }
     
     /// <summary>
@@ -55,8 +55,8 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshAdTicketUI()
     {
-        model.adComp.iconLoader.url = GItemConfig.getG(EnumResType.adTicket).icon1;
-        model.adComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.adTicket));
+        model.contentComp.adComp.iconLoader.url = GItemConfig.getG(EnumResType.adTicket).icon1;
+        model.contentComp.adComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.adTicket));
     }
 
     /// <summary>
@@ -64,7 +64,7 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshStarUI()
     {
-        model.starComp.iconLoader.url = "ui://qqeb7ivjgaj6oy1oke";
-        model.starComp.numLb.text = AdventureSystemUtils.totalStarCount.ToString();
+        model.contentComp.starComp.iconLoader.url = "ui://qqeb7ivjgaj6oy1oke";
+        model.contentComp.starComp.numLb.text = AdventureSystemUtils.totalStarCount.ToString();
     }
 }

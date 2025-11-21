@@ -26,26 +26,7 @@ public class LayerMain : BaseModel
     }
     public LayerMainLogic logic => (LayerMainLogic) _logic;
 
-    public ItemResNewAdd diamondComp;
-    public ItemResNewAdd goldComp;
-    public ItemResNew adComp;
-    public GGroup gResTop1;
-    public ItemResEnergyAdd energyComp;
-    public ItemResNew starComp;
-    public GGroup gResTop2;
-    public GGroup gTop;
     public ItemMainContent contentComp;
-    public ItemMainGoBtn goBtn;
-    public ItemMainGoNewChapterBtn goChapterBtn;
-    public GGroup gBottom;
-    public GGraph topGra;
-    public GGraph bottomGra;
-    public GGraph bottom1Gra;
-    public ItemMainGoBtn go1Btn;
-    public ItemMainGoBtn go2Btn;
-    public ItemMainGoBtn go3Btn;
-    public Transition entryAni;
-    public Transition topAni;
     public LayerMain(string subName) : base(subName)
     {
     }
@@ -58,26 +39,7 @@ public class LayerMain : BaseModel
         {
             if (subName == KEYS.none)
             {
-                diamondComp = (ItemResNewAdd)GetChildAt(1);
-                goldComp = (ItemResNewAdd)GetChildAt(2);
-                adComp = (ItemResNew)GetChildAt(3);
-                gResTop1 = (GGroup)GetChildAt(4);
-                energyComp = (ItemResEnergyAdd)GetChildAt(5);
-                starComp = (ItemResNew)GetChildAt(6);
-                gResTop2 = (GGroup)GetChildAt(7);
-                gTop = (GGroup)GetChildAt(8);
-                contentComp = (ItemMainContent)GetChildAt(9);
-                goBtn = (ItemMainGoBtn)GetChildAt(10);
-                goChapterBtn = (ItemMainGoNewChapterBtn)GetChildAt(11);
-                gBottom = (GGroup)GetChildAt(12);
-                topGra = (GGraph)GetChildAt(13);
-                bottomGra = (GGraph)GetChildAt(14);
-                bottom1Gra = (GGraph)GetChildAt(15);
-                go1Btn = (ItemMainGoBtn)GetChildAt(16);
-                go2Btn = (ItemMainGoBtn)GetChildAt(17);
-                go3Btn = (ItemMainGoBtn)GetChildAt(18);
-                entryAni = GetTransitionAt(0);
-                topAni = GetTransitionAt(1);
+                contentComp = (ItemMainContent)GetChildAt(1);
             }
         }
         catch (Exception e)

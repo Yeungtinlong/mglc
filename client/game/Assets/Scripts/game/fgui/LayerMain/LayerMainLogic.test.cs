@@ -7,20 +7,6 @@ public partial class LayerMainLogic : BaseLogic
 {
     public void onTestBindUIEvent()
     {
-        model.go1Btn.onClick.Set(() =>
-        {
-            onTestGo(1);
-        });
-        
-        model.go2Btn.onClick.Set(() =>
-        {
-            onTestGo(2);
-        });
-        
-        model.go3Btn.onClick.Set(() =>
-        {
-            onTestGo(3);
-        });
     }
     
     /// <summary>

@@ -15,14 +15,15 @@ public partial class LayerMainLogic : BaseLogic
         config.isCenter = true;
         config.isNotFullScreen = false;
         
-        model.topGra.visible = false;
-        model.bottomGra.visible = false;
-        model.bottom1Gra.visible = false;
-        
         DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
         {
             type = UI2SceneType.enterGame
         });
+
+        addTimeOutFunc(() =>
+        {
+            initRewardPosY = model.contentComp.rewardInfoComp.y;
+        }, 500);
     }
 
     public override void onBindUIEvent()

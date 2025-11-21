@@ -26,7 +26,7 @@ public partial class LayerMainLogic : BaseLogic
         }
         else if (evt.resId == EnumResType.energy)
         {
-            model.energyComp.logic.refreshUI();
+            model.contentComp.energyComp.logic.refreshUI();
         }
         else if (evt.resId == EnumResType.star)
         {
