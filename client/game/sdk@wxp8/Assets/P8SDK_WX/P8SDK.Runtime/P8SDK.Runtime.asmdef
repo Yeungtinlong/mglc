@@ -1,0 +1,14 @@
+{
+    "name": "P8SDK.Runtime",
+    "rootNamespace": "",
+    "references": ["GUID:b00ff13dc222748939f0864389f10ccb"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

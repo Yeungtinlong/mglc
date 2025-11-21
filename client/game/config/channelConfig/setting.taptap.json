@@ -266,7 +266,10 @@
     "releaseTitle"          : "",
     "releaseContent"        : "",
     "sdkMap"                : {
-        "IAP" : {
+        "taSDK" : {
+            "isUse" : false
+        },
+        "IAP"   : {
             "isUse" : false
         },
         "taptap" : {
@@ -308,7 +311,7 @@
         "dnAppSDK"   : {
             "isUse" : false
         },
-        "taSDK"      : {
+        "wxp8"       : {
             "isUse" : false
         }
     },

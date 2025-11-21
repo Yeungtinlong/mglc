@@ -347,7 +347,10 @@
     "releaseTitle"          : "0.0.1",
     "releaseContent"        : "",
     "sdkMap"                : {
-        "IAP" : {
+        "wxp8" : {
+            "isUse" : true
+        },
+        "IAP"  : {
             "isUse" : false
         },
         "taptap" : {
