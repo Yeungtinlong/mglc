@@ -285,7 +285,7 @@
             "isUse" : false
         },
         "elkSDK"     : {
-            "isUse" : true
+            "isUse" : false
         },
         "groMore"    : {
             "isUse" : false
@@ -309,7 +309,7 @@
             "isUse" : false
         },
         "taSDK"      : {
-            "isUse" : true
+            "isUse" : false
         }
     },
     "buildAlias"            : "boxhero2",

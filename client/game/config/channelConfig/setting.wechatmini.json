@@ -4,6 +4,15 @@
         {
             "versionName" : "0.0.1",
             "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763654425391,
+            "assetVersion"      : 1,
+            "appVersion"        : 55,
+            "hotFixVersion"     : 55,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
             "versionCreateTime" : 1763653307580,
             "assetVersion"      : 1,
             "appVersion"        : 54,
@@ -333,15 +342,6 @@
             "appVersion"        : 2,
             "hotFixVersion"     : 2,
             "buildDevice"       : "CLJD"
-        },
-        {
-            "versionName" : "0.0.1",
-            "storeVersion" : "0.0.0",
-            "versionCreateTime" : 1763654425391,
-            "assetVersion"      : 1,
-            "appVersion"        : 55,
-            "hotFixVersion"     : 55,
-            "buildDevice"       : "mac\u7684MacBook Pro (2)"
         }
     ],
     "releaseTitle"          : "0.0.1",
