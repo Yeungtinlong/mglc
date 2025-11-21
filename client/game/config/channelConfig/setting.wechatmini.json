@@ -4,6 +4,15 @@
         {
             "versionName" : "0.0.1",
             "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763715943445,
+            "assetVersion"      : 1,
+            "appVersion"        : 57,
+            "hotFixVersion"     : 57,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
             "versionCreateTime" : 1763654425391,
             "assetVersion"      : 1,
             "appVersion"        : 55,
@@ -406,9 +415,9 @@
     "gameVersion"           : "0.0.1",
     "tsUrl"                 : "",
     "cdnURL"                : "https://skyres.youwanshe.cn",
-    "appVersion"            : 55,
+    "appVersion"            : 57,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 55,
+    "hotFixVersion"         : 57,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",
