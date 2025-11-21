@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334">
   <displayList>
-    <component id="n0_tyyi" name="redComp" src="oexv21" fileName="ItemBattleRed.xml" xy="0,0" size="750,1334" group="n8_ez21" visible="false">
+    <component id="n0_tyyi" name="redComp" src="oexv21" fileName="ItemBattleRed.xml" xy="0,0" size="750,1001" group="n8_ez21" visible="false">
       <relation target="" sidePair="width-width,height-height"/>
     </component>
     <component id="n1_tyyi" name="statComp" src="nej21g" fileName="ItemBattleStat.xml" xy="128,701" group="n8_ez21" visible="false"/>
-    <component id="n2_tyyi" name="warnComp" src="oexv1z" fileName="ItemBattleWarn.xml" xy="375,666" group="n8_ez21" touchable="false"/>
-    <graph id="n3_tyyi" name="warnPosGra" xy="374,666" size="1,1" group="n8_ez21">
+    <component id="n2_tyyi" name="warnComp" src="oexv1z" fileName="ItemBattleWarn.xml" xy="375,666" size="324,0" group="n8_ez21" touchable="false"/>
+    <graph id="n3_tyyi" name="warnPosGra" xy="374,666" size="1,0" group="n8_ez21">
       <relation target="" sidePair="middle-middle"/>
     </graph>
-    <component id="n4_tyyi" name="cardComp" src="tyyi1" fileName="ItemSelectCardContent.xml" xy="0,0" size="750,1334" group="n8_ez21" visible="false">
-      <relation target="" sidePair="width-width,height-height"/>
+    <component id="n4_tyyi" name="cardComp" src="tyyi1" fileName="ItemSelectCardContent.xml" xy="0,0" group="n8_ez21">
+      <relation target="" sidePair="middle-middle"/>
     </component>
-    <component id="n5_tyyi" name="infoComp" src="tyyi23" fileName="ItemBattleInfo.xml" xy="0,0" size="750,1334" group="n8_ez21" visible="false">
-      <relation target="" sidePair="width-width,height-height"/>
+    <component id="n5_tyyi" name="infoComp" src="tyyi23" fileName="ItemBattleInfo.xml" xy="0,0" group="n8_ez21">
+      <relation target="" sidePair="middle-middle"/>
     </component>
-    <component id="n7_tyyi" name="selectPedestalComp" src="tyyi2e" fileName="ItemBattleSelectPedestal.xml" xy="0,0" group="n8_ez21">
+    <component id="n7_tyyi" name="selectPedestalComp" src="tyyi2e" fileName="ItemBattleSelectPedestal.xml" xy="0,0" size="750,1001" group="n8_ez21">
       <relation target="" sidePair="width-width,height-height"/>
     </component>
     <group id="n8_ez21" name="n8" xy="0,0" size="750,1334" advanced="true">
