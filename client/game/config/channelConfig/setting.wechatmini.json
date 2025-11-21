@@ -2,6 +2,105 @@
 {
     "versionRecordInfoList" : [
         {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763654425391,
+            "assetVersion"      : 1,
+            "appVersion"        : 55,
+            "hotFixVersion"     : 55,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763653307580,
+            "assetVersion"      : 1,
+            "appVersion"        : 54,
+            "hotFixVersion"     : 54,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763653265837,
+            "assetVersion"      : 1,
+            "appVersion"        : 53,
+            "hotFixVersion"     : 53,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763647103825,
+            "assetVersion"      : 1,
+            "appVersion"        : 52,
+            "hotFixVersion"     : 52,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763647059871,
+            "assetVersion"      : 1,
+            "appVersion"        : 51,
+            "hotFixVersion"     : 51,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763647021734,
+            "assetVersion"      : 1,
+            "appVersion"        : 50,
+            "hotFixVersion"     : 50,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763646792256,
+            "assetVersion"      : 1,
+            "appVersion"        : 49,
+            "hotFixVersion"     : 49,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763646752931,
+            "assetVersion"      : 1,
+            "appVersion"        : 48,
+            "hotFixVersion"     : 48,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763646653933,
+            "assetVersion"      : 1,
+            "appVersion"        : 47,
+            "hotFixVersion"     : 47,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763646129232,
+            "assetVersion"      : 1,
+            "appVersion"        : 46,
+            "hotFixVersion"     : 46,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763645758892,
+            "assetVersion"      : 1,
+            "appVersion"        : 45,
+            "hotFixVersion"     : 45,
+            "buildDevice"       : "mac\u7684MacBook Pro (2)"
+        },
+        {
             "versionName" : "1.0.6",
             "storeVersion" : "0.0.0",
             "versionCreateTime" : 1726212857617,
@@ -245,7 +344,7 @@
             "buildDevice"       : "CLJD"
         }
     ],
-    "releaseTitle"          : "",
+    "releaseTitle"          : "0.0.1",
     "releaseContent"        : "",
     "sdkMap"                : {
         "IAP" : {
@@ -304,9 +403,9 @@
     "gameVersion"           : "0.0.1",
     "tsUrl"                 : "",
     "cdnURL"                : "https://skyres.youwanshe.cn",
-    "appVersion"            : 28,
+    "appVersion"            : 55,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 28,
+    "hotFixVersion"         : 55,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",

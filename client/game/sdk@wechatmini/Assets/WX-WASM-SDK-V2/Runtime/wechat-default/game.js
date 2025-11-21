@@ -1,13 +1,10 @@
 // @ts-nocheck
-/* eslint-disable no-prototype-builtins */
-/* eslint-disable no-unused-vars */
-/* eslint-disable no-undef */
 import './weapp-adapter';
 import './events';
-import 'texture-config.js';
+import './texture-config';
 import unityNamespace from './unity-namespace';
 import '.$DOTNET_RUNTIME_FOLD/$GAME_NAME.wasm.framework.unityweb';
-import './unity-sdk/index.js';
+import './unity-sdk/index';
 import checkVersion from './check-version';
 import { launchEventType, scaleMode } from './plugin-config';
 import { preloadWxCommonFont } from './unity-sdk/font/index';
@@ -54,8 +51,9 @@ const managerConfig = {
         '$PRELOAD_LIST',
     ],
     contextConfig: {
-        contextType: $WEBGL_VERSION, // 1=>webgl1  2=>webgl2 3=>auto
+        contextType: $WEBGL_VERSION, // 1: webgl1  2: webgl2
     },
+    PROFILER_UPLOAD_URL: '',
 };
 GameGlobal.managerConfig = managerConfig;
 // 版本检查
@@ -93,7 +91,8 @@ checkVersion().then((enable) => {
             hideAfterCallmain: $HIDE_AFTER_CALLMAIN,
             loadingPageConfig: {
                 // 以下是默认值
-                totalLaunchTime: 15000,
+                totalLaunchTime: 7000,
+                animationDuration: 100,
                 /**
                  * !!注意：修改设计宽高和缩放模式后，需要修改文字和进度条样式。默认设计尺寸为667*375
                  */

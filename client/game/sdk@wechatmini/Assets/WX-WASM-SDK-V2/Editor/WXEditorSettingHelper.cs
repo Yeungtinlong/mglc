@@ -9,15 +9,17 @@ using System.Reflection;
 
 namespace WeChatWASM
 {
-    
+
     [InitializeOnLoad]
     public class WXSettingsHelperInterface
     {
         public static WXSettingsHelper helper = new WXSettingsHelper();
     }
 
-    public partial class WXSettingsHelper
+    public class WXSettingsHelper
     {
+        public static string projectRootPath;
+
         public WXSettingsHelper()
         {
             Type weixinMiniGamePackageHelpersType = Type.GetType("UnityEditor.WeixinPackageHelpers,UnityEditor");
@@ -50,11 +52,16 @@ namespace WeChatWASM
 
             //loadData();
             foldInstantGame = WXConvertCore.IsInstantGameAutoStreaming();
-            initConfig();
+
+            projectRootPath = System.IO.Path.GetFullPath(Application.dataPath + "/../");
+
+            _dstCache = "";
         }
 
-        //private static WXEditorScriptObject config = UnityUtil.GetEditorConf();
+        private static WXEditorScriptObject config;
+        private static bool m_EnablePerfTool = false;
 
+        private static string _dstCache;
 
         public void OnFocus()
         {
@@ -102,13 +109,13 @@ namespace WeChatWASM
                     formInputData[targetDst] = "";
                 }
                 EditorGUILayout.LabelField(string.Empty, GUILayout.Width(10));
-                GUILayout.Label("导出路径", GUILayout.Width(140));
+                GUILayout.Label(new GUIContent("导出路径(?)", "支持输入相对于项目根目录的相对路径，如：wxbuild"), GUILayout.Width(140));
                 formInputData[targetDst] = GUILayout.TextField(formInputData[targetDst], GUILayout.MaxWidth(EditorGUIUtility.currentViewWidth - 270));
                 if (GUILayout.Button(new GUIContent("打开"), GUILayout.Width(40)))
                 {
                     if (!formInputData[targetDst].Trim().Equals(string.Empty))
                     {
-                        EditorUtility.RevealInFinder(formInputData[targetDst]);
+                        EditorUtility.RevealInFinder(GetAbsolutePath(formInputData[targetDst]));
                     }
                     GUIUtility.ExitGUI();
                 }
@@ -173,7 +180,7 @@ namespace WeChatWASM
                 EditorGUILayout.BeginVertical("frameBox", GUILayout.ExpandWidth(true));
 
 
-                this.formCheckbox("developBuild", "Development Build");
+                this.formCheckbox("developBuild", "Development Build", "", false, null, OnDevelopmentBuildToggleChanged);
                 this.formCheckbox("autoProfile", "Auto connect Profiler");
                 this.formCheckbox("scriptOnly", "Scripts Only Build");
                 this.formCheckbox("il2CppOptimizeSize", "Il2Cpp Optimize Size(?)", "对应于Il2CppCodeGeneration选项，勾选时使用OptimizeSize(默认推荐)，生成代码小15%左右，取消勾选则使用OptimizeSpeed。游戏中大量泛型集合的高频访问建议OptimizeSpeed，在使用HybridCLR等第三方组件时只能用OptimizeSpeed。(Dotnet Runtime模式下该选项无效)", !UseIL2CPP);
@@ -184,17 +191,25 @@ namespace WeChatWASM
                 this.formCheckbox("deleteStreamingAssets", "Clear Streaming Assets");
                 this.formCheckbox("cleanBuild", "Clean WebGL Build");
                 // this.formCheckbox("cleanCloudDev", "Clean Cloud Dev");
-                this.formCheckbox("fbslim", "首包资源优化(?)", "导出时自动清理UnityEditor默认打包但游戏项目从未使用的资源，瘦身首包资源体积，建议所有游戏启用。(Dotnet Runtime模式下该选项暂不支持)", !UseIL2CPP, (res) =>
+                this.formCheckbox("fbslim", "首包资源优化(?)", "导出时自动清理UnityEditor默认打包但游戏项目从未使用的资源，瘦身首包资源体积。（团结引擎已无需开启该能力）", UnityUtil.GetEngineVersion() > 0, (res) =>
                 {
                     var fbWin = EditorWindow.GetWindow(typeof(WXFbSettingWindow), false, "首包资源优化配置面板", true);
                     fbWin.minSize = new Vector2(680, 350);
                     fbWin.Show();
                 });
+                this.formCheckbox("autoAdaptScreen", "自适应屏幕尺寸(?)", "移动端旋转屏幕和PC端拉伸窗口时，自动调整画布尺寸");
                 this.formCheckbox("showMonitorSuggestModal", "显示优化建议弹窗");
                 this.formCheckbox("enableProfileStats", "显示性能面板");
                 this.formCheckbox("enableRenderAnalysis", "显示渲染日志(dev only)");
+                this.formCheckbox("brotliMT", "brotli多线程压缩(?)", "开启多线程压缩可以提高出包速度，但会降低压缩率。如若不使用wasm代码分包请勿用多线程出包上线");
+                if (m_EnablePerfTool)
+                {
+                    this.formCheckbox("enablePerfAnalysis", "集成性能分析工具", "将性能分析工具集成入Development Build包中", false, null, OnPerfAnalysisFeatureToggleChanged);
+                }
+
                 EditorGUILayout.EndVertical();
             }
+
 
 #if UNITY_INSTANTGAME
             foldInstantGame = EditorGUILayout.Foldout(foldInstantGame, "Instant Game - AutoStreaming");
@@ -243,6 +258,31 @@ namespace WeChatWASM
                 EditorGUILayout.EndVertical();
             }
 #endif
+            foldFontOptions = EditorGUILayout.Foldout(foldFontOptions, "字体配置");
+            if (foldFontOptions)
+            {
+                EditorGUILayout.BeginVertical("frameBox", GUILayout.ExpandWidth(true));
+                this.formCheckbox("CJK_Unified_Ideographs", "基本汉字(?)", "Unicode [0x4e00, 0x9fff]");
+                this.formCheckbox("C0_Controls_and_Basic_Latin", "基本拉丁语（英文大小写、数字、英文标点）(?)", "Unicode [0x0, 0x7f]");
+                this.formCheckbox("CJK_Symbols_and_Punctuation", "中文标点符号(?)", "Unicode [0x3000, 0x303f]");
+                this.formCheckbox("General_Punctuation", "通用标点符号(?)", "Unicode [0x2000, 0x206f]");
+                this.formCheckbox("Enclosed_CJK_Letters_and_Months", "CJK字母及月份(?)", "Unicode [0x3200, 0x32ff]");
+                this.formCheckbox("Vertical_Forms", "中文竖排标点(?)", "Unicode [0xfe10, 0xfe1f]");
+                this.formCheckbox("CJK_Compatibility_Forms", "CJK兼容符号(?)", "Unicode [0xfe30, 0xfe4f]");
+                this.formCheckbox("Miscellaneous_Symbols", "杂项符号(?)", "Unicode [0x2600, 0x26ff]");
+                this.formCheckbox("CJK_Compatibility", "CJK特殊符号(?)", "Unicode [0x3300, 0x33ff]");
+                this.formCheckbox("Halfwidth_and_Fullwidth_Forms", "全角ASCII、全角中英文标点、半宽片假名、半宽平假名、半宽韩文字母(?)", "Unicode [0xff00, 0xffef]");
+                this.formCheckbox("Dingbats", "装饰符号(?)", "Unicode [0x2700, 0x27bf]");
+                this.formCheckbox("Letterlike_Symbols", "字母式符号(?)", "Unicode [0x2100, 0x214f]");
+                this.formCheckbox("Enclosed_Alphanumerics", "带圈或括号的字母数字(?)", "Unicode [0x2460, 0x24ff]");
+                this.formCheckbox("Number_Forms", "数字形式(?)", "Unicode [0x2150, 0x218f]");
+                this.formCheckbox("Currency_Symbols", "货币符号(?)", "Unicode [0x20a0, 0x20cf]");
+                this.formCheckbox("Arrows", "箭头(?)", "Unicode [0x2190, 0x21ff]");
+                this.formCheckbox("Geometric_Shapes", "几何图形(?)", "Unicode [0x25a0, 0x25ff]");
+                this.formCheckbox("Mathematical_Operators", "数学运算符号(?)", "Unicode [0x2200, 0x22ff]");
+                this.formInput("CustomUnicode", "自定义Unicode(?)", "将填入的所有字符强制加入字体预加载列表");
+                EditorGUILayout.EndVertical();
+            }
 
             EditorGUILayout.EndScrollView();
         }
@@ -258,8 +298,8 @@ namespace WeChatWASM
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button(new GUIContent("更多配置项"), GUILayout.Width(100), GUILayout.Height(25)))
             {
-                var config = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("Assets/WX-WASM-SDK-V2/Editor/MiniGameConfig.asset");
-                Selection.activeObject = config;
+                var minigameConfig = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("Assets/WX-WASM-SDK-V2/Editor/MiniGameConfig.asset");
+                Selection.activeObject = minigameConfig;
                 GUIUtility.ExitGUI();
             }
             if (GUILayout.Button(new GUIContent("WebGL转小游戏(不常用)"), GUILayout.Width(150), GUILayout.Height(25)))
@@ -275,15 +315,13 @@ namespace WeChatWASM
             EditorGUILayout.LabelField(string.Empty, GUILayout.MinWidth(10));
             if (GUILayout.Button(new GUIContent("生成并转换"), GUILayout.Width(100), GUILayout.Height(25)))
             {
-                preDoExport((() =>
+                this.saveData();
+                if (WXConvertCore.DoExport() == WXConvertCore.WXExportError.SUCCEED)
                 {
-                    this.saveData();
-                    if (WXConvertCore.DoExport() == WXConvertCore.WXExportError.SUCCEED)
+                    if (!WXConvertCore.IsInstantGameAutoStreaming())
+                        window.ShowNotification(new GUIContent("转换完成"));
+                    else
                     {
-                        if (!WXConvertCore.IsInstantGameAutoStreaming())
-                            window.ShowNotification(new GUIContent("转换完成"));
-                        else
-                        {
 #if (UNITY_WEBGL || WEIXINMINIGAME) && UNITY_INSTANTGAME
                         // 上传首包资源
                         if (!string.IsNullOrEmpty(WXConvertCore.FirstBundlePath) && File.Exists(WXConvertCore.FirstBundlePath))
@@ -305,12 +343,11 @@ namespace WeChatWASM
                             window.ShowNotification(new GUIContent("转换失败"));
                         }
 #else
-                            window.ShowNotification(new GUIContent("转换完成"));
+                        window.ShowNotification(new GUIContent("转换完成"));
 #endif
-                        }
                     }
-                    GUIUtility.ExitGUI();
-                }));
+                }
+                GUIUtility.ExitGUI();
             }
             EditorGUILayout.EndHorizontal();
 
@@ -318,7 +355,7 @@ namespace WeChatWASM
             EditorGUILayout.LabelField(string.Empty);
             if (GUILayout.Button(new GUIContent("了解如何实现自定义构建", ""), linkStyle))
             {
-                Application.OpenURL("https://github.com/wechat-miniprogram/minigame-unity-webgl-transform/blob/main/Design/DevelopmentQAList.md#13%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%A5%E5%85%A5%E6%9E%84%E5%BB%BA%E6%B5%81%E7%A8%8B");
+                Application.OpenURL("https://wechat-miniprogram.github.io/minigame-unity-webgl-transform/Design/DevelopmentQAList.html#_13-%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%A5%E5%85%A5%E6%9E%84%E5%BB%BA%E6%B5%81%E7%A8%8B");
                 GUIUtility.ExitGUI();
             }
             EditorGUILayout.EndHorizontal();
@@ -330,6 +367,7 @@ namespace WeChatWASM
         private bool foldSDKOptions = true;
         private bool foldDebugOptions = true;
         private bool foldInstantGame = false;
+        private bool foldFontOptions = false;
         private Dictionary<string, string> formInputData = new Dictionary<string, string>();
         private Dictionary<string, int> formIntPopupData = new Dictionary<string, int>();
         private Dictionary<string, bool> formCheckboxData = new Dictionary<string, bool>();
@@ -350,7 +388,8 @@ namespace WeChatWASM
         {
             // SDKFilePath = Path.Combine(Application.dataPath, "WX-WASM-SDK-V2", "Runtime", "wechat-default", "unity-sdk", "index.js");
             SDKFilePath = Path.Combine(UnityUtil.GetWxSDKRootPath(), "Runtime", "wechat-default", "unity-sdk", "index.js");
-            var config = UnityUtil.GetEditorConf();
+            config = UnityUtil.GetEditorConf();
+            _dstCache = config.ProjectConf.DST;
 
             // Instant Game
             if (WXConvertCore.IsInstantGameAutoStreaming())
@@ -392,7 +431,7 @@ namespace WeChatWASM
             this.setData("compressDataPackage", config.ProjectConf.compressDataPackage);
             this.setData("videoUrl", config.ProjectConf.VideoUrl);
             this.setData("orientation", (int)config.ProjectConf.Orientation);
-            this.setData("dst", config.ProjectConf.DST);
+            this.setData("dst", _dstCache);
             this.setData("bundleHashLength", config.ProjectConf.bundleHashLength.ToString());
             this.setData("bundlePathIdentifier", config.ProjectConf.bundlePathIdentifier);
             this.setData("bundleExcludeExtensions", config.ProjectConf.bundleExcludeExtensions);
@@ -426,10 +465,34 @@ namespace WeChatWASM
             this.setData("loadingBarWidth", config.ProjectConf.loadingBarWidth.ToString());
             this.setData("needCheckUpdate", config.ProjectConf.needCheckUpdate);
             this.setData("disableHighPerformanceFallback", config.ProjectConf.disableHighPerformanceFallback);
+            this.setData("autoAdaptScreen", config.CompileOptions.autoAdaptScreen);
             this.setData("showMonitorSuggestModal", config.CompileOptions.showMonitorSuggestModal);
             this.setData("enableProfileStats", config.CompileOptions.enableProfileStats);
             this.setData("enableRenderAnalysis", config.CompileOptions.enableRenderAnalysis);
+            this.setData("brotliMT", config.CompileOptions.brotliMT);
+            this.setData("enablePerfAnalysis", config.CompileOptions.enablePerfAnalysis);
             this.setData("autoUploadFirstBundle", true);
+
+            // font options
+            this.setData("CJK_Unified_Ideographs", config.FontOptions.CJK_Unified_Ideographs);
+            this.setData("C0_Controls_and_Basic_Latin", config.FontOptions.C0_Controls_and_Basic_Latin);
+            this.setData("CJK_Symbols_and_Punctuation", config.FontOptions.CJK_Symbols_and_Punctuation);
+            this.setData("General_Punctuation", config.FontOptions.General_Punctuation);
+            this.setData("Enclosed_CJK_Letters_and_Months", config.FontOptions.Enclosed_CJK_Letters_and_Months);
+            this.setData("Vertical_Forms", config.FontOptions.Vertical_Forms);
+            this.setData("CJK_Compatibility_Forms", config.FontOptions.CJK_Compatibility_Forms);
+            this.setData("Miscellaneous_Symbols", config.FontOptions.Miscellaneous_Symbols);
+            this.setData("CJK_Compatibility", config.FontOptions.CJK_Compatibility);
+            this.setData("Halfwidth_and_Fullwidth_Forms", config.FontOptions.Halfwidth_and_Fullwidth_Forms);
+            this.setData("Dingbats", config.FontOptions.Dingbats);
+            this.setData("Letterlike_Symbols", config.FontOptions.Letterlike_Symbols);
+            this.setData("Enclosed_Alphanumerics", config.FontOptions.Enclosed_Alphanumerics);
+            this.setData("Number_Forms", config.FontOptions.Number_Forms);
+            this.setData("Currency_Symbols", config.FontOptions.Currency_Symbols);
+            this.setData("Arrows", config.FontOptions.Arrows);
+            this.setData("Geometric_Shapes", config.FontOptions.Geometric_Shapes);
+            this.setData("Mathematical_Operators", config.FontOptions.Mathematical_Operators);
+            this.setData("CustomUnicode", config.FontOptions.CustomUnicode);
         }
 
         private void saveData()
@@ -441,7 +504,8 @@ namespace WeChatWASM
             config.ProjectConf.compressDataPackage = this.getDataCheckbox("compressDataPackage");
             config.ProjectConf.VideoUrl = this.getDataInput("videoUrl");
             config.ProjectConf.Orientation = (WXScreenOritation)this.getDataPop("orientation");
-            config.ProjectConf.DST = this.getDataInput("dst");
+            _dstCache = this.getDataInput("dst");
+            config.ProjectConf.DST = GetAbsolutePath(_dstCache);
             config.ProjectConf.bundleHashLength = int.Parse(this.getDataInput("bundleHashLength"));
             config.ProjectConf.bundlePathIdentifier = this.getDataInput("bundlePathIdentifier");
             config.ProjectConf.bundleExcludeExtensions = this.getDataInput("bundleExcludeExtensions");
@@ -473,9 +537,35 @@ namespace WeChatWASM
             config.ProjectConf.loadingBarWidth = int.Parse(this.getDataInput("loadingBarWidth"));
             config.ProjectConf.needCheckUpdate = this.getDataCheckbox("needCheckUpdate");
             config.ProjectConf.disableHighPerformanceFallback = this.getDataCheckbox("disableHighPerformanceFallback");
+            config.CompileOptions.autoAdaptScreen = this.getDataCheckbox("autoAdaptScreen");
             config.CompileOptions.showMonitorSuggestModal = this.getDataCheckbox("showMonitorSuggestModal");
             config.CompileOptions.enableProfileStats = this.getDataCheckbox("enableProfileStats");
             config.CompileOptions.enableRenderAnalysis = this.getDataCheckbox("enableRenderAnalysis");
+            config.CompileOptions.brotliMT = this.getDataCheckbox("brotliMT");
+            config.CompileOptions.enablePerfAnalysis = this.getDataCheckbox("enablePerfAnalysis");
+
+            // font options
+            config.FontOptions.CJK_Unified_Ideographs = this.getDataCheckbox("CJK_Unified_Ideographs");
+            config.FontOptions.C0_Controls_and_Basic_Latin = this.getDataCheckbox("C0_Controls_and_Basic_Latin");
+            config.FontOptions.CJK_Symbols_and_Punctuation = this.getDataCheckbox("CJK_Symbols_and_Punctuation");
+            config.FontOptions.General_Punctuation = this.getDataCheckbox("General_Punctuation");
+            config.FontOptions.Enclosed_CJK_Letters_and_Months = this.getDataCheckbox("Enclosed_CJK_Letters_and_Months");
+            config.FontOptions.Vertical_Forms = this.getDataCheckbox("Vertical_Forms");
+            config.FontOptions.CJK_Compatibility_Forms = this.getDataCheckbox("CJK_Compatibility_Forms");
+            config.FontOptions.Miscellaneous_Symbols = this.getDataCheckbox("Miscellaneous_Symbols");
+            config.FontOptions.CJK_Compatibility = this.getDataCheckbox("CJK_Compatibility");
+            config.FontOptions.Halfwidth_and_Fullwidth_Forms = this.getDataCheckbox("Halfwidth_and_Fullwidth_Forms");
+            config.FontOptions.Dingbats = this.getDataCheckbox("Dingbats");
+            config.FontOptions.Letterlike_Symbols = this.getDataCheckbox("Letterlike_Symbols");
+            config.FontOptions.Enclosed_Alphanumerics = this.getDataCheckbox("Enclosed_Alphanumerics");
+            config.FontOptions.Number_Forms = this.getDataCheckbox("Number_Forms");
+            config.FontOptions.Currency_Symbols = this.getDataCheckbox("Currency_Symbols");
+            config.FontOptions.Arrows = this.getDataCheckbox("Arrows");
+            config.FontOptions.Geometric_Shapes = this.getDataCheckbox("Geometric_Shapes");
+            config.FontOptions.Mathematical_Operators = this.getDataCheckbox("Mathematical_Operators");
+            config.FontOptions.CustomUnicode = this.getDataInput("CustomUnicode");
+
+            ApplyPerfAnalysisSetting();
         }
 
         private string getDataInput(string target)
@@ -563,7 +653,7 @@ namespace WeChatWASM
             GUILayout.EndHorizontal();
         }
 
-        private void formCheckbox(string target, string label, string help = null, bool disable = false, Action<bool> setting = null)
+        private void formCheckbox(string target, string label, string help = null, bool disable = false, Action<bool> setting = null, Action<bool> onValueChanged = null)
         {
             if (!formCheckboxData.ContainsKey(target))
             {
@@ -580,7 +670,15 @@ namespace WeChatWASM
                 GUILayout.Label(new GUIContent(label, help), GUILayout.Width(140));
             }
             EditorGUI.BeginDisabledGroup(disable);
-            formCheckboxData[target] = EditorGUILayout.Toggle(disable ? false : formCheckboxData[target]);
+
+            // Toggle the checkbox value based on the disable condition
+            bool newValue = EditorGUILayout.Toggle(disable ? false : formCheckboxData[target]);
+            // Update the checkbox data if the value has changed and invoke the onValueChanged action
+            if (newValue != formCheckboxData[target])
+            {
+                formCheckboxData[target] = newValue;
+                onValueChanged?.Invoke(newValue);
+            }
 
             if (setting != null)
             {
@@ -600,7 +698,77 @@ namespace WeChatWASM
             GUILayout.EndHorizontal();
         }
 
-    }
+        private void OnDevelopmentBuildToggleChanged(bool InNewValue)
+        {
+            // 针对non-dev build，取消性能分析工具的集成
+            if (!InNewValue)
+            {
+                this.setData("enablePerfAnalysis", false);
+            }
+        }
 
-    
+        private void OnPerfAnalysisFeatureToggleChanged(bool InNewValue)
+        {
+            // 针对non-dev build，取消性能分析工具的集成
+            if (!formCheckboxData["developBuild"] && InNewValue)
+            {
+                this.setData("enablePerfAnalysis", false);
+            }
+        }
+
+        private void ApplyPerfAnalysisSetting()
+        {
+            const string MACRO_ENABLE_WX_PERF_FEATURE = "ENABLE_WX_PERF_FEATURE";
+            string defineSymbols = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+            if (this.getDataCheckbox("enablePerfAnalysis") && this.getDataCheckbox("developBuild"))
+            {
+                if (defineSymbols.IndexOf(MACRO_ENABLE_WX_PERF_FEATURE) == -1)
+                {
+                    PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, MACRO_ENABLE_WX_PERF_FEATURE + $";{defineSymbols}");
+                }
+            }
+            else
+            {
+                // 删除掉已有的ENABLE_WX_PERF_FEATURE
+                if (defineSymbols.IndexOf(MACRO_ENABLE_WX_PERF_FEATURE) != -1)
+                {
+                    defineSymbols = defineSymbols.Replace(MACRO_ENABLE_WX_PERF_FEATURE, "").Replace(";;", ";").Trim(';');
+                    PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, defineSymbols);
+                }
+            }
+        }
+
+        public static bool IsAbsolutePath(string path)
+        {
+            // 检查是否为空或空白
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return false;
+            }
+
+            // 在 Windows 上，检查驱动器字母或网络路径
+            if (Application.platform == RuntimePlatform.WindowsEditor && Path.IsPathRooted(path))
+            {
+                return true;
+            }
+
+            // 在 Unix/Linux 和 macOS 上，检查是否以 '/' 开头
+            if (Application.platform == RuntimePlatform.OSXEditor && path.StartsWith("/"))
+            {
+                return true;
+            }
+
+            return false; // 否则为相对路径
+        }
+
+        public static string GetAbsolutePath(string path)
+        {
+            if (IsAbsolutePath(path))
+            {
+                return path;
+            }
+
+            return Path.Combine(projectRootPath, path);
+        }
+    }
 }

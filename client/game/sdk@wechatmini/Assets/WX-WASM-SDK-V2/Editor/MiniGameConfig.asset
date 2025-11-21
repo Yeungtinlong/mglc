@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: MiniGameConfig
   m_EditorClassIdentifier: 
   ProjectConf:
-    projectName: "\u8054\u76DF\u4E0E\u8FDC\u5F81"
-    Appid: wx0edacb7f438553e4
-    CDN: https://skyres.youwanshe.cn/ancientwar/wechatmini
+    projectName: "\u731B\u9B3C\u5217\u8F66"
+    Appid: wx357599755aa4661c
+    CDN: https://skyres.youwanshe.cn/mglc/wechatmini
     assetLoadType: 0
     compressDataPackage: 0
     VideoUrl: 
-    DST: /Users/wangjinliang/work/AncientWar/ancientwar/client/release/wechatmini
+    DST: /Users/mac/Documents/projects/cljd/app-game/mglc/client/release/wechatmini
     StreamCDN: 
     bundleHashLength: 32
-    bundlePathIdentifier: StreamingAssets;ancientwar/wechatmini;
+    bundlePathIdentifier: StreamingAssets;ancientwar/wechatmini;pixelminion/wechatmini;
     bundleExcludeExtensions: json;versionInfo;
     AssetsUrl: 
-    MemorySize: 768
+    MemorySize: 496
     HideAfterCallMain: 1
     preloadFiles: 
     Orientation: 0
@@ -57,11 +57,14 @@ MonoBehaviour:
     ProfilingMemory: 0
     CleanBuild: 1
     CustomNodePath: 
+    autoAdaptScreen: 0
     showMonitorSuggestModal: 0
     enableProfileStats: 0
     enableRenderAnalysis: 0
+    enablePerfAnalysis: 0
     iOSAutoGCInterval: 10000
-    enableIOSPerformancePlus: 1
+    enableIOSPerformancePlus: 0
+    brotliMT: 1
   CompressTexture:
     halfSize: 0
     useDXT5: 0
@@ -72,3 +75,23 @@ MonoBehaviour:
     debugMode: 0
     force: 0
   PlayerPrefsKeys: []
+  FontOptions:
+    CJK_Unified_Ideographs: 1
+    C0_Controls_and_Basic_Latin: 1
+    CJK_Symbols_and_Punctuation: 1
+    General_Punctuation: 1
+    Enclosed_CJK_Letters_and_Months: 1
+    Vertical_Forms: 1
+    CJK_Compatibility_Forms: 1
+    Miscellaneous_Symbols: 1
+    CJK_Compatibility: 1
+    Halfwidth_and_Fullwidth_Forms: 1
+    Dingbats: 1
+    Letterlike_Symbols: 1
+    Enclosed_Alphanumerics: 1
+    Number_Forms: 1
+    Currency_Symbols: 1
+    Arrows: 1
+    Geometric_Shapes: 1
+    Mathematical_Operators: 1
+    CustomUnicode: 

@@ -63,7 +63,7 @@ public class WxLogin : ILoginSDK
 
     public void login(int type, Action<LoginResultData> overFunc)
     {
-#if UNITY_EDITOR
+#if !UNITY_EDITOR
         string deviceID = MainC.nativeSdk.getDeviceID();
         _isLogin = true;
         overFunc(new LoginResultData()

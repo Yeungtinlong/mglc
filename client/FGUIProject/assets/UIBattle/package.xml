@@ -127,6 +127,7 @@
     <image id="k2ix39" name="0.png" path="/textures/"/>
     <image id="k2ix3a" name="1.png" path="/textures/"/>
     <image id="k2ix3b" name="2.png" path="/textures/"/>
+    <image id="dyml3c" name="三选一-1334.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
