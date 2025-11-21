@@ -16,9 +16,9 @@
     <image id="n3_tyyi" name="n3" src="tyyioy1om4" fileName="textures/ic_tait.png" pkg="qqeb7ivj" xy="211,206" pivot="0.5,0.5" group="n17_tyyi"/>
     <text id="n4_tyyi" name="titleLb" xy="287,221" pivot="0.5,0.5" size="189,50" group="n17_tyyi" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#f6eed9" strokeColor="#000000" strokeSize="3" text="选择新能力"/>
     <group id="n17_tyyi" name="gTitle" xy="211,206" size="337,83" advanced="true"/>
-    <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="25,371"/>
-    <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="258,371"/>
-    <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="487,371"/>
+    <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="40,371"/>
+    <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="273,371"/>
+    <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="502,371"/>
     <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="585,1133" controller="stateController,0"/>
     <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="266,913" group="n19_kcus"/>
     <text id="n13_tyyi" name="leftDescLb" xy="275,1013" size="201,33" group="n19_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数：[color=#29BEBE]3/3[/color]"/>

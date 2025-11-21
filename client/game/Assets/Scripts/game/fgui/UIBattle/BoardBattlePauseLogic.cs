@@ -18,8 +18,6 @@ public partial class BoardBattlePauseLogic : BaseLogic
     public override void onBindUIEvent()
     {
         base.onBindUIEvent();
-
-        config.isNotFullScreen = false;
         
         // 继续游戏
         model.continueBtn.onClick.Set(() =>

@@ -1,37 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" designImage="ui://6xofei9fkcus2j">
+<component size="709,1090" designImage="ui://6xofei9fkcus2j">
   <displayList>
-    <text id="n28_kcus" name="titleLb" xy="322,217" pivot="0.5,0.5" size="102,65" group="n31_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="49" color="#ffffff" align="center" text="暂停"/>
-    <text id="n27_kcus" name="damageRankLb" xy="297,306" pivot="0.5,0.5" size="152,43" group="n31_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#dcd15b" align="center" letterSpacing="8" text="伤害排行"/>
-    <image id="n2_sztf" name="n2" src="sztf7" fileName="textures/bg_fjx.png" xy="104,357" group="n31_kcus"/>
-    <list id="n22_keru" name="rankList" xy="103,413" size="509,300" group="n31_kcus" lineGap="-13" defaultItem="ui://6xofei9fkerua" autoClearItems="true">
+    <text id="n28_kcus" name="titleLb" xy="322,1" pivot="0.5,0.5" size="102,65" font="ui://qqeb7ivjta6eeaaa33" fontSize="49" color="#ffffff" align="center" text="暂停"/>
+    <text id="n27_kcus" name="damageRankLb" xy="297,90" pivot="0.5,0.5" size="152,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#dcd15b" align="center" letterSpacing="8" text="伤害排行"/>
+    <image id="n2_sztf" name="n2" src="sztf7" fileName="textures/bg_fjx.png" xy="104,141"/>
+    <list id="n22_keru" name="rankList" xy="103,197" size="509,300" lineGap="-13" defaultItem="ui://6xofei9fkerua" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <image id="n3_sztf" name="n3" src="sztfoy1olc" fileName="textures/bg_jianglid.png" pkg="qqeb7ivj" xy="133,752" size="472,181" group="n31_kcus"/>
-    <image id="n29_kcus" name="n29" src="kcusoy1ome" fileName="textures/bg_jianglix.png" pkg="qqeb7ivj" xy="417,775" group="n31_kcus"/>
-    <image id="n30_kcus" name="n30" src="kcusoy1ome" fileName="textures/bg_jianglix.png" pkg="qqeb7ivj" xy="323,775" group="n31_kcus" scale="-1,1"/>
-    <text id="n4_sztf" name="rewardDescLb" xy="346,757" pivot="0.5,0.5" size="56,36" group="n31_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="26" color="#dcd15b" align="center" text="奖励"/>
-    <list id="n23_keru" name="rewardList" xy="155,816" size="432,98" group="n31_kcus" layout="row" overflow="scroll" scroll="horizontal" colGap="32" defaultItem="ui://qqeb7ivjkeruoy1ols" align="center" autoClearItems="true">
+    <image id="n3_sztf" name="n3" src="sztfoy1olc" fileName="textures/bg_jianglid.png" pkg="qqeb7ivj" xy="133,536" size="472,181"/>
+    <image id="n29_kcus" name="n29" src="kcusoy1ome" fileName="textures/bg_jianglix.png" pkg="qqeb7ivj" xy="417,559"/>
+    <image id="n30_kcus" name="n30" src="kcusoy1ome" fileName="textures/bg_jianglix.png" pkg="qqeb7ivj" xy="323,559" scale="-1,1"/>
+    <text id="n4_sztf" name="rewardDescLb" xy="346,541" pivot="0.5,0.5" size="56,36" font="ui://qqeb7ivjta6eeaaa33" fontSize="26" color="#dcd15b" align="center" text="奖励"/>
+    <list id="n23_keru" name="rewardList" xy="153,591" size="432,106" layout="row" overflow="scroll" scroll="horizontal" colGap="27" defaultItem="ui://qqeb7ivjkeruoy1ols" autoClearItems="true">
       <item/>
       <item/>
       <item/>
       <item/>
     </list>
-    <group id="n31_kcus" name="gContent" xy="103,217" size="533,716" advanced="true">
-      <relation target="" sidePair="middle-middle"/>
-    </group>
-    <image id="n5_sztf" name="n5" src="sztfoy1ole" fileName="textures/bg_jixd.png" pkg="qqeb7ivj" xy="34,1185" group="n32_kcus"/>
-    <component id="n6_sztf" name="continueBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="273,1201" group="n32_kcus">
+    <image id="n5_sztf" name="n5" src="sztfoy1ole" fileName="textures/bg_jixd.png" pkg="qqeb7ivj" xy="34,968"/>
+    <component id="n6_sztf" name="continueBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="273,984">
       <Button title="继续挑战" icon="ui://qqeb7ivjsztfoy1ol8"/>
     </component>
-    <component id="n8_sztf" name="settingBtn" src="sztfoy1olh" fileName="ItemIconBtn.xml" pkg="qqeb7ivj" xy="544,1191" group="n32_kcus"/>
-    <component id="n9_sztf" name="mainBtn" src="sztfoy1olh" fileName="ItemIconBtn.xml" pkg="qqeb7ivj" xy="96,1190" group="n32_kcus">
+    <component id="n8_sztf" name="settingBtn" src="sztfoy1olh" fileName="ItemIconBtn.xml" pkg="qqeb7ivj" xy="544,974"/>
+    <component id="n9_sztf" name="mainBtn" src="sztfoy1olh" fileName="ItemIconBtn.xml" pkg="qqeb7ivj" xy="96,973">
       <Button icon="ui://qqeb7ivjsztfoy1olg"/>
     </component>
-    <group id="n32_kcus" name="gBottom" xy="34,1185" size="675,115" advanced="true">
-      <relation target="" sidePair="bottom-bottom"/>
-    </group>
   </displayList>
 </component>
