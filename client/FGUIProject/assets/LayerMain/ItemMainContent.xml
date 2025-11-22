@@ -50,7 +50,7 @@
     </component>
     <group id="n62_rdox" name="gTitle" xy="263,189" size="285,62" group="n45_rdox" advanced="true"/>
     <group id="n45_rdox" name="gContent" xy="0,56" size="749,893" advanced="true"/>
-    <component id="n63_mlww" name="rewardInfoComp" src="mlwwu" fileName="ItemMainLevelRewardInfo.xml" xy="197,831" visible="false"/>
+    <component id="n63_mlww" name="rewardInfoComp" src="mlwwu" fileName="ItemMainLevelRewardInfo.xml" xy="197,837" visible="false"/>
     <component id="n72_dyml" name="goBtn" src="rdoxj" fileName="ItemMainGoBtn.xml" xy="221,969" size="304,120" group="n74_dyml"/>
     <component id="n73_dyml" name="goChapterBtn" src="rdoxi" fileName="ItemMainGoNewChapterBtn.xml" xy="259,1099" size="227,53" group="n74_dyml"/>
     <group id="n74_dyml" name="gBottom" xy="221,969" size="304,182" advanced="true"/>

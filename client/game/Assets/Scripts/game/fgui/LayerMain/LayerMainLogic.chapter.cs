@@ -209,7 +209,7 @@ public partial class LayerMainLogic
                 }
                 else // 未通过
                 {
-                    var posVec = itemReward.LocalToGlobal(Vector2.zero);
+                    var posVec = itemReward.TransformPoint(Vector2.zero, model); 
                     posVec.x += itemReward.width / 2;
                     posVec.y = initRewardPosY;
                     model.contentComp.rewardInfoComp.logic.showReward(level, index + 1, posVec);

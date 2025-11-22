@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334" designImage="ui://6xofei9fdyml3c">
-  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,4,state5,5,state6,6,state7,7,state8,9,state9" selected="0">
+  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,4,state5,5,state6,6,state7,7,state8,9,state9" selected="4">
     <remark page="0" value="前4次有次数"/>
     <remark page="1" value="前4次刷新之后"/>
     <remark page="2" value="前4次无次数"/>
@@ -20,9 +20,9 @@
     <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="273,371"/>
     <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="502,371"/>
     <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="585,1133" controller="stateController,0"/>
-    <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="266,913" group="n19_kcus"/>
-    <text id="n13_tyyi" name="leftDescLb" xy="275,1013" size="201,33" group="n19_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数：[color=#29BEBE]3/3[/color]"/>
-    <group id="n19_kcus" name="gRefresh" xy="266,913" size="218,133" advanced="true">
+    <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="128,1030" group="n19_kcus"/>
+    <text id="n13_tyyi" name="leftDescLb" xy="137,1130" size="201,33" group="n19_kcus" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数：[color=#29BEBE]3/3[/color]"/>
+    <group id="n19_kcus" name="gRefresh" xy="128,1030" size="218,133" advanced="true">
       <gearDisplay controller="refreshController" pages="0,3,5"/>
       <gearXY controller="refreshController" pages="0,3,5" values="266,913|128,913|266,913" default="128,1030"/>
     </group>
@@ -32,7 +32,7 @@
       <gearDisplay controller="refreshController" pages="3,4,7"/>
       <gearXY controller="refreshController" pages="0,3,4,7" values="420,913|420,913|420,913|266,913" default="420,1030"/>
     </group>
-    <component id="n22_kcus" name="adRefreshBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="266,913">
+    <component id="n22_kcus" name="adRefreshBtn" src="obox3d" fileName="ItemCardChangeAd1Btn.xml" xy="128,913">
       <gearDisplay controller="refreshController" pages="2,4,6"/>
       <gearXY controller="refreshController" pages="0,2,4,6" values="266,913|266,913|128,913|266,913" default="128,1030"/>
     </component>
