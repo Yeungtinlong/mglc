@@ -7,7 +7,7 @@ using ShineEngine;
 public class SceneBattleLoadStateObj : BaseUIBattleStateObj
 {
     public int loadTime = 0;
-    public int loadMaxTime = 5000;
+    public int loadMaxTime = 3000;
     
     public override void onEnter()
     {
