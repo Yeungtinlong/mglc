@@ -366,3 +366,33 @@ public class AchievementType
     // 消耗体力
     public const int energy = 8;
 }
+
+/// <summary>
+/// 奖励状态
+/// </summary>
+public class RewardState
+{
+    // none
+    public const int none = 0;
+    
+    // 可领取
+    public const int can = 1;
+    
+    // 不可领取
+    public const int no = 2;
+    
+    // 已领取
+    public const int yes = 3;
+}
+
+/// <summary>
+/// 奖励状态
+/// </summary>
+public class RewardItemDataState
+{
+    // 状态
+    public int state;
+
+    // id
+    public int id;
+}

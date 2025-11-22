@@ -47,6 +47,7 @@ public static partial class UserSystemUtils
             {
                 rewardIdList.add(taskConfig.reward);
                 taskData.taskRewardIdList.Add(taskId);
+                taskData.exp += taskConfig.points;
             }
         }
 
@@ -62,7 +63,7 @@ public static partial class UserSystemUtils
         rewardEvt.rewardConfigIdArr = taskIdList.toArray();
         rewardEvt.dispatch();
         
-        evt.rewardList = rewardEvt.rewardList;
+        evt.rewardList = ResSystemUtils.mergeRewardData(rewardEvt.rewardList);
     }
     
     /// <summary>
@@ -111,5 +112,30 @@ public static partial class UserSystemUtils
     public static int getTaskMaxPro(int type)
     {
         return getAchievementItemData(type).pro;
+    }
+
+    /// <summary>
+    /// 任务奖励数据列表
+    /// </summary>
+    /// <returns></returns>
+    public static SList<RewardItemDataState> getTaskItemDataList()
+    {
+        var taskData = getTaskData();
+        
+        SList<RewardItemDataState> itemList = new SList<RewardItemDataState>();
+        var taskIdList = GTaskConfig.getGDic().getSortedKeyList();
+        foreach (var taskId in taskIdList)
+        {
+            var taskConfig = GTaskConfig.getG(taskId);
+            // 是否可领取
+            var maxPro = getTaskMaxPro(taskId);
+            var itemData = getTaskItemData(taskId);
+            var state = 2;
+            if (itemData.pro + taskConfig.conditions <= maxPro && !taskData.isTaskReward(taskId))
+            {
+            }
+        }
+        
+        return itemList;
     }
 }
