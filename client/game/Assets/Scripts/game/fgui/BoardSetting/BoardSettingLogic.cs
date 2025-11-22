@@ -1,13 +1,5 @@
-/** This is an automatically generated class by FairyGUI. Please do not modify it. **/
-
-using ShineEngine;
-using ShineEngine;
-using FairyGUI;
-using FairyGUI.Utils;
-
 public partial class BoardSettingData : IShowData
 {
-
 }
 public partial class BoardSettingLogic : BaseLogic
 {
@@ -24,12 +16,16 @@ public partial class BoardSettingLogic : BaseLogic
     public override void onBindUIEvent()
     {
         base.onBindUIEvent();
+        // 关闭
+        model.closeBtn.onClick.Set(dispose);
         
+        // 反馈
         model.feedbackBtn.onClick.Set(() =>
         {
             BoardFeedbackLogic.show();
         });
         
+        // 兑换码
         model.giftCodeBtn.onClick.Set(() =>
         {
             BoardGiftCodeLogic.show();

@@ -27,6 +27,7 @@ public class BoardSetting : BaseModel
     public BoardSettingLogic logic => (BoardSettingLogic) _logic;
 
     public FGUITextField titleLb;
+    public GButton closeBtn;
     public FGUITextField idLb;
     public FGUITextField copyLb;
     public ItemSettingBar musicComp;
@@ -46,6 +47,7 @@ public class BoardSetting : BaseModel
             if (subName == KEYS.none)
             {
                 titleLb = (FGUITextField)GetChildAt(1);
+                closeBtn = (GButton)GetChildAt(2);
                 idLb = (FGUITextField)GetChildAt(6);
                 copyLb = (FGUITextField)GetChildAt(7);
                 musicComp = (ItemSettingBar)GetChildAt(8);
