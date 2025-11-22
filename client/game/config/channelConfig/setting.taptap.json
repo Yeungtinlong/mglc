@@ -266,10 +266,10 @@
     "releaseTitle"          : "",
     "releaseContent"        : "",
     "sdkMap"                : {
-        "taSDK" : {
+        "wxp8" : {
             "isUse" : false
         },
-        "IAP"   : {
+        "IAP"  : {
             "isUse" : false
         },
         "taptap" : {
@@ -311,7 +311,7 @@
         "dnAppSDK"   : {
             "isUse" : false
         },
-        "wxp8"       : {
+        "taSDK"      : {
             "isUse" : false
         }
     },
@@ -324,7 +324,7 @@
     "serverAppId"           : "mglc",
     "gameVersion"           : "0.0.1",
     "tsUrl"                 : "",
-    "cdnURL"                : "https://skyres.youwanshe.cn",
+    "cdnURL"                : "https://cdn01.youwanshe.cn",
     "appVersion"            : 2,
     "assetVersion"          : 2,
     "hotFixVersion"         : 5,
