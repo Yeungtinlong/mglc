@@ -20,6 +20,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
 
         // 新用户初始化炮台数据
         UserSystemUtils.initNewTurretData();
+        
+        // 任务数据
+        UserSystemUtils.initTaskData();
     }
 
 
@@ -115,5 +118,22 @@ public partial class UserSystem : BaseSystem<SDUserData>
     public void onSign(EventSignData evt)
     {
         UserSystemUtils.sign(evt);
+    }
+    
+    /// <summary>
+    /// 任务
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onTask(EventTaskData evt)
+    {
+        if (evt.isTaskReward())
+        {
+            UserSystemUtils.taskReward(evt);
+        }
+        else if (evt.isExpReward())
+        {
+            UserSystemUtils.expReward(evt);
+        }
     }
 }

@@ -184,4 +184,13 @@ public static partial class ResSystemUtils
     {
         return getResCount(id) >= Math.Abs(needCount);
     }
+
+    /// <summary>
+    /// 合并奖励
+    /// </summary>
+    /// <returns></returns>
+    public static SList<RewardData> mergeRewardData(SList<RewardData> rewardList)
+    {
+        return null;
+    }
 }

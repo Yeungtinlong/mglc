@@ -1,0 +1,115 @@
+using ShineEngine;
+
+/// <summary>
+/// 任务数据
+/// </summary>
+public static partial class UserSystemUtils
+{
+    /// <summary>
+    /// 初始化任务数据
+    /// </summary>
+    public static void initTaskData()
+    {
+        var taskData = getTaskData();
+        taskData.itemDict.Clear();
+        
+        var taskIdList = GTaskConfig.getGDic().getSortedKeyList();
+        foreach (var taskId in taskIdList)
+        {
+            var achievementType = taskId;
+
+            var achievementItemData = getAchievementItemData(achievementType);
+            taskData.itemDict[achievementType] = new TaskItemdata()
+            {
+                pro = achievementItemData.pro,
+                type = achievementType,
+            };
+        }
+    }
+    
+    /// <summary>
+    /// 任务奖励
+    /// </summary>
+    /// <param name="evt"></param>
+    public static void taskReward(EventTaskData evt)
+    {
+        var taskData = getTaskData();
+        
+        var taskIdList = GTaskConfig.getGDic().getSortedKeyList();
+        var rewardIdList = new SList<int>();
+        foreach (var taskId in taskIdList)
+        {
+            var taskConfig = GTaskConfig.getG(taskId);
+            // 是否可领取
+            var maxPro = getTaskMaxPro(taskId);
+            var itemData = getTaskItemData(taskId);
+            if (itemData.pro + taskConfig.conditions <= maxPro && !taskData.isTaskReward(taskId))
+            {
+                rewardIdList.add(taskConfig.reward);
+                taskData.taskRewardIdList.Add(taskId);
+            }
+        }
+
+        if (taskIdList.Count == 0)
+        {
+            evt.code = ErrorCode.ERROR_CODE_PARAM_INVALID;
+            evt.message = ConstantUtils.rewardError2Txt;
+            return;
+        }
+        
+        // 发奖
+        var rewardEvt = EventSendRewardData.create();
+        rewardEvt.rewardConfigIdArr = taskIdList.toArray();
+        rewardEvt.dispatch();
+        
+        evt.rewardList = rewardEvt.rewardList;
+    }
+    
+    /// <summary>
+    /// 经验奖励
+    /// </summary>
+    /// <param name="evt"></param>
+    public static void expReward(EventTaskData evt)
+    {
+    }
+
+    /// <summary>
+    /// 任务数据
+    /// </summary>
+    /// <returns></returns>
+    public static TaskData getTaskData()
+    {
+        return GPlayer.data.user.taskData;
+    }
+
+    /// <summary>
+    /// 任务条目数据
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static TaskItemdata getTaskItemData(int type)
+    {
+        var taskData = getTaskData();
+        if (taskData.itemDict.TryGetValue(type, out var itemData))
+        {
+            var achievementItemData = getAchievementItemData(type);
+            itemData = new TaskItemdata()
+            {
+                pro = achievementItemData.pro,
+                type = type,
+            };
+            taskData.itemDict[type] = itemData;
+        }
+        return itemData;
+    }
+    
+    /// <summary>
+    /// 任务进度
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static int getTaskMaxPro(int type)
+    {
+        return getAchievementItemData(type).pro;
+    }
+}

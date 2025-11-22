@@ -1,5 +1,5 @@
 /// <summary>
-/// 炮台数据
+/// 签到数据
 /// </summary>
 public static partial class UserSystemUtils
 {

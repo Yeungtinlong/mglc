@@ -160,31 +160,6 @@ public class NPCType
 }
 
 /// <summary>
-/// 配置类型
-/// </summary>
-public class EnumConfigType
-{
-    // 英雄
-    public const int hero = 1;
-
-    // 怪物
-    public const int monster = 2;
-}
-
-
-/// <summary>
-/// 战斗退出类型
-/// </summary>
-public class EnumBattleExitType
-{
-    // 手动退出
-    public const int exit = 1;
-
-    // 时间结束
-    public const int timeOver = 2;
-}
-
-/// <summary>
 /// 战斗结果状态
 /// </summary>
 public class EnumBattleResultState
@@ -223,34 +198,6 @@ public class EnumPlatformType
 }
 
 /// <summary>
-/// 冒险地点状态
-/// </summary>
-public class EnumAdvPlaceState
-{
-    public const int none = 0;
-    public const int doing = 1;
-    public const int finish = 2;
-}
-
-/// <summary>
-/// 冒险地点类型
-/// </summary>
-public class EnumAdvPlaceType
-{
-    public const int small = 0;
-    public const int big = 1;
-}
-
-/// <summary>
-/// 战斗特效类型
-/// </summary>
-public class EnumBattleEffectType
-{
-    public const int target = 1;
-    public const int scene = 2;
-}
-
-/// <summary>
 /// 奖励类型
 /// </summary>
 public class EnumRewardType
@@ -273,33 +220,6 @@ public class EnumItemType
 {
     // 碎片
     public const int heroPiece = 1;
-}
-
-/// <summary>
-/// 功能解锁类型
-/// </summary>
-public class EnumFuncionUnlockType
-{
-    public const int hero = 1;
-    public const int battle = 2;
-    public const int equip = 3;
-    public const int bag = 4;
-}
-
-
-/// <summary>
-/// 发放奖励错误类型
-/// </summary>
-public class EnumRewardErrType
-{
-    // 发放成功
-    public const int normal = 0;
-
-    // 背包空间不足
-    public const int bagSpaceNotEnough = 1;
-
-    // 没有奖励可发放
-    public const int error = 2;
 }
 
 /// <summary>
@@ -412,4 +332,37 @@ public class CardAddType
     
     // 子弹数
     public const int bulletNum = 9;
+}
+
+/// <summary>
+/// 成就类型
+/// </summary>
+public class AchievementType
+{
+    // none
+    public const int none = 0;
+
+    // 登录游戏
+    public const int login = 1;
+    
+    // 挂机
+    public const int idle = 2;
+    
+    // 通关主线关卡
+    public const int level = 3;
+    
+    // 快速挂机
+    public const int quickIdle = 4;
+
+    // 购买商品
+    public const int buyShop = 5;
+    
+    // 杀怪
+    public const int monster = 6;
+    
+    // 看广告
+    public const int ad = 7;
+    
+    // 消耗体力
+    public const int energy = 8;
 }

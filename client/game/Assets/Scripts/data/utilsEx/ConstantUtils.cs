@@ -134,6 +134,14 @@ public class ConstantUtils
     
     // 消灭全部敌人
     public static string killAllMonsterTxt => GLanguageConfig.getText("tongguantq2");
+
+    // 参数错误
+    public static string paramErrorTxt => "参数错误";
+    // 奖励已领取
+    public static string rewardError1Txt => "奖励已领取";
+    // 奖励不可领取
+    public static string rewardError2Txt => "奖励不可领取";
+    
     #endregion
     
 
