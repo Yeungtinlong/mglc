@@ -230,12 +230,14 @@ public static partial class UserSystemUtils
         {
             var index = MathUtils.randomRange(0, heroIdList.Count);
             var heroId = heroIdList[index];
-            if (!countMap.tryGetValue(heroId, out var tmpCount))
+            var heroConfig = GHeroConfig.getG(heroId);
+            var resId = heroConfig.item;
+            if (!countMap.tryGetValue(resId, out var tmpCount))
             {
                 tmpCount = 0;
-                countMap[heroId] = tmpCount;
+                countMap[resId] = tmpCount;
             }
-            countMap[heroId] = tmpCount + 1;
+            countMap[resId] = tmpCount + 1;
         }
         return countMap;
     }

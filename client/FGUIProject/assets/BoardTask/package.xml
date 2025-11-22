@@ -27,6 +27,7 @@
     <image id="kh1ln" name="ic_rwt2.png" path="/textures/"/>
     <component id="kh1lo" name="ItemTask.xml" path="/"/>
     <component id="kh1lp" name="ItemTaskPage.xml" path="/"/>
+    <component id="oboxq" name="ItemSignDay7.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

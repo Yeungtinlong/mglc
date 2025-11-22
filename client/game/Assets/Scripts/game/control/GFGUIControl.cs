@@ -224,6 +224,7 @@ public class GFGUIControl : FGUIControl
 		ItemTaskExp.KEYS.registFGUI();
 		ItemTask.KEYS.registFGUI();
 		ItemTaskPage.KEYS.registFGUI();
+		ItemSignDay7.KEYS.registFGUI();
 
 		// auto add pkg BoardSetting
 		BoardGiftCode.KEYS.registFGUI();

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334" opaque="false">
-  <controller name="show" homePageType="specific" homePage="1" pages="0,显示,1,隐藏" selected="1"/>
+  <controller name="show" homePageType="specific" homePage="1" pages="0,显示,1,隐藏" selected="0"/>
   <displayList>
     <graph id="n14_k4fx" name="n14" xy="0,0" size="750,638" group="n15_k4fx" alpha="0.5" type="rect" fillColor="#ff000000">
       <relation target="n5_k4fx" sidePair="bottomext-bottom"/>
@@ -25,12 +25,12 @@
     </component>
     <text id="n19_p0j5" name="graphicsOnStage" xy="432,136" size="207,32" group="n15_k4fx" fontSize="22" text="GraphicsOnStage:$1"/>
     <text id="n21_p0j5" name="objectsOnStage" xy="432,172" size="194,32" group="n15_k4fx" fontSize="22" text="ObjectsOnStage:$1"/>
-    <text id="n24_p0j5" name="useTime" xy="434,208" size="230,120" group="n15_k4fx" fontSize="22" text="updateTime : $1ms&#xA;fixUpdateTime : $2ms&#xA;lateUpdateTime : $3ms&#xA;battleTime : $4ms"/>
-    <text id="n26_jrqe" name="pos" xy="23,181" size="142,90" group="n15_k4fx" fontSize="22" text="globalPos : $1&#xA;grootPos : $2&#xA;stagePos : $3"/>
+    <text id="n24_p0j5" name="useTime" xy="434,208" size="228,122" group="n15_k4fx" fontSize="22" text="updateTime : $1ms&#xA;fixUpdateTime : $2ms&#xA;lateUpdateTime : $3ms&#xA;battleTime : $4ms"/>
+    <text id="n26_jrqe" name="pos" xy="23,181" size="142,92" group="n15_k4fx" fontSize="22" text="globalPos : $1&#xA;grootPos : $2&#xA;stagePos : $3"/>
     <group id="n15_k4fx" name="n15" xy="0,0" size="750,638" advanced="true">
       <gearDisplay controller="show" pages="0"/>
     </group>
-    <component id="n17_k4fx" name="ctrlGroup" src="k4fx3" fileName="itemDebugCtrlGroup.xml" xy="9,5" visible="false"/>
+    <component id="n17_k4fx" name="ctrlGroup" src="k4fx3" fileName="itemDebugCtrlGroup.xml" xy="9,5"/>
     <graph id="n25_jrqe" name="point" xy="331,43" pivot="0.5,0.5" anchor="true" size="30,30" visible="false" type="eclipse"/>
     <text id="n27_rpgy" name="targetName" xy="326,-19" pivot="0.5,0.5" size="10,49" fontSize="36" color="#ffffff" align="center" vAlign="middle" strokeColor="#000000" text="">
       <relation target="n25_jrqe" sidePair="center-center,middle-middle"/>

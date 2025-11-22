@@ -6,7 +6,7 @@ using FairyGUI.Utils;
 using UnityEngine;
 using ShineEngine;
 
-public class ItemSign : BaseItemModel
+public class ItemSign : BaseButtonModel
 {
 
     public class KEYS

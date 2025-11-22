@@ -28,8 +28,7 @@ public class ItemSignPage : BaseItemModel
     public ItemSignPageLogic logic => (ItemSignPageLogic) _logic;
 
     public GList signList;
-    public FGUITextField dayLb;
-    public GList rewardList;
+    public ItemSignDay7 day7Comp;
 
     public ItemSignPage(string subName) : base(subName)
     {
@@ -54,8 +53,7 @@ public class ItemSignPage : BaseItemModel
             if (subName == KEYS.none)
             {
                 signList = (GList)GetChildAt(0);
-                dayLb = (FGUITextField)GetChildAt(2);
-                rewardList = (GList)GetChildAt(3);
+                day7Comp = (ItemSignDay7)GetChildAt(1);
             }
         }
         catch (Exception e)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="189,235">
-  <controller name="stateController" pages="0,has,1,can,2,no" selected="0">
+<component size="189,235" pivot="0.5,0.5" extention="Button">
+  <controller name="stateController" pages="0,has,1,can,2,no" selected="2">
     <remark page="0" value="已签到"/>
     <remark page="1" value="可签到"/>
     <remark page="2" value="未签到"/>
@@ -22,5 +22,7 @@
     <group id="n22_kh1l" name="gHas" xy="15,11" size="167,213" advanced="true">
       <gearDisplay controller="stateController" pages="0"/>
     </group>
+    <component id="n23_obox" name="n23" src="lhtb0" fileName="DebugPanel.xml" pkg="7xc6i7dl" xy="-1191,-1206"/>
   </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
 </component>

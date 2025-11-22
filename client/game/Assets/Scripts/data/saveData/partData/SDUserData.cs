@@ -27,6 +27,9 @@ public partial class SDUserData : BaseSaveData
     
     // 炮台数据
     public TurretData turretData = new TurretData();
+
+    // 签到数据
+    public SignData signData = new SignData();
     
     // 战斗分享次数
     public int battleShareCount = 0;

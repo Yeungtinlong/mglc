@@ -86,4 +86,9 @@ public class EnumSysEvent
     /// 战斗结果
     /// </summary>
     public const int battleResult = 10016;
+
+    /// <summary>
+    /// 签到
+    /// </summary>
+    public const int sign = 10017;
 }
