@@ -4,6 +4,33 @@
         {
             "versionName" : "0.0.1",
             "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763738234723,
+            "assetVersion"      : 1,
+            "appVersion"        : 60,
+            "hotFixVersion"     : 60,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763737189022,
+            "assetVersion"      : 1,
+            "appVersion"        : 59,
+            "hotFixVersion"     : 59,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763730536957,
+            "assetVersion"      : 1,
+            "appVersion"        : 58,
+            "hotFixVersion"     : 58,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
             "versionCreateTime" : 1763715943445,
             "assetVersion"      : 1,
             "appVersion"        : 57,
@@ -351,15 +378,24 @@
             "appVersion"        : 2,
             "hotFixVersion"     : 2,
             "buildDevice"       : "CLJD"
+        },
+        {
+            "versionName" : "0.0.1",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1763740079175,
+            "assetVersion"      : 1,
+            "appVersion"        : 61,
+            "hotFixVersion"     : 61,
+            "buildDevice"       : "DESKTOP-MA56VUA"
         }
     ],
     "releaseTitle"          : "0.0.1",
     "releaseContent"        : "",
     "sdkMap"                : {
-        "wxp8" : {
-            "isUse" : true
+        "taSDK" : {
+            "isUse" : false
         },
-        "IAP"  : {
+        "IAP"   : {
             "isUse" : false
         },
         "taptap" : {
@@ -401,8 +437,8 @@
         "DySDK"      : {
             "isUse" : false
         },
-        "taSDK"      : {
-            "isUse" : false
+        "wxp8"       : {
+            "isUse" : true
         }
     },
     "buildAlias"            : "",
@@ -414,10 +450,10 @@
     "serverAppId"           : "mglc",
     "gameVersion"           : "0.0.1",
     "tsUrl"                 : "",
-    "cdnURL"                : "https://skyres.youwanshe.cn",
-    "appVersion"            : 57,
+    "cdnURL"                : "https://cdn01.youwanshe.cn",
+    "appVersion"            : 61,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 57,
+    "hotFixVersion"         : 61,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",

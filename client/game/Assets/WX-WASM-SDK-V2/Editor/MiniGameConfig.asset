@@ -15,11 +15,11 @@ MonoBehaviour:
   ProjectConf:
     projectName: "\u731B\u9B3C\u5217\u8F66"
     Appid: wx357599755aa4661c
-    CDN: https://skyres.youwanshe.cn/mglc/wechatmini
+    CDN: https://cdn01.youwanshe.cn/mglc/wechatmini
     assetLoadType: 0
     compressDataPackage: 0
     VideoUrl: 
-    DST: /Users/mac/Documents/projects/cljd/app-game/mglc/client/release/wechatmini
+    DST: E:/mengguilieche/mglc/client/release/wechatmini
     StreamCDN: 
     bundleHashLength: 32
     bundlePathIdentifier: StreamingAssets;ancientwar/wechatmini;pixelminion/wechatmini;

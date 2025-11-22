@@ -45,7 +45,7 @@
     "serverAppId"           : "mglc",
     "gameVersion"           : "0.0.1",
     "tsUrl"                 : "",
-    "cdnURL"                : "https://skyres.youwanshe.cn",
+    "cdnURL"                : "https://cdn01.youwanshe.cn",
     "appVersion"            : 1,
     "assetVersion"          : 1,
     "hotFixVersion"         : 1,
