@@ -24,7 +24,7 @@ public partial class BoardBattleOverLogic : BaseLogic
     {
         base.onDispose();
 
-        if (DYBattleData.shareData().reliveCount > 0)
+        if (DYBattleData.shareData().reliveCount >= GConstant.ResurrectNum)
         {
             BoardBattleFailLogic.show();    
         }
