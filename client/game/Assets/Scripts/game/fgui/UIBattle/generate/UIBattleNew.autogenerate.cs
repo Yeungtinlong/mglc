@@ -33,6 +33,7 @@ public class UIBattleNew : BaseModel
     public ItemSelectCardContent cardComp;
     public ItemBattleInfo infoComp;
     public ItemBattleSelectPedestal selectPedestalComp;
+    public ItemBattleLoading loadingComp;
     public UIBattleNew(string subName) : base(subName)
     {
     }
@@ -52,6 +53,7 @@ public class UIBattleNew : BaseModel
                 cardComp = (ItemSelectCardContent)GetChildAt(4);
                 infoComp = (ItemBattleInfo)GetChildAt(5);
                 selectPedestalComp = (ItemBattleSelectPedestal)GetChildAt(6);
+                loadingComp = (ItemBattleLoading)GetChildAt(7);
             }
         }
         catch (Exception e)

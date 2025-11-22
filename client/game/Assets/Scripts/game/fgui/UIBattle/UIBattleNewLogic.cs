@@ -11,6 +11,8 @@ public partial class UIBattleNewLogic : BaseLogic
         config.isCenter = true;
         config.isNotFullScreen = false;
         
+        showorHideLoading(true);
+        
         // 开始战斗
         EventBattleLevelStartData.create().dispatch(() => {});
         

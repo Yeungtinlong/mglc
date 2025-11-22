@@ -13,6 +13,11 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
 
         initScene(() =>
         {
+            DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+            {
+                type = Scene2UIType.hideBattleLoading,
+            });
+            
             BattleManager.instance.scene2BattleAction.Invoke(new Scene2BattleParam()
             {
                 type = Scene2BattleType.helperState,

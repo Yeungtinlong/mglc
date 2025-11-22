@@ -6,6 +6,9 @@ using ShineEngine;
 /// </summary>
 public class SceneBattleLoadStateObj : BaseUIBattleStateObj
 {
+    public int loadTime = 0;
+    public int loadMaxTime = 5000;
+    
     public override void onEnter()
     {
         base.onEnter();
@@ -14,8 +17,12 @@ public class SceneBattleLoadStateObj : BaseUIBattleStateObj
         loadRes(resSet, () =>
         {
             releaseLock();
-            targetObject.stateHelper.alterState(EnumBattleState.initScene);
+#if !UNITY_EDITOR
+            loadTime = loadMaxTime;
+#endif
         });
+
+        loadTime = 0;
     }
 
     /// <summary>
@@ -46,7 +53,13 @@ public class SceneBattleLoadStateObj : BaseUIBattleStateObj
         // 特效
         
         // 怪物
-        
+        var monsterIdList = AdventureSystemUtils.getMonsterIdList(level);
+        foreach (var monsterId in monsterIdList)
+        {
+            var monsterConfig = GMonsterConfig.getG(monsterId);
+            var modelConfig = GModelConfig.getG(monsterConfig.model);
+            resSet.add(modelConfig.model);
+        }
         return resSet;
     }
     
@@ -62,5 +75,17 @@ public class SceneBattleLoadStateObj : BaseUIBattleStateObj
             list.forEach(s => {});
             over?.Invoke();
         }));
+    }
+
+    public override void onUpdate(int dt)
+    {
+        base.onUpdate(dt);
+
+        loadTime += dt;
+        
+        if (loadTime >= loadMaxTime)
+        {
+            targetObject.stateHelper.alterState(EnumBattleState.initScene);
+        }
     }
 }

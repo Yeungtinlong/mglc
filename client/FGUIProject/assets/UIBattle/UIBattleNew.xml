@@ -18,6 +18,9 @@
     <component id="n7_tyyi" name="selectPedestalComp" src="tyyi2e" fileName="ItemBattleSelectPedestal.xml" xy="0,0" group="n8_ez21">
       <relation target="" sidePair="width-width,height-height"/>
     </component>
+    <component id="n9_obox" name="loadingComp" src="obox3e" fileName="ItemBattleLoading.xml" xy="0,0" group="n8_ez21">
+      <relation target="" sidePair="width-width,height-height"/>
+    </component>
     <group id="n8_ez21" name="n8" xy="0,0" size="750,1334" advanced="true">
       <relation target="" sidePair="width-width,height-height"/>
     </group>
