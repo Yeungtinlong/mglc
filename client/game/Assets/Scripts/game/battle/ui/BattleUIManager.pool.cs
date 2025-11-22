@@ -100,6 +100,7 @@ public partial class BattleUIManager
     public void poolDestroyBattle()
     {
         hpPool.destroy();
+        hpBossPool.destroy();
         popupTextPool.destroy();
         rageTextPool.destroy();
         soulPool.destroy();
