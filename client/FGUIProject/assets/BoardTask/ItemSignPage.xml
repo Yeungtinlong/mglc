@@ -9,12 +9,6 @@
       <item/>
       <item/>
     </list>
-    <image id="n5_kh1l" name="n5" src="kh1l3" fileName="textures/bg_diqitian.png" xy="19,487"/>
-    <text id="n7_kh1l" name="dayLb" xy="232,502" pivot="0.5,0.5" size="84,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#f8d753" align="center" strokeColor="#000000" strokeSize="3" text="第7天"/>
-    <list id="n11_kh1l" name="rewardList" xy="59,579" size="438,108" layout="row" colGap="14" defaultItem="ui://qqeb7ivjoexvoy1om3" align="center" autoClearItems="true">
-      <item/>
-      <item/>
-      <item/>
-    </list>
+    <component id="n5_kh1l" name="day7Comp" src="oboxq" fileName="ItemSignDay7.xml" xy="19,487"/>
   </displayList>
 </component>

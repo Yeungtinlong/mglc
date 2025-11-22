@@ -85,6 +85,9 @@ public partial class UserSystem : BaseSystem<SDUserData>
     {
         // 重置商店数据
         UserSystemUtils.resetShopDayData();
+        
+        // 签到
+        UserSystemUtils.resetDaySignData();
     }
     
     /// <summary>
@@ -102,5 +105,15 @@ public partial class UserSystem : BaseSystem<SDUserData>
         {
             UserSystemUtils.initHeroRedPoint();
         }
+    }
+
+    /// <summary>
+    /// 签到
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onSign(EventSignData evt)
+    {
+        UserSystemUtils.sign(evt);
     }
 }

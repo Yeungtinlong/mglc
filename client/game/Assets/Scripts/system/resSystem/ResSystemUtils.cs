@@ -51,7 +51,7 @@ public static partial class ResSystemUtils
                 }
                 else if (rewardConfig.type == 3)
                 {
-                    handleType3(rewardConfig, ref reswardList);
+                    handleType3(rewardConfig, reswardList);
                 }
             }
         };
@@ -110,13 +110,14 @@ public static partial class ResSystemUtils
     /// </summary>
     /// <param name="rewardConfig"></param>
     /// <param name="reswardList"></param>
-    public static void handleType3(GRewardConfig rewardConfig, ref SList<RewardData> reswardList)
+    public static void handleType3(GRewardConfig rewardConfig, SList<RewardData> reswardList)
     {
         var num = rewardConfig.num;
-        reswardList = UserSystemUtils.randomHeroPieceRewardData(num);
-        foreach (var rewardData in reswardList)
+        var tmpList = UserSystemUtils.randomHeroPieceRewardData(num);
+        foreach (var rewardData in tmpList)
         {
             resUpdate(rewardData.rewardResId, rewardData.rewardNum);
+            reswardList.add(rewardData);
         }
     }
     

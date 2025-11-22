@@ -1,28 +1,46 @@
+using System.Collections.Generic;
 using MemoryPack;
 using ShineEngine;
 
 [MemoryPackable,UnityEngine.Scripting.Preserve]
 public partial class SignData
 {
-    /// <summary>
-    /// 签到天数
-    /// </summary>
-    public SafeInt days = 1;
+    // 签到天数
+    public SafeInt days = 0;
+
+    // 今日是否签到
+    public SafeInt isSign = 0;
+
+    // 视频签到天数
+    public List<int> videoDaysList = new List<int>();
+    
+    // 签到次数
+    public SafeInt signCount = 0;
 
     /// <summary>
-    /// 连续签到的天数
+    /// 今日是否已视频签到
     /// </summary>
-    public SafeInt continuousDays = 0;
+    /// <returns></returns>
+    public bool isTodayVideoSign()
+    {
+        return videoDaysList.Contains(days);
+    }
 
     /// <summary>
-    /// 签到时间
+    /// 今日是否签到
     /// </summary>
-    public long signTime = 0;
+    /// <returns></returns>
+    public bool isTodaySign()
+    {
+        return isSign == 1;
+    }
 
     /// <summary>
-    /// 3,5,7天额外奖励是否领取
+    /// 是否首轮签到
     /// </summary>
-    public int val3 = 0;
-    public int val5 = 0;
-    public int val7 = 0;
+    /// <returns></returns>
+    public bool isSignFirst()
+    {
+        return signCount == 0;
+    }
 }

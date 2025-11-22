@@ -65,6 +65,10 @@
         {
             "key" : "battleResult",
             "des" : "战斗结果"
+        },
+        {
+            "key" : "sign",
+            "des" : "签到"
         }
     ]
 }

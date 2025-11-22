@@ -67,6 +67,9 @@ public partial class DebugPanelLogic : BaseLogic
                 GPlayer.data.user.timeData.curServerTime = tmpTime;
             }
         });
+        
+        // 签到
+        sign(list);
     }
     
     /// <summary>
