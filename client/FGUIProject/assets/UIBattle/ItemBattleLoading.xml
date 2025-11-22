@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1334">
+  <displayList>
+    <graph id="n10_obox" name="n10" xy="0,0" size="750,1334" type="rect" lineSize="0" fillColor="#ff000000">
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <text id="n12_obox" name="rewardDescLb" xy="293,640" pivot="0.5,0.5" size="163,54" font="ui://qqeb7ivjta6eeaaa33" fontSize="40" color="#ffffff" align="center" text="加载中...">
+      <relation target="" sidePair="middle-middle"/>
+    </text>
+  </displayList>
+</component>

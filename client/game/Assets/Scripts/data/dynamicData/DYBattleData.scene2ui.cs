@@ -81,6 +81,9 @@ public class Scene2UIType
     
     // 显示抵达终点站
     public const int showArriveWin = 18;
+
+    // 隐藏加载界面
+    public const int hideBattleLoading = 19;
 }
 
 /// <summary>

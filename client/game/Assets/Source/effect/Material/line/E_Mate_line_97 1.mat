@@ -8,13 +8,13 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: E_Mate_line_97 1
-  m_Shader: {fileID: 4800000, guid: 0cd7e3b998c19084cb6071c54b1ce51e, type: 3}
+  m_Shader: {fileID: 4800000, guid: 60cef9df980b6f148884192b87e3dd98, type: 3}
   m_ValidKeywords:
-  - _USEDISSLOVE_ON
-  m_InvalidKeywords:
   - _MASKALPHA_R
-  - _MASKRA_R
   - _TWISTALPHA_R
+  m_InvalidKeywords:
+  - _MASKRA_R
+  - _USEDISSLOVE_ON
   m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -53,12 +53,12 @@ Material:
         m_Scale: {x: 0.42, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTexture:
-        m_Texture: {fileID: 2800000, guid: 34cd78b98f70d03489ef1a53dcf42115, type: 3}
+        m_Texture: {fileID: 2800000, guid: 8f1b301d471839041b4151c18a92ee25, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Mask:
         m_Texture: {fileID: 2800000, guid: 2a6d6212eaf4cdd4a8248d1a0acf56c1, type: 3}
-        m_Scale: {x: 0.41, y: 0.25}
+        m_Scale: {x: 0.41, y: 0.58}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
@@ -89,8 +89,8 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TwistTexture:
-        m_Texture: {fileID: 2800000, guid: c1ef4443d241ad449b5b94fe32f3265d, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Texture: {fileID: 2800000, guid: b532bfabf9612f146b1b24d74ad08de2, type: 3}
+        m_Scale: {x: 0.96, y: 0.9}
         m_Offset: {x: 0, y: 0}
     - _tex3coord2:
         m_Texture: {fileID: 0}
@@ -142,7 +142,7 @@ Material:
     - _Mask_V_Speed1: 0
     - _Metallic: 0
     - _Mode: 0
-    - _NoiseStrength: -0.48
+    - _NoiseStrength: -0.12
     - _OcclusionStrength: 1
     - _Parallax: 0.02
     - _SeparateEmission: 2
@@ -156,8 +156,8 @@ Material:
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
-    - _Tex_U_Speed: -2
-    - _Tex_V_Speed: 0
+    - _Tex_U_Speed: -1.94
+    - _Tex_V_Speed: -1.33
     - _TwistAlpha: 0
     - _UVSec: 0
     - _U_Move: 2

@@ -129,6 +129,7 @@
     <image id="k2ix3b" name="2.png" path="/textures/"/>
     <image id="dyml3c" name="三选一-1334.png" path="/textures/"/>
     <component id="obox3d" name="ItemCardChangeAd1Btn.xml" path="/"/>
+    <component id="obox3e" name="ItemBattleLoading.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

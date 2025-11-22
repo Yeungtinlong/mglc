@@ -143,6 +143,7 @@ public class GFGUIControl : FGUIControl
 		ItemBattleStatUnit.KEYS.registFGUI();
 		BoardBattleOver.KEYS.registFGUI();
 		ItemCardChangeAd1Btn.KEYS.registFGUI();
+		ItemBattleLoading.KEYS.registFGUI();
 		ItemBattleStation.KEYS.registFGUI();
 		ItemBattleBossIcon.KEYS.registFGUI();
 		ItemBattleWarn.KEYS.registFGUI();
