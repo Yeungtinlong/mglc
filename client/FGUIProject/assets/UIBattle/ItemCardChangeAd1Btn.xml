@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="218,87" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n13_obox" name="n13" src="tyyioy1om5" fileName="textures/ic_2j_lansean.png" pkg="qqeb7ivj" xy="0,0" size="218,87"/>
+    <image id="n11_tyyi" name="n11" src="tyyioy1om7" fileName="textures/icon_kanshipin.png" pkg="qqeb7ivj" xy="25,28"/>
+    <text id="n12_tyyi" name="titleLb" xy="89,25" pivot="0.5,0.5" size="97,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" strokeColor="#000000" strokeSize="2" text="换一批"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

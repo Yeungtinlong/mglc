@@ -40,7 +40,7 @@ public class ItemSelectCardContent : BaseItemModel
     public ItemCardChangeAdBtn adHighRefreshBtn;
     public FGUITextField highLb;
     public GGroup gAdHighRefresh;
-    public ItemCardChangeAdBtn adRefreshBtn;
+    public ItemCardChangeAd1Btn adRefreshBtn;
     public ItemRes1 soulComp;
     public ItemRes1 adComp;
 
@@ -79,7 +79,7 @@ public class ItemSelectCardContent : BaseItemModel
                 adHighRefreshBtn = (ItemCardChangeAdBtn)GetChildAt(11);
                 highLb = (FGUITextField)GetChildAt(12);
                 gAdHighRefresh = (GGroup)GetChildAt(13);
-                adRefreshBtn = (ItemCardChangeAdBtn)GetChildAt(14);
+                adRefreshBtn = (ItemCardChangeAd1Btn)GetChildAt(14);
                 soulComp = (ItemRes1)GetChildAt(15);
                 adComp = (ItemRes1)GetChildAt(16);
             }
