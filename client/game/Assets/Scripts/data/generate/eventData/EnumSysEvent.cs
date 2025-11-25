@@ -91,4 +91,9 @@ public class EnumSysEvent
     /// 签到
     /// </summary>
     public const int sign = 10017;
+
+    /// <summary>
+    /// 任务
+    /// </summary>
+    public const int task = 10018;
 }

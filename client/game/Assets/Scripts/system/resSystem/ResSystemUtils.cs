@@ -184,4 +184,46 @@ public static partial class ResSystemUtils
     {
         return getResCount(id) >= Math.Abs(needCount);
     }
+
+    /// <summary>
+    /// 合并奖励
+    /// </summary>
+    /// <returns></returns>
+    public static SList<RewardData> mergeRewardData(SList<RewardData> rewardList)
+    {
+        SList<RewardData> tmpList = new SList<RewardData>();
+
+        SMap<int, RewardData> tmpMap = new SMap<int, RewardData>();
+        foreach (var rewardData in rewardList)
+        {
+            if (!tmpMap.tryGetValue(rewardData.rewardResId, out var tmpData))
+            {
+                tmpData = new RewardData()
+                {
+                    rewardResId = rewardData.rewardResId,
+                    rewardNum = rewardData.rewardNum
+                };
+                tmpMap.Add(rewardData.rewardResId, tmpData);
+            }
+            else
+            {
+                tmpData.rewardNum += rewardData.rewardNum;
+            }
+        }
+
+        foreach (var tmpRewardData in rewardList)
+        {
+            tmpMap.tryGetValue(tmpRewardData.rewardResId, out var tmpData);
+            if (tmpData.rewardNum > 0)
+            {
+                tmpList.add(new RewardData()
+                {
+                    rewardResId = tmpData.rewardResId,
+                    rewardNum = tmpData.rewardNum
+                });    
+            }
+        }
+        
+        return tmpList;
+    }
 }
