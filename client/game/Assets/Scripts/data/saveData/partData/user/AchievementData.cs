@@ -14,7 +14,8 @@ public partial class AchievementData
 /// <summary>
 /// 成就条目数据
 /// </summary>
-public class AchievementItemData
+[MemoryPackable,UnityEngine.Scripting.Preserve]
+public partial class AchievementItemData
 {
     // 类型
     public int type;

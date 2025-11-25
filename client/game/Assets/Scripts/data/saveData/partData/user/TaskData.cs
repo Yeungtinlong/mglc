@@ -40,7 +40,8 @@ public partial class TaskData
 /// <summary>
 /// 任务条目数据
 /// </summary>
-public class TaskItemdata : AchievementItemData
+[MemoryPackable,UnityEngine.Scripting.Preserve]
+public partial class TaskItemdata : AchievementItemData
 {
     
 }
