@@ -73,6 +73,7 @@ public class EmiterManager
         var emiter = new RotateEmiter();
         emiter.id = id;
         emiter.bulletNum = emiterConfig.num; // 子弹数
+        emiter.fireRate = emiterConfig.coolTime;
         return emiter;
     }
     

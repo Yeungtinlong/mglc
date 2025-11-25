@@ -16,10 +16,6 @@ public class RotateEmitItemData : EmitItemData
     
     // 初始角度
     public float initialAngle;
-    public float damageInterval = 0.25f;
-    public float damageRadius = 1.0f;
-    public float bladeLength = 2.2f;
-    public float bladeWidth = 0.6f;
 
     // 当前角度
     private float _currentAngle;
@@ -46,44 +42,8 @@ public class RotateEmitItemData : EmitItemData
         itemPos = newPos;
         angle = _currentAngle - 90f;
         updateEmitItemDataPos(newPos, angle);
-
-        // _damageTimer -= delay;
-        // if (_damageTimer <= 0f)
-        // {
-        //     _damageTimer = Mathf.Max(0.05f, damageInterval);
-        //     applyDamageInRange();
-        // }
     }
-
-    private void applyDamageInRange()
-    {
-        var unitMap = BattleManager.instance.getAllMonsterUnit();
-        foreach (var kv in unitMap)
-        {
-            var target = kv.Value;
-            if (target == null || target.isDie || !target.isEntry)
-                continue;
-
-            float distance = Vector2.Distance(target.posVec, itemPos);
-            if (distance > damageRadius)
-                continue;
-
-            createDamage(target);
-
-            var bulletConfig = GBattleBulletConfig.getG(bulletId);
-            if (bulletConfig.effectid2 > 0)
-            {
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam
-                {
-                    type = Battle2SceneType.bulletHitEffect,
-                    bulletId = bulletId,
-                    pos = itemPos,
-                    serialId = target.unitSerialId
-                });
-            }
-        }
-    }
-
+    
     public override void checkScreenBounds()
     {
     }
