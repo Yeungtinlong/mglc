@@ -48,7 +48,7 @@ public partial class RotateEmiter : BaseEmiter
         {
             isInit = true;
             bulletFireEffect();
-            emit();    
+            emit();  
         }
     }
 
@@ -108,10 +108,12 @@ public partial class RotateEmiter : BaseEmiter
             if (targetList.Count == 0)
             {
                 destoryBullet();
+                unit.playIdleAni();
             }
             else if (bulletSerialIds.Count == 0)
             {
                 resetData();
+                unit.playPgAtkAni();
             }
         }
     }
@@ -162,7 +164,6 @@ public partial class RotateEmiter : BaseEmiter
     {
         base.resetData();
         isInit = false;
-
         destoryBullet();
     }
 }

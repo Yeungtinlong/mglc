@@ -134,6 +134,8 @@ public class BattleDamageManager
         {
             updateDamageStat(atkUnit, tmpDamageVal);
         }
+        
+        itemData.atkCb?.Invoke();
     }
     
     /// <summary>

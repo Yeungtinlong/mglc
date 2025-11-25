@@ -53,6 +53,10 @@ public partial class BattleUnitUtils
         {
             turretGzcxLearnCardSkill(unit, cardConfig.skillId);
         }
+        else if (cardConfig.turret == TurretType.bx) // 笔仙
+        {
+            turretBxLearnCardSkill(unit, cardConfig.skillId);
+        }
     }
 
     /// <summary>
@@ -190,6 +194,26 @@ public partial class BattleUnitUtils
             unit.gzcxUnitData.cqjdSkillObj = cardSkillObj;
             unit.gzcxUnitData.pgAtkCount = 0;
             unit.gzcxUnitData.maxPgAtkCount = skillConfig.conditionIdArr[1];
+        }
+    }
+    
+    /// <summary>
+    /// 笔仙
+    /// </summary>
+    /// <param name="unit"></param>
+    /// <param name="skillId"></param>
+    public static void turretBxLearnCardSkill(BaseUnit unit, int skillId) 
+    {
+        if (skillId == SkillIdType.skill24201)
+        {
+            var skillObj = unit.skillObjList[0];
+            unit.learnHeroSkill(new SkillLearnParam()
+            {
+                skillId = skillId,
+                firePosArr = new [] {skillObj.emiter.firePos},
+                bulletPosArr = new [] {skillObj.emiter.bulletPos},
+            });
+            unit.skillObjList.RemoveAt(0);
         }
     }
     
@@ -465,6 +489,16 @@ public partial class BattleUnitUtils
             if (kv.Value.isTurret && kv.Value.unitId == turretType)
             {
                 kv.Value.heroData.bulletNum = itemData.bulletNum;
+                if (kv.Value.isTurretBx)
+                {
+                    var rotateEmiter = kv.Value.skillObjList[0].emiter as RotateEmiter;
+                    if (rotateEmiter != null)
+                    {
+                        rotateEmiter.bulletNum += itemData.bulletNum;
+                        rotateEmiter.fireRate /= 2;
+                        rotateEmiter.resetData();
+                    }
+                }
             }
         }
     }

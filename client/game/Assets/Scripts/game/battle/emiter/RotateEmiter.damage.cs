@@ -29,20 +29,22 @@ public partial class RotateEmiter
                 damageType = damageType,
                 atkTime = 0,
                 atkRate = atkRate,
-            });
-            
-            // 命中特效
-            var bulletConfig = GBattleBulletConfig.getG(bulletId);
-            if (bulletConfig.effectid > 0)
-            {
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                atkCb = () =>
                 {
-                    type = Battle2SceneType.bulletHitEffect,
-                    bulletId = bulletId,
-                    pos = targetUnit.posVec,
-                    serialId = targetUnit.unitSerialId,
-                });
-            }
+                    // 命中特效
+                    var bulletConfig = GBattleBulletConfig.getG(bulletId);
+                    if (bulletConfig.effectid > 0)
+                    {
+                        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                        {
+                            type = Battle2SceneType.bulletHitEffect,
+                            bulletId = bulletId,
+                            pos = targetUnit.posVec,
+                            serialId = targetUnit.unitSerialId,
+                        });
+                    }
+                },
+            });
         }
     }
 }
