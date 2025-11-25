@@ -31,6 +31,12 @@ public partial class SDUserData : BaseSaveData
     // 签到数据
     public SignData signData = new SignData();
     
+    // 任务数据
+    public TaskData taskData = new TaskData();
+    
+    // 成就数据
+    public AchievementData achievementData = new AchievementData();
+    
     // 战斗分享次数
     public int battleShareCount = 0;
 }
