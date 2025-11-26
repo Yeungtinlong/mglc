@@ -100,13 +100,6 @@ public partial class BattleUnitUtils
         {
             unit.gzcxUnitData = new TurretGzcxUnitData();
         }
-        else if (unit.unitId == TurretType.bx) // 笔仙
-        {
-            var emiter = unit.skillObjList[0].emiter as RotateEmiter;
-            var emiterConfig = GBattleEmiterConfig.getG(emiter.id);
-            emiter.range = turretConfig.range;
-            emiter.rotateSpeed = 360 / emiterConfig.rotational;
-        }
 
         if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData))
         {

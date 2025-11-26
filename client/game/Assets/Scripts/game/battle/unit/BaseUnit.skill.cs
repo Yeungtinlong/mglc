@@ -148,6 +148,16 @@ public partial class BaseUnit
             }
         }
         
+        // 笔仙
+        if (isTurretBx && skillObj.emiter != null)
+        {
+            var turretConfig = GTurretConfig.getG(unitId);
+            var emiter = skillObj.emiter as RotateEmiter;
+            var emiterConfig = GBattleEmiterConfig.getG(emiter.id);
+            emiter.range = turretConfig.range;
+            emiter.rotateSpeed = 360 / emiterConfig.rotational;
+        }
+        
         skillObjList.Add(skillObj);
     }
 

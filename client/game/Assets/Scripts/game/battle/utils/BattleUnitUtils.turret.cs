@@ -212,8 +212,10 @@ public partial class BattleUnitUtils
                 skillId = skillId,
                 firePosArr = new [] {skillObj.emiter.firePos},
                 bulletPosArr = new [] {skillObj.emiter.bulletPos},
-            });
+            }); 
+            
             unit.skillObjList.RemoveAt(0);
+            skillObj.emiter.resetData();
         }
     }
     

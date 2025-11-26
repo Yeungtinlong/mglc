@@ -61,11 +61,20 @@ public class EffectUI : MonoBehaviour
             }
         }
 
+        // 线
         var lineArr = GetComponentsInChildren<LineRenderer>();
         for (var i = 0; i < lineArr.Length; i++)
         {
             lineArr[i].gameObject.layer = ConstantUtils.effectLayerId;
             lineArr[i].sortingLayerName = sortingEffectLayer;
+        }
+        
+        // 拖尾
+        var trailArr = GetComponentsInChildren<TrailRenderer>();
+        for (var i = 0; i < trailArr.Length; i++)
+        {
+            trailArr[i].gameObject.layer = ConstantUtils.effectLayerId;
+            trailArr[i].sortingLayerName = sortingEffectLayer;
         }
         
         lineManager = GetComponentInChildren<LineNewManager>();
