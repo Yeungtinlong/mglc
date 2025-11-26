@@ -80,6 +80,12 @@ public class SkillIdType
     public const int skill24301 = 24301;
 }
 
+public class BulletIdType
+{
+    // 笔仙(思密达修士)子弹
+    public const int bullet2403 = 2403;
+}
+
 /// <summary>
 /// 创建炮台参数
 /// </summary>

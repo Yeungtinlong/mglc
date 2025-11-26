@@ -28,6 +28,11 @@ public partial class BattleEmiterItemManager
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             itemData.angle = angle;
         }
+
+        if (itemData.isTurretBxBullet())
+        {
+            itemData.angle = 0;
+        }
         addEmitItemData(itemData);
     }
 
@@ -93,6 +98,12 @@ public partial class BattleEmiterItemManager
         if (param.bulletId == 2301 || param.bulletId == 2302 || param.bulletId == 2303  || param.bulletId == 2304) // 鬼蛛巢穴
         {
             return createTurretGzcxEmitItemData(param, bulletConfig);
+        }
+        
+        // 笔仙(思密达修士)头颅再生
+        if (param.bulletId == BulletIdType.bullet2403) 
+        {
+            return createTurretBxTlzsEmitItemData(param, bulletConfig);
         }
         
         if (param.bulletId == 2001)
@@ -201,6 +212,35 @@ public partial class BattleEmiterItemManager
     public EmitItemData createTurretGzcxEmitItemData(BattleEmitItemDataCreateParam param, GBattleBulletConfig bulletConfig)
     {
         return new TurretGzcxEmitItemData()
+        {
+            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+            firePos = param.firePos,
+            itemPos = param.bulletPos,
+            sourceUnit = param.unit,
+            targetUnit = param.targetUnit,
+            speed = param.moveSpeed,
+            damageType = param.damageType,
+            bulletId = param.bulletId,
+            isCreateBullet = false,
+            atkRate = param.atkRate,
+            bulletEffectSerialId = param.bulletEffectSerialId,
+            ctCount = getCtCount(param, bulletConfig),
+            emiterIndex = param.emiterIndex,
+            bulletFlyMaxRange = param.bulletFlyMaxRange,
+            bulletNum = param.bulletNum,
+            overCb = param.overCb,
+        };
+    }
+
+    /// <summary>
+    /// 笔仙(思密达修士)头颅再生
+    /// </summary>
+    /// <param name="param"></param>
+    /// <param name="bulletConfig"></param>
+    /// <returns></returns>
+    public EmitItemData createTurretBxTlzsEmitItemData(BattleEmitItemDataCreateParam param, GBattleBulletConfig bulletConfig)
+    {
+        return new TurretBxTlzsEmitItemData()
         {
             itemSerialId = BattleManager.instance.getAndIncrSerialId(),
             firePos = param.firePos,

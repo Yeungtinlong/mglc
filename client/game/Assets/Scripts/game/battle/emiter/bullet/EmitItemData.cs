@@ -455,6 +455,15 @@ public partial class EmitItemData
             canDestroy = bulletFlyRange >= bulletFlyMaxRange;
         }
     }
+
+    /// <summary>
+    /// 是否笔仙(思密达修士)子弹
+    /// </summary>
+    /// <returns></returns>
+    public bool isTurretBxBullet()
+    {
+        return bulletId == BulletIdType.bullet2403;
+    }
     
     public virtual void destory()
     {
