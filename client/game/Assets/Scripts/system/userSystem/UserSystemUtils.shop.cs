@@ -61,6 +61,8 @@ public static partial class UserSystemUtils
         
         // 更新商品数据
         shopItemData.buyCount += 1;
+        
+        updateAchievementPro(AchievementType.buyShop);
     }
 
     /// <summary>
@@ -87,6 +89,8 @@ public static partial class UserSystemUtils
         evt.rewardList = rewardEvt.rewardList;
         
         initShopRedPoint();
+        
+        updateAchievementPro(AchievementType.buyShop);
     }
     
     /// <summary>

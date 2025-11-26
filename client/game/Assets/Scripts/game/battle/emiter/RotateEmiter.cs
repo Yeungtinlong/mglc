@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// 旋转发射器：发射可配置数量的大刀子弹，围绕主角旋转
 /// </summary>
-public class RotateEmiter : BaseEmiter
+public partial class RotateEmiter : BaseEmiter
 {
     // 子弹数
     public int bulletNum;
@@ -17,13 +17,7 @@ public class RotateEmiter : BaseEmiter
     public float rotateSpeed;
     
     // 离防御塔的距离
-    public float distance = 0.25f;
-    
-    public float damageRadius = 1.0f;
-
-    public float bladeLength = 2.2f;
-
-    public float bladeWidth = 0.6f;
+    public float distance = 0.3f;
 
     private readonly List<int> bulletSerialIds = new List<int>();
     private bool isInit;
@@ -45,6 +39,7 @@ public class RotateEmiter : BaseEmiter
         if (isInit)
         {
             checkMonster();
+            damage(delay);
             return;
         }
 
@@ -52,7 +47,8 @@ public class RotateEmiter : BaseEmiter
         if (targetList.Count > 0)
         {
             isInit = true;
-            emit();    
+            bulletFireEffect();
+            emit();  
         }
     }
 
@@ -92,10 +88,6 @@ public class RotateEmiter : BaseEmiter
             distance = distance,
             rotateSpeed = rotateSpeed,
             initialAngle = initialAngle,
-            damageInterval = 1F,
-            damageRadius = damageRadius,
-            bladeLength = bladeLength,
-            bladeWidth = bladeWidth
         };
 
         bulletSerialIds.Add(itemData.itemSerialId);
@@ -116,10 +108,12 @@ public class RotateEmiter : BaseEmiter
             if (targetList.Count == 0)
             {
                 destoryBullet();
+                unit.playIdleAni();
             }
             else if (bulletSerialIds.Count == 0)
             {
                 resetData();
+                unit.playPgAtkAni();
             }
         }
     }
@@ -152,11 +146,24 @@ public class RotateEmiter : BaseEmiter
         });
     }
     
+    /// <summary>
+    /// 子弹发射特效
+    /// </summary>
+    public void bulletFireEffect()
+    {
+        // 子弹发射特效
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        if (bulletConfig.effectid > 0)
+        {
+            bulletEffectSerialId = BattleManager.instance.getAndIncrSerialId();
+            bulletFireEffect(bulletEffectSerialId, bulletConfig);
+        }
+    }
+    
     public override void resetData()
     {
         base.resetData();
         isInit = false;
-
         destoryBullet();
     }
 }

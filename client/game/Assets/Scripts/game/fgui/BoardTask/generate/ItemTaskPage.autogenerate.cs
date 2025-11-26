@@ -28,6 +28,7 @@ public class ItemTaskPage : BaseItemModel
     public ItemTaskPageLogic logic => (ItemTaskPageLogic) _logic;
 
     public GImage proImg;
+    public FGUITextField expLb;
     public FGUITextField timeDescLb;
     public GList taskList;
 
@@ -54,6 +55,7 @@ public class ItemTaskPage : BaseItemModel
             if (subName == KEYS.none)
             {
                 proImg = (GImage)GetChildAt(2);
+                expLb = (FGUITextField)GetChildAt(4);
                 timeDescLb = (FGUITextField)GetChildAt(5);
                 taskList = (GList)GetChildAt(6);
             }

@@ -640,6 +640,20 @@ public partial class BaseUnit
     }
 
     /// <summary>
+    /// 播放普攻技能
+    /// </summary>
+    public void playPgAtkAni()
+    {
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.playUnitSkillAni,
+            serialId = unitSerialId,
+            skillType = EnumBattleSkillType.pg,
+            npcType = npcType,
+        });
+    }
+    
+    /// <summary>
     /// 普攻释放完成
     /// </summary>
     public void pgCastOver()

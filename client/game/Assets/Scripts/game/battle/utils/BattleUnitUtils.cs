@@ -103,8 +103,9 @@ public partial class BattleUnitUtils
         else if (unit.unitId == TurretType.bx) // 笔仙
         {
             var emiter = unit.skillObjList[0].emiter as RotateEmiter;
+            var emiterConfig = GBattleEmiterConfig.getG(emiter.id);
             emiter.range = turretConfig.range;
-            emiter.rotateSpeed = 360 / GBattleEmiterConfig.getG(emiter.id).rotational;
+            emiter.rotateSpeed = 360 / emiterConfig.rotational;
         }
 
         if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData))
@@ -120,6 +121,17 @@ public partial class BattleUnitUtils
             }
         }
 
+        if (unit.unitId == TurretType.bx)
+        {
+            var emiter = unit.skillObjList[0].emiter as RotateEmiter;
+            var emiterConfig = GBattleEmiterConfig.getG(emiter.id);
+            emiter.bulletNum = emiterConfig.num + unit.bulletNum;
+            if (unit.bulletNum > 0)
+            {
+                emiter.fireRate /= 2;    
+            }
+        }
+        
         // 不能被攻击的单位
         foreach (var tmpUnitId in turretConfig.untargetable)
         {

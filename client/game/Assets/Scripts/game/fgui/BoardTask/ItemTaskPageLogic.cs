@@ -50,12 +50,49 @@ public partial class ItemTaskPageLogic : ItemLogic
             }
         }
 
+        var taskData = UserSystemUtils.getTaskData();
         for (int i = 0; i < expItemList.Count; i++)
         {
             var itemExp = expItemList[i];
-            var expConfig = GTaskPointsConfig.getG(itemExp.logic.id);
+            var id = itemExp.logic.id;
+            var expConfig = GTaskPointsConfig.getG(id);
             itemExp.expLb.text = expConfig.points.ToString();
+            if (taskData.exp >= expConfig.points)
+            {
+                itemExp.stateController.selectedIndex = taskData.expRewardIdList.Contains(id) ? 3 : 1;
+            }
+            else
+            {
+                itemExp.stateController.selectedIndex = 2;
+            }
+            
+            itemExp.onClick.Set(() =>
+            {
+                if (itemExp.stateController.selectedIndex == 1)
+                {
+                    var taskEvt = EventTaskData.create();
+                    taskEvt.type = taskEvt.expRewardType();
+                    taskEvt.dispatch(() =>
+                    {
+                        if (taskEvt.code == ErrorCode.ERROR_CODE_OK)
+                        {
+                            refreshUI();
+                            BoardRewardGetLogic.show(new BoardRewardGetData()
+                            {
+                                rewardList = taskEvt.rewardList
+                            });
+                        }
+                        else
+                        {
+                            TopTextInfoLogic.show(taskEvt.message);
+                        }
+                    });
+                }
+            });
         }
+
+        model.expLb.text = taskData.exp.ToString();
+        model.proImg.fillAmount = taskData.exp / 100F;
     }
     
     /// <summary>
@@ -63,18 +100,59 @@ public partial class ItemTaskPageLogic : ItemLogic
     /// </summary>
     public void refreshTaskUI()
     {
-        var taskIdList = GTaskConfig.getGDic().getSortedKeyList();
+        var itemList = UserSystemUtils.getTaskItemDataList();
         model.taskList.itemRenderer = (index, item) =>
-        { 
-            var taskConfig = GTaskConfig.getG(taskIdList[index]);
+        {
+            var taskId = itemList[index].id;
+            var state = itemList[index].state;
+            var taskItemData = UserSystemUtils.getTaskItemData(taskId);
+            var maxPro = UserSystemUtils.getTaskMaxPro(taskId);
+            
+            var taskConfig = GTaskConfig.getG(taskId);
             var itemTask = item as ItemTask;
             itemTask.nameLb.text = GLanguageConfig.getText(taskConfig.desc);
             itemTask.expLb.text = taskConfig.points.ToString();
-            itemTask.proLb.text = "0" + "/" + taskConfig.conditions;
-            itemTask.proImg.fillAmount = 0.5F;
-            itemTask.stateController.selectedIndex = 0;
+            if (state == RewardState.can || state == RewardState.yes)
+            {
+                itemTask.proLb.text = taskConfig.conditions + "/" + taskConfig.conditions;
+                itemTask.proImg.fillAmount = 1F;
+            }
+            else
+            {
+                var tmpPro = maxPro - taskItemData.pro;
+                if (tmpPro < 0)
+                {
+                    tmpPro = 0;
+                }
+                itemTask.proLb.text = tmpPro + "/" + taskConfig.conditions;
+                itemTask.proImg.fillAmount = tmpPro / (float)taskConfig.conditions;
+            }
+            
+            itemTask.stateController.selectedIndex = state;
+            
+            // 领取奖励
+            itemTask.receiveBtn.onClick.Set(() =>
+            {
+                var taskEvt = EventTaskData.create();
+                taskEvt.type = taskEvt.taskRewardType();
+                taskEvt.dispatch(() =>
+                {
+                    if (taskEvt.code == ErrorCode.ERROR_CODE_OK)
+                    {
+                        refreshUI();
+                        BoardRewardGetLogic.show(new BoardRewardGetData()
+                        {
+                            rewardList = taskEvt.rewardList
+                        });
+                    }
+                    else
+                    {
+                        TopTextInfoLogic.show(taskEvt.message);
+                    }
+                });
+            });
         };
-        model.taskList.numItems = taskIdList.Count;
+        model.taskList.numItems = itemList.Count;
     }
     
     /// <summary>

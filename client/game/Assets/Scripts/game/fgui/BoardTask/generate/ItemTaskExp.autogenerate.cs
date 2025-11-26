@@ -27,6 +27,7 @@ public class ItemTaskExp : BaseItemModel
     }
     public ItemTaskExpLogic logic => (ItemTaskExpLogic) _logic;
 
+    public Controller stateController;
     public FGUITextField expLb;
     public ItemRedPoint redPointComp;
 
@@ -52,6 +53,7 @@ public class ItemTaskExp : BaseItemModel
         {
             if (subName == KEYS.none)
             {
+                stateController = GetControllerAt(0);
                 expLb = (FGUITextField)GetChildAt(2);
                 redPointComp = (ItemRedPoint)GetChildAt(3);
             }

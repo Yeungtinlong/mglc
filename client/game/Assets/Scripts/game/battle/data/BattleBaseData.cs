@@ -76,6 +76,7 @@ public class SkillIdType
     public const int skill23201 = 23201;
     public const int skill23301 = 23301;
     public const int skill23402 = 23402;
+    public const int skill24201 = 24201;
 }
 
 /// <summary>
@@ -567,6 +568,9 @@ public class DamageItemData
 
     // 伤害比例
     public float atkRate = 1F;
+
+    // 攻击回调
+    public Action atkCb;
 }
 
 /// <summary>

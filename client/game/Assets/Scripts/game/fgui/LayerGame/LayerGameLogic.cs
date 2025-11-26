@@ -14,6 +14,8 @@ public partial class LayerGameLogic : BaseLogic
 
         BattleManager.instance.init();
         
+        UserSystemUtils.updateAchievementPro(AchievementType.login);
+        
         addTimeOutFunc((() => { MainC.audio.playMusic(ConstantUtils.bgmMusic, true); }), 1000);
     }
 
