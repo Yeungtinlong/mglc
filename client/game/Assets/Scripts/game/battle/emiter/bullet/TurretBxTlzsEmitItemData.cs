@@ -34,13 +34,18 @@ public class TurretBxTlzsEmitItemData : EmitItemData
                 return;
             }
 
+            var bulletPos = itemPos;
+            if (targetUnit != null)
+            {
+                bulletPos = targetUnit.posVec;
+            }
             TimeDriver.instance.setTimeOut(() =>
             {
                 var tmpTargetUnit = targetList[0];
                 BattleManager.instance.emiterItemManager.emitItemData(new BattleEmitItemDataCreateParam()
                 {
                     firePos = firePos,
-                    bulletPos = targetUnit.posVec,
+                    bulletPos = bulletPos,
                     unit = sourceUnit,
                     targetUnit = tmpTargetUnit,
                     bulletId = bulletId,
