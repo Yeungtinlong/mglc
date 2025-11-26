@@ -40,15 +40,13 @@ public class UguiUIPedestalItem : MonoBehaviour
     /// </summary>
     public void onPedestalClick()
     {
-        BattleUIManager.instance.uguiUIPedestal.cancelNewTurret();
-
         // 非处于选择炮台状态
         if (!BattleUIManager.instance.stateHelper.isSelectPedestal())
         {
             return;
         }
-        
-        startNewTurret();
+
+        BattleUIManager.instance.uguiUIPedestal.startNewTurret(id);
         pedestalBtn.gameObject.SetActive(false);
     }
 
@@ -57,11 +55,7 @@ public class UguiUIPedestalItem : MonoBehaviour
     /// </summary>
     public void onNoClick()
     {
-        buildObj.SetActive(false);
-        pedestalBtn.gameObject.SetActive(true);
-        
-        // 移除临时炮台对象
-        BattleUIManager.instance.pedestalUIManager.removeTmpTurretObj(id);
+        BattleUIManager.instance.uguiUIPedestal.cancelNewTurret();
     }
 
     /// <summary>
@@ -178,14 +172,29 @@ public class UguiUIPedestalItem : MonoBehaviour
     /// <summary>
     /// 开始新建炮台
     /// </summary>
-    public void startNewTurret()
+    public void startNewTurret(int id)
     {
+        this.id = id;
+        
         showBuild();
-
+        pedestalBtn.gameObject.SetActive(false);
         turretImg.gameObject.SetActive(false);
         
         // 显示临时炮台
         var cardId = DYBattleData.shareData().cardData.selectCardId;
         BattleUIManager.instance.pedestalUIManager.createTmpTurretObj(id, cardId);
+    }
+
+    /// <summary>
+    /// 取消新建炮台
+    /// </summary>
+    /// <param name="id"></param>
+    public void cancelNewTurret(int id)
+    {
+        buildObj.SetActive(false);
+        pedestalBtn.gameObject.SetActive(true);
+        
+        // 移除临时炮台对象
+        BattleUIManager.instance.pedestalUIManager.removeTmpTurretObj(id);
     }
 }

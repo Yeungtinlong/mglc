@@ -11,6 +11,9 @@ public class UguiUIPedestal : MonoBehaviour
 
     // 背景图
     public GameObject bgObj;
+
+    // 基座对象
+    public GameObject pedestalItemObj;
     
     [HideInInspector]
     public float speed = 1.666F;
@@ -101,6 +104,7 @@ public class UguiUIPedestal : MonoBehaviour
             kv.hideBuild();
             kv.hideUp();
         }
+        pedestalItemObj.SetActive(false);
     }
     
     private void Update()
@@ -153,17 +157,39 @@ public class UguiUIPedestal : MonoBehaviour
     {
         bgObj.SetActive(false);
         showOrHidePedestalBtn(false);
+        pedestalItemObj.SetActive(false);
         BattleUIManager.instance.pedestalUIManager.showOrHidePedestal(true);
     }
 
+    /// <summary>
+    /// 显示新建炮台
+    /// </summary>
+    /// <param name="id"></param>
+    public void startNewTurret(int id)
+    {
+        cancelNewTurret();
+        showOrHidePedestalBtn(true);
+        if (pedestalMap.tryGetValue(id, out var itemComp))
+        {
+            pedestalItemObj.SetActive(true);
+            pedestalItemObj.transform.position = itemComp.transform.position;
+            pedestalItemObj.GetComponent<UguiUIPedestalItem>().startNewTurret(id);
+        }    
+    }
+    
     /// <summary>
     /// 取消新建炮台
     /// </summary>
     public void cancelNewTurret()
     {
-        foreach (var kv in pedestalMap)
+        pedestalItemObj.SetActive(false);
+
+        var itemComp = pedestalItemObj.GetComponent<UguiUIPedestalItem>();
+        var id = itemComp.id;
+        itemComp.id = 0;
+        if (id > 0 && pedestalMap.tryGetValue(id, out var tmpItemComp))
         {
-            kv.onNoClick();
+            tmpItemComp.cancelNewTurret(id);
         }
     }
 

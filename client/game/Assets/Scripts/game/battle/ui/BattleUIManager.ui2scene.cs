@@ -48,7 +48,6 @@ public partial class BattleUIManager
         }
         else if (param.type == UI2SceneType.putPedestalOver) // 放炮台结束
         {
-            instance.uguiUIPedestal.selectPedestalOver();
         }
         else if (param.type == UI2SceneType.alterHelperState) // 修改战斗状态
         {
