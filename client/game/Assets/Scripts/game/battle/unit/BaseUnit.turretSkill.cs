@@ -14,6 +14,9 @@ public partial class BaseUnit
         
         // 鬼蛛巢穴
         turretGzcxSkillData(delay);
+        
+        // 笔仙(思密达修士)
+        turretBxSkillData(delay);
     }
     
     /// <summary>
@@ -93,6 +96,24 @@ public partial class BaseUnit
             if (gzcxUnitData.cqjdSkillObj != null)
             {
                 gzcxUnitData.cqjdSkillObj.emiter?.update(delay);
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 笔仙(思密达修士)
+    /// </summary>
+    /// <param name="delay"></param>
+    public void turretBxSkillData(float delay)
+    {
+        if (bxUnitData != null)
+        {
+            bxUnitData.update(delay);
+            
+            // 头颅再生
+            if (bxUnitData.tlzsSkillObj != null)
+            {
+                bxUnitData.tlzsSkillObj.emiter?.update(delay);
             }
         }
     }

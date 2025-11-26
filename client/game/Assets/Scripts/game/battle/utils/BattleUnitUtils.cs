@@ -100,6 +100,10 @@ public partial class BattleUnitUtils
         {
             unit.gzcxUnitData = new TurretGzcxUnitData();
         }
+        else if (unit.unitId == TurretType.bx) // 笔仙(思密达修士)
+        {
+            unit.bxUnitData = new TurretBxUnitData();
+        }
 
         if (DYBattleData.shareData().cardData.turretItemMap.tryGetValue(unit.unitId, out var turretItemData))
         {
@@ -114,6 +118,7 @@ public partial class BattleUnitUtils
             }
         }
 
+        // 笔仙(思密达修士)
         if (unit.unitId == TurretType.bx)
         {
             var emiter = unit.skillObjList[0].emiter as RotateEmiter;

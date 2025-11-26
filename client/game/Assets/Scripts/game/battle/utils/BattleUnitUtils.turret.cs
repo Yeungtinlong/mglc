@@ -217,6 +217,17 @@ public partial class BattleUnitUtils
             unit.skillObjList.RemoveAt(0);
             skillObj.emiter.resetData();
         }
+        else if (skillId == SkillIdType.skill24301)
+        {
+            var cardSkillObj = getTurretLearnSkillObj(skillId);
+            cardSkillObj.unit = unit;
+            cardSkillObj.emiter.firePos = unit.posVec;
+            cardSkillObj.emiter.bulletPos = unit.posVec;
+            cardSkillObj.emiter.unit = unit;
+            cardSkillObj.pgOverCb = () => {};
+            unit.bxUnitData.unit = unit;
+            unit.bxUnitData.tlzsSkillObj = cardSkillObj;
+        }
     }
     
     /// <summary>

@@ -1,0 +1,50 @@
+/// <summary>
+/// 笔仙
+/// </summary>
+public class TurretBxUnitData
+{
+    // 头颅再生技能
+    public UnitSkillObj tlzsSkillObj;
+    
+    // 所属单位
+    public BaseUnit unit;
+
+    public void update(float delay)
+    {
+        // 头颅再生
+        tlzsSkillUpdate(delay);
+    }
+
+    /// <summary>
+    /// 头颅再生技能
+    /// </summary>
+    /// <param name="delay"></param>
+    public void tlzsSkillUpdate(float delay) {
+        if (tlzsSkillObj == null)
+        {
+            return;
+        }
+
+        var timePass = delay;
+        if (tlzsSkillObj.cooldown > 0)
+        {
+            tlzsSkillObj.cooldown -= timePass;    
+        }
+
+        if (tlzsSkillObj.cooldown <= 0)
+        {
+            var targetList = unit.findTarget(new BattleFindTargetParam()
+            {
+                findTargetType = tlzsSkillObj.skillConfig.targeting,
+                emiter = tlzsSkillObj.emiter,
+            });
+            if (targetList.Count == 0)
+            {
+                return;
+            }
+            tlzsSkillObj.emiter.targetUnitList = targetList;
+            tlzsSkillObj.cooldown = tlzsSkillObj.skillConfig.coolTime;
+            unit.skillCast(tlzsSkillObj);
+        }
+    }
+}

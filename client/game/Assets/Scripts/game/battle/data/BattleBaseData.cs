@@ -77,6 +77,7 @@ public class SkillIdType
     public const int skill23301 = 23301;
     public const int skill23402 = 23402;
     public const int skill24201 = 24201;
+    public const int skill24301 = 24301;
 }
 
 /// <summary>

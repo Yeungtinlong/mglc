@@ -56,6 +56,9 @@ public partial class BaseUnit : IPoolObject
     // 鬼脸
     public HeroGlUnitData glUnitData;
     
+    // 笔仙(思密达修士)
+    public TurretBxUnitData bxUnitData;
+    
     // 是否死亡
     public bool isDie
     {
