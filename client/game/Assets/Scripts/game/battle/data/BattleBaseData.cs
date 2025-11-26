@@ -86,6 +86,12 @@ public class BulletIdType
     public const int bullet2403 = 2403;
 }
 
+public class EmiterIdType
+{
+    // 笔仙(思密达修士)aoe伤害发射器
+    public const int emiter2411 = 2411;
+}
+
 /// <summary>
 /// 创建炮台参数
 /// </summary>

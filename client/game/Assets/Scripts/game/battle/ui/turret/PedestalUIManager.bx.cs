@@ -30,6 +30,12 @@ public partial class PedestalUIManager
     /// <param name="itemData"></param>
     public void bxHeadShow(Battle2SceneParam param, BattlePedestalItemData itemData)
     {
+        if (itemData.bxHeadObj != null)
+        {
+            itemData.bxHeadObj.SetActive(true);
+            return;
+        }
+        
         var turretObj = BattleUIManager.instance.pedestalUIManager.getTurretObj(param.serialId);
         if (turretObj == null)
         {
@@ -38,18 +44,21 @@ public partial class PedestalUIManager
         
         BattleUIManager.instance.loadPrefab(ConstantUtils.effectTurretBxHeadEffect, prefabObj =>
         {
-            var headObj = BattleObjectPool.instance.getFromPool(prefabObj);
+            if (itemData.bxHeadObj != null)
+            {
+                itemData.bxHeadObj.SetActive(true);
+                return;
+            }
+            
+            var headObj = Instantiate(prefabObj, turretObj.transform);
             var firePosObj = turretObj.GetComponentInChildren<TurretFirePos>();
             headObj.transform.position = firePosObj.transform.position;
+            headObj.transform.localScale = Vector3.one / turretObj.transform.localScale.x;
             if (headObj.GetComponent<EffectUI>() == null)
             {
                 headObj.AddComponent<EffectUI>();    
             }
 
-            if (itemData.bxHeadObj != null)
-            {
-                BattleObjectPool.instance.backToPool(itemData.bxHeadObj);
-            }
             itemData.bxHeadObj = headObj;
         });
     }
@@ -78,8 +87,7 @@ public partial class PedestalUIManager
     {
         if (itemData.bxHeadObj != null)
         {
-            BattleObjectPool.instance.backToPool(itemData.bxHeadObj);
-            itemData.bxHeadObj = null;
+            itemData.bxHeadObj.SetActive(false);
         }
     }
 }

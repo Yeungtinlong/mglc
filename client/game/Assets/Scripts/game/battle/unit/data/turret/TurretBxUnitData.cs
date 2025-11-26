@@ -5,6 +5,9 @@ public class TurretBxUnitData
 {
     // 头颅再生技能
     public UnitSkillObj tlzsSkillObj;
+
+    // 头颅再生有范围伤害
+    public DamageRangeEmiter tlzsAoeEmiter;
     
     // 所属单位
     public BaseUnit unit;
@@ -13,6 +16,11 @@ public class TurretBxUnitData
     {
         // 头颅再生
         tlzsSkillUpdate(delay);
+
+        if (tlzsAoeEmiter != null)
+        {
+            tlzsAoeEmiter.update(delay);
+        }
     }
 
     /// <summary>
@@ -52,5 +60,17 @@ public class TurretBxUnitData
                 serialId = unit.unitSerialId,
             });
         }
+    }
+
+    /// <summary>
+    /// 头颅再生技能施法完成
+    /// </summary>
+    public void tlzsSkillCastOver()
+    {
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        {
+            type = Battle2SceneType.bxHeadShow,
+            serialId = unit.unitSerialId,
+        });
     }
 }

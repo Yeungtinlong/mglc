@@ -258,6 +258,7 @@ public partial class BattleEmiterItemManager
             bulletFlyMaxRange = param.bulletFlyMaxRange,
             bulletNum = param.bulletNum,
             overCb = param.overCb,
+            isCt = param.isCt,
         };
     }
     
