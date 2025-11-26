@@ -87,6 +87,12 @@ public partial class BattleUIManager
             handleCreateBullet2301(param);
             return;
         }
+
+        if (param.bulletId == BulletIdType.bullet2403)
+        {
+            param.angle = 0;
+        }
+        
         var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
         var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid1);
         

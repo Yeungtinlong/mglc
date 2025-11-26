@@ -227,6 +227,17 @@ public partial class BattleUnitUtils
             cardSkillObj.pgOverCb = () => {};
             unit.bxUnitData.unit = unit;
             unit.bxUnitData.tlzsSkillObj = cardSkillObj;
+
+            var aoeEmiter = EmiterManager.createDamageRangeEmiter(EmiterIdType.emiter2411);
+            aoeEmiter.unit = unit;
+            aoeEmiter.range = cardSkillObj.skillConfig.aoehit;
+            unit.bxUnitData.tlzsAoeEmiter = aoeEmiter;
+            
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bxHeadShow,
+                serialId = unit.unitSerialId,
+            });
         }
     }
     

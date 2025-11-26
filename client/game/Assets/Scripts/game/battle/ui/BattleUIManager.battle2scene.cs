@@ -124,6 +124,14 @@ public partial class BattleUIManager
         {
             instance.pedestalUIManager.playUnitIdleRedAni(param);
         }
+        else if (param.type == Battle2SceneType.bxHeadShow)
+        {
+            instance.pedestalUIManager.bxHeadShow(param);
+        }
+        else if (param.type == Battle2SceneType.bxHeadHide)
+        {
+            instance.pedestalUIManager.bxHeadHide(param);
+        }
     }
 
     /// <summary>
@@ -298,6 +306,10 @@ public partial class BattleUIManager
         if (param.isStation)
         {
             talkArr = monsterConfig.talk1;
+        }
+        if (talkArr.Length <= 0)
+        {
+            return;
         }
         rageTextUIComp.setText(talkArr[MathUtils.randomRange2(0, talkArr.Length - 1)]);
         rageTextUIComp.show();

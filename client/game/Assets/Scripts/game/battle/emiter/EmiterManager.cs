@@ -52,7 +52,7 @@ public class EmiterManager
     /// 发射器 -- 伤害范围(聂小倩被动范围伤害)
     /// </summary>
     /// <returns></returns>
-    public static BaseEmiter createDamageRangeEmiter(int id)
+    public static DamageRangeEmiter createDamageRangeEmiter(int id)
     {
         var emiterConfig = GBattleEmiterConfig.getG(id);
         var emiter = new DamageRangeEmiter();

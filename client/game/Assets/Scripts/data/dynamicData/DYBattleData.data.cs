@@ -222,6 +222,9 @@ public class BattlePedestalItemData
 
     // 是否翻转
     public bool isFlipX;
+
+    // 笔仙(思密达修士)头
+    public GameObject bxHeadObj;
 }
 
 /// <summary>
