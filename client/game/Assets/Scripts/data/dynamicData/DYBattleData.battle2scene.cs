@@ -93,6 +93,12 @@ public class Battle2SceneType
     
     // 防御塔播放idle动画
     public const int turretPlayIdleRedAni = 26;
+
+    // 笔仙(思密达修士)头显示
+    public const int bxHeadShow = 27;
+    
+    // 笔仙(思密达修士)头隐藏
+    public const int bxHeadHide = 28;
 }
 
 /// <summary>

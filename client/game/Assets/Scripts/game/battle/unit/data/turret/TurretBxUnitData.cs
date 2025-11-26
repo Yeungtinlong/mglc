@@ -45,6 +45,12 @@ public class TurretBxUnitData
             tlzsSkillObj.emiter.targetUnitList = targetList;
             tlzsSkillObj.cooldown = tlzsSkillObj.skillConfig.coolTime;
             unit.skillCast(tlzsSkillObj);
+            
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bxHeadHide,
+                serialId = unit.unitSerialId,
+            });
         }
     }
 }

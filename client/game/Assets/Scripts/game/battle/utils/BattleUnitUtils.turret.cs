@@ -227,6 +227,12 @@ public partial class BattleUnitUtils
             cardSkillObj.pgOverCb = () => {};
             unit.bxUnitData.unit = unit;
             unit.bxUnitData.tlzsSkillObj = cardSkillObj;
+            
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bxHeadShow,
+                serialId = unit.unitSerialId,
+            });
         }
     }
     

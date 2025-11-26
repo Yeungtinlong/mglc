@@ -1,7 +1,7 @@
 using ShineEngine;
 using UnityEngine;
 
-public class PedestalUIManager : MonoBehaviour
+public partial class PedestalUIManager : MonoBehaviour
 {
     // 炮台
     [HideInInspector]
@@ -358,6 +358,16 @@ public class PedestalUIManager : MonoBehaviour
             pedestalComp.playIdleRedAni();
         }
     }
+
+    /// <summary>
+    /// 获取炮台对象
+    /// </summary>
+    /// <param name="serialId"></param>
+    /// <returns></returns>
+    public GameObject getTurretObj(int serialId)
+    {
+        return turretObjMap.tryGetValue(serialId, out var turretObj) ? turretObj : null;
+    }
     
     /// <summary>
     /// 销毁战斗
@@ -366,6 +376,10 @@ public class PedestalUIManager : MonoBehaviour
     {
         if (turretObjMap != null)
         {
+            foreach (var turretObj in turretObjMap)
+            {
+                Destroy(turretObj);
+            }
             turretObjMap.clear();
         }
 
@@ -376,5 +390,10 @@ public class PedestalUIManager : MonoBehaviour
 
         tmpTurretObj = null;
         pedestalArr = null;
+
+        if (bxHeadObj != null)
+        {
+            Destroy(bxHeadObj);
+        }
     }
 }

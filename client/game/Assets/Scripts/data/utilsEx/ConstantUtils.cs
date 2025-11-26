@@ -177,5 +177,8 @@ public class ConstantUtils
     
     // 复活
     public static string effectRelive = "effect/Prefab/1401020.prefab";
+    
+    // 笔仙(思密达修士)头特效
+    public static string effectTurretBxHeadEffect = "effect/Prefab/1402042_2.prefab";
     #endregion
 }
