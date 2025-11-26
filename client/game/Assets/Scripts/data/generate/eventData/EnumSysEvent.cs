@@ -96,4 +96,9 @@ public class EnumSysEvent
     /// 任务
     /// </summary>
     public const int task = 10018;
+    
+    /// <summary>
+    /// 广告
+    /// </summary>
+    public const int ad = 10019;
 }

@@ -136,4 +136,17 @@ public partial class UserSystem : BaseSystem<SDUserData>
             UserSystemUtils.expReward(evt);
         }
     }
+
+    /// <summary>
+    /// 广告
+    /// </summary>
+    /// <param name="evt"></param>
+    [BindSysEvent]
+    public void onAd(EventAdData evt)
+    {
+        if (evt.isPlayAd() && evt.isPlaySuccess)
+        {
+            UserSystemUtils.updateAchievementPro(AchievementType.ad);
+        }
+    }
 }

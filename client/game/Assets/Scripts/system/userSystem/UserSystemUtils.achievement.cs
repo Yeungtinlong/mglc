@@ -31,4 +31,15 @@ public static partial class UserSystemUtils
     {
         return GPlayer.data.user.achievementData;
     }
+
+    /// <summary>
+    /// 更新成就进度
+    /// </summary>
+    /// <param name="type"></param>
+    /// <param name="pro"></param>
+    public static void updateAchievementPro(int type, int pro = 1)
+    {
+        var itemData = getAchievementItemData(type);
+        itemData.pro += pro;
+    }
 }

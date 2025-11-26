@@ -111,6 +111,8 @@ public static partial class UserSystemUtils
             {
                 energyData.lastRecoverTime = getCurTimeMs();
             }
+            
+            updateAchievementPro(AchievementType.energy, Mathf.Abs(val));
         }
         
         energyData.count += val;

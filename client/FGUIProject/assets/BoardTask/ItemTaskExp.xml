@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="92,92" pivot="0.5,0.5" anchor="true">
+  <controller name="stateController" pages="0,none,1,can,2,no,3,yes" selected="0">
+    <remark page="1" value="可领取"/>
+    <remark page="2" value="不可领取"/>
+    <remark page="3" value="已领取"/>
+  </controller>
   <displayList>
     <image id="n30_kh1l" name="n30" src="kh1lj" fileName="textures/icon_gc.png" xy="0,5"/>
-    <image id="n31_kh1l" name="n31" src="kh1l5" fileName="textures/icon_duig.png" xy="23,35" scale="0.78,0.78"/>
+    <image id="n31_kh1l" name="n31" src="kh1l5" fileName="textures/icon_duig.png" xy="23,35" scale="0.78,0.78">
+      <gearDisplay controller="stateController" pages="3"/>
+    </image>
     <text id="n32_kh1l" name="expLb" xy="12,60" pivot="0.5,0.5" size="31,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="20"/>
-    <component id="n33_kh1l" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="47,0" scale="0.6,0.6" visible="false"/>
+    <component id="n33_kh1l" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="47,0" scale="0.6,0.6">
+      <gearDisplay controller="stateController" pages="1"/>
+    </component>
   </displayList>
 </component>

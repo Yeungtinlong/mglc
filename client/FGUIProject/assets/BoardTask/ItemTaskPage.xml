@@ -3,9 +3,9 @@
   <displayList>
     <image id="n26_kh1l" name="n26" src="kh1lf" fileName="textures/bg_rwdb1.png" xy="2,0"/>
     <image id="n27_kh1l" name="n27" src="kh1lh" fileName="textures/ic_rwct1.png" xy="50,45"/>
-    <image id="n28_kh1l" name="proImg" src="kh1li" fileName="textures/ic_rwct2.png" xy="50,45"/>
+    <image id="n28_kh1l" name="proImg" src="kh1li" fileName="textures/ic_rwct2.png" xy="50,45" fillMethod="hz" fillAmount=""/>
     <image id="n29_kh1l" name="n29" src="kh1lg" fileName="textures/icon_rwx.png" xy="15,29"/>
-    <text id="n34_kh1l" name="n34" xy="38,81" pivot="0.5,0.5" size="18,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="0"/>
+    <text id="n34_kh1l" name="expLb" xy="38,81" pivot="0.5,0.5" size="18,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="0"/>
     <text id="n35_kh1l" name="timeDescLb" xy="166,136" size="116,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" align="center" text="刷新倒计时:"/>
     <list id="n50_kh1l" name="taskList" xy="0,186" size="520,549" overflow="scroll" lineGap="6" defaultItem="ui://374je6k7kh1lo" autoClearItems="true">
       <item/>

@@ -26,6 +26,8 @@ public class BattleEndStateObj : BaseBattleStateObj
         {
             battleData.rewardList = AdventureSystemUtils.getLevelPauseReward(DYBattleData.shareData().level);
         }
+        
+        UserSystemUtils.updateAchievementPro(AchievementType.monster, DYBattleData.shareData().killMonsterNum);
     }
 
     public override void doUpdate(int dt)
