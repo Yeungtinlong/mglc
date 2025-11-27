@@ -79,6 +79,9 @@ public class BattleDamageManager
             val = Math.Abs(damageVal),
             isDie = isDie,
             soulNum = 0,
+            isDodge = dhpResultData.isDodge,
+            isCrit = dhpResultData.isCrit,
+            isParry = dhpResultData.isParry,
         });
         
         // 伤害来自英雄

@@ -1,4 +1,5 @@
 using System;
+using ShineEngine;
 
 /// <summary>
 /// 战斗伤害
@@ -27,9 +28,14 @@ public partial class BattleDamageUtils
                 dphResultData.damageVal = 0;
                 return;
             }
-            
-            //计算伤害
+
             dphResultData.damageVal = param.atkVal;
+            
+            //暴击处理
+            handleCrit(dphResultData, atkPkg, defPkg);
+            
+            //格挡处理
+            handleParry(dphResultData, atkPkg, defPkg);
         }, AttributePackage.EnumAttributeOpposeMargeType.all, opposeFlags);
 
         return dphResultData;
@@ -42,19 +48,48 @@ public partial class BattleDamageUtils
     /// <param name="defPkg"></param>
     public static void handleHit(DPHBattleResultData dphResultData, AttributePackage defPkg)
     {
-        dphResultData.isHit = true;
+        double dodgeRate = defPkg[GAttributeType.Dodge];
+        double randomValue = MathUtils.randomRange2(0, 100);
+
+        bool isDodge = dodgeRate > randomValue;
+        dphResultData.isDodge = isDodge;
+        dphResultData.isHit = !isDodge;
     }
     
     /// <summary>
-    /// 处理防御减伤(最少伤害是1)
+    /// 处理 - 暴击
     /// </summary>
     /// <param name="dphResultData"></param>
+    /// <param name="atkPkg"></param>
     /// <param name="defPkg"></param>
-    public static void handleDef(DPHBattleResultData dphResultData, AttributePackage defPkg)
+    public static void handleCrit(DPHBattleResultData dphResultData, AttributePackage atkPkg, AttributePackage defPkg)
     {
-        double def = Math.Abs(defPkg[GAttributeType.Def]);
-        var damageVal = dphResultData.damageVal;
-        dphResultData.damageVal = MathF.Max(1, (int)(damageVal - def));
+        double critRatio = atkPkg[GAttributeType.Crit];
+        double randomValue = MathUtils.randomRange2(0, 100);
+
+        dphResultData.isCrit = critRatio > randomValue;
+        if (dphResultData.isCrit && dphResultData.damageVal > 0)
+        {
+            dphResultData.damageVal *= (GConstant.CritHit / 100F);
+        }
+    }
+    
+    /// <summary>
+    /// 处理 - 格挡
+    /// </summary>
+    /// <param name="dphResultData"></param>
+    /// <param name="attsATK"></param>
+    /// <param name="attsDEF"></param>
+    public static void handleParry(DPHBattleResultData dphResultData, AttributePackage atkPkg, AttributePackage defPkg)
+    {
+        double parryRatio = defPkg[GAttributeType.Parry];
+        double randomValue = MathUtils.randomRange2(0, 100);
+        
+        dphResultData.isParry = parryRatio > randomValue;
+        if (dphResultData.isParry && dphResultData.damageVal > 0)
+        {
+            dphResultData.damageVal *= (GConstant.BlockHit / 100F);
+        }
     }
 }
 
@@ -63,6 +98,15 @@ public class DPHBattleResultData
 {
     // 是否命中
     public bool isHit = false;
+    
+    //是否闪避
+    public bool isDodge = false;
+
+    //是否格挡
+    public bool isParry = false;
+
+    // 是否暴击
+    public bool isCrit = false;
     
     // 伤害值
     public double damageVal = 0;

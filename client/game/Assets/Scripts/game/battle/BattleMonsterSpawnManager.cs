@@ -216,6 +216,14 @@ public class BattleMonsterSpawnManager
         var monsterConfig = GMonsterConfig.getG(monsterId);
         var attrKvList = new List<AttributeKVData>();
         attrKvList.Add(new AttributeKVData() {tag = GAttributeType.Hp, value = waveConfig.hp});
+        if (monsterConfig.attribute.Length > 0)
+        {
+            for (int i = 0; i < monsterConfig.attribute.Length; i++)
+            {
+                var attr = monsterConfig.attribute[i];
+                attrKvList.Add(new AttributeKVData() {tag = attr[0], value = attr[1]});
+            }
+        }
         
         var startPosParam = BattleManager.instance.getStartPosParam(waveConfig.entry - 1, prePosIndex);
         var startPos = new Vector3(startPosParam.pos.x, startPosParam.pos.y, 0);

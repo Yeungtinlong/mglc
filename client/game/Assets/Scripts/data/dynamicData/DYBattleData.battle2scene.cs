@@ -168,4 +168,13 @@ public class Battle2SceneParam
 
     // 加载子弹完成
     public Action<GameObject> loadBulletOver;
+    
+    //是否闪避
+    public bool isDodge = false;
+
+    //是否格挡
+    public bool isParry = false;
+
+    // 是否暴击
+    public bool isCrit = false;
 }

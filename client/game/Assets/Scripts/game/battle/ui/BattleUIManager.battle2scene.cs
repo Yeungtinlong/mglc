@@ -212,10 +212,10 @@ public partial class BattleUIManager
             monsterComp.hpBar.changeHp(param.curHp);
 
             var atkVal = (int)param.val;
-            if (atkVal > 0)
+            if (atkVal > 0 || param.isDodge)
             {
                 var popupTextObj = getPopupTextObj();
-                popupTextObj.GetComponent<PopupText>().startFloating(tmpObj.transform.position, atkVal);    
+                popupTextObj.GetComponent<PopupText>().startFloating(tmpObj.transform.position, param);    
             }
 
             if (param.isDie)
