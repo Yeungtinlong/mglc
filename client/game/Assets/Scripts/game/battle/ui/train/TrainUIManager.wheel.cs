@@ -36,7 +36,6 @@ public partial class TrainUIManager
     public void playWheelStop()
     {
         wheelAni.enabled = false;
-        stopWheelMoveEffect();
     }
 
     /// <summary>
