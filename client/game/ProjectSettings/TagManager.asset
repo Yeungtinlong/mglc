@@ -53,6 +53,12 @@ TagManager:
   - name: battleBg
     uniqueID: 397856469
     locked: 0
+  - name: WheelMoveEffect
+    uniqueID: 2386313169
+    locked: 0
+  - name: TrainWheel
+    uniqueID: 1787844105
+    locked: 0
   - name: TrainLadder
     uniqueID: 611386533
     locked: 0

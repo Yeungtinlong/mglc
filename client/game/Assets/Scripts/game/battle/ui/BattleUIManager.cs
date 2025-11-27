@@ -201,6 +201,8 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         uguiUIPedestal.destoryBattle();
         uguiUIBattle.destoryBattle();
         
+        trainUIManager.destoryBattle();
+        
         // 先临时这么处理
         MainC.audio.playMusic(ConstantUtils.bgmMusic, true);
     }
