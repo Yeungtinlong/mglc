@@ -64,6 +64,7 @@ public partial class BattleUIManager
         }
         else if (param.type == Battle2SceneType.trainOpenWindow) // 开窗
         {
+            instance.trainUIManager.stopWheelMoveEffect();
             instance.bgMoveUIComp.canMove = false;
             instance.trainUIManager.playWindowOpenAni();
             instance.trainUIManager.playLadderOpenAni();
