@@ -21,6 +21,9 @@ public partial class AdventureSystem : BaseSystem<SDAdventureData>
         AdventureSystemUtils.curLevelId = GPlayer.data.adventure.nextLevelId;
         
         AdventureSystemUtils.initData();
+        
+        // 关卡奖励
+        AdventureSystemUtils.initLevelRewardRedPoint();
     }
 
     public override void onStartUpdate()

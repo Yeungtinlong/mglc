@@ -401,3 +401,17 @@ public class EffectIdType
 {
     public const int effectId1404001 = 1404001;
 }
+
+/// <summary>
+/// 前往类型
+/// </summary>
+public class WayGoType
+{
+    public const int none = 0;
+    
+    // 商店
+    public const int navShop = 1;
+    
+    // 战斗
+    public const int navBattle = 2;
+}

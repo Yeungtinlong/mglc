@@ -22,7 +22,10 @@ public partial class UserSystem : BaseSystem<SDUserData>
         UserSystemUtils.initNewTurretData();
         
         // 任务数据
-        UserSystemUtils.initTaskData();
+        UserSystemUtils.initNewTaskData();
+        
+        // 签到数据
+        UserSystemUtils.initNewSignData();
     }
 
 
@@ -48,8 +51,14 @@ public partial class UserSystem : BaseSystem<SDUserData>
         // 英雄红点
         UserSystemUtils.initHeroRedPoint();
         
-        // 主界面战斗红点
-        UserSystemUtils.initMainRedPoint();
+        // 任务红点
+        UserSystemUtils.initTaskRedPoint();
+        
+        // 签到红点
+        UserSystemUtils.initSignRedPoint();
+        
+        // 前往
+        UserSystemUtils.initWayGoType();;
     }
 
     public override void onUpdate(int dt)

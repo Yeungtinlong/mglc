@@ -4,6 +4,13 @@
 public static partial class UserSystemUtils
 {
     /// <summary>
+    ///  签到数据
+    /// </summary>
+    public static void initNewSignData()
+    {
+    }
+    
+    /// <summary>
     /// 重置每天签到数据
     /// </summary>
     public static void resetDaySignData()
@@ -16,6 +23,8 @@ public static partial class UserSystemUtils
         {
             resetWeekSignData();
         }
+        
+        initSignRedPoint();
     }
 
     /// <summary>
@@ -88,6 +97,8 @@ public static partial class UserSystemUtils
         rewardEvt.dispatch();
         
         evt.rewardList = rewardEvt.rewardList;
+        
+        initSignRedPoint();
     }
 
     /// <summary>
@@ -97,5 +108,14 @@ public static partial class UserSystemUtils
     public static SignData getSignData()
     {
         return GPlayer.data.user.signData;
+    }
+
+    /// <summary>
+    /// 签到红点
+    /// </summary>
+    public static void initSignRedPoint()
+    {
+        var signData = getSignData();
+        getRedPosition(GRedPointType.Sign).redPointNum = signData.isSign == 0 ? 1 : 0;
     }
 }

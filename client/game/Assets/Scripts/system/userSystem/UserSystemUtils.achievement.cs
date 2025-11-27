@@ -41,5 +41,7 @@ public static partial class UserSystemUtils
     {
         var itemData = getAchievementItemData(type);
         itemData.pro += pro;
+        
+        initTaskRedPoint();
     }
 }

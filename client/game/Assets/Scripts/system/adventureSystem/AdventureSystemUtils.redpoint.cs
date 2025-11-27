@@ -59,4 +59,13 @@ public static partial class AdventureSystemUtils
         
         return false;
     }
+
+    /// <summary>
+    /// 初始化关卡奖励红点
+    /// </summary>
+    public static void initLevelRewardRedPoint()
+    {
+        var count = isLevelRewardCanReceive() ? 1 : 0;
+        UserSystemUtils.getRedPosition(GRedPointType.MainBattle).setRedPositionNum("levelReward", count);
+    }
 }

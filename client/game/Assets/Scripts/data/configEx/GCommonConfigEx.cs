@@ -12,10 +12,21 @@ public class GCommonConfigEx : IConfigEx
     public static int heroMaxLevel = 0;
     // 等级临时数据
     public static SMap<int, TmpHeroItemData> tmpHeroItemDict = new();
+
+    // 任务Id列表
+    public static IntList taskIdList;
+
+    // 任务经验
+    public static IntList taskExpIdList;
+    
     public void onInit()
     {
         // 英雄配置
         initHeroConfig();
+
+        // 任务Id
+        taskIdList = GTaskConfig.getGDic().getSortedKeyList();
+        taskExpIdList = GTaskPointsConfig.getGDic().getSortedKeyList();
     }
     
     /// <summary>

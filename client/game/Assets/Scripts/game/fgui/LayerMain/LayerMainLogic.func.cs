@@ -125,6 +125,7 @@ public partial class LayerMainLogic : BaseLogic
             {
                 BoardTaskLogic.show();
             },
+            redPointType = GRedPointType.Richang,
         });
         
         // 挑战赛
@@ -133,6 +134,7 @@ public partial class LayerMainLogic : BaseLogic
             id = 5,
             icon = "ui://qqeb7ivjrdoxoy1okt",
             title = ConstantUtils.challengeTxt,
+            redPointType = GRedPointType.Championship,
         });
     }
     
@@ -168,6 +170,10 @@ public partial class LayerMainLogic : BaseLogic
             itemBtn.icon = itemParam.icon;
             itemBtn.title = itemParam.title;
             itemBtn.logic.id = itemParam.id;
+            if (itemParam.redPointType > 0)
+            {
+                itemBtn.redPointComp.logic.initRed(itemParam.redPointType);
+            }
         };
         list.numItems = btnList.Count;
         list.ResizeToFit();
@@ -219,4 +225,6 @@ public class ItemFuncItemParam
     public string title;
     // 点击
     public Action clickCb;
+    // 红点类型
+    public int redPointType;
 }
