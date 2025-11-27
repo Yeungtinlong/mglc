@@ -20,7 +20,7 @@
       <item/>
       <item/>
     </list>
-    <text id="n20_kh1l" name="descLb" xy="63,304" size="487,64" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#2c1f12" autoSize="height" text="远距离单体高额伤害，优先攻击【高生命单位】远距离单体高额伤害，优先攻击【高生命单位】"/>
+    <text id="n20_kh1l" name="descLb" xy="63,304" size="487,64" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#2c1f12" ubb="true" autoSize="height" text="远距离单体高额伤害，优先攻击【高生命单位】远距离单体高额伤害，优先攻击【高生命单位】"/>
   </displayList>
   <relation target="n0_kh1l" sidePair="bottomext-bottom"/>
 </component>
