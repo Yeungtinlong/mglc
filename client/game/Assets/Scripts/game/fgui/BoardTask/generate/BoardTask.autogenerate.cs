@@ -31,8 +31,8 @@ public class BoardTask : BaseModel
     public GButton closeBtn;
     public ItemSignPage signPageComp;
     public ItemTaskPage taskPageComp;
-    public GButton signNavBtn;
-    public GButton taskNavBtn;
+    public ItemTaskNavBtn signNavBtn;
+    public ItemTaskNavBtn taskNavBtn;
     public BoardTask(string subName) : base(subName)
     {
     }
@@ -50,8 +50,8 @@ public class BoardTask : BaseModel
                 closeBtn = (GButton)GetChildAt(3);
                 signPageComp = (ItemSignPage)GetChildAt(5);
                 taskPageComp = (ItemTaskPage)GetChildAt(6);
-                signNavBtn = (GButton)GetChildAt(7);
-                taskNavBtn = (GButton)GetChildAt(8);
+                signNavBtn = (ItemTaskNavBtn)GetChildAt(7);
+                taskNavBtn = (ItemTaskNavBtn)GetChildAt(8);
             }
         }
         catch (Exception e)

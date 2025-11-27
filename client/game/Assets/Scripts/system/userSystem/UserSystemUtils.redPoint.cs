@@ -38,7 +38,7 @@ public static partial class UserSystemUtils
         if (!redPointDict.TryGetValue(id, out var redPoint))
         {
             redPoint = new RedPoint(id);
-            redPointDict.Add(id, new RedPoint(id));
+            redPointDict.Add(id, redPoint);
         }
         return redPoint;
     }
@@ -245,7 +245,8 @@ public class RedPoint
         }
         else
         {
-            if (_redNumDict[tag] == num)
+            _redNumDict.TryGetValue(tag, out var tmpNum);
+            if (tmpNum == num)
             {
                 return;
             }

@@ -5,6 +5,11 @@ using ShineEngine;
 /// </summary>
 public static partial class UserSystemUtils
 {
+    public static void initNewTaskData()
+    {
+        initTaskData();
+    }
+    
     /// <summary>
     /// 初始化任务数据
     /// </summary>
@@ -64,6 +69,8 @@ public static partial class UserSystemUtils
         rewardEvt.dispatch();
         
         evt.rewardList = ResSystemUtils.mergeRewardData(rewardEvt.rewardList);
+
+        initTaskRedPoint();
     }
     
     /// <summary>
@@ -98,6 +105,8 @@ public static partial class UserSystemUtils
         rewardEvt.dispatch();
         
         evt.rewardList = ResSystemUtils.mergeRewardData(rewardEvt.rewardList);
+        
+        initTaskRedPoint();
     }
 
     /// <summary>
@@ -178,5 +187,46 @@ public static partial class UserSystemUtils
             return a.state - b.state;
         });
         return itemList;
+    }
+
+    /// <summary>
+    /// 任务奖励红点
+    /// </summary>
+    public static void initTaskRedPoint()
+    {
+        var taskData = getTaskData();
+        
+        var taskIdList = GCommonConfigEx.taskIdList;
+        var count = 0;
+        foreach (var taskId in taskIdList)
+        {
+            var taskConfig = GTaskConfig.getG(taskId);
+            // 是否可领取
+            var maxPro = getTaskMaxPro(taskId);
+            var itemData = getTaskItemData(taskId);
+            var state = 2;
+            if (itemData.pro + taskConfig.conditions <= maxPro && !taskData.isTaskReward(taskId))
+            {
+                count = 1;
+                break;
+            }
+        }
+
+        // 任务经验
+        if (count == 0)
+        {
+            var expIdList = GCommonConfigEx.taskExpIdList;
+            foreach (var expId in expIdList)
+            {
+                var expConfig = GTaskPointsConfig.getG(expId);
+                if (expConfig.points <= taskData.exp && !taskData.isExpReward(expId))
+                {
+                    count = 1;
+                    break;
+                }
+            }
+        }
+        
+        getRedPosition(GRedPointType.Task).redPointNum = count;
     }
 }

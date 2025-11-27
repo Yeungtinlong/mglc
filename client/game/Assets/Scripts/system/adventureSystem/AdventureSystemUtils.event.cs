@@ -72,7 +72,7 @@ public static partial class AdventureSystemUtils
         rewardEvt.dispatch();
         
         itemData.rewardStar = itemData.star;
-        UserSystemUtils.initMainRedPoint();
+        initLevelRewardRedPoint();
 
         evt.rewardList = rewardEvt.rewardList;
     }

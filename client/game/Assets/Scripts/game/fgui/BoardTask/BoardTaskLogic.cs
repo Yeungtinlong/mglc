@@ -31,6 +31,8 @@ public partial class BoardTaskLogic : BaseLogic
         
         // 关闭
         model.closeBtn.onClick.Set(dispose);
+
+        initRedPoint();
     }
     
     public override void onRefreshData()
@@ -38,5 +40,14 @@ public partial class BoardTaskLogic : BaseLogic
         base.onRefreshData();
         
         model.navController.selectedIndex = 1;
+    }
+
+    /// <summary>
+    /// 初始化红点
+    /// </summary>
+    public void initRedPoint()
+    {
+        model.signNavBtn.redPointComp.logic.initRed(GRedPointType.Sign);
+        model.taskNavBtn.redPointComp.logic.initRed(GRedPointType.Task);
     }
 }

@@ -130,6 +130,19 @@ public partial class ItemTaskPageLogic : ItemLogic
             
             itemTask.stateController.selectedIndex = state;
             
+            // 前往
+            itemTask.goBtn.onClick.Set(() =>
+            {
+                var wayGoType = UserSystemUtils.getTaskWayGoType(taskId);
+                LayerGameLogic.gotoPanel(wayGoType, ret =>
+                {
+                    if (ret)
+                    {
+                        BoardTaskLogic.dispose();
+                    }
+                });
+            });
+            
             // 领取奖励
             itemTask.receiveBtn.onClick.Set(() =>
             {

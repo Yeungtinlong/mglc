@@ -158,6 +158,6 @@ public static partial class AdventureSystemUtils
         updateNextLevel(levelId);
         curLevelId = nextLevelId;
         
-        UserSystemUtils.initMainRedPoint();
+        initLevelRewardRedPoint();
     }
 }

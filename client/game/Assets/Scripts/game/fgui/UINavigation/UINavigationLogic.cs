@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 public partial class UINavigationData : IShowData
@@ -76,6 +77,17 @@ public partial class UINavigationLogic : BaseLogic
         model.navComp.heorBtn.redPointComp.logic.initRed(GRedPointType.MainHero);
     }
 
+    /// <summary>
+    /// 切换导航
+    /// </summary>
+    /// <param name="index"></param>
+    /// <param name="act"></param>
+    public void changeNav(int index, Action act)
+    {
+        model.navComp.navigationController.selectedIndex = index;
+        addTimeOutFunc(act,100);
+    }
+    
     /// <summary>
     /// 隐藏导航
     /// </summary>

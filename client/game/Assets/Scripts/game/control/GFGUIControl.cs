@@ -221,6 +221,7 @@ public class GFGUIControl : FGUIControl
 		// auto add pkg BoardTask
 		BoardTask.KEYS.registFGUI();
 		ItemSign.KEYS.registFGUI();
+		ItemTaskNavBtn.KEYS.registFGUI();
 		ItemSignPage.KEYS.registFGUI();
 		ItemTaskExp.KEYS.registFGUI();
 		ItemTask.KEYS.registFGUI();
