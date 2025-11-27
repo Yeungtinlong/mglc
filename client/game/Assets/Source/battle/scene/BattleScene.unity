@@ -3868,7 +3868,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1234597495
-  m_SortingLayer: 7
+  m_SortingLayer: 9
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 907e2f0d5f69f4e5fbdf45c7ec40c01a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5322,6 +5322,9 @@ MonoBehaviour:
   bgMoveUIComp: {fileID: 0}
   trainUIManager: {fileID: 0}
   cameraMoveUI: {fileID: 0}
+  bossRedSpriteMaterial: {fileID: 2100000, guid: 1a03fe325d578430db722c45479ddabb,
+    type: 2}
+  defaultSpriteMaterial: {fileID: 0}
   hpPool: {fileID: 1618156301}
   hpBossPool: {fileID: 409707808}
   popupTextPool: {fileID: 1413020742}

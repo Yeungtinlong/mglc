@@ -178,6 +178,10 @@ public partial class BattleUIManager
             monsterComp.resetData();
             monsterObj.transform.position = param.pos;
             monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
+
+            var spriteRender = monsterObj.GetComponent<SpriteRenderer>();
+            var material = getMonsterMaterial(monsterConfig.boss == 1);
+            spriteRender.material = material;
             
             instance.objDict.Add(param.serialId, monsterObj);
 
