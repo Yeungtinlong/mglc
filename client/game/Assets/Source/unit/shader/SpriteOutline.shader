@@ -6,12 +6,24 @@ Shader "Custom/SpriteOutline"
         _Color ("Tint", Color) = (1,1,1,1)
         _OutlineColor ("Outline Color", Color) = (1,0,0,1)
         _OutlineThickness ("Outline Pixels", Float) = 1
-        _FlipX ("Manual FlipX", Float) = 0
+        _AlphaThreshold ("Opaque Threshold", Range(0,1)) = 0.5
+        _OutlineAlpha ("Outline Alpha", Range(0,1)) = 1
+        _ManualFlipX ("Manual FlipX", Float) = 0
+        _ManualFlipY ("Manual FlipY", Float) = 0
     }
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "CanUseSpriteAtlas"="True" }
-        Cull Off ZWrite Off Blend One OneMinusSrcAlpha
+        Tags
+        {
+            "Queue"="Transparent"
+            "RenderType"="Transparent"
+            "IgnoreProjector"="True"
+            "CanUseSpriteAtlas"="True"
+        }
+        Cull Off
+        Lighting Off
+        ZWrite Off
+        Blend One OneMinusSrcAlpha
 
         Pass
         {
@@ -23,10 +35,14 @@ Shader "Custom/SpriteOutline"
             sampler2D _MainTex;
             float4 _MainTex_ST;
             float4 _MainTex_TexelSize;
+
             fixed4 _Color;
             fixed4 _OutlineColor;
             float _OutlineThickness;
-            float _FlipX;
+            float _AlphaThreshold;
+            float _OutlineAlpha;
+            float _ManualFlipX;
+            float _ManualFlipY;
 
             struct appdata
             {
@@ -46,8 +62,11 @@ Shader "Custom/SpriteOutline"
             {
                 v2f o;
                 o.pos = UnityObjectToClipPos(v.vertex);
+
                 float2 uv = TRANSFORM_TEX(v.uv, _MainTex);
-                if (_FlipX > 0.5) uv.x = 1 - uv.x;   // 可选：手动控制 flip
+                if (_ManualFlipX > 0.5) uv.x = 1 - uv.x;
+                if (_ManualFlipY > 0.5) uv.y = 1 - uv.y;
+
                 o.uv = uv;
                 o.color = v.color * _Color;
                 return o;
@@ -55,26 +74,38 @@ Shader "Custom/SpriteOutline"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                fixed4 col = tex2D(_MainTex, i.uv) * i.color;
-                float2 texel = _OutlineThickness * _MainTex_TexelSize.xy;
+                fixed4 baseCol = tex2D(_MainTex, i.uv) * i.color;
+                bool inside = baseCol.a >= _AlphaThreshold;
+                if (inside)
+                    return baseCol;
 
-                // 采样8方向
-                fixed alpha = col.a;
-                fixed neighborAlpha =
-                    tex2D(_MainTex, i.uv + float2(texel.x, 0)).a +
-                    tex2D(_MainTex, i.uv - float2(texel.x, 0)).a +
-                    tex2D(_MainTex, i.uv + float2(0, texel.y)).a +
-                    tex2D(_MainTex, i.uv - float2(0, texel.y)).a +
-                    tex2D(_MainTex, i.uv + texel).a +
-                    tex2D(_MainTex, i.uv - texel).a +
-                    tex2D(_MainTex, i.uv + float2(texel.x, -texel.y)).a +
-                    tex2D(_MainTex, i.uv + float2(-texel.x, texel.y)).a;
+                float texelX = _OutlineThickness * _MainTex_TexelSize.x;
+                float texelY = _OutlineThickness * _MainTex_TexelSize.y;
 
-                if (alpha > 0.001)
-                    return col; // 原像素
-                if (neighborAlpha > 0.001)
-                    return fixed4(_OutlineColor.rgb, _OutlineColor.a * saturate(neighborAlpha));
-                return fixed4(0,0,0,0);
+                const int sampleCount = 8;
+                float2 offsets[sampleCount] = {
+                    float2(texelX, 0), float2(-texelX, 0),
+                    float2(0, texelY), float2(0, -texelY),
+                    float2(texelX, texelY), float2(-texelX, -texelY),
+                    float2(texelX, -texelY), float2(-texelX, texelY)
+                };
+
+                float hit = 0;
+                [unroll] for (int idx = 0; idx < sampleCount; idx++)
+                {
+                    float alpha = tex2D(_MainTex, i.uv + offsets[idx]).a;
+                    hit += step(_AlphaThreshold, alpha);
+                }
+
+                float edgeMask = saturate(hit / sampleCount);
+                if (edgeMask <= 0)
+                    discard;
+
+                fixed4 outline = fixed4(
+                    _OutlineColor.rgb,
+                    _OutlineColor.a * _OutlineAlpha * edgeMask
+                );
+                return outline;
             }
             ENDCG
         }
