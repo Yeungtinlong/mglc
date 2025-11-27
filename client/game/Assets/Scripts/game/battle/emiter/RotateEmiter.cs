@@ -159,6 +159,15 @@ public partial class RotateEmiter : BaseEmiter
             bulletFireEffect(bulletEffectSerialId, bulletConfig);
         }
     }
+
+    /// <summary>
+    /// 是否旋转中
+    /// </summary>
+    /// <returns></returns>
+    public bool isRotating()
+    {
+        return bulletSerialIds.Count > 0;
+    }
     
     public override void resetData()
     {

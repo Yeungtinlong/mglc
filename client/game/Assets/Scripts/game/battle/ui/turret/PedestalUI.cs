@@ -30,6 +30,12 @@ public class PedestalUI : MonoBehaviour
     // 动画
     private Animator _ani;
 
+    // 检查动画时间
+    [HideInInspector]
+    public float checkAniTime;
+    [HideInInspector]
+    public float maxCheckAniTime = 0.5F;
+    
     private void Awake()
     {
         // GetComponent<SpriteRenderer>().enabled = false;
@@ -116,6 +122,48 @@ public class PedestalUI : MonoBehaviour
         if (_ani == null)
         {
             _ani = GetComponentInChildren<Animator>();
+        }
+    }
+
+    public void Update()
+    {
+        if (_ani == null)
+        {
+            return;
+        }
+
+        if (checkAniTime > 0)
+        {
+            checkAniTime -= Time.deltaTime;
+        }
+
+        if (checkAniTime <= 0)
+        {
+            checkAniTime = maxCheckAniTime;
+            checkBxAni();
+        }
+    }
+    
+    /// <summary>
+    /// 检查笔仙(思密达修士)动画
+    /// </summary>
+    public void checkBxAni()
+    {
+        if (turretType == TurretType.bx && 
+            DYBattleData.shareData().pedestalMap.tryGetValue(id, out var pedestalItemData) &&
+            pedestalItemData.unitSerialId > 0)
+        {
+            var unit = BattleManager.instance.heroUnitManager.getUnitBySerialId(pedestalItemData.unitSerialId);
+            if (unit != null)
+            {
+                var rotateEmiter = unit.skillObjList[0].emiter as RotateEmiter;
+                if (rotateEmiter.isRotating() &&
+                    (_ani.GetCurrentAnimatorStateInfo(0).IsName("idle") ||
+                     _ani.GetCurrentAnimatorStateInfo(0).IsName("idle_flipx")))
+                {
+                    playUnitSkillAni();
+                }
+            }
         }
     }
 }
