@@ -28,4 +28,9 @@ public partial class TrainUIManager : MonoBehaviour
         // 站台数据
         initStationData();
     }
+
+    public void destoryBattle()
+    {
+        destoryWheelBattle();
+    }
 }
