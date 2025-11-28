@@ -33,7 +33,7 @@ public partial class RotateEmiter
                 {
                     // 命中特效
                     var bulletConfig = GBattleBulletConfig.getG(bulletId);
-                    if (bulletConfig.effectid > 0)
+                    if (bulletConfig.effectid2 > 0)
                     {
                         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                         {

@@ -170,7 +170,8 @@ public partial class SingleEmiter : BaseEmiter
         overNum = 0;
         if (skillObj != null)
         {
-            if (skillObj.emiter != null)
+            // 这里要排除笔仙(思密达修士), 因为这个笔仙(思密达修士)的bulletNum是用来增加旋转剑数量的
+            if (skillObj.emiter != null && !unit.isTurretBx)
             {
                 num = GBattleEmiterConfig.getG(skillObj.emiter.id).num + unit.bulletNum;    
             }

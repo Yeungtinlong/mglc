@@ -213,8 +213,14 @@ public partial class BattleUnitUtils
                 firePosArr = new [] {skillObj.emiter.firePos},
                 bulletPosArr = new [] {skillObj.emiter.bulletPos},
             }); 
-            
             unit.skillObjList.RemoveAt(0);
+            var emiter = unit.skillObjList[0].emiter as RotateEmiter;
+            var emiterConfig = GBattleEmiterConfig.getG(emiter.id);
+            emiter.bulletNum = emiterConfig.num + unit.bulletNum;
+            if (unit.bulletNum > 0)
+            {
+                emiter.fireRate /= 2;    
+            }
             skillObj.emiter.resetData();
         }
         else if (skillId == SkillIdType.skill24301)
