@@ -115,6 +115,7 @@
     <image id="rf5qoy1omz" name="bg_2j_3.png" path="/textures/" exported="true"/>
     <image id="k2ixoy1on0" name="bg_erjibg2.png" path="/textures/" exported="true" scale="9grid" scale9grid="2,2,4,4"/>
     <sound id="lrrnoy1on1" name="1500001.mp3" path="/sound/" exported="true"/>
+    <sound id="lapjoy1on2" name="1500002.mp3" path="/sound/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
