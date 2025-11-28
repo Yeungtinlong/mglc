@@ -13,12 +13,13 @@ public partial class RotateEmiter
     /// <param name="delay"></param>
     public void damage(float delay)
     {
-        if (nextFireTime > Time.time)
+        nextFireTime -= delay;
+        if (nextFireTime > 0)
         {
             return;
         }
 
-        nextFireTime += fireRate;
+        nextFireTime = fireRate;
         var targetList = BattleUnitUtils.findRandomTargets(Int32.MaxValue, unit.posVec, range);
         foreach (var targetUnit in targetList)
         {

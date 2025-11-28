@@ -51,7 +51,10 @@ public partial class BattleUnitUtils
             pos = param.pos,
             atkRange = turretConfig.range,
         });
-
+        
+        unit.firePosArr = param.firePosArr;
+        unit.bulletPosArr = param.bulletPosArr;
+        
         // 炮台基座加成
         var level = DYBattleData.shareData().level;
         if (GLevelPresetConfigEx.presetMap.tryGetValue(level, out var presetMap))
@@ -135,9 +138,6 @@ public partial class BattleUnitUtils
         {
             unit.heroData.noAtkUnitMap[tmpUnitId] = true;
         }
-        
-        unit.firePosArr = param.firePosArr;
-        unit.bulletPosArr = param.bulletPosArr;
         
         return unit;
     }
