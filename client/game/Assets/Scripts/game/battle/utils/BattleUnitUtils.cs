@@ -136,6 +136,9 @@ public partial class BattleUnitUtils
             unit.heroData.noAtkUnitMap[tmpUnitId] = true;
         }
         
+        unit.firePosArr = param.firePosArr;
+        unit.bulletPosArr = param.bulletPosArr;
+        
         return unit;
     }
     
@@ -232,6 +235,9 @@ public partial class BattleUnitUtils
             atkRange = heroConfig.range,
         });
 
+        unit.firePosArr = param.firePosArr;
+        unit.bulletPosArr = param.bulletPosArr;
+        
         if (unit.isHeroGl)
         {
             unit.glUnitData = new HeroGlUnitData();

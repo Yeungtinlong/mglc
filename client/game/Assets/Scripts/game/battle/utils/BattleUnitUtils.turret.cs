@@ -227,8 +227,8 @@ public partial class BattleUnitUtils
         {
             var cardSkillObj = getTurretLearnSkillObj(skillId);
             cardSkillObj.unit = unit;
-            cardSkillObj.emiter.firePos = unit.posVec;
-            cardSkillObj.emiter.bulletPos = unit.posVec;
+            cardSkillObj.emiter.firePos = unit.bulletPosArr[0];
+            cardSkillObj.emiter.bulletPos = unit.bulletPosArr[0];
             cardSkillObj.emiter.unit = unit;
             cardSkillObj.pgOverCb = () => {};
             unit.bxUnitData.unit = unit;

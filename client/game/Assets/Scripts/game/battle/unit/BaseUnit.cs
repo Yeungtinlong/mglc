@@ -59,6 +59,12 @@ public partial class BaseUnit : IPoolObject
     // 笔仙(思密达修士)
     public TurretBxUnitData bxUnitData;
     
+    // 发射位置
+    public Vector2[] firePosArr;
+    
+    // 子弹发射位置
+    public Vector2[] bulletPosArr;
+    
     // 是否死亡
     public bool isDie
     {
