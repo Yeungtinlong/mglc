@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="96,91" pivot="0.5,0.5" extention="Button">
+  <displayList>
+    <image id="n84_lf1a" name="n84" src="rdoxoy1okx" fileName="textures/ic_yxq.png" xy="0,0" size="81,81" aspect="true"/>
+    <text id="n85_lf1a" name="title" xy="2,57" pivot="0.5,0.5" size="76,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="游戏圈"/>
+    <component id="n88_lf1a" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="53,0"/>
+  </displayList>
+  <Button downEffect="scale" downEffectValue=".8"/>
+</component>

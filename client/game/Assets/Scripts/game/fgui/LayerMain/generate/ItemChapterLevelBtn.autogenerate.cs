@@ -33,7 +33,9 @@ public class ItemChapterLevelBtn : BaseButtonModel
     public FGUITextField level3Lb;
     public FGUITextField level4Lb;
     public FGUITextField level5Lb;
-    public GList starList;
+    public ItemStar star1Comp;
+    public ItemStar star2Comp;
+    public ItemStar star3Comp;
     public ItemRedPoint redPointComp;
 
     public ItemChapterLevelBtn(string subName) : base(subName)
@@ -64,8 +66,10 @@ public class ItemChapterLevelBtn : BaseButtonModel
                 level3Lb = (FGUITextField)GetChildAt(7);
                 level4Lb = (FGUITextField)GetChildAt(8);
                 level5Lb = (FGUITextField)GetChildAt(9);
-                starList = (GList)GetChildAt(11);
-                redPointComp = (ItemRedPoint)GetChildAt(12);
+                star1Comp = (ItemStar)GetChildAt(11);
+                star2Comp = (ItemStar)GetChildAt(12);
+                star3Comp = (ItemStar)GetChildAt(13);
+                redPointComp = (ItemRedPoint)GetChildAt(14);
             }
         }
         catch (Exception e)

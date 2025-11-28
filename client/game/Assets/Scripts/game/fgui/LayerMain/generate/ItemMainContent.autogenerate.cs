@@ -27,36 +27,33 @@ public class ItemMainContent : BaseItemModel
     }
     public ItemMainContentLogic logic => (ItemMainContentLogic) _logic;
 
+    public ItemHead headComp;
+    public ItemPower powerComp;
     public ItemResNewAdd diamondComp;
     public ItemResNewAdd goldComp;
-    public ItemResNew adComp;
-    public GGroup gResTop1;
     public ItemResEnergyAdd energyComp;
-    public ItemResNew starComp;
-    public GGroup gResTop2;
-    public GGroup gTop;
-    public ItemMainChapterIcon chapterIconComp;
-    public GButton rankBtn;
-    public GList rightFuncBtnList;
-    public GGroup gRightBtn;
-    public GButton settingBtn;
-    public GList leftFuncBtnList;
-    public GGroup gLeftBtn;
-    public ItemMainArrow leftArrowBtn;
-    public ItemMainArrow rightArrowBtn;
-    public GList levelList;
     public GImage proBgImg;
     public GImage proImg;
     public GList rewardList;
     public GGroup gReward;
+    public ItemMainArrow leftArrowBtn;
+    public ItemMainArrow rightArrowBtn;
+    public GList levelList;
     public FGUITextField titleLb;
     public GButton explainBtn;
     public GGroup gTitle;
-    public GGroup gContent;
     public ItemMainLevelRewardInfo rewardInfoComp;
-    public ItemMainGoBtn goBtn;
-    public ItemMainGoNewChapterBtn goChapterBtn;
-    public GGroup gBottom;
+    public ItemMainGo goComp;
+    public ItemFuncBtn yxqBtn;
+    public ItemFuncBtn yqyxBtn;
+    public ItemFuncBtn rankBtn;
+    public GGroup gFuncBtnTop;
+    public ItemFuncBtn rcBtn;
+    public ItemFuncBtn zbsBtn;
+    public ItemFuncBtn czhlBtn;
+    public GGroup gFuncBtnRight;
+    public FGUITextField starNumLb;
+    public GGroup gStar;
 
     public ItemMainContent(string subName) : base(subName)
     {
@@ -80,36 +77,33 @@ public class ItemMainContent : BaseItemModel
         {
             if (subName == KEYS.none)
             {
-                diamondComp = (ItemResNewAdd)GetChildAt(0);
-                goldComp = (ItemResNewAdd)GetChildAt(1);
-                adComp = (ItemResNew)GetChildAt(2);
-                gResTop1 = (GGroup)GetChildAt(3);
+                headComp = (ItemHead)GetChildAt(0);
+                powerComp = (ItemPower)GetChildAt(1);
+                diamondComp = (ItemResNewAdd)GetChildAt(2);
+                goldComp = (ItemResNewAdd)GetChildAt(3);
                 energyComp = (ItemResEnergyAdd)GetChildAt(4);
-                starComp = (ItemResNew)GetChildAt(5);
-                gResTop2 = (GGroup)GetChildAt(6);
-                gTop = (GGroup)GetChildAt(7);
-                chapterIconComp = (ItemMainChapterIcon)GetChildAt(8);
-                rankBtn = (GButton)GetChildAt(9);
-                rightFuncBtnList = (GList)GetChildAt(11);
-                gRightBtn = (GGroup)GetChildAt(12);
-                settingBtn = (GButton)GetChildAt(14);
-                leftFuncBtnList = (GList)GetChildAt(15);
-                gLeftBtn = (GGroup)GetChildAt(16);
-                leftArrowBtn = (ItemMainArrow)GetChildAt(17);
-                rightArrowBtn = (ItemMainArrow)GetChildAt(18);
-                levelList = (GList)GetChildAt(19);
-                proBgImg = (GImage)GetChildAt(20);
-                proImg = (GImage)GetChildAt(21);
-                rewardList = (GList)GetChildAt(22);
-                gReward = (GGroup)GetChildAt(23);
-                titleLb = (FGUITextField)GetChildAt(24);
-                explainBtn = (GButton)GetChildAt(25);
-                gTitle = (GGroup)GetChildAt(26);
-                gContent = (GGroup)GetChildAt(27);
-                rewardInfoComp = (ItemMainLevelRewardInfo)GetChildAt(28);
-                goBtn = (ItemMainGoBtn)GetChildAt(29);
-                goChapterBtn = (ItemMainGoNewChapterBtn)GetChildAt(30);
-                gBottom = (GGroup)GetChildAt(31);
+                proBgImg = (GImage)GetChildAt(5);
+                proImg = (GImage)GetChildAt(6);
+                rewardList = (GList)GetChildAt(7);
+                gReward = (GGroup)GetChildAt(8);
+                leftArrowBtn = (ItemMainArrow)GetChildAt(9);
+                rightArrowBtn = (ItemMainArrow)GetChildAt(10);
+                levelList = (GList)GetChildAt(11);
+                titleLb = (FGUITextField)GetChildAt(12);
+                explainBtn = (GButton)GetChildAt(13);
+                gTitle = (GGroup)GetChildAt(14);
+                rewardInfoComp = (ItemMainLevelRewardInfo)GetChildAt(15);
+                goComp = (ItemMainGo)GetChildAt(16);
+                yxqBtn = (ItemFuncBtn)GetChildAt(17);
+                yqyxBtn = (ItemFuncBtn)GetChildAt(18);
+                rankBtn = (ItemFuncBtn)GetChildAt(19);
+                gFuncBtnTop = (GGroup)GetChildAt(20);
+                rcBtn = (ItemFuncBtn)GetChildAt(21);
+                zbsBtn = (ItemFuncBtn)GetChildAt(22);
+                czhlBtn = (ItemFuncBtn)GetChildAt(23);
+                gFuncBtnRight = (GGroup)GetChildAt(24);
+                starNumLb = (FGUITextField)GetChildAt(26);
+                gStar = (GGroup)GetChildAt(27);
             }
         }
         catch (Exception e)

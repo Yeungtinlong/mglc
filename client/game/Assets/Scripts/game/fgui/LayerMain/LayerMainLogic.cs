@@ -34,7 +34,6 @@ public partial class LayerMainLogic : BaseLogic
         onResBindUIEvent();
         
         // 功能按钮
-        initFuncBtnData();
         onFuncBtnBindUIEvent();
         
         // 章节
@@ -54,10 +53,6 @@ public partial class LayerMainLogic : BaseLogic
         // 章节
         refreshChapterUI();
         playEntryChapterAni();
-        
-        // 功能按钮
-        refreshLeftFuncBtnList();
-        refreshRightFuncBtnList();
     }
 
     public void hideHandle()

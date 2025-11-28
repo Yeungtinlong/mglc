@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="221,108">
+  <displayList>
+    <image id="n107_lf1a" name="n107" src="lf1a16" fileName="textures/bg_chepd.png" xy="56,70"/>
+    <component id="n104_lf1a" name="goBtn" src="lf1a15" fileName="ItemMainGoBtn.xml" xy="0,0"/>
+    <image id="n108_lf1a" name="n108" src="gaj6oy1okh" fileName="textures/icon_chepiao.png" pkg="qqeb7ivj" xy="84,83" scale="0.4,0.4"/>
+    <text id="n109_lf1a" name="title" xy="104,76" pivot="0.5,0.5" size="28,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#ffffff" align="center" text="x5"/>
+  </displayList>
+</component>

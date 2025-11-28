@@ -12,12 +12,30 @@ public class ItemFuncBtn : BaseButtonModel
     public class KEYS
     {
         public const string none = "none";
-        public static SMap < string, string > uuidDict = new SMap<string, string>(1)
+        public const string style_yxq = "style_yxq";
+        public const string style_yqyl = "style_yqyl";
+        public const string style_phb = "style_phb";
+        public const string style_rc = "style_rc";
+        public const string style_zbs = "style_zbs";
+        public const string style_czhl = "style_czhl";
+        public static SMap < string, string > uuidDict = new SMap<string, string>(7)
         {
+            { "style_yxq", "ui://qqeb7ivjlf1a12" },
+            { "style_yqyl", "ui://qqeb7ivjlf1a13" },
+            { "style_phb", "ui://qqeb7ivjlf1aoy1onr" },
+            { "style_rc", "ui://qqeb7ivjlf1aoy1ons" },
+            { "style_zbs", "ui://qqeb7ivjlf1aoy1ont" },
+            { "style_czhl", "ui://qqeb7ivjlf1aoy1onu" },
             { "none", "ui://qqeb7ivjrdoxoy1oku" }
         };
         public static void registFGUI()
         {
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style_yxq], () => new ItemFuncBtn(KEYS.style_yxq));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style_yqyl], () => new ItemFuncBtn(KEYS.style_yqyl));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style_phb], () => new ItemFuncBtn(KEYS.style_phb));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style_rc], () => new ItemFuncBtn(KEYS.style_rc));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style_zbs], () => new ItemFuncBtn(KEYS.style_zbs));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style_czhl], () => new ItemFuncBtn(KEYS.style_czhl));
             UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemFuncBtn(KEYS.none));
         }
     }
@@ -49,7 +67,31 @@ public class ItemFuncBtn : BaseButtonModel
 
         try
         {
-            if (subName == KEYS.none)
+            if (subName == KEYS.style_yxq)
+            {
+                redPointComp = (ItemRedPoint)GetChildAt(2);
+            }
+            else if (subName == KEYS.style_yqyl)
+            {
+                redPointComp = (ItemRedPoint)GetChildAt(2);
+            }
+            else if (subName == KEYS.style_phb)
+            {
+                redPointComp = (ItemRedPoint)GetChildAt(2);
+            }
+            else if (subName == KEYS.style_rc)
+            {
+                redPointComp = (ItemRedPoint)GetChildAt(2);
+            }
+            else if (subName == KEYS.style_zbs)
+            {
+                redPointComp = (ItemRedPoint)GetChildAt(2);
+            }
+            else if (subName == KEYS.style_czhl)
+            {
+                redPointComp = (ItemRedPoint)GetChildAt(2);
+            }
+            else if (subName == KEYS.none)
             {
                 redPointComp = (ItemRedPoint)GetChildAt(1);
             }

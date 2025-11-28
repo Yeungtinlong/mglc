@@ -6,7 +6,7 @@ using FairyGUI.Utils;
 using UnityEngine;
 using ShineEngine;
 
-public class ItemMainChapterIcon : BaseItemModel
+public class ItemHead : BaseItemModel
 {
 
     public class KEYS
@@ -14,25 +14,24 @@ public class ItemMainChapterIcon : BaseItemModel
         public const string none = "none";
         public static SMap < string, string > uuidDict = new SMap<string, string>(1)
         {
-            { "none", "ui://jnq181g9upueo" }
+            { "none", "ui://qqeb7ivjlf1a11" }
         };
         public static void registFGUI()
         {
-            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemMainChapterIcon(KEYS.none));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemHead(KEYS.none));
         }
     }
     public static string URL(string subModelName = KEYS.none)
     {
         return KEYS.uuidDict[subModelName];
     }
-    public ItemMainChapterIconLogic logic => (ItemMainChapterIconLogic) _logic;
+    public ItemHeadLogic logic => (ItemHeadLogic) _logic;
 
-    public Controller stateController;
-    public GImage iconLoader;
+    public FGUILoader iconLoader;
 
-    public ItemMainChapterIcon(string subName) : base(subName)
+    public ItemHead(string subName) : base(subName)
     {
-        _logic = new ItemMainChapterIconLogic(subName);
+        _logic = new ItemHeadLogic(subName);
         _logic.bindModel(this);
         GameC.fgui.addItemLogic((ItemLogic)_logic);
     }
@@ -52,8 +51,7 @@ public class ItemMainChapterIcon : BaseItemModel
         {
             if (subName == KEYS.none)
             {
-                stateController = GetControllerAt(0);
-                iconLoader = (GImage)GetChildAt(0);
+                iconLoader = (FGUILoader)GetChildAt(1);
             }
         }
         catch (Exception e)
@@ -65,26 +63,26 @@ public class ItemMainChapterIcon : BaseItemModel
     }
 
     /** 创建对象 */
-    public static ItemMainChapterIcon create(string subModelName = ItemMainChapterIcon.KEYS.none)
+    public static ItemHead create(string subModelName = ItemHead.KEYS.none)
     {
-        string uuid = ItemMainChapterIcon.URL(subModelName);
+        string uuid = ItemHead.URL(subModelName);
         if (string.IsNullOrEmpty(uuid))
         {
-            Ctrl.errorLog("[ItemMainChapterIcon.create] 找不到 指定 model ：" + subModelName);
+            Ctrl.errorLog("[ItemHead.create] 找不到 指定 model ：" + subModelName);
             return null;
         }
-        return UIPackage.CreateObjectFromURL(uuid) as ItemMainChapterIcon;
+        return UIPackage.CreateObjectFromURL(uuid) as ItemHead;
     }
 
 }
 
-public partial class ItemMainChapterIconLogic : ItemLogic
+public partial class ItemHeadLogic : ItemLogic
 {
 
     /** 模块类型从定义 */
-    public ItemMainChapterIcon model => (ItemMainChapterIcon) _model;
+    public ItemHead model => (ItemHead) _model;
 
-    public ItemMainChapterIconLogic(string subModelName = "none"):base("ItemMainChapterIcon",subModelName)
+    public ItemHeadLogic(string subModelName = "none"):base("ItemHead",subModelName)
     {
     }
 

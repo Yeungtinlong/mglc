@@ -20,7 +20,6 @@
     <image id="rdoxg" name="bg_zj1.png" path="/textures/"/>
     <image id="rdoxh" name="bg_zj2.png" path="/textures/"/>
     <component id="rdoxi" name="ItemMainGoNewChapterBtn.xml" path="/"/>
-    <component id="rdoxj" name="ItemMainGoBtn.xml" path="/"/>
     <image id="rdoxm" name="主界面1334.png" path="/textures/"/>
     <component id="rdoxn" name="ItemMainContent.xml" path="/"/>
     <component id="upueo" name="ItemMainChapterIcon.xml" path="/"/>
@@ -33,6 +32,12 @@
     <image id="ez21w" name="ic_mb4.png" path="/textures/"/>
     <image id="ez21x" name="ic_mb3.png" path="/textures/"/>
     <image id="ez21y" name="ic_mbhei.png" path="/textures/"/>
+    <image id="lf1az" name="新主界面-字号.png" path="/textures/"/>
+    <image id="lf1a14" name="icon_anniu.png" path="/textures/"/>
+    <component id="lf1a15" name="ItemMainGoBtn.xml" path="/"/>
+    <image id="lf1a16" name="bg_chepd.png" path="/textures/"/>
+    <component id="lf1a17" name="ItemMainGo.xml" path="/"/>
+    <image id="lf1a18" name="icon_xxg.png" path="/textures/" exported="true"/>
   </resources>
   <publish name=""/>
 </packageDescription>

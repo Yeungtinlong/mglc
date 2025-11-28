@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="187,51">
+<component size="161,51" designImageOffsetX="-137" designImageOffsetY="-54">
   <displayList>
     <component id="n41_kcus" name="resComp" src="kcusoy1omj" fileName="ItemResNew.xml" xy="0,0"/>
-    <component id="n40_kcus" name="addBtn" src="kcusoy1omi" fileName="ItemResNewAddBtn.xml" xy="23,23"/>
+    <component id="n40_kcus" name="addBtn" src="kcusoy1omi" fileName="ItemResNewAddBtn.xml" xy="20,19"/>
   </displayList>
 </component>

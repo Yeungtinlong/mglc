@@ -39,7 +39,7 @@ public class LayerMain : BaseModel
         {
             if (subName == KEYS.none)
             {
-                contentComp = (ItemMainContent)GetChildAt(1);
+                contentComp = (ItemMainContent)GetChildAt(0);
             }
         }
         catch (Exception e)

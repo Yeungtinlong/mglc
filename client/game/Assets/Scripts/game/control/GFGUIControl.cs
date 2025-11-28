@@ -114,8 +114,10 @@ public class GFGUIControl : FGUIControl
 		ItemResNew.KEYS.registFGUI();
 		ItemShareBtn.KEYS.registFGUI();
 		ItemReward.KEYS.registFGUI();
-		ItemRes1.KEYS.registFGUI();
+		ItemHead.KEYS.registFGUI();
 		ItemFuncBtn.KEYS.registFGUI();
+		ItemPower.KEYS.registFGUI();
+		ItemRes1.KEYS.registFGUI();
 		ItemResEnergyAdd.KEYS.registFGUI();
 		ItemStar.KEYS.registFGUI();
 
@@ -164,15 +166,14 @@ public class GFGUIControl : FGUIControl
 
 		// auto add pkg LayerMain
 		LayerMain.KEYS.registFGUI();
+		ItemMainGoBtn.KEYS.registFGUI();
+		ItemMainGo.KEYS.registFGUI();
 		ItemMainLevelRewardInfo.KEYS.registFGUI();
 		ItemMainArrow.KEYS.registFGUI();
 		ItemChapterLevelBtn.KEYS.registFGUI();
 		ItemMainLevelPass.KEYS.registFGUI();
-		ItemMainGoNewChapterBtn.KEYS.registFGUI();
-		ItemMainGoBtn.KEYS.registFGUI();
 		ItemMainContent.KEYS.registFGUI();
 		BoardLevelPerfectTip.KEYS.registFGUI();
-		ItemMainChapterIcon.KEYS.registFGUI();
 
 		// auto add pkg UINavigation
 		ItemNavigation.KEYS.registFGUI();

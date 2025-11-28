@@ -14,7 +14,7 @@ public class ItemMainGoBtn : BaseButtonModel
         public const string none = "none";
         public static SMap < string, string > uuidDict = new SMap<string, string>(1)
         {
-            { "none", "ui://jnq181g9rdoxj" }
+            { "none", "ui://jnq181g9lf1a15" }
         };
         public static void registFGUI()
         {
@@ -27,7 +27,7 @@ public class ItemMainGoBtn : BaseButtonModel
     }
     public ItemMainGoBtnLogic logic => (ItemMainGoBtnLogic) _logic;
 
-    public FGUITextField numLb;
+    public FGUITextField titleLb;
 
     public ItemMainGoBtn(string subName) : base(subName)
     {
@@ -51,7 +51,7 @@ public class ItemMainGoBtn : BaseButtonModel
         {
             if (subName == KEYS.none)
             {
-                numLb = (FGUITextField)GetChildAt(2);
+                titleLb = (FGUITextField)GetChildAt(1);
             }
         }
         catch (Exception e)

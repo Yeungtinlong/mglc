@@ -22,7 +22,7 @@
     <component id="gaj6oy1okn" name="ItemTest.xml" path="/"/>
     <component id="gaj6oy1oko" name="ItemSettingBtn.xml" path="/" exported="true"/>
     <image id="gaj6oy1okp" name="ic_db.png" path="/textures/" exported="true" scale="9grid" scale9grid="29,21,58,42"/>
-    <image id="gaj6oy1okq" name="ic_phb.png" path="/textures/"/>
+    <image id="gaj6oy1okq" name="ic_phb.png" path="/textures/" exported="true"/>
     <component id="rdoxoy1okr" name="ItemRankBtn.xml" path="/" exported="true"/>
     <image id="rdoxoy1oks" name="ic_rw.png" path="/textures/" exported="true"/>
     <image id="rdoxoy1okt" name="ic_tzs.png" path="/textures/" exported="true"/>
@@ -84,7 +84,7 @@
     <component id="kcusoy1omd" name="ItemShareBtn.xml" path="/" exported="true"/>
     <image id="kcusoy1ome" name="bg_jianglix.png" path="/textures/" exported="true"/>
     <image id="kcusoy1omf" name="2.png" path="/textures/" exported="true"/>
-    <image id="kcusoy1omg" name="bg_shangdk.png" path="/textures/" exported="true"/>
+    <image id="kcusoy1omg" name="bg_shangdk.png" path="/textures/" exported="true" scale="9grid" scale9grid="32,7,64,14"/>
     <image id="kcusoy1omh" name="icon_huobi+.png" path="/textures/" exported="true"/>
     <component id="kcusoy1omi" name="ItemResNewAddBtn.xml" path="/" exported="true"/>
     <component id="kcusoy1omj" name="ItemResNew.xml" path="/" exported="true"/>
@@ -115,6 +115,37 @@
     <image id="rf5qoy1omz" name="bg_2j_3.png" path="/textures/" exported="true"/>
     <image id="k2ixoy1on0" name="bg_erjibg2.png" path="/textures/" exported="true" scale="9grid" scale9grid="2,2,4,4"/>
     <sound id="lrrnoy1on1" name="1500001.mp3" path="/sound/" exported="true"/>
+    <image id="lf1a10" name="icon_tx1.png" path="/textures/" exported="true"/>
+    <image id="lf1aoy1on2" name="icon_tx2.png" path="/textures/" exported="true"/>
+    <image id="lf1aoy1on3" name="101.png" path="/textures/"/>
+    <image id="lf1aoy1on4" name="105.png" path="/textures/"/>
+    <component id="lf1a11" name="ItemHead.xml" path="/" exported="true"/>
+    <image id="lf1aoy1on5" name="T_zhan.png" path="/textures/" exported="true"/>
+    <font id="lf1aoy1on8" name="FontPower.fnt" path="/font/" exported="true"/>
+    <image id="lf1aoy1on9" name="8.png" path="/textures/font/"/>
+    <image id="lf1aoy1ona" name="9.png" path="/textures/font/"/>
+    <image id="lf1aoy1onb" name="亿.png" path="/textures/font/"/>
+    <image id="lf1aoy1onc" name="万.png" path="/textures/font/"/>
+    <image id="lf1aoy1ond" name="京.png" path="/textures/font/"/>
+    <image id="lf1aoy1one" name="兆.png" path="/textures/font/"/>
+    <image id="lf1aoy1onf" name="垓.png" path="/textures/font/"/>
+    <image id="lf1aoy1ong" name="4.png" path="/textures/font/"/>
+    <image id="lf1aoy1onh" name="5.png" path="/textures/font/"/>
+    <image id="lf1aoy1oni" name="7.png" path="/textures/font/"/>
+    <image id="lf1aoy1onj" name="6.png" path="/textures/font/"/>
+    <image id="lf1aoy1onk" name="2.png" path="/textures/font/"/>
+    <image id="lf1aoy1onl" name="3.png" path="/textures/font/"/>
+    <image id="lf1aoy1onm" name="点.png" path="/textures/font/"/>
+    <image id="lf1aoy1onn" name="1.png" path="/textures/font/"/>
+    <image id="lf1aoy1ono" name="0.png" path="/textures/font/"/>
+    <component id="lf1aoy1onp" name="ItemPower.xml" path="/" exported="true"/>
+    <component id="lf1a12" name="ItemFuncBtn@style_yxq.xml" path="/" exported="true"/>
+    <component id="lf1a13" name="ItemFuncBtn@style_yqyl.xml" path="/" exported="true"/>
+    <image id="lf1aoy1onq" name="新主界面.png" path="/textures/"/>
+    <component id="lf1aoy1onr" name="ItemFuncBtn@style_phb.xml" path="/" exported="true"/>
+    <component id="lf1aoy1ons" name="ItemFuncBtn@style_rc.xml" path="/" exported="true"/>
+    <component id="lf1aoy1ont" name="ItemFuncBtn@style_zbs.xml" path="/" exported="true"/>
+    <component id="lf1aoy1onu" name="ItemFuncBtn@style_czhl.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

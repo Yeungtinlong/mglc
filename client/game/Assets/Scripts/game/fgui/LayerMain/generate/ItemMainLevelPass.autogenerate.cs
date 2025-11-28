@@ -54,8 +54,8 @@ public class ItemMainLevelPass : BaseButtonModel
             if (subName == KEYS.none)
             {
                 stateController = GetControllerAt(0);
-                descLb = (FGUITextField)GetChildAt(3);
-                redPointComp = (ItemRedPoint)GetChildAt(4);
+                descLb = (FGUITextField)GetChildAt(2);
+                redPointComp = (ItemRedPoint)GetChildAt(3);
             }
         }
         catch (Exception e)

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="107,105">
+  <displayList>
+    <image id="n77_lf1a" name="n77" src="lf1aoy1on2" fileName="textures/icon_tx2.png" xy="0,0"/>
+    <loader id="n78_lf1a" name="iconLoader" xy="11,7" size="90,90" aspect="true" url="ui://qqeb7ivjlf1aoy1on4" fill="scaleFree"/>
+    <image id="n76_lf1a" name="n76" src="lf1a10" fileName="textures/icon_tx1.png" xy="1,0"/>
+  </displayList>
+</component>

@@ -5,13 +5,13 @@ public partial class LayerMainLogic : BaseLogic
         // 钻石
         model.contentComp.diamondComp.onClick.Set(() =>
         {
-            TopTextInfoLogic.show("钻石前往商店");
+            LayerGameLogic.gotoPanel(WayGoType.navShop);
         });  
         
         // 金币
         model.contentComp.goldComp.onClick.Set(() =>
         {
-            TopTextInfoLogic.show("金币前往商店");
+            LayerGameLogic.gotoPanel(WayGoType.navShop);
         });  
         
         // 售票处(体力)
@@ -55,8 +55,6 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshAdTicketUI()
     {
-        model.contentComp.adComp.iconLoader.url = GItemConfig.getG(EnumResType.adTicket).icon1;
-        model.contentComp.adComp.numLb.text = NumberExtension.ToLargeNum(ResSystemUtils.getResCount(EnumResType.adTicket));
     }
 
     /// <summary>
@@ -64,7 +62,6 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void refreshStarUI()
     {
-        model.contentComp.starComp.iconLoader.url = "ui://qqeb7ivjgaj6oy1oke";
-        model.contentComp.starComp.numLb.text = AdventureSystemUtils.totalStarCount.ToString();
+        model.contentComp.starNumLb.text = AdventureSystemUtils.totalStarCount.ToString();
     }
 }

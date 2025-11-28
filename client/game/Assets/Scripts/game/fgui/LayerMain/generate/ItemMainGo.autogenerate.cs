@@ -6,7 +6,7 @@ using FairyGUI.Utils;
 using UnityEngine;
 using ShineEngine;
 
-public class ItemMainGoNewChapterBtn : BaseButtonModel
+public class ItemMainGo : BaseItemModel
 {
 
     public class KEYS
@@ -14,24 +14,25 @@ public class ItemMainGoNewChapterBtn : BaseButtonModel
         public const string none = "none";
         public static SMap < string, string > uuidDict = new SMap<string, string>(1)
         {
-            { "none", "ui://jnq181g9rdoxi" }
+            { "none", "ui://jnq181g9lf1a17" }
         };
         public static void registFGUI()
         {
-            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemMainGoNewChapterBtn(KEYS.none));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemMainGo(KEYS.none));
         }
     }
     public static string URL(string subModelName = KEYS.none)
     {
         return KEYS.uuidDict[subModelName];
     }
-    public ItemMainGoNewChapterBtnLogic logic => (ItemMainGoNewChapterBtnLogic) _logic;
+    public ItemMainGoLogic logic => (ItemMainGoLogic) _logic;
 
-    public FGUITextField titleLb;
+    public ItemMainGoBtn goBtn;
+    public FGUITextField title;
 
-    public ItemMainGoNewChapterBtn(string subName) : base(subName)
+    public ItemMainGo(string subName) : base(subName)
     {
-        _logic = new ItemMainGoNewChapterBtnLogic(subName);
+        _logic = new ItemMainGoLogic(subName);
         _logic.bindModel(this);
         GameC.fgui.addItemLogic((ItemLogic)_logic);
     }
@@ -51,7 +52,8 @@ public class ItemMainGoNewChapterBtn : BaseButtonModel
         {
             if (subName == KEYS.none)
             {
-                titleLb = (FGUITextField)GetChildAt(3);
+                goBtn = (ItemMainGoBtn)GetChildAt(1);
+                title = (FGUITextField)GetChildAt(3);
             }
         }
         catch (Exception e)
@@ -63,26 +65,26 @@ public class ItemMainGoNewChapterBtn : BaseButtonModel
     }
 
     /** 创建对象 */
-    public static ItemMainGoNewChapterBtn create(string subModelName = ItemMainGoNewChapterBtn.KEYS.none)
+    public static ItemMainGo create(string subModelName = ItemMainGo.KEYS.none)
     {
-        string uuid = ItemMainGoNewChapterBtn.URL(subModelName);
+        string uuid = ItemMainGo.URL(subModelName);
         if (string.IsNullOrEmpty(uuid))
         {
-            Ctrl.errorLog("[ItemMainGoNewChapterBtn.create] 找不到 指定 model ：" + subModelName);
+            Ctrl.errorLog("[ItemMainGo.create] 找不到 指定 model ：" + subModelName);
             return null;
         }
-        return UIPackage.CreateObjectFromURL(uuid) as ItemMainGoNewChapterBtn;
+        return UIPackage.CreateObjectFromURL(uuid) as ItemMainGo;
     }
 
 }
 
-public partial class ItemMainGoNewChapterBtnLogic : ItemLogic
+public partial class ItemMainGoLogic : ItemLogic
 {
 
     /** 模块类型从定义 */
-    public ItemMainGoNewChapterBtn model => (ItemMainGoNewChapterBtn) _model;
+    public ItemMainGo model => (ItemMainGo) _model;
 
-    public ItemMainGoNewChapterBtnLogic(string subModelName = "none"):base("ItemMainGoNewChapterBtn",subModelName)
+    public ItemMainGoLogic(string subModelName = "none"):base("ItemMainGo",subModelName)
     {
     }
 

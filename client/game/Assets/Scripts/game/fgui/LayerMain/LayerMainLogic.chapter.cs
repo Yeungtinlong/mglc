@@ -26,10 +26,7 @@ public partial class LayerMainLogic
         });
         
         // 发车
-        model.contentComp.goBtn.onClick.Set(onGo);
-        
-        // 前往最新章节
-        model.contentComp.goChapterBtn.onClick.Set(goNewChapterBtn);
+        model.contentComp.goComp.goBtn.onClick.Set(onGo);
         
         // 说明
         model.contentComp.explainBtn.onClick.Set(() =>
@@ -70,17 +67,11 @@ public partial class LayerMainLogic
         // 显示章节等级
         showChapterLevel();
         
-        // 章节图标
-        refreshChapterIconUI();
-        
         // 显示章节关卡奖励
         showChapterLevelReward();
 
         // 发车状态
         refreshGoBtnState();
-        
-        // 前往最新章节
-        refreshGoNewChapter();
         
         // 左右箭头状态
         refreshArrowState();
@@ -126,13 +117,9 @@ public partial class LayerMainLogic
             }
             else
             {                
-                // 几星通过
-                itemLevel.starList.itemRenderer = (index, item) =>
-                {
-                    var itemStar = item as ItemStar;
-                    itemStar.stateController.selectedIndex = index + 1 <= star ? 1 : 0;
-                };
-                itemLevel.starList.numItems = 3;
+                itemLevel.star1Comp.stateController.selectedIndex = 1 <= star ? 1 : 0;
+                itemLevel.star2Comp.stateController.selectedIndex = 2 <= star ? 1 : 0;
+                itemLevel.star3Comp.stateController.selectedIndex = 3 <= star ? 1 : 0;
                 
                 itemLevel.redPointComp.visible = star > 0 && star > rewardStar;
             }
@@ -147,15 +134,6 @@ public partial class LayerMainLogic
             }
         };
         model.contentComp.levelList.numItems = chapterConfig.level.Length;
-    }
-
-    /// <summary>
-    /// 刷新章节图标UI
-    /// </summary>
-    public void refreshChapterIconUI()
-    {
-        model.contentComp.chapterIconComp.stateController.selectedIndex =
-            curChapterId > AdventureSystemUtils.nextChapterId ? 0 : 1;
     }
     
     /// <summary>
@@ -238,51 +216,12 @@ public partial class LayerMainLogic
     {
         if (curChapterId > AdventureSystemUtils.nextChapterId)
         {
-            model.contentComp.goBtn.visible = false;
+            model.contentComp.goComp.goBtn.visible = false;
         }
         else
         {
-            model.contentComp.goBtn.visible = true;
-
-            if (AdventureSystemUtils.curLevelId == AdventureSystemUtils.nextLevelId)
-            {
-                model.contentComp.goBtn.text = GLanguageConfig.getText("fachele");    
-            }
-            else
-            {
-                var itemData = AdventureSystemUtils.getLevelItemData(AdventureSystemUtils.curLevelId);
-                if (itemData == null || itemData.star < 3)
-                {
-                    model.contentComp.goBtn.text = GLanguageConfig.getText("fachele");
-                }
-                else
-                {
-                    model.contentComp.goBtn.text = GLanguageConfig.getText("zaicitiaozhan");
-                }
-            }
+            model.contentComp.goComp.goBtn.visible = true;
         }
-    }
-    
-    /// <summary>
-    /// 前往最新章节
-    /// </summary>
-    public void refreshGoNewChapter()
-    {
-        var curChapterId = AdventureSystemUtils.curChapterId;
-        var nextChapterId = AdventureSystemUtils.nextChapterId;
-        if (this.curChapterId > nextChapterId)
-        {
-            model.contentComp.goChapterBtn.visible = false;
-        }
-        else if (curChapterId == nextChapterId)
-        {
-            model.contentComp.goChapterBtn.visible = AdventureSystemUtils.curLevelId < AdventureSystemUtils.nextLevelId;
-        }
-        else
-        {
-            model.contentComp.goChapterBtn.visible = true;
-        }
-        model.contentComp.goChapterBtn.text = GLanguageConfig.getText("qianwangzuixin");
     }
     
     /// <summary>
@@ -443,7 +382,7 @@ public partial class LayerMainLogic
         chapterEvt.level = level;
         chapterEvt.dispatch();
     }
-
+    
     /// <summary>
     /// 前往最新章节
     /// </summary>
