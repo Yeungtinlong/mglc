@@ -146,6 +146,7 @@
     <component id="lf1aoy1ons" name="ItemFuncBtn@style_rc.xml" path="/" exported="true"/>
     <component id="lf1aoy1ont" name="ItemFuncBtn@style_zbs.xml" path="/" exported="true"/>
     <component id="lf1aoy1onu" name="ItemFuncBtn@style_czhl.xml" path="/" exported="true"/>
+    <sound id="lapjoy1on2" name="1500002.mp3" path="/sound/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
