@@ -49,6 +49,7 @@ public partial class RotateEmiter : BaseEmiter
             isInit = true;
             bulletFireEffect();
             emit();  
+            unit.bxHeadShow();
         }
     }
 
@@ -109,6 +110,7 @@ public partial class RotateEmiter : BaseEmiter
             {
                 destoryBullet();
                 unit.playIdleAni();
+                unit.bxHeadHide();
             }
             else if (bulletSerialIds.Count == 0)
             {

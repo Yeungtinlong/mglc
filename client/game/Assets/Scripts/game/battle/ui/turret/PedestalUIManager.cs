@@ -390,10 +390,5 @@ public partial class PedestalUIManager : MonoBehaviour
 
         tmpTurretObj = null;
         pedestalArr = null;
-
-        if (bxHeadObj != null)
-        {
-            Destroy(bxHeadObj);
-        }
     }
 }

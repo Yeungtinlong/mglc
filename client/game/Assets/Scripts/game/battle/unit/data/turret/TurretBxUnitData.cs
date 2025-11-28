@@ -53,12 +53,7 @@ public class TurretBxUnitData
             tlzsSkillObj.emiter.targetUnitList = targetList;
             tlzsSkillObj.cooldown = tlzsSkillObj.skillConfig.coolTime;
             unit.skillCast(tlzsSkillObj);
-            
-            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-            {
-                type = Battle2SceneType.bxHeadHide,
-                serialId = unit.unitSerialId,
-            });
+            unit.bxHeadHide();
         }
     }
 
@@ -67,10 +62,19 @@ public class TurretBxUnitData
     /// </summary>
     public void tlzsSkillCastOver()
     {
-        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+        var rotateEmiter = unit.skillObjList[0].emiter as RotateEmiter;
+        if (rotateEmiter == null)
         {
-            type = Battle2SceneType.bxHeadShow,
-            serialId = unit.unitSerialId,
-        });
+            return;
+        }
+
+        if (rotateEmiter.isRotating())
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bxHeadShow,
+                serialId = unit.unitSerialId,
+            });
+        }
     }
 }

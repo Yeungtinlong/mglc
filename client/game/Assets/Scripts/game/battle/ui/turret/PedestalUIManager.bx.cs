@@ -6,8 +6,6 @@ using UnityEngine;
 /// </summary>
 public partial class PedestalUIManager
 {
-    public GameObject bxHeadObj;
-    
     /// <summary>
     /// 笔仙(思密达修士)头显示
     /// </summary>
@@ -51,7 +49,7 @@ public partial class PedestalUIManager
             }
             
             var headObj = Instantiate(prefabObj, turretObj.transform);
-            var firePosObj = turretObj.GetComponentInChildren<TurretFirePos>();
+            var firePosObj = turretObj.GetComponentInChildren<TurretBulletPos>();
             headObj.transform.position = firePosObj.transform.position;
             headObj.transform.localScale = Vector3.one / turretObj.transform.localScale.x;
             if (headObj.GetComponent<EffectUI>() == null)

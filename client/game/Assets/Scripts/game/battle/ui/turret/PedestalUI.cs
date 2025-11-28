@@ -157,11 +157,22 @@ public class PedestalUI : MonoBehaviour
             if (unit != null)
             {
                 var rotateEmiter = unit.skillObjList[0].emiter as RotateEmiter;
-                if (rotateEmiter.isRotating() &&
-                    (_ani.GetCurrentAnimatorStateInfo(0).IsName("idle") ||
-                     _ani.GetCurrentAnimatorStateInfo(0).IsName("idle_flipx")))
+                if (rotateEmiter.isRotating())
                 {
-                    playUnitSkillAni();
+                    if (_ani.GetCurrentAnimatorStateInfo(0).IsName("idle") ||
+                        _ani.GetCurrentAnimatorStateInfo(0).IsName("idle_flipx"))
+                    {
+                        playUnitSkillAni();    
+                    }
+                }
+                else
+                {
+                    if ((_ani.GetCurrentAnimatorStateInfo(0).IsName("idle") ||
+                        _ani.GetCurrentAnimatorStateInfo(0).IsName("idle_flipx")) && 
+                        pedestalItemData.bxHeadObj != null && pedestalItemData.bxHeadObj.activeSelf)
+                    {
+                        BattleUIManager.instance.pedestalUIManager.bxHeadHide(null, pedestalItemData);
+                    }
                 }
             }
         }
