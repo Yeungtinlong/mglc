@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="100,143" pivot="0.5,0.5" extention="Button" designImage="ui://jnq181g9lf1a1b" designImageOffsetX="-205" designImageOffsetY="-743">
-  <controller name="stateController" pages="0,pass,1,select,3,star3Pass,4,star3Select,2,unpass" selected="0">
+  <controller name="stateController" pages="0,pass,1,select,3,star3Pass,4,star3Select,2,unpass" selected="3">
     <remark page="0" value="通过"/>
     <remark page="1" value="选中"/>
     <remark page="2" value="3星通过"/>
@@ -41,13 +41,13 @@
     <image id="n31_ez21" name="n31" src="ez21y" fileName="textures/ic_mbhei.png" xy="15,55" alpha="0.4">
       <gearDisplay controller="stateController" pages="2"/>
     </image>
-    <component id="n39_lf1a" name="star1Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="-2,29" pivot="0.5,0.5">
+    <component id="n39_lf1a" name="star1Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="5,27" pivot="0.5,0.5">
       <gearDisplay controller="stateController" pages="0,1,3,4"/>
     </component>
-    <component id="n38_lf1a" name="star2Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="33,7" pivot="0.5,0.5" scale="1.4,1.4">
+    <component id="n38_lf1a" name="star2Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="34,19" pivot="0.5,0.5" scale="1.4,1.4">
       <gearDisplay controller="stateController" pages="0,1,3,4"/>
     </component>
-    <component id="n40_lf1a" name="star3Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="68,28" pivot="0.5,0.5">
+    <component id="n40_lf1a" name="star3Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="64,27" pivot="0.5,0.5">
       <gearDisplay controller="stateController" pages="0,1,3,4"/>
     </component>
     <component id="n28_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="62,44"/>
