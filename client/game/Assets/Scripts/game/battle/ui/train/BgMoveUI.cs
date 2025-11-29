@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BgMoveUI : MonoBehaviour
 {
-     [Tooltip("第一张背景图")]
+    [Tooltip("第一张背景图")]
     public GameObject bgImgObj1;
     [Tooltip("第二张背景图")]
     public GameObject bgImgObj2;
@@ -11,6 +11,9 @@ public class BgMoveUI : MonoBehaviour
         
     // 背景图的高度
     private float bgHeight;
+
+    // 初始X坐标
+    private float initPosX;
     
     // 最大DeltaTime值，防止跳帧时移动距离过大
     private const float MAX_DELTA_TIME = 0.05f; // 限制在50ms内
@@ -36,6 +39,7 @@ public class BgMoveUI : MonoBehaviour
             {
                 bgHeight = bgRenderer.bounds.size.y;
             }
+            initPosX = bgImgObj1.transform.position.x;
         }
     }
 
@@ -79,7 +83,7 @@ public class BgMoveUI : MonoBehaviour
             );
             
             // 将当前背景图放置在最高背景图的上方
-            bg.transform.position = new Vector3(0, highestY + bgHeight, 0);
+            bg.transform.position = new Vector3(initPosX, highestY + bgHeight, 0);
         }
     }
 }

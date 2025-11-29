@@ -22,8 +22,6 @@ public partial class TrainUIManager
             var windowComp = windowArr[i];
             windowObjList.Add(windowComp);
         }
-        
-        playWindowOpenAni();
     }
     
     /// <summary>

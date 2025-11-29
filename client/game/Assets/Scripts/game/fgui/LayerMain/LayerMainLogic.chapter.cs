@@ -216,11 +216,11 @@ public partial class LayerMainLogic
     {
         if (curChapterId > AdventureSystemUtils.nextChapterId)
         {
-            model.contentComp.goComp.goBtn.visible = false;
+            model.contentComp.goComp.visible = false;
         }
         else
         {
-            model.contentComp.goComp.goBtn.visible = true;
+            model.contentComp.goComp.visible = true;
         }
     }
     

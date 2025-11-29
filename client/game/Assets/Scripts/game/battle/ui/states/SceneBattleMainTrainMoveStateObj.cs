@@ -14,8 +14,19 @@ public class SceneBattleMainTrainMoveStateObj : BaseUIBattleStateObj
         
         BattleUIManager.instance.trainUIManager.setBattleCarriagePos();
         BattleUIManager.instance.cameraMoveUI.setCameraBattleUIPos();
-
+        BattleUIManager.instance.trainUIManager.playWheelStart();
+        
         // 设置英雄缩放比例
         BattleUIManager.instance.unitUIManager.setBattleHeroScaleRate();
+    }
+
+    public override void onExit()
+    {
+        base.onExit();
+        
+        BattleUIManager.instance.trainUIManager.playWindowOpenAni();
+        BattleUIManager.instance.trainUIManager.playLadderOpenAni();
+        BattleUIManager.instance.trainUIManager.playWheelStop();
+        BattleUIManager.instance.trainUIManager.stopWheelMoveEffect();
     }
 }

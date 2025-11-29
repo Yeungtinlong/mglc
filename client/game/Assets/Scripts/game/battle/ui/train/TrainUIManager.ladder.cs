@@ -22,8 +22,6 @@ public partial class TrainUIManager
             var ladderComp = ladderArr[i];
             ladderObjList.Add(ladderComp);
         }
-        
-        playLadderOpenAni();
     }
     
     /// <summary>
