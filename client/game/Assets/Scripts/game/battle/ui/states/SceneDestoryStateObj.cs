@@ -15,6 +15,7 @@ public class SceneDestoryStateObj : BaseUIBattleStateObj
         {
             type = Scene2MainUIType.mainUIShow
         });
+        MainC.audio.playMusic(ConstantUtils.bgmMusic, true);
     }
 
     public override void onUpdate(int dt)
