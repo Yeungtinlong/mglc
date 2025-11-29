@@ -50,6 +50,6 @@
     <group id="n111_lf1a" name="gFuncBtnRight" xy="632,119" size="102,380" advanced="true"/>
     <image id="n112_lf1a" name="n112" src="lf1a18" fileName="textures/icon_xxg.png" xy="645,1053" group="n114_lf1a" visible="false"/>
     <text id="n113_lf1a" name="starNumLb" xy="660,1137" pivot="0.5,0.5" size="48,35" group="n114_lf1a" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" ubb="true" text="999"/>
-    <group id="n114_lf1a" name="gStar" xy="645,1053" size="73,119" advanced="true"/>
+    <group id="n114_lf1a" name="gStar" xy="645,1053" size="73,119" visible="false" advanced="true"/>
   </displayList>
 </component>

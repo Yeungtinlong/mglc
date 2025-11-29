@@ -2,6 +2,6 @@
 <component size="161,51" designImageOffsetX="-137" designImageOffsetY="-54">
   <displayList>
     <component id="n41_kcus" name="resComp" src="kcusoy1omj" fileName="ItemResNew.xml" xy="0,0"/>
-    <component id="n40_kcus" name="addBtn" src="kcusoy1omi" fileName="ItemResNewAddBtn.xml" xy="20,19"/>
+    <component id="n40_kcus" name="addBtn" src="kcusoy1omi" fileName="ItemResNewAddBtn.xml" xy="20,14"/>
   </displayList>
 </component>
