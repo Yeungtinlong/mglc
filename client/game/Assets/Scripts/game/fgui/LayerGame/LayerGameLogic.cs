@@ -15,7 +15,8 @@ public partial class LayerGameLogic : BaseLogic
         
         UIConfig.lockOffsetTop = true;
         UINavigationLogic.show();
-
+        TopLoadingLogic.show();
+        
         BattleManager.instance.init();
         
         UserSystemUtils.updateAchievementPro(AchievementType.login);

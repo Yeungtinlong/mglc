@@ -121,6 +121,7 @@ public class GFGUIControl : FGUIControl
 		ItemFuncBtn.KEYS.registFGUI();
 		ItemResEnergyAdd.KEYS.registFGUI();
 		ItemStar.KEYS.registFGUI();
+		ItemNullBtn.KEYS.registFGUI();
 
 		// auto add pkg LayerHero
 		LayerHero.KEYS.registFGUI();

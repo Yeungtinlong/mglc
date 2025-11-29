@@ -1,3 +1,5 @@
+using System;
+
 public partial class LayerMainData : IShowData
 {
 
@@ -58,6 +60,7 @@ public partial class LayerMainLogic : BaseLogic
         
         // 章节
         refreshChapterUI();
+        
         playEntryChapterAni();
     }
 
@@ -75,6 +78,30 @@ public partial class LayerMainLogic : BaseLogic
         DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
         {
             type = UI2SceneType.startBattle
+        });
+    }
+
+    /// <summary>
+    /// 进入战斗场景
+    /// </summary>
+    public void enterGameUIWithLoading(Action beforeCb = null)
+    {
+        TopLoadingLogic.playLoading(() =>
+        {
+            beforeCb?.Invoke();
+            enterGameUI();  
+        });
+    }
+
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void exitBattle()
+    {
+        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+        {
+            type = UI2BattleType.alterHelperState,
+            helperState = EnumSysBattleState.destory
         });
     }
 }

@@ -23,7 +23,8 @@ public class BattleInitStateObj : BaseBattleStateObj
                 DYBattleData.shareData().unlockTurretMap[arr[1]] = true;
             }
         }
-        
+
+        level = AdventureSystemUtils.curLevelId;
         DYBattleData dyBattleData = targetObject.dyData();
         dyBattleData.battleTime = 0;
         dyBattleData.isSpeed = false;
@@ -34,12 +35,11 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.maxMonsterNum = AdventureSystemUtils.getMaxMonsterNum();
         dyBattleData.warnMonsterNum = (int)(dyBattleData.maxMonsterNum * GConstant.Threshold / 100F);
         dyBattleData.killMonsterNum = 0;
-        dyBattleData.totalMonsterNum = AdventureSystemUtils.getLevelTotalMonsterNum(AdventureSystemUtils.curLevelId);
+        dyBattleData.totalMonsterNum = AdventureSystemUtils.getLevelTotalMonsterNum(level);
         dyBattleData.newMonsterId = 0;
         dyBattleData.cardData = new BattleCardData();
-        dyBattleData.level = AdventureSystemUtils.curLevelId;
+        dyBattleData.level = level;
         dyBattleData.battleResult = 0;
-        dyBattleData.level = AdventureSystemUtils.curLevelId;
         dyBattleData.reliveCount = 0;
         dyBattleData.reliveTime = 0;
         dyBattleData.expData = new BattleExpData();

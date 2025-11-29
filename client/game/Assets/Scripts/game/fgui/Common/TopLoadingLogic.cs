@@ -18,6 +18,11 @@ public partial class TopLoadingLogic : BaseLogic
 
     public static Transition showAni;
     public static Transition hideAni;
+
+    public static ItemNullBtn maskComp;
+    
+    // 是否加载中
+    public static bool isLoading => maskComp.visible;
     
     public override void onShow()
     {
@@ -25,6 +30,8 @@ public partial class TopLoadingLogic : BaseLogic
         rightEffectObj = model.rightEffectComp;
         showAni = model.showAni;
         hideAni = model.hideAni;
+
+        maskComp = model.maskComp;
         
         initEffect();
     }
@@ -50,6 +57,14 @@ public partial class TopLoadingLogic : BaseLogic
             leftObj.SetActive(false);
             rightObj.SetActive(false);
             
+            GoWrapper wrapper = new GoWrapper(leftObj);
+            wrapper.supportStencil = true;
+            leftEffectObj.effectObj.SetNativeObject(wrapper);
+            
+            GoWrapper rightwrapper = new GoWrapper(rightObj);
+            rightwrapper.supportStencil = true;
+            rightEffectObj.effectObj.SetNativeObject(rightwrapper);
+            
             overCb?.Invoke();
         });
     }
@@ -57,24 +72,21 @@ public partial class TopLoadingLogic : BaseLogic
     /// <summary>
     /// 显示特效
     /// </summary>
-    public static void playLoading()
+    public static void playLoading(Action overCb = null)
     {
+        maskComp.visible = true;
         Action func = () =>
         {
+            leftObj.SetActive(true);
+            rightObj.SetActive(true);
+            
             leftEffectObj.visible = true;
             rightEffectObj.visible = true;
         
-            leftObj.SetActive(true);
-            GoWrapper wrapper = new GoWrapper(leftObj);
-            wrapper.supportStencil = true;
-            leftEffectObj.effectObj.SetNativeObject(wrapper);
-        
-            rightObj.SetActive(true);
-            GoWrapper rightwrapper = new GoWrapper(rightObj);
-            rightwrapper.supportStencil = true;
-            rightEffectObj.effectObj.SetNativeObject(rightwrapper);
-        
-            showAni.Play();
+            showAni.Play(() =>
+            {
+                overCb?.Invoke();
+            });
         };
         
         if (leftObj == null || rightObj == null)
@@ -101,6 +113,7 @@ public partial class TopLoadingLogic : BaseLogic
             rightObj.SetActive(false);
             leftEffectObj.visible = false;
             rightEffectObj.visible = false;
+            maskComp.visible = false;
         });
     }
 }

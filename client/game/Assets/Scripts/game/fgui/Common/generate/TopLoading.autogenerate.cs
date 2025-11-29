@@ -28,6 +28,7 @@ public class TopLoading : BaseModel
 
     public ItemEffectObj leftEffectComp;
     public ItemEffectObj rightEffectComp;
+    public ItemNullBtn maskComp;
     public Transition showAni;
     public Transition hideAni;
     public TopLoading(string subName) : base(subName)
@@ -44,6 +45,7 @@ public class TopLoading : BaseModel
             {
                 leftEffectComp = (ItemEffectObj)GetChildAt(0);
                 rightEffectComp = (ItemEffectObj)GetChildAt(1);
+                maskComp = (ItemNullBtn)GetChildAt(2);
                 showAni = GetTransitionAt(0);
                 hideAni = GetTransitionAt(1);
             }

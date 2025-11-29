@@ -68,9 +68,12 @@ public partial class UguiUIBattle : MonoBehaviour
     {
         skillListView.SetListItemCount(0, false);
         skillListView.RefreshAllShownItem();
-        
-        skillHeroList.clear();
-        skillHeroList = null;
+
+        if (skillHeroList != null)
+        {
+            skillHeroList.clear();
+            skillHeroList = null;
+        }
 
         foreach (var itemSkill in skillMap)
         {

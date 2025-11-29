@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1667" opaque="false">
   <displayList>
-    <component id="n0_lf1a" name="leftEffectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" xy="0,833"/>
-    <component id="n1_lf1a" name="rightEffectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" xy="750,833" scale="-1,1"/>
+    <component id="n0_lf1a" name="leftEffectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" xy="0,833">
+      <relation target="" sidePair="middle-middle"/>
+    </component>
+    <component id="n1_lf1a" name="rightEffectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" xy="750,833" scale="-1,1">
+      <relation target="" sidePair="middle-middle"/>
+    </component>
+    <component id="n3_lf1a" name="maskComp" src="s66zoy1oka" fileName="ItemNullBtn.xml" xy="0,0" size="750,1667">
+      <relation target="" sidePair="width-width,height-height"/>
+    </component>
   </displayList>
   <transition name="showAni">
     <item time="0" type="XY" target="n0_lf1a" tween="true" startValue="-750,833" endValue="0,-" duration="12" ease="Linear"/>
