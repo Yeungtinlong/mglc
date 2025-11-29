@@ -53,7 +53,6 @@ public partial class DYBattleData : BaseDynamicData
     public float initStationPosY;
     
     // ui相关
-    // 
     public bool isUIBattleStart;
 
     // 怒气值

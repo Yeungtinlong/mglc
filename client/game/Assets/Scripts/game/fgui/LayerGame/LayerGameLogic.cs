@@ -7,8 +7,12 @@ public partial class LayerGameData : IShowData
 }
 public partial class LayerGameLogic : BaseLogic
 {
+    public static LayerGameLogic logic;
+    
     public override void onShow()
     {
+        logic = this;
+        
         UIConfig.lockOffsetTop = true;
         UINavigationLogic.show();
 
@@ -39,12 +43,21 @@ public partial class LayerGameLogic : BaseLogic
         });
     }
 
+    public void hideBg()
+    {
+        model.bgGra.visible = false;
+    }
+
+    public void showBg()
+    {
+        model.bgGra.visible = true;
+    }
+    
     /// <summary>
     /// 战斗开始
     /// </summary>
     public void battleStart()
     {
-        model.bgGra.visible = false;
         LayerMainLogic.logic.model.visible = false;
         UINavigationLogic.logic.hideNav();
     }
@@ -54,29 +67,9 @@ public partial class LayerGameLogic : BaseLogic
     /// </summary>
     public void battleExit()
     {
-        model.bgGra.visible = true;
         LayerMainLogic.logic.model.visible = true;
+        LayerMainLogic.logic.enterGameUI();
         UINavigationLogic.logic.showNav();
-    }
-    
-    /// <summary>
-    /// 关卡模式战斗开始
-    /// </summary>
-    /// <param name="evt"></param>
-    [BindSysEvent]
-    public void onLevelBattleStart(EventBattleLevelStartData evt)
-    {
-        battleStart();
-    }
-    
-    /// <summary>
-    /// 关卡模式战斗退出
-    /// </summary>
-    /// <param name="evt"></param>
-    [BindSysEvent]
-    public void onLevelBattleExit(EventBattleLevelExitData evt)
-    {
-        battleExit();
     }
 
     /// <summary>

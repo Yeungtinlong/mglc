@@ -227,6 +227,15 @@ public partial class UguiUIBattle : MonoBehaviour
     }
     
     /// <summary>
+    /// 显示或隐藏战斗UI 
+    /// </summary>
+    /// <param name="isShow"></param>
+    public void showOrHideBattleUI(bool isShow)
+    {
+        gameObject.SetActive(isShow);    
+    }
+    
+    /// <summary>
     /// 销毁战斗
     /// </summary>
     public void destoryBattle()

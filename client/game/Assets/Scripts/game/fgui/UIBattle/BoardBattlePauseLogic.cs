@@ -29,6 +29,7 @@ public partial class BoardBattlePauseLogic : BaseLogic
         // 回到主界面
         model.mainBtn.onClick.Set(() =>
         {
+            DYBattleData.shareData().exit = true;
             UIBattleNewLogic.logic.exitBattle();
             dispose();
         });

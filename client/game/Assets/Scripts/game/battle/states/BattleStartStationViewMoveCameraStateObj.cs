@@ -23,7 +23,6 @@ public class BattleStartStationViewMoveCameraStateObj : BaseBattleStateObj
             cameraMoveTime -= dt;
             if (cameraMoveTime <= 0)
             {
-                targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
             }    
         }
     }

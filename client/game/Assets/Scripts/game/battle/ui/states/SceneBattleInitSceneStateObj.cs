@@ -18,10 +18,13 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
                 type = Scene2UIType.hideBattleLoading,
             });
             
+            // 刚进游戏时切换场景加载中隐藏
+            GFGUIUtils.hideTransformScene();
+            
             BattleManager.instance.scene2BattleAction.Invoke(new Scene2BattleParam()
             {
                 type = Scene2BattleType.helperState,
-                helperState = EnumSysBattleState.beginBattle,
+                helperState = EnumSysBattleState.main,
             });
         });
     }

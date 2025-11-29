@@ -27,7 +27,24 @@ public class CameraWidthFitter : MonoBehaviour
         lastWidth = Screen.width; 
         lastHeight = Screen.height;
         if (camera.aspect <= 0f) return;
+        camera.orthographicSize = getMainOrthographicSize();
+    }
+
+    /// <summary>
+    /// 获取主界面视口大小
+    /// </summary>
+    public float getMainOrthographicSize()
+    {
         float targetWorldWidth = designWidthPx / pixelsPerUnit;
-        camera.orthographicSize = targetWorldWidth / (2f * camera.aspect) * ConstantUtils.cameraBattleRate;
+        return targetWorldWidth / (2f * camera.aspect) * ConstantUtils.cameraMainRate;
+    }
+    
+    /// <summary>
+    /// 获取战斗视口大小
+    /// </summary>
+    public float getBattleOrthographicSize()
+    {
+        float targetWorldWidth = designWidthPx / pixelsPerUnit;
+        return targetWorldWidth / (2f * camera.aspect) * ConstantUtils.cameraBattleRate;
     }
 }

@@ -477,45 +477,44 @@ public class GGameControl : GameControl
 
     private void doStartGame()
     {
-        // long permissionLevel = UserSystemUtils.getIntVal("permissionLevel");
-        // if (!ShineSetting.isRelease || permissionLevel >= 1)
-#if SHINE_SDK_WECHATMINI && !UNITY_EDITOR
-        var accountInfo = WX.GetAccountInfoSync();
-        var envVersion = accountInfo.miniProgram.envVersion;
-        var isDebug = envVersion == "develop";//开发版
-        if(isDebug)
-#endif
-        {
 #if UNITY_EDITOR
-            DebugPanelLogic.show();
+        DebugPanelLogic.show();
 #endif
-        }
 
-        GFGUIUtils.showWithTransform((action =>
+        Action overCb = () =>
         {
-            GameC.scene.openScene(new BattleScene(), () =>
+            GFGUIUtils.showWithTransform((action =>
             {
-                try
+                GameC.scene.openScene(new BattleScene(), () =>
                 {
-                    action?.Invoke();
-                }
-                catch (Exception e)
-                {
-                    Ctrl.errorLog("action:" + e.Message);
-                }
+                    try
+                    {
+                        action?.Invoke();
+                    }
+                    catch (Exception e)
+                    {
+                        Ctrl.errorLog("action:" + e.Message);
+                    }
 
-                try
-                {
-                    MainLayer.dispose();
-                }
-                catch (Exception e)
-                {
-                    Ctrl.errorLog("hide:" + e);
-                }
-            });
-        }));
+                    try
+                    {
+                        MainLayer.dispose();
+                    }
+                    catch (Exception e)
+                    {
+                        Ctrl.errorLog("hide:" + e);
+                    }
+                });
+            }));
+        };
+        
+        // 预加载关卡场景
+        AdventureSystemUtils.scenePreload(0, () =>
+        {
+            MainLayer.updatInfo("正在初始化关卡数据");
+            overCb.Invoke();
+        });
     }
-
 
     /// <summary>
     /// 是否显示跳转礼包

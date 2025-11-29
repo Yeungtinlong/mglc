@@ -39,6 +39,16 @@ public partial class UINavigationLogic : BaseLogic
         
         var selectIndex = UserSystemUtils.navSelectIndex;
         
+        // 大背景
+        if (selectIndex == EnumNavType.battle)
+        {
+            LayerGameLogic.logic.hideBg();
+        }
+        else
+        {
+            LayerGameLogic.logic.showBg();    
+        }
+        
         // 商店界面
         if (selectIndex == EnumNavType.shop)
         {

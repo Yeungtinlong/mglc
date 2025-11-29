@@ -13,9 +13,6 @@ public partial class UIBattleNewLogic : BaseLogic
         
         showorHideLoading(true);
         
-        // 开始战斗
-        EventBattleLevelStartData.create().dispatch(() => {});
-        
         // 战斗场景2UI
         DYBattleData.shareData().scene2UIAction = handleScene2UI;
         

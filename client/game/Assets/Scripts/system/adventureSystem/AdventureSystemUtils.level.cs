@@ -160,4 +160,54 @@ public static partial class AdventureSystemUtils
         
         initLevelRewardRedPoint();
     }
+    
+    /// <summary>
+    /// 获取战斗资源
+    /// </summary>
+    /// <returns></returns>
+    public static SSet<string> getBattleRes(int level = 0)
+    {
+        if (level == 0)
+        {
+            level = curLevelId;
+        }
+        var resSet = new SSet<string>();
+        var levelConfig = GLevelConfig.getG(level);
+        // 英雄
+        {
+            var heroList = UserSystemUtils.getHeroPosList();
+            foreach (var heroItemData in heroList)
+            {
+                var heroConfig = GHeroConfig.getG(heroItemData.id);
+                var modelConfig = GModelConfig.getG(heroConfig.model);
+                resSet.add(modelConfig.model);
+            }    
+        }
+        
+        // 战斗场景
+        resSet.add(levelConfig.map);
+        
+        // 怪物
+        var monsterIdList = getMonsterIdList(level);
+        foreach (var monsterId in monsterIdList)
+        {
+            var monsterConfig = GMonsterConfig.getG(monsterId);
+            var modelConfig = GModelConfig.getG(monsterConfig.model);
+            resSet.add(modelConfig.model);
+        }
+        return resSet;
+    }
+    
+    /// <summary>
+    /// 预加载场景资源
+    /// </summary>
+    /// <param name="level"></param>
+    public static void scenePreload(int level = 0, Action overCb = null)
+    {
+        var resSet = getBattleRes(level);
+        AssetControl.loadSetVersionAsset(resSet, (b, s, arg3) =>
+        {
+            overCb?.Invoke();
+        });
+    }
 }

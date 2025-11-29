@@ -10,6 +10,11 @@ public class SceneDestoryStateObj : BaseUIBattleStateObj
         targetObject.uguiUIBattle.uiCanClick(false);
         
         targetObject.destroyBattle();
+        
+        DYBattleData.shareData().scene2MainUIAction?.Invoke(new Scene2MainUIParam()
+        {
+            type = Scene2MainUIType.mainUIShow
+        });
     }
 
     public override void onUpdate(int dt)

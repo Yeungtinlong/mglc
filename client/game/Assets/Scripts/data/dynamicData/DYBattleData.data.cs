@@ -56,6 +56,15 @@ public class EnumSysBattleState
     
     // 复活
     public const int relive = 17;
+    
+    // 主界面
+    public const int main = 18;
+    
+    // 主界面隐藏
+    public const int mainUIHide = 19;
+    
+    // 主界面火车移动
+    public const int mainTrainMove = 20;
 }
 
 

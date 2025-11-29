@@ -62,5 +62,17 @@ public partial class BattleUIManager
         {
             _stateHelper.alterState(EnumBattleState.relive);
         }
+        else if (sysState == EnumSysBattleState.main) // 主界面
+        {
+            _stateHelper.alterState(EnumBattleState.main);
+        }
+        else if (sysState == EnumSysBattleState.mainUIHide) // 战斗开始主界面隐藏
+        {
+            _stateHelper.alterState(EnumBattleState.mainUIHide);
+        }
+        else if (sysState == EnumSysBattleState.mainTrainMove) // 战斗开始主界面火车移动
+        {
+            _stateHelper.alterState(EnumBattleState.mainTrainMove);
+        }
     }
 }

@@ -13,11 +13,7 @@ public class BattleBeginStateObj : BaseBattleStateObj
         showLog("[系统战斗状态] 准备开始战斗 ", targetObject.dyData().serialID);
         targetObject.dyData().beginBattleTime = 0;
         
-        var battleData = DYBattleData.shareData();
-        var platformList = GLevelPlatformConfigEx.levelPlatformMap[battleData.level];
-        BattleManager.instance.monsterSpawnManager.initMonsterSpawnData(platformList);
-        
-        targetObject.stateHelper.alterState(EnumSysBattleState.startStationView);
+        targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 
     public override void doUpdate(int dt)

@@ -36,6 +36,9 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
             addStateObject(EnumSysBattleState.startStationView, new BattleStartStationViewStateObj(null));
             addStateObject(EnumSysBattleState.startStationViewCameraMove, new BattleStartStationViewMoveCameraStateObj(null));
             addStateObject(EnumSysBattleState.relive, new BattleReliveStateObj(null));
+            addStateObject(EnumSysBattleState.main, new BattleMainStateObj(null));
+            addStateObject(EnumSysBattleState.mainUIHide, new BattleMainUIHideStateObj(null));
+            addStateObject(EnumSysBattleState.mainTrainMove, new BattleMainTrainMoveStateObj(null));
         }
     }
 
@@ -55,5 +58,14 @@ public class BattleStateHelper : ASingleQueueStateHelper<BattleHandle>
     public bool isStartStationView()
     {
         return curState == EnumSysBattleState.startStationView;
+    }
+
+    /// <summary>
+    /// 是否主界面
+    /// </summary>
+    /// <returns></returns>
+    public bool isMain()
+    {
+        return curState == EnumSysBattleState.main;
     }
 }
