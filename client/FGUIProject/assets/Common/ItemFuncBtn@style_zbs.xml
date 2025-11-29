@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="101,116" pivot="0.5,0.5" extention="Button">
-  <displayList>
-    <image id="n95_lf1a" name="n95" src="rdoxoy1okt" fileName="textures/ic_tzs.png" xy="0,3" size="95,95" aspect="true"/>
-    <text id="n96_lf1a" name="title" xy="9,82" pivot="0.5,0.5" size="76,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="争霸赛"/>
-    <component id="n97_lf1a" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="59,0"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
-</component>

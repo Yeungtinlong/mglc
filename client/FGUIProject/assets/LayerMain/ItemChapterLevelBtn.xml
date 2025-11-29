@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="100,122" pivot="0.5,0.5" extention="Button" designImage="ui://qqeb7ivjlf1aoy1onq" designImageOffsetX="-229" designImageOffsetY="-863">
+<component size="100,143" pivot="0.5,0.5" extention="Button" designImage="ui://jnq181g9lf1a1b" designImageOffsetX="-205" designImageOffsetY="-743">
   <controller name="stateController" pages="0,pass,1,select,3,star3Pass,4,star3Select,2,unpass" selected="4">
     <remark page="0" value="通过"/>
     <remark page="1" value="选中"/>
     <remark page="4" value="未通过"/>
   </controller>
   <displayList>
-    <image id="n24_rdox" name="n24" src="rdox5" fileName="textures/ic_mb1.png" xy="8,43" scale="0.86,0.86">
+    <image id="n24_rdox" name="n24" src="rdox5" fileName="textures/ic_mb1.png" xy="0,43">
       <gearDisplay controller="stateController" pages="0"/>
     </image>
-    <image id="n25_rdox" name="n25" src="rdox6" fileName="textures/ic_mb2.png" xy="8,43" scale="0.86,0.86">
+    <image id="n25_rdox" name="n25" src="rdox6" fileName="textures/ic_mb2.png" xy="0,43">
       <gearDisplay controller="stateController" pages="1"/>
     </image>
-    <image id="n32_ez21" name="n32" src="ez21x" fileName="textures/ic_mb3.png" xy="8,43" scale="0.86,0.86">
+    <image id="n32_ez21" name="n32" src="ez21x" fileName="textures/ic_mb3.png" xy="0,43">
       <gearDisplay controller="stateController" pages="3"/>
     </image>
-    <image id="n33_ez21" name="n33" src="ez21w" fileName="textures/ic_mb4.png" xy="8,43" scale="0.86,0.86">
+    <image id="n33_ez21" name="n33" src="ez21w" fileName="textures/ic_mb4.png" xy="0,43">
       <gearDisplay controller="stateController" pages="4"/>
     </image>
-    <image id="n37_ez21" name="n37" src="rdox5" fileName="textures/ic_mb1.png" xy="8,43" scale="0.86,0.86">
+    <image id="n37_ez21" name="n37" src="rdox5" fileName="textures/ic_mb1.png" xy="0,43">
       <gearDisplay controller="stateController" pages="2"/>
     </image>
     <text id="n29_ez21" name="level1Lb" xy="38,65" pivot="0.5,0.5" size="25,49" font="ui://qqeb7ivjta6eeaaa33" fontSize="36" color="#1c333f" align="center" strokeColor="#496374" strokeSize="2" text="3">
@@ -36,19 +36,19 @@
     <text id="n36_ez21" name="level5Lb" xy="36,63" pivot="0.5,0.5" size="28,54" font="ui://qqeb7ivjta6eeaaa33" fontSize="40" color="#496374" align="center" strokeColor="#a7bfcc" strokeSize="2" text="3">
       <gearDisplay controller="stateController" pages="2"/>
     </text>
-    <image id="n31_ez21" name="n31" src="ez21y" fileName="textures/ic_mbhei.png" xy="20,53" scale="0.86,0.86" alpha="0.4">
+    <image id="n31_ez21" name="n31" src="ez21y" fileName="textures/ic_mbhei.png" xy="15,55" alpha="0.4">
       <gearDisplay controller="stateController" pages="2"/>
     </image>
-    <component id="n39_lf1a" name="star1Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="-1,29" pivot="0.5,0.5" scale="0.8,0.8">
+    <component id="n39_lf1a" name="star1Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="-2,29" pivot="0.5,0.5">
       <gearDisplay controller="stateController" pages="0,1,3,4"/>
     </component>
-    <component id="n38_lf1a" name="star2Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="34,7" pivot="0.5,0.5" scale="1.2,1.2">
+    <component id="n38_lf1a" name="star2Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="33,7" pivot="0.5,0.5" scale="1.4,1.4">
       <gearDisplay controller="stateController" pages="0,1,3,4"/>
     </component>
-    <component id="n40_lf1a" name="star3Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="68,29" pivot="0.5,0.5" scale="0.8,0.8">
+    <component id="n40_lf1a" name="star3Comp" src="rdoxoy1ol5" fileName="ItemStar.xml" pkg="qqeb7ivj" xy="68,28" pivot="0.5,0.5">
       <gearDisplay controller="stateController" pages="0,1,3,4"/>
     </component>
-    <component id="n28_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="56,36"/>
+    <component id="n28_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="62,44"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

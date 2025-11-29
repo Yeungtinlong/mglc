@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="197,36">
+<component size="207,36">
   <displayList>
     <image id="n79_lf1a" name="n79" src="lf1aoy1on5" fileName="textures/T_zhan.png" xy="0,0"/>
-    <text id="n80_lf1a" name="powerLb" xy="65,3" size="166,37" scale="0.8,0.8" font="ui://qqeb7ivjlf1aoy1on8" fontSize="3" text="561432"/>
+    <text id="n80_lf1a" name="powerLb" xy="75,3" size="166,37" scale="0.8,0.8" font="ui://qqeb7ivjlf1aoy1on8" fontSize="3" text="561432"/>
   </displayList>
   <relation target="n80_lf1a" sidePair="rightext-right"/>
 </component>

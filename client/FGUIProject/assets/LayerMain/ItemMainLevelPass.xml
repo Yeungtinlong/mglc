@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="103,89" pivot="0.5,0.5" extention="Button" designImage="ui://qqeb7ivjlf1aoy1onq" designImageOffsetY="-939">
+<component size="105,100" pivot="0.5,0.5" extention="Button" designImage="ui://jnq181g9lf1a1b" designImageOffsetX="-160" designImageOffsetY="-890">
   <controller name="stateController" pages="0,none,1,pass" selected="0">
     <remark page="1" value="通过"/>
   </controller>
   <displayList>
-    <image id="n36_rdox" name="n36" src="rdox8" fileName="textures/ic_mbh.png" xy="1,2" scale="0.8,0.8">
+    <image id="n36_rdox" name="n36" src="rdox8" fileName="textures/ic_mbh.png" xy="4,5" scale="0.9,0.9">
       <gearDisplay controller="stateController" pages="0"/>
     </image>
-    <image id="n33_rdox" name="n33" src="rdox9" fileName="textures/ic_mbk.png" xy="1,2" scale="0.8,0.8">
+    <image id="n33_rdox" name="n33" src="rdox9" fileName="textures/ic_mbk.png" xy="8,5" scale="0.9,0.9">
       <gearDisplay controller="stateController" pages="1"/>
     </image>
-    <text id="n35_rdox" name="descLb" xy="3,61" pivot="0.5,0.5" size="72,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#e4e9e8" align="center" strokeColor="#000000" strokeSize="2" text="1星通关"/>
-    <component id="n37_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="61,-2"/>
+    <text id="n35_rdox" name="descLb" xy="3,70" pivot="0.5,0.5" size="87,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#e4e9e8" align="center" strokeColor="#000000" strokeSize="2" text="1星通关"/>
+    <component id="n37_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="72,1"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

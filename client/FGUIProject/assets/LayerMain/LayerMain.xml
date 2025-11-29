@@ -4,5 +4,6 @@
     <component id="n8_rdox" name="contentComp" src="rdoxn" fileName="ItemMainContent.xml" xy="0,-1">
       <relation target="" sidePair="middle-middle"/>
     </component>
+    <graph id="n11_lf1a" name="n11" xy="0,-99" size="750,98" type="rect" lineSize="0" lineColor="#ff232523" fillColor="#ff232423"/>
   </displayList>
 </component>

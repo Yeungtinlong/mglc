@@ -115,9 +115,9 @@ public class GFGUIControl : FGUIControl
 		ItemShareBtn.KEYS.registFGUI();
 		ItemReward.KEYS.registFGUI();
 		ItemHead.KEYS.registFGUI();
-		ItemFuncBtn.KEYS.registFGUI();
 		ItemPower.KEYS.registFGUI();
 		ItemRes1.KEYS.registFGUI();
+		ItemFuncBtn.KEYS.registFGUI();
 		ItemResEnergyAdd.KEYS.registFGUI();
 		ItemStar.KEYS.registFGUI();
 

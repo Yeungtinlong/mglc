@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="38,63" pivot="0.5,0.5" extention="Button">
-  <controller name="dirController" exported="true" pages="0,left,1,right" selected="0"/>
+<component size="48,80" pivot="0.5,0.5" extention="Button">
+  <controller name="dirController" exported="true" pages="0,left,1,right" selected="1"/>
   <displayList>
-    <image id="n22_rdox" name="arrowImg" src="rdoxoy1ol1" fileName="textures/icon_fanye.png" pkg="qqeb7ivj" xy="0,0" size="38,63">
-      <gearXY controller="dirController" pages="1" values="35,0" default="0,0"/>
-      <gearSize controller="dirController" pages="0,1" values="38,63,1,1|38,63,-1,1"/>
+    <image id="n22_rdox" name="arrowImg" src="rdoxoy1ol1" fileName="textures/icon_fanye.png" pkg="qqeb7ivj" xy="0,0" pivot="0.5,0.5" scale="-1,1">
+      <gearXY controller="dirController" pages="1" values="0,0" default="0,0"/>
+      <gearSize controller="dirController" pages="0,1" values="48,80,1,1|48,80,-1,1"/>
     </image>
-    <component id="n23_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="-29,-17">
-      <gearXY controller="dirController" pages="0,1" values="-29,-17|22,-15"/>
+    <component id="n23_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="33,-6">
+      <gearXY controller="dirController" pages="0,1" values="-16,-6|33,-6"/>
     </component>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>

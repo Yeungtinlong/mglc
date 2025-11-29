@@ -38,6 +38,11 @@
     <image id="lf1a16" name="bg_chepd.png" path="/textures/"/>
     <component id="lf1a17" name="ItemMainGo.xml" path="/"/>
     <image id="lf1a18" name="icon_xxg.png" path="/textures/" exported="true"/>
+    <image id="lf1a19" name="icon_ks.png" path="/textures/"/>
+    <image id="lf1a1a" name="icon_yx.png" path="/textures/"/>
+    <image id="lf1a1b" name="新界面-11.28.png" path="/textures/"/>
+    <image id="lf1a1c" name="bg_yinyshang.png" path="/textures/" scale="9grid" scale9grid="0,0,72,10"/>
+    <image id="lf1a1d" name="bg_yinyxia.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
