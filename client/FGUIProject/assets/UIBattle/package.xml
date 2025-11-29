@@ -130,6 +130,7 @@
     <image id="dyml3c" name="三选一-1334.png" path="/textures/"/>
     <component id="obox3d" name="ItemCardChangeAd1Btn.xml" path="/"/>
     <component id="obox3e" name="ItemBattleLoading.xml" path="/"/>
+    <image id="k85r3f" name="复活界面1334-字号.jpg" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" designImage="ui://6xofei9fkib42t">
+<component size="750,1334" designImage="ui://6xofei9fk85r3f">
   <displayList>
-    <image id="n0_kib4" name="n0" src="kib42u" fileName="textures/bg_fuhuo.png" xy="102,92" group="n16_ez21"/>
-    <text id="n1_kib4" name="titleLb" xy="327,336" size="112,72" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="54" color="#ffedc1" align="center" strokeColor="#000000" strokeSize="3" text="复活"/>
-    <image id="n2_kib4" name="n2" src="keruj" fileName="textures/bg_zuobiaotiao2.png" xy="129,466" group="n16_ez21" scale="0.9,0.9"/>
-    <image id="n3_kib4" name="proImg" src="kerui" fileName="textures/bg_zuobiaotiao1.png" xy="137,476" group="n16_ez21" scale="0.9,0.9" fillMethod="hz"/>
-    <image id="n14_ez21" name="pro2Img" src="kerui" fileName="textures/bg_zuobiaotiao1.png" xy="137,496" size="0,9" group="n16_ez21" visible="false" fillMethod="hz"/>
-    <image id="n4_kib4" name="n4" src="keruk" fileName="textures/icon_zuobiao.png" xy="124,442" group="n16_ez21">
+    <image id="n0_kib4" name="n0" src="kib42u" fileName="textures/bg_fuhuo.png" xy="182,101" group="n16_ez21"/>
+    <text id="n1_kib4" name="titleLb" xy="291,338" size="112,72" group="n16_ez21" visible="false" font="ui://qqeb7ivjta6eeaaa33" fontSize="54" color="#ffedc1" align="center" strokeColor="#000000" strokeSize="3" text="复活"/>
+    <image id="n2_kib4" name="n2" src="keruj" fileName="textures/bg_zuobiaotiao2.png" xy="121,458" group="n16_ez21" scale="0.9,0.9"/>
+    <image id="n3_kib4" name="proImg" src="kerui" fileName="textures/bg_zuobiaotiao1.png" xy="129,468" group="n16_ez21" scale="0.9,0.9" fillMethod="hz"/>
+    <image id="n14_ez21" name="pro2Img" src="kerui" fileName="textures/bg_zuobiaotiao1.png" xy="129,488" size="0,9" group="n16_ez21" visible="false" fillMethod="hz"/>
+    <image id="n4_kib4" name="n4" src="keruk" fileName="textures/icon_zuobiao.png" xy="111,441" group="n16_ez21">
       <relation target="n14_ez21" sidePair="left-right"/>
     </image>
-    <text id="n5_kib4" name="timeLb" xy="228,508" size="307,45" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#d3b236" align="center" ubb="true" text="只差[color=#39d71f]33[/color]秒，就通关了"/>
-    <image id="n6_kib4" name="n6" src="kib42v" fileName="textures/icon_miaosha.png" xy="140,642" group="n16_ez21"/>
-    <image id="n7_kib4" name="n7" src="kib42w" fileName="textures/icon_shuaguai.png" xy="429,642" group="n16_ez21"/>
-    <text id="n8_kib4" name="msDescLb" xy="154,844" pivot="0.5,0.5" size="165,33" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="秒杀一半的怪物"/>
-    <text id="n9_kib4" name="ztsgDescLb" xy="450,844" pivot="0.5,0.5" size="146,33" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="刷怪暂停10秒"/>
-    <component id="n10_kib4" name="reliveBtn" src="kib42x" fileName="ItemBattleReliveBtn.xml" xy="274,1006" group="n16_ez21"/>
-    <component id="n15_ez21" name="thxBtn" src="ez21oy1omu" fileName="NoThxBtn.xml" pkg="qqeb7ivj" xy="281,1127" group="n16_ez21"/>
-    <group id="n16_ez21" name="gContent" xy="102,92" size="602,1095" advanced="true">
+    <text id="n5_kib4" name="timeLb" xy="217,505" pivot="0.5,0.5" size="315,46" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="34" color="#ffffff" align="center" ubb="true" text="只差[color=#39d71f]33%[/color]，就通关了"/>
+    <image id="n6_kib4" name="n6" src="kib42v" fileName="textures/icon_miaosha.png" xy="133,577" group="n16_ez21"/>
+    <image id="n7_kib4" name="n7" src="kib42w" fileName="textures/icon_shuaguai.png" xy="422,577" group="n16_ez21"/>
+    <text id="n8_kib4" name="msDescLb" xy="147,777" pivot="0.5,0.5" size="165,33" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="秒杀一半的怪物"/>
+    <text id="n9_kib4" name="ztsgDescLb" xy="447,775" pivot="0.5,0.5" size="146,33" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="刷怪暂停10秒"/>
+    <component id="n10_kib4" name="reliveBtn" src="kib42x" fileName="ItemBattleReliveBtn.xml" xy="265,1008" group="n16_ez21"/>
+    <component id="n15_ez21" name="thxBtn" src="ez21oy1omu" fileName="NoThxBtn.xml" pkg="qqeb7ivj" xy="280,1129" group="n16_ez21"/>
+    <group id="n16_ez21" name="gContent" xy="111,101" size="585,1088" advanced="true">
       <relation target="" sidePair="center-center,middle-middle"/>
     </group>
   </displayList>
