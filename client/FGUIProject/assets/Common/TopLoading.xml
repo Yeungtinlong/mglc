@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="750,1667" opaque="false">
+  <displayList>
+    <component id="n0_lf1a" name="leftEffectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" xy="0,833"/>
+    <component id="n1_lf1a" name="rightEffectComp" src="g9rxeaaa37" fileName="ItemEffectObj.xml" xy="750,833" scale="-1,1"/>
+  </displayList>
+  <transition name="showAni">
+    <item time="0" type="XY" target="n0_lf1a" tween="true" startValue="-750,833" endValue="0,-" duration="12" ease="Linear"/>
+    <item time="0" type="XY" target="n1_lf1a" tween="true" startValue="1500,-" endValue="750,-" duration="12" ease="Linear"/>
+    <item time="12" type="XY" target="n0_lf1a" value="0,-"/>
+  </transition>
+  <transition name="hideAni">
+    <item time="0" type="XY" target="n0_lf1a" tween="true" startValue="0,833" endValue="-750,-" duration="12" ease="Linear"/>
+    <item time="0" type="XY" target="n1_lf1a" tween="true" startValue="750,-" endValue="1500,-" duration="12" ease="Linear"/>
+  </transition>
+</component>

@@ -116,6 +116,7 @@ public class GFGUIControl : FGUIControl
 		ItemReward.KEYS.registFGUI();
 		ItemHead.KEYS.registFGUI();
 		ItemPower.KEYS.registFGUI();
+		TopLoading.KEYS.registFGUI();
 		ItemRes1.KEYS.registFGUI();
 		ItemFuncBtn.KEYS.registFGUI();
 		ItemResEnergyAdd.KEYS.registFGUI();

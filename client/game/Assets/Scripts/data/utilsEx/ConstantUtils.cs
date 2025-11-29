@@ -198,5 +198,8 @@ public class ConstantUtils
     
     // 笔仙(思密达修士)头特效
     public static string effectTurretBxHeadEffect = "effect/Prefab/1402042_2.prefab";
+    
+    // 转场特效
+    public static string effectLoading = "effect/Prefab/1404002.prefab";
     #endregion
 }
