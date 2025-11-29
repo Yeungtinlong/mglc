@@ -2,7 +2,7 @@
 <component size="750,1334" opaque="false" designImage="ui://jnq181g9lf1a1b">
   <displayList>
     <image id="n115_lf1a" name="n115" src="lf1a1c" fileName="textures/bg_yinyshang.png" xy="0,0" size="750,394"/>
-    <image id="n118_lf1a" name="n118" src="lf1a1c" fileName="textures/bg_yinyshang.png" xy="0,1337" size="750,394" scale="1,-1"/>
+    <image id="n118_lf1a" name="n118" src="lf1a1c" fileName="textures/bg_yinyshang.png" xy="0,1190" size="750,394" scale="1,-1"/>
     <component id="n77_lf1a" name="headComp" src="lf1a11" fileName="ItemHead.xml" pkg="qqeb7ivj" xy="20,9"/>
     <component id="n81_lf1a" name="powerComp" src="lf1aoy1onp" fileName="ItemPower.xml" pkg="qqeb7ivj" xy="145,17"/>
     <component id="n64_dyml" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="137,54"/>

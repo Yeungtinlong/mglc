@@ -7,7 +7,7 @@
     <component id="n8_rdox" name="contentComp" src="rdoxn" fileName="ItemMainContent.xml" xy="0,-1">
       <relation target="" sidePair="middle-middle"/>
     </component>
-    <image id="n13_lf1a" name="n13" src="lf1a1e" fileName="textures/bg_yinylashen.png" xy="0,1334" size="750,800">
+    <image id="n13_lf1a" name="n13" src="lf1a1e" fileName="textures/bg_yinylashen.png" xy="0,1189" size="750,800">
       <relation target="n8_rdox" sidePair="top-bottom"/>
     </image>
   </displayList>
