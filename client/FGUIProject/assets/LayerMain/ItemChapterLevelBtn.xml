@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="100,143" pivot="0.5,0.5" extention="Button" designImage="ui://jnq181g9lf1a1b" designImageOffsetX="-205" designImageOffsetY="-743">
-  <controller name="stateController" pages="0,pass,1,select,3,star3Pass,4,star3Select,2,unpass" selected="4">
+  <controller name="stateController" pages="0,pass,1,select,3,star3Pass,4,star3Select,2,unpass" selected="0">
     <remark page="0" value="通过"/>
     <remark page="1" value="选中"/>
+    <remark page="2" value="3星通过"/>
+    <remark page="3" value="3星通过并选中"/>
     <remark page="4" value="未通过"/>
   </controller>
   <displayList>
