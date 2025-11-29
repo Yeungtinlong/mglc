@@ -13,13 +13,10 @@ public class SceneBattleInitSceneStateObj : BaseUIBattleStateObj
 
         initScene(() =>
         {
-            DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
+            DYBattleData.shareData().scene2MainUIAction?.Invoke(new Scene2MainUIParam()
             {
-                type = Scene2UIType.hideBattleLoading,
+                type = Scene2MainUIType.hideBattleLoading,
             });
-            
-            // 刚进游戏时切换场景加载中隐藏
-            GFGUIUtils.hideTransformScene();
             
             BattleManager.instance.scene2BattleAction.Invoke(new Scene2BattleParam()
             {

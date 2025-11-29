@@ -141,6 +141,7 @@
     <component id="lf1aoy1onp" name="ItemPower.xml" path="/" exported="true"/>
     <image id="lf1aoy1onq" name="新主界面.png" path="/textures/"/>
     <sound id="lapjoy1on2" name="1500002.mp3" path="/sound/" exported="true"/>
+    <component id="lf1aoy1onv" name="TopLoading.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

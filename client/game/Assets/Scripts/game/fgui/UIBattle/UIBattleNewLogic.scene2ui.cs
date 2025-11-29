@@ -90,7 +90,8 @@ public partial class UIBattleNewLogic : BaseLogic
         }
         else if (param.type == Scene2UIType.hideBattleLoading) // 隐藏加载界面
         {
-            showorHideLoading(false);
+            GFGUIUtils.hideTransformScene();
+            TopLoadingLogic.hideLoading();
         }
     }
 

@@ -43,7 +43,11 @@ public partial class LayerMainLogic : BaseLogic
     {
         if (evt.isGoChapter())
         {
-            refreshChapterUI();
+            enterGameUIWithLoading(() =>
+            {
+                exitBattle();
+                refreshChapterUI();
+            });
         }
     }
 

@@ -134,8 +134,8 @@ public partial class LayerMainLogic
             }
 
             itemLevel.star1Comp.visible = star >= 1;
-            itemLevel.star2Comp.visible = star >= 2;
-            itemLevel.star3Comp.visible = star >= 3;
+            itemLevel.star2Comp.visible = star >= 1;
+            itemLevel.star3Comp.visible = star >= 1;
         };
         model.contentComp.levelList.numItems = chapterConfig.level.Length;
     }
