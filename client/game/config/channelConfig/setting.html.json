@@ -76,7 +76,7 @@
     "buildAppBundle"        : false,
     "exportProject"         : false,
     "serverAppId"           : "mglc",
-    "gameVersion"           : "0.0.1",
+    "gameVersion"           : "0.0.2",
     "tsUrl"                 : "",
     "cdnURL"                : "https://cdn01.youwanshe.cn",
     "appVersion"            : 1,
