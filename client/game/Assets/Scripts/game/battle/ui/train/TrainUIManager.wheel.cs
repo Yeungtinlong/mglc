@@ -14,11 +14,16 @@ public partial class TrainUIManager
     [HideInInspector] 
     public GameObject wheelMoveObj;
     
+    [HideInInspector]
+    public GameObject wheelMoveEffectParentObj;
+    
     private void wheelStart()
     {
         wheelObj = transform.Find("gCarriage/wheel").gameObject;
         wheelAni = wheelObj.GetComponent<Animator>();
         wheelAni.enabled = false;
+        
+        wheelMoveEffectParentObj = transform.Find("gCarriage/wheelEffectPos").gameObject;
     }
 
     /// <summary>
@@ -48,7 +53,7 @@ public partial class TrainUIManager
             wheelMoveObj.SetActive(true);
             return;
         }
-
+        
         var vfxConfig = GVfxTypeConfig.getG(EffectIdType.effectId1404001);
         BattleUIManager.instance.loadPrefab(vfxConfig.effect, prefabObj =>
         {
@@ -58,8 +63,7 @@ public partial class TrainUIManager
                 return;
             }
 
-            wheelMoveObj = Instantiate(prefabObj, BattleUIManager.instance.gameObject.transform);
-            wheelMoveObj.transform.position = new Vector3(2.32F, 0.33F, 0F);
+            wheelMoveObj = Instantiate(prefabObj, wheelMoveEffectParentObj.transform);
             var effectUI = wheelMoveObj.GetComponent<EffectUI>();
             if (effectUI == null)
             {

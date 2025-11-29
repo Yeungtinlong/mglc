@@ -132,6 +132,10 @@ public partial class LayerMainLogic
             {
                 itemLevel.stateController.selectedIndex = level == AdventureSystemUtils.curLevelId ? 1 : 0;
             }
+
+            itemLevel.star1Comp.visible = star >= 1;
+            itemLevel.star2Comp.visible = star >= 2;
+            itemLevel.star3Comp.visible = star >= 3;
         };
         model.contentComp.levelList.numItems = chapterConfig.level.Length;
     }
