@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334" pivot="0.5,0.5" designImage="0">
   <displayList>
+    <image id="n12_lf1a" name="n12" src="lf1a1e" fileName="textures/bg_yinylashen.png" xy="0,-210" size="750,210">
+      <relation target="n8_rdox" sidePair="bottomext-top"/>
+    </image>
     <component id="n8_rdox" name="contentComp" src="rdoxn" fileName="ItemMainContent.xml" xy="0,-1">
       <relation target="" sidePair="middle-middle"/>
     </component>
-    <graph id="n11_lf1a" name="n11" xy="0,-99" size="750,98" type="rect" lineSize="0" lineColor="#ff232523" fillColor="#ff232423"/>
+    <image id="n13_lf1a" name="n13" src="lf1a1e" fileName="textures/bg_yinylashen.png" xy="0,1334" size="750,800">
+      <relation target="n8_rdox" sidePair="top-bottom"/>
+    </image>
   </displayList>
 </component>

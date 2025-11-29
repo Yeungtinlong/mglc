@@ -43,6 +43,7 @@
     <image id="lf1a1b" name="新界面-11.28.png" path="/textures/"/>
     <image id="lf1a1c" name="bg_yinyshang.png" path="/textures/" scale="9grid" scale9grid="0,0,72,10"/>
     <image id="lf1a1d" name="bg_yinyxia.png" path="/textures/"/>
+    <image id="lf1a1e" name="bg_yinylashen.png" path="/textures/" scale="9grid" scale9grid="18,5,36,10"/>
   </resources>
   <publish name=""/>
 </packageDescription>
