@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<component size="96,91" pivot="0.5,0.5" extention="Button">
-  <displayList>
-    <image id="n89_lf1a" name="n89" src="gaj6oy1okq" fileName="textures/ic_phb.png" xy="5,0" size="90,90" aspect="true"/>
-    <text id="n90_lf1a" name="title" xy="12,64" pivot="0.5,0.5" size="76,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="排行榜"/>
-    <component id="n91_lf1a" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="62,6"/>
-  </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
-</component>

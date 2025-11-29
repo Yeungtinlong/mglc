@@ -139,13 +139,7 @@
     <image id="lf1aoy1onn" name="1.png" path="/textures/font/"/>
     <image id="lf1aoy1ono" name="0.png" path="/textures/font/"/>
     <component id="lf1aoy1onp" name="ItemPower.xml" path="/" exported="true"/>
-    <component id="lf1a12" name="ItemFuncBtn@style_yxq.xml" path="/" exported="true"/>
-    <component id="lf1a13" name="ItemFuncBtn@style_yqyl.xml" path="/" exported="true"/>
     <image id="lf1aoy1onq" name="新主界面.png" path="/textures/"/>
-    <component id="lf1aoy1onr" name="ItemFuncBtn@style_phb.xml" path="/" exported="true"/>
-    <component id="lf1aoy1ons" name="ItemFuncBtn@style_rc.xml" path="/" exported="true"/>
-    <component id="lf1aoy1ont" name="ItemFuncBtn@style_zbs.xml" path="/" exported="true"/>
-    <component id="lf1aoy1onu" name="ItemFuncBtn@style_czhl.xml" path="/" exported="true"/>
     <sound id="lapjoy1on2" name="1500002.mp3" path="/sound/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>

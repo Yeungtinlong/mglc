@@ -28,6 +28,7 @@ public class ItemMainGoBtn : BaseButtonModel
     public ItemMainGoBtnLogic logic => (ItemMainGoBtnLogic) _logic;
 
     public FGUITextField titleLb;
+    public Transition t0;
 
     public ItemMainGoBtn(string subName) : base(subName)
     {
@@ -52,6 +53,7 @@ public class ItemMainGoBtn : BaseButtonModel
             if (subName == KEYS.none)
             {
                 titleLb = (FGUITextField)GetChildAt(1);
+                t0 = GetTransitionAt(0);
             }
         }
         catch (Exception e)

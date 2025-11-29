@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" opaque="false" designImage="ui://qqeb7ivjlf1aoy1onq">
+<component size="750,1334" opaque="false" designImage="ui://jnq181g9lf1a1b">
   <displayList>
+    <image id="n115_lf1a" name="n115" src="lf1a1c" fileName="textures/bg_yinyshang.png" xy="0,0" size="750,394"/>
+    <image id="n118_lf1a" name="n118" src="lf1a1c" fileName="textures/bg_yinyshang.png" xy="0,1337" size="750,394" scale="1,-1"/>
     <component id="n77_lf1a" name="headComp" src="lf1a11" fileName="ItemHead.xml" pkg="qqeb7ivj" xy="20,9"/>
     <component id="n81_lf1a" name="powerComp" src="lf1aoy1onp" fileName="ItemPower.xml" pkg="qqeb7ivj" xy="145,17"/>
     <component id="n64_dyml" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="137,54"/>
     <component id="n65_dyml" name="goldComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="305,54"/>
     <component id="n68_dyml" name="energyComp" src="rdoxoy1ol0" fileName="ItemResEnergyAdd.xml" pkg="qqeb7ivj" xy="477,54"/>
-    <image id="n30_rdox" name="proBgImg" src="rdoxa" fileName="textures/ic_tiao1.png" xy="234,985" size="414,31" group="n38_rdox" scale="0.7,0.7"/>
-    <image id="n36_rdox" name="proImg" src="rdoxc" fileName="textures/ic_tiao2.png" xy="234,985" size="414,31" group="n38_rdox" scale="0.7,0.7"/>
-    <list id="n37_rdox" name="rewardList" xy="190,948" size="368,126" group="n38_rdox" layout="row" colGap="42" defaultItem="ui://jnq181g9rdoxd" autoClearItems="true">
+    <image id="n30_rdox" name="proBgImg" src="rdoxa" fileName="textures/ic_tiao1.png" xy="210,930" size="440,30" group="n38_rdox" scale="0.8,0.8"/>
+    <image id="n36_rdox" name="proImg" src="rdoxc" fileName="textures/ic_tiao2.png" xy="210,930" size="440,30" group="n38_rdox" scale="0.8,0.8"/>
+    <list id="n37_rdox" name="rewardList" xy="156,891" size="451,126" group="n38_rdox" layout="row" colGap="70" defaultItem="ui://jnq181g9rdoxd" autoClearItems="true">
       <item/>
       <item/>
       <item/>
     </list>
-    <group id="n38_rdox" name="gReward" xy="190,948" size="458,126" advanced="true"/>
-    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="108,967" controller="dirController,0"/>
-    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="607,967" controller="dirController,1"/>
-    <list id="n27_rdox" name="levelList" xy="207,815" size="335,128" layout="row" colGap="22" defaultItem="ui://jnq181g9rdox7" autoClearItems="true">
+    <group id="n38_rdox" name="gReward" xy="156,891" size="494,126" advanced="true"/>
+    <component id="n22_rdox" name="leftArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="64,910" controller="dirController,0"/>
+    <component id="n23_rdox" name="rightArrowBtn" src="rdox4" fileName="ItemMainArrow.xml" xy="639,910" controller="dirController,1"/>
+    <list id="n27_rdox" name="levelList" xy="206,747" size="335,128" layout="row" colGap="22" defaultItem="ui://jnq181g9rdox7" autoClearItems="true">
       <item/>
       <item/>
       <item/>
@@ -26,16 +28,26 @@
       <relation target="n56_rdox" sidePair="left-right"/>
     </component>
     <group id="n62_rdox" name="gTitle" xy="260,264" size="229,49" advanced="true"/>
-    <component id="n63_mlww" name="rewardInfoComp" src="mlwwu" fileName="ItemMainLevelRewardInfo.xml" xy="171,764" visible="false"/>
-    <component id="n107_lf1a" name="goComp" src="lf1a17" fileName="ItemMainGo.xml" xy="262,1046"/>
-    <component id="n84_lf1a" name="yxqBtn" src="lf1a12" fileName="ItemFuncBtn@style_yxq.xml" pkg="qqeb7ivj" xy="41,127" group="n110_lf1a"/>
-    <component id="n89_lf1a" name="yqyxBtn" src="lf1a13" fileName="ItemFuncBtn@style_yqyl.xml" pkg="qqeb7ivj" xy="140,112" group="n110_lf1a"/>
-    <component id="n90_lf1a" name="rankBtn" src="lf1aoy1onr" fileName="ItemFuncBtn@style_phb.xml" pkg="qqeb7ivj" xy="247,120" group="n110_lf1a"/>
-    <group id="n110_lf1a" name="gFuncBtnTop" xy="41,112" size="302,106" advanced="true"/>
-    <component id="n94_lf1a" name="rcBtn" src="lf1aoy1ons" fileName="ItemFuncBtn@style_rc.xml" pkg="qqeb7ivj" xy="645,123" group="n111_lf1a"/>
-    <component id="n98_lf1a" name="zbsBtn" src="lf1aoy1ont" fileName="ItemFuncBtn@style_zbs.xml" pkg="qqeb7ivj" xy="634,252" group="n111_lf1a"/>
-    <component id="n102_lf1a" name="czhlBtn" src="lf1aoy1onu" fileName="ItemFuncBtn@style_czhl.xml" pkg="qqeb7ivj" xy="634,388" group="n111_lf1a"/>
-    <group id="n111_lf1a" name="gFuncBtnRight" xy="634,123" size="101,379" advanced="true"/>
+    <component id="n63_mlww" name="rewardInfoComp" src="mlwwu" fileName="ItemMainLevelRewardInfo.xml" xy="216,905" visible="false"/>
+    <component id="n107_lf1a" name="goComp" src="lf1a17" fileName="ItemMainGo.xml" xy="210,1015"/>
+    <component id="n84_lf1a" name="yxqBtn" src="rdoxoy1oku" fileName="ItemFuncBtn.xml" pkg="qqeb7ivj" xy="35,120" group="n110_lf1a">
+      <Button title="游戏圈" icon="ui://qqeb7ivjrdoxoy1okx"/>
+    </component>
+    <component id="n89_lf1a" name="yqyxBtn" src="rdoxoy1oku" fileName="ItemFuncBtn.xml" pkg="qqeb7ivj" xy="140,120" group="n110_lf1a">
+      <Button title="邀请有礼" icon="ui://qqeb7ivjrdoxoy1okw"/>
+    </component>
+    <component id="n90_lf1a" name="rankBtn" src="rdoxoy1oku" fileName="ItemFuncBtn.xml" pkg="qqeb7ivj" xy="247,120" group="n110_lf1a">
+      <Button title="排行榜" icon="ui://qqeb7ivjgaj6oy1okq"/>
+    </component>
+    <group id="n110_lf1a" name="gFuncBtnTop" xy="35,120" size="314,109" advanced="true"/>
+    <component id="n94_lf1a" name="rcBtn" src="rdoxoy1oku" fileName="ItemFuncBtn.xml" pkg="qqeb7ivj" xy="632,119" group="n111_lf1a">
+      <Button title="日常" icon="ui://qqeb7ivjrdoxoy1oks"/>
+    </component>
+    <component id="n98_lf1a" name="zbsBtn" src="rdoxoy1oku" fileName="ItemFuncBtn.xml" pkg="qqeb7ivj" xy="632,256" group="n111_lf1a"/>
+    <component id="n102_lf1a" name="czhlBtn" src="rdoxoy1oku" fileName="ItemFuncBtn.xml" pkg="qqeb7ivj" xy="632,390" group="n111_lf1a">
+      <Button title="超值有礼" icon="ui://qqeb7ivjrdoxoy1oky"/>
+    </component>
+    <group id="n111_lf1a" name="gFuncBtnRight" xy="632,119" size="102,380" advanced="true"/>
     <image id="n112_lf1a" name="n112" src="lf1a18" fileName="textures/icon_xxg.png" xy="645,1053" group="n114_lf1a"/>
     <text id="n113_lf1a" name="starNumLb" xy="660,1137" pivot="0.5,0.5" size="48,35" group="n114_lf1a" font="ui://qqeb7ivjta6eeaaa33" fontSize="25" color="#ffffff" align="center" ubb="true" text="999"/>
     <group id="n114_lf1a" name="gStar" xy="645,1053" size="73,118" advanced="true"/>
