@@ -10,7 +10,7 @@
     <image id="n33_rdox" name="n33" src="rdox9" fileName="textures/ic_mbk.png" xy="8,5" scale="0.9,0.9">
       <gearDisplay controller="stateController" pages="1"/>
     </image>
-    <text id="n35_rdox" name="descLb" xy="3,70" pivot="0.5,0.5" size="87,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#e4e9e8" align="center" strokeColor="#000000" strokeSize="2" text="1星通关"/>
+    <text id="n35_rdox" name="descLb" xy="-2,68" pivot="0.5,0.5" size="97,36" font="ui://qqeb7ivjta6eeaaa33" fontSize="26" color="#e4e9e8" align="center" strokeColor="#000000" strokeSize="2" text="1星通关"/>
     <component id="n37_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="72,1"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>

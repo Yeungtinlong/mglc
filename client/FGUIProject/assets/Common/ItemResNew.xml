@@ -3,6 +3,6 @@
   <displayList>
     <image id="n38_kcus" name="n38" src="kcusoy1omg" fileName="textures/bg_shangdk.png" xy="14,6" size="147,29"/>
     <loader id="n37_kcus" name="iconLoader" xy="2,-1" size="40,40" aspect="true" url="ui://qqeb7ivjkcusoy1omf" fill="scaleFree" clearOnPublish="true"/>
-    <text id="n39_kcus" name="numLb" xy="40,3" size="120,40" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ffffff" align="center" autoSize="none" text="100K"/>
+    <text id="n39_kcus" name="numLb" xy="40,3" size="120,40" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ffffff" align="center" autoSize="none" strokeColor="#000000" strokeSize="2" text="100K"/>
   </displayList>
 </component>

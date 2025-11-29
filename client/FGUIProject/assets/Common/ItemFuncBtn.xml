@@ -2,8 +2,8 @@
 <component size="102,109" pivot="0.5,0.5" extention="Button" designImage="ui://jnq181g9lf1a1b" designImageOffsetX="-618" designImageOffsetY="-352">
   <displayList>
     <loader id="n9_lf1a" name="icon" xy="1,2" size="100,100" url="ui://qqeb7ivjrdoxoy1okt"/>
-    <text id="n7_rdox" name="title" xy="12,75" pivot="0.5,0.5" size="76,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="争霸赛"/>
-    <component id="n6_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="71,3"/>
+    <text id="n7_rdox" name="title" xy="12,68" pivot="0.5,0.5" size="76,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ffffff" align="center" strokeColor="#000000" strokeSize="3" text="争霸赛"/>
+    <component id="n6_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" xy="71,3" visible="false"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

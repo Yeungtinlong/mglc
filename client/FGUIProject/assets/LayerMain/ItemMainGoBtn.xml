@@ -8,7 +8,7 @@
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
   <transition name="t0" autoPlay="true" autoPlayRepeat="-1">
-    <item time="0" type="XY" target="n107_lf1a" tween="true" startValue="18,25" endValue="33,-" duration="5" ease="Linear"/>
+    <item time="0" type="XY" target="n107_lf1a" tween="true" startValue="21,-" endValue="33,-" duration="5" ease="Linear"/>
     <item time="0" type="XY" target="n108_lf1a" tween="true" startValue="273,-" endValue="260,-" duration="5" ease="Linear"/>
     <item time="5" type="XY" target="n107_lf1a" tween="true" startValue="33,-" endValue="21,-" duration="5" ease="Linear"/>
     <item time="5" type="XY" target="n108_lf1a" tween="true" startValue="260,-" endValue="271,-" duration="5" ease="Linear"/>
