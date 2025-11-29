@@ -95,6 +95,12 @@ public class CameraMoveUI : MonoBehaviour
         var position = transform.position;
         position = new Vector3(_targetX, position.y, position.z);
         transform.position = position;
+        
+        var fitterComp = GetComponent<CameraWidthFitter>();
+        if (fitterComp != null)
+        {
+            _camera.orthographicSize = fitterComp.getMainOrthographicSize();
+        }
     }
 
     /// <summary>

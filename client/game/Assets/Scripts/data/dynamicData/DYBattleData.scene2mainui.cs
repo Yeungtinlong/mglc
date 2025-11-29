@@ -23,6 +23,9 @@ public class Scene2MainUIType
     
     // 主界面隐藏
     public const int mainUIHide = 2;
+    
+    // 主界面显示
+    public const int mainUIShow = 3;
 }
 
 /// <summary>

@@ -53,6 +53,9 @@ public class ConstantUtils
 
     // 主界面火车移动时间
     public static float mainTrainMoveTime = 3F;
+
+    // 主界面英雄缩放比例
+    public static float mainHeroScaleRate = 1.5F;
     
     // 列车关窗/开窗时间
     public static float trainWindowTime = 1.333F;

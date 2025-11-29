@@ -27,13 +27,9 @@ public partial class LayerMainLogic : BaseLogic
         
         // 战斗场景2UI
         DYBattleData.shareData().scene2MainUIAction = handleScene2UI;
-        
-        // 直接进入战斗场景
-        DYBattleData.shareData().battleMode = EnumBattleMode.level;
-        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-        {
-            type = UI2SceneType.startBattle
-        });
+
+        // 显示战斗
+        enterGameUI();
     }
 
     public override void onBindUIEvent()
@@ -68,5 +64,17 @@ public partial class LayerMainLogic : BaseLogic
     public void hideHandle()
     {
         hideEntryAniItem();
+    }
+
+    /// <summary>
+    /// 直接进入战斗场景
+    /// </summary>
+    public void enterGameUI()
+    {
+        DYBattleData.shareData().battleMode = EnumBattleMode.level;
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.startBattle
+        });
     }
 }

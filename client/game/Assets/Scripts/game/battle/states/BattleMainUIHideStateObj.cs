@@ -15,6 +15,7 @@ public class BattleMainUIHideStateObj : BaseBattleStateObj
     {
         base.doEnter();
         DYBattleData.shareData().isUIBattleStart = true;
+        DYBattleData.shareData().exit = false;
         
         if (mainUIHideTime > 0)
         {

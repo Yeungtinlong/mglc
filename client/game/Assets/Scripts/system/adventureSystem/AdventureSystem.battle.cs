@@ -15,15 +15,6 @@ public partial class AdventureSystem
             evt.message = "chepiaobuzu";
         }
     }
-
-    /// <summary>
-    /// 战斗退出
-    /// </summary>
-    /// <param name="evt"></param>
-    [BindSysEvent]
-    public void onLevelBattleExit(EventBattleLevelExitData evt)
-    {
-    }
     
     /// <summary>
     /// 战斗退出

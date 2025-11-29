@@ -22,6 +22,10 @@ public partial class LayerMainLogic : BaseLogic
         {
             handleMainUIHide();
         }
+        else if (param.type == Scene2MainUIType.mainUIShow)
+        {
+            handleMainUIShow();
+        }
     }
 
     /// <summary>
@@ -31,5 +35,14 @@ public partial class LayerMainLogic : BaseLogic
     {
         LayerGameLogic.logic.battleStart();
         UIBattleNewLogic.show();
+    }
+
+    /// <summary>
+    /// 显示主界面
+    /// </summary>
+    public void handleMainUIShow()
+    {
+        LayerGameLogic.logic.battleExit();
+        UIBattleNewLogic.dispose();
     }
 }

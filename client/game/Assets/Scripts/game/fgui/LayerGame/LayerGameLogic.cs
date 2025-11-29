@@ -68,17 +68,8 @@ public partial class LayerGameLogic : BaseLogic
     public void battleExit()
     {
         LayerMainLogic.logic.model.visible = true;
+        LayerMainLogic.logic.enterGameUI();
         UINavigationLogic.logic.showNav();
-    }
-    
-    /// <summary>
-    /// 关卡模式战斗退出
-    /// </summary>
-    /// <param name="evt"></param>
-    [BindSysEvent]
-    public void onLevelBattleExit(EventBattleLevelExitData evt)
-    {
-        battleExit();
     }
 
     /// <summary>

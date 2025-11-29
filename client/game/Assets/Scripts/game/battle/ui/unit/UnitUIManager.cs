@@ -14,6 +14,8 @@ public class UnitUIManager : MonoBehaviour
     // 位置3
     [Tooltip("位置3")]
     public GameObject heroPos3;
+
+    public SList<TmpHeroItemData> heroList = new SList<TmpHeroItemData>();
     
     private void Awake()
     {
@@ -88,6 +90,58 @@ public class UnitUIManager : MonoBehaviour
             BattleManager.instance.scene2BattleAction?.Invoke(param);
             
             BattleUIManager.instance.objDict.Add(param.unit.unitSerialId, heroObj);
+            
+            heroList.add(new TmpHeroItemData
+            {
+                heroId = heroId,
+                unitSerialId = param.unit.unitSerialId
+            });
         });
     }
+
+    /// <summary>
+    /// 设置主界面英雄缩放比例
+    /// </summary>
+    public void setMainHeroScaleRate()
+    {
+        setHeroScale(ConstantUtils.mainHeroScaleRate);
+    }
+
+    /// <summary>
+    /// 设置战斗界面英雄缩放比例
+    /// </summary>
+    public void setBattleHeroScaleRate()
+    {
+        setHeroScale(1);
+    }
+    
+    /// <summary>
+    /// 设置英雄缩放
+    /// </summary>
+    /// <param name="scaleRate"></param>
+    public void setHeroScale(float scaleRate)
+    {
+        foreach (var tmpData in heroList)
+        {
+            var heroConfig = GHeroConfig.getG(tmpData.heroId);
+            if (BattleUIManager.instance.objDict.TryGetValue(tmpData.unitSerialId, out var heroObj))
+            {
+                var scale = heroConfig.scale * scaleRate;
+                heroObj.transform.localScale = new Vector3(scale, scale, scale);
+            }
+        }
+    }
+    public void destoryBattle()
+    {
+        heroList.clear();
+    }
+}
+
+/// <summary>
+/// 英雄临时数据
+/// </summary>
+public class TmpHeroItemData
+{
+    public int heroId;
+    public int unitSerialId;
 }
