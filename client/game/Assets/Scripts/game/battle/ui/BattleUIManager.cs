@@ -14,7 +14,7 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     public UguiUIPedestal uguiUIPedestal;
     
     // 战斗UI
-    [Tooltip("建造炮台")]
+    [Tooltip("战斗界面")]
     public UguiUIBattle uguiUIBattle;
     
     // 炮台信息
@@ -192,6 +192,12 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         if (pedestalUIManager != null)
         {
             pedestalUIManager.destroyBattle();    
+        }
+
+        // 相机移动
+        if (cameraMoveUI != null)
+        {
+            cameraMoveUI.destoryBattle();
         }
         
         // 动态数据

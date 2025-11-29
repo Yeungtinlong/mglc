@@ -125,6 +125,15 @@ public static class EnumBattleState
     
     // 复活
     public const int relive = 20;
+    
+    // 主界面
+    public const int main = 21;
+    
+    // 主界面隐藏
+    public const int mainUIHide = 22;
+    
+    // 主界面火车移动
+    public const int mainTrainMove = 23;
 }
 
 #if UNITY_EDITOR

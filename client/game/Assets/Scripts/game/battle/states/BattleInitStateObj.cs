@@ -25,7 +25,6 @@ public class BattleInitStateObj : BaseBattleStateObj
         }
         
         DYBattleData dyBattleData = targetObject.dyData();
-        dyBattleData.isUIBattleStart = true;
         dyBattleData.battleTime = 0;
         dyBattleData.isSpeed = false;
         dyBattleData.soulBallNum = GConstant.InitialSoul;
@@ -47,6 +46,5 @@ public class BattleInitStateObj : BaseBattleStateObj
         dyBattleData.expData.maxLevel = GLevelConfig.getG(dyBattleData.level).levelupmax;
         var platformList = GLevelPlatformConfigEx.levelPlatformMap[dyBattleData.level];
         BattleManager.instance.platformManager.initPlatformData(platformList);
-        // dyBattleData.newMonsterIdList = BattleUIManager.instance.getNewMonsterIdList();
     }
 }

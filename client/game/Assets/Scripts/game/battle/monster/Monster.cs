@@ -96,7 +96,7 @@ public partial class Monster : MonoBehaviour
         }
 
         // 在站台上
-        if ((!baseUnit.isCanMove && preMonsterPosId > 0) || BattleManager.instance.isStartStationView())
+        if ((!baseUnit.isCanMove && preMonsterPosId > 0) || BattleManager.instance.isStartStationView() || BattleManager.instance.isMain())
         {
             var posObj = BattleUIManager.instance.trainUIManager.idObjMap[preMonsterPosId];
             if (posObj != null)

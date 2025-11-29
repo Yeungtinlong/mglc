@@ -2,11 +2,10 @@ using UnityEngine;
 
 public partial class TrainUIManager : MonoBehaviour
 {
-    // 站台
-    [HideInInspector]
-    public StationUI stationUI;
-    
-    private void Start()
+    /// <summary>
+    /// 初始化列车数据
+    /// </summary>
+    public void initTrainData()
     {
         BattleUIManager.instance.trainUIManager = this;
         
@@ -18,13 +17,10 @@ public partial class TrainUIManager : MonoBehaviour
 
         // 梯子
         ladderStart();
-    }
-
-    /// <summary>
-    /// 初始化列车数据
-    /// </summary>
-    public void initTrainData()
-    {
+        
+        // 车厢
+        carriageStart();
+        
         // 站台数据
         initStationData();
     }

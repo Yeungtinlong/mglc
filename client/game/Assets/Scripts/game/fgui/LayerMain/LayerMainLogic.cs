@@ -24,6 +24,16 @@ public partial class LayerMainLogic : BaseLogic
         {
             initRewardPosY = model.contentComp.rewardInfoComp.y;
         }, 500);
+        
+        // 战斗场景2UI
+        DYBattleData.shareData().scene2MainUIAction = handleScene2UI;
+        
+        // 直接进入战斗场景
+        DYBattleData.shareData().battleMode = EnumBattleMode.level;
+        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
+        {
+            type = UI2SceneType.startBattle
+        });
     }
 
     public override void onBindUIEvent()

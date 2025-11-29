@@ -18,7 +18,16 @@ public class CameraMoveUI : MonoBehaviour
         _camera = GetComponent<Camera>();
         if (_camera != null)
         {
-            _originalOrthographicSize = _camera.orthographicSize;
+            var fitterComp = GetComponent<CameraWidthFitter>();
+            if (fitterComp != null)
+            {
+                _originalOrthographicSize = fitterComp.getBattleOrthographicSize();
+            }
+            else
+            {
+                _originalOrthographicSize = _camera.orthographicSize;    
+            }
+            
             _initPosX = _camera.transform.position.x; // 记录初始 X 坐标
         }
     }
@@ -31,14 +40,6 @@ public class CameraMoveUI : MonoBehaviour
         // 停止当前的 tween
         _cameraSizeTween?.Kill();
         _cameraPositionTween?.Kill();
-        
-        // 重置相机尺寸和位置
-        _camera.orthographicSize = _originalOrthographicSize;
-        
-        // 重置相机位置到初始 X 坐标
-        Vector3 resetPosition = _camera.transform.position;
-        resetPosition.x = _initPosX;
-        _camera.transform.position = resetPosition;
     }
     
     /// <summary>
@@ -83,5 +84,47 @@ public class CameraMoveUI : MonoBehaviour
                 cb?.Invoke();
             });
         }
+    }
+
+    /// <summary>
+    /// 主界面UI相机位置
+    /// </summary>
+    public void setCameraMainUIPos()
+    {
+        var transform = _camera.transform;
+        var position = transform.position;
+        position = new Vector3(_targetX, position.y, position.z);
+        transform.position = position;
+    }
+
+    /// <summary>
+    /// 主界面火车移动调整相机位置和视口
+    /// </summary>
+    public void setCameraBattleUIPos()
+    {
+        if (_camera != null)
+        {
+            // 停止当前的 tween
+            _cameraSizeTween?.Kill();
+            _cameraPositionTween?.Kill();
+            
+            // 计算目标尺寸
+            float targetSize = _originalOrthographicSize * 0.92F / ConstantUtils.cameraBattleRate;
+            
+            // 使用 DOTween 进行尺寸动画
+            _cameraSizeTween = _camera.DOOrthoSize(targetSize, ConstantUtils.mainTrainMoveTime);
+            
+            // 使用 DOTween 进行位置动画
+            _cameraPositionTween = _camera.transform.DOMoveX(_targetX, ConstantUtils.mainTrainMoveTime);
+        }
+    }
+
+    /// <summary>
+    /// 销毁战斗
+    /// </summary>
+    public void destoryBattle()
+    {
+        _cameraSizeTween?.Kill();
+        _cameraPositionTween?.Kill();
     }
 }

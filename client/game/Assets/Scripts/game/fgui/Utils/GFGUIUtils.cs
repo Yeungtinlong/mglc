@@ -5,18 +5,33 @@ using UnityEngine;
 
 public class GFGUIUtils
 {
+    // 切换场景界面唯一标识
+    public static int systemTransformSceneSerialId;
+    
+    /// <summary>
+    /// 切换场景显示加载中
+    /// </summary>
+    /// <param name="hideOver"></param>
     public static void showWithTransform(Action<Action> hideOver)
     {
-        int serialID = 0;
-        serialID =
-            SystemTransformSceneLogic.show(
-                () =>
+        systemTransformSceneSerialId = SystemTransformSceneLogic.show(() =>
                 {
-                    hideOver(
-                        () => { ThreadControl.addMainFunc((() => { SystemTransformSceneLogic.dispose(serialID); })); });
+                    hideOver(() => { } );
                 });
     }
 
+    /// <summary>
+    /// 隐藏切换场景加载中
+    /// </summary>
+    public static void hideTransformScene()
+    {
+        if (systemTransformSceneSerialId > 0)
+        {
+            SystemTransformSceneLogic.dispose(systemTransformSceneSerialId);
+            systemTransformSceneSerialId = 0;
+        }    
+    }
+    
     /// <summary>
     /// 添加按下效果
     /// </summary>

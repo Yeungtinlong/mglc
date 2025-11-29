@@ -367,8 +367,11 @@ public partial class LayerMainLogic
     /// </summary>
     public void startBattle()
     {
-        DYBattleData.shareData().isUIBattleStart = true;
-        UIBattleNewLogic.show();
+        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+        {
+            type = UI2BattleType.alterHelperState,
+            helperState = EnumSysBattleState.mainUIHide,
+        });
     }
     
     /// <summary>

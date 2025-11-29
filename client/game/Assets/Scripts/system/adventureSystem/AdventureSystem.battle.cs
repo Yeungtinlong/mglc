@@ -15,20 +15,6 @@ public partial class AdventureSystem
             evt.message = "chepiaobuzu";
         }
     }
-    
-    /// <summary>
-    /// 关卡模式
-    /// </summary>
-    /// <param name="evt"></param>
-    [BindSysEvent]
-    public void onLevelBattleStart(EventBattleLevelStartData evt)
-    {
-        DYBattleData.shareData().battleMode = EnumBattleMode.level;
-        DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
-        {
-            type = UI2SceneType.startBattle
-        });
-    }
 
     /// <summary>
     /// 战斗退出

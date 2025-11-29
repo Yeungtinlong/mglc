@@ -28,6 +28,15 @@ public class CameraWidthFitter : MonoBehaviour
         lastHeight = Screen.height;
         if (camera.aspect <= 0f) return;
         float targetWorldWidth = designWidthPx / pixelsPerUnit;
-        camera.orthographicSize = targetWorldWidth / (2f * camera.aspect) * ConstantUtils.cameraBattleRate;
+        camera.orthographicSize = targetWorldWidth / (2f * camera.aspect) * ConstantUtils.cameraMainRate;
+    }
+
+    /// <summary>
+    /// 获取战斗视口大小
+    /// </summary>
+    public float getBattleOrthographicSize()
+    {
+        float targetWorldWidth = designWidthPx / pixelsPerUnit;
+        return targetWorldWidth / (2f * camera.aspect) * ConstantUtils.cameraBattleRate;
     }
 }

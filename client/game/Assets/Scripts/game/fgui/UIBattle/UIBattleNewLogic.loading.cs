@@ -9,6 +9,7 @@ public partial class UIBattleNewLogic : BaseLogic
     /// <param name="isShow"></param>
     public void showorHideLoading(bool isShow)
     {
-        model.loadingComp.visible = isShow;
+        // 暂时用不到，都设置成隐藏了
+        model.loadingComp.visible = false;
     }
 }

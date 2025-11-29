@@ -124,6 +124,10 @@ public partial class BattleManager
             {
                 rageTextManager?.onUpdate(delay);
             }
+            else if (isMain())
+            {
+                rageTextManager?.onUpdate(delay);
+            }
         }
     }
 
@@ -135,6 +139,15 @@ public partial class BattleManager
     public bool isStartStationView()
     {
         return battleHandle.stateHelper.isStartStationView();
+    }
+
+    /// <summary>
+    /// 是否主界面
+    /// </summary>
+    /// <returns></returns>
+    public bool isMain()
+    {
+        return battleHandle.stateHelper.isMain();
     }
     
     /// <summary>

@@ -33,12 +33,27 @@ public class ConstantUtils
 
     // 战斗相机比率
     public static float cameraBattleRate = 1.11579F;
+    // 主界面
+    public static float cameraMainRate = 1.5742129F;// 10.5 / (7.5/2*camera.aspect)  camera.aspect 是 width/height
 
     // 相机进站时间
     public static float cameraEnterStationTime = 2.5F;
     
     public static float cameraStationLeaveTime = 1.5F;
 
+    // 战斗站台位置
+    public static float battleStationPosY = -1.855F;
+    // 主界面站台位置
+    public static float mainStationPosY = -0.6F;
+
+    // 战斗车厢位置
+    public static float battleCarriagePosY = -1F;
+    // 主界面车厢位置
+    public static float mainCarriagePosY = -3.5F;
+
+    // 主界面火车移动时间
+    public static float mainTrainMoveTime = 3F;
+    
     // 列车关窗/开窗时间
     public static float trainWindowTime = 1.333F;
     

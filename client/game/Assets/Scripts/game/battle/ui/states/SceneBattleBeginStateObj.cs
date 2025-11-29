@@ -7,6 +7,9 @@ public class SceneBattleBeginStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
         
+        // 战斗UI不显示
+        BattleUIManager.instance.uguiUIBattle.showOrHideBattleUI(true);
+        
         // 经验值
         BattleUIManager.instance.uguiUIBattle.refreshExp();
         

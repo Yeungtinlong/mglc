@@ -7,6 +7,9 @@ public class SceneBattleInitStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
         
+        // 战斗UI不显示
+        BattleUIManager.instance.uguiUIBattle.showOrHideBattleUI(false);
+        
         targetObject.stateHelper.alterState(EnumBattleState.load);
     }
 }
