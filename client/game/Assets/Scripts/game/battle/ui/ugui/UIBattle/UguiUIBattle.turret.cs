@@ -8,10 +8,15 @@ public partial class UguiUIBattle : MonoBehaviour
     [Tooltip("炮台列表")] 
     public LoopListView2 turretListView;
 
+    public bool isTurretInit = false;
     public void turretStart()
     {
-        turretListView.InitListView(GConstant.TurretMax, OnGetTurretItemByIndex);
-        turretListView.GetComponent<ScrollRect>().vertical = false;
+        if (!isTurretInit)
+        {
+            isTurretInit = true;
+            turretListView.InitListView(GConstant.TurretMax, OnGetTurretItemByIndex);
+            turretListView.GetComponent<ScrollRect>().vertical = false;
+        }
     }
     
     LoopListViewItem2 OnGetTurretItemByIndex(LoopListView2 listView, int index)

@@ -6,13 +6,19 @@ public partial class UguiUIBattle : MonoBehaviour
     [Header("新怪物")] 
     [Tooltip("列表")] 
     public LoopListView2 newMonsterListView;
+
+    public bool isNewMonsterInit = false;
     
     /// <summary>
     /// 初始化列表
     /// </summary>
     public void newMonsterStart()
     {
-        newMonsterListView.InitListView(0, OnGetNewMonsterItemByIndex);
+        if (!isNewMonsterInit)
+        {
+            isNewMonsterInit = true;
+            newMonsterListView.InitListView(0, OnGetNewMonsterItemByIndex);
+        }
     }
     
     LoopListViewItem2 OnGetNewMonsterItemByIndex(LoopListView2 listView, int index)

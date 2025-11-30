@@ -15,10 +15,16 @@ public partial class UguiUIBattle : MonoBehaviour
     // 英雄数据
     public SList<HeroItemData> skillHeroList;
 
+    public bool isSkillInit = false;
+    
     public void skillStart()
     {
-        skillListView.InitListView(0, OnGetItemByIndex);
-        skillListView.GetComponent<ScrollRect>().vertical = false;
+        if (!isSkillInit)
+        {
+            isSkillInit = true;
+            skillListView.InitListView(0, OnGetItemByIndex);
+            skillListView.GetComponent<ScrollRect>().vertical = false;
+        }
     }
     
     public void refreshSkillUI()
@@ -44,8 +50,7 @@ public partial class UguiUIBattle : MonoBehaviour
         {
             item.IsInitHandlerCalled = true;
         }
-
-        var heroId = skillHeroList[index].id;
+        var heroId = itemData.id;
         itemSkillComp.setItemData(heroId);
         skillMap[heroId] = itemSkillComp;
         return item;

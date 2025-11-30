@@ -1,3 +1,4 @@
+using ShineEngine;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,7 +25,8 @@ public partial class UguiUIBattle : MonoBehaviour
     // 自动按钮是否初始化
     [HideInInspector] 
     public bool isAutoBtnInit;
-    private void Start()
+
+    public void initStart()
     {
         stationStart();
 
@@ -177,6 +179,8 @@ public partial class UguiUIBattle : MonoBehaviour
 
     public void initBattle()
     {
+        initStart();
+        
         uiCanClick(true);
 
         isAutoBtnInit = false;
