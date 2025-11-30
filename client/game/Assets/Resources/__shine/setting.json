@@ -1,12 +1,12 @@
 
 {
     "serverAppId" : "mglc",
-    "gameVersion" : "0.0.1",
+    "gameVersion" : "0.0.2",
     "tsUrl"       : "",
     "cdnURL"      : "https://cdn01.youwanshe.cn",
-    "appVersion"  : 65,
+    "appVersion"  : 66,
     "assetVersion" : 1,
-    "hotFixVersion" : 65,
+    "hotFixVersion" : 66,
     "storeVersion"  : "0.0.0",
     "serverHttpURL" : "https://gm.younengren.com/ancientwar",
     "channelGameUrl" : "",
