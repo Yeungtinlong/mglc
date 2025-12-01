@@ -14,7 +14,7 @@ public class BattleSelectCardStateObj : BaseBattleStateObj
         var cardData = DYBattleData.shareData().cardData;
         cardData.selectCardId = 0;
         cardData.isRefresh = false;
-        cardData.isHighRefresh = false;
+        cardData.isAdRefresh = false;
         
         if (!cardData.isReSelect)
         {

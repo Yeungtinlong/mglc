@@ -30,7 +30,7 @@ public class GKeyboardControl : KeyboardControl
             {
                 // 显示三选一
                 DYBattleData.shareData().cardData.isReSelect = false;
-                DYBattleData.shareData().cardData.isHighRefresh = false;
+                DYBattleData.shareData().cardData.isAdRefresh = false;
                 BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.move);
                 BattleManager.instance.battleHandle.stateHelper.alterState(EnumSysBattleState.selectCard);
 

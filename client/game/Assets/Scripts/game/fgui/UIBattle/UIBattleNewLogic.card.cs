@@ -26,22 +26,20 @@ public partial class UIBattleNewLogic : BaseLogic
         // 换一个
         model.cardComp.refreshBtn.onClick.Set(() =>
         {
-            DYBattleData.shareData().cardData.isHighRefresh = false;
+            DYBattleData.shareData().cardData.isAdRefresh = false;
             EventCardRefreshData.create().dispatch();
         });
         
         // 广告换一个
         model.cardComp.adRefreshBtn.onClick.Set(() =>
         {
-            DYBattleData.shareData().cardData.isHighRefresh = false; 
+            DYBattleData.shareData().cardData.isAdRefresh = true;
             EventCardRefreshData.create().dispatch();
         });
         
         // 我全要
         model.cardComp.adAllBtn.onClick.Set(() =>
         {
-            DYBattleData.shareData().cardData.isHighRefresh = true;
-            EventCardRefreshData.create().dispatch();
         });
         
         // 查看战斗信息
