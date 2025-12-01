@@ -1,7 +1,7 @@
 using ShineEngine;
 using UnityEngine;
 
-public partial class BattleManager : MonoBehaviour
+public partial class BattleManager
 {
     // 检测鼠标点击
     public void checkMouseClick()
