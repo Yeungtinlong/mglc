@@ -61,6 +61,9 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     [HideInInspector]
     public Dictionary<int, GameObject> objDict = new Dictionary<int, GameObject>();
 
+    [HideInInspector]
+    public Dictionary<int, GameObject> monsterDict = new Dictionary<int, GameObject>();
+    
     // 特效对象
     public Dictionary<int, GameObject> effectObjDict = new ();
     
@@ -170,6 +173,9 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
             objDict.Clear();
         }
         
+        // 怪物
+        destoryMonster();
+        
         effectObjDict.Clear();
         
         // 关卡对象
@@ -211,40 +217,37 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         
         unitUIManager.destoryBattle();
     }
-    
-    /// <summary>
-    /// 新怪物Id列表
-    /// </summary>
-    /// <returns></returns>
-    public SList<int> getNewMonsterIdList()
+
+    public void destoryMonster()
     {
-        var monsterIdList = new SList<int>();
-        var level = AdventureSystemUtils.curLevelId;
-        var platformList = GLevelPlatformConfigEx.levelPlatformMap[level];
-        var platformIndex = BattleManager.instance.platformManager.platformIndex;
-        var platformConfig = platformList[platformIndex];
-        foreach (var waveId in platformConfig.waveid)
+        if (monsterDict != null)
         {
-            var waveConfig = GLevelWaveConfig.getG(waveId);
-            if (!monsterIdList.contains(waveConfig.monster))
+            foreach (var kv in monsterDict)
             {
-                monsterIdList.add(waveConfig.monster);
+                if (kv.Value)
+                {
+                    Object.Destroy(kv.Value);
+                }
+            }
+
+            monsterDict.Clear();
+        }
+    }
+
+    /// <summary>
+    /// 设置怪物缩放比例
+    /// </summary>
+    public void setBattleMonsterScaleRate()
+    {
+        foreach (var kv in monsterDict)
+        {
+            var monsterComp = kv.Value.GetComponent<Monster>();
+            var unit = BattleManager.instance.monsterUnitManager.getUnitBySerialId(monsterComp.unitSerialId);
+            if (unit != null)
+            {
+                var monsterConfig = GMonsterConfig.getG(monsterComp.unitId);
+                kv.Value.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
             }
         }
-        
-        var newMonsterIdList = new SList<int>();
-        var hasMonsterIdList = GPlayer.data.adventure.monsterIdList;
-        for (int i = 0; i < monsterIdList.size(); i++)
-        {
-            var monsterId = monsterIdList.get(i);
-            if (!hasMonsterIdList.Contains(monsterId))
-            {
-                newMonsterIdList.add(monsterId);
-                
-                // 只出现一次
-                hasMonsterIdList.Add(monsterId);
-            }
-        }
-        return newMonsterIdList;
     }
 }

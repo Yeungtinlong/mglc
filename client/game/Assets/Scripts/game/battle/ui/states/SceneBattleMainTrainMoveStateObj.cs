@@ -18,6 +18,9 @@ public class SceneBattleMainTrainMoveStateObj : BaseUIBattleStateObj
         
         // 设置英雄缩放比例
         BattleUIManager.instance.unitUIManager.setBattleHeroScaleRate();
+        
+        // 设置战斗怪物缩放比例
+        BattleUIManager.instance.setBattleMonsterScaleRate();
     }
 
     public override void onExit()

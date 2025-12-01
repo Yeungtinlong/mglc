@@ -13,12 +13,31 @@ public class RageTextUI : MonoBehaviour
     // 显示剩余时间
     [HideInInspector]
     public float showLeftTime;
+
+    // 初始缩放
+    public float initScale;
+
+    // 主界面缩放
+    public float mainScale;
     
     private void Awake()
     {
         _descTextLb = transform.Find("bgImg/descLb").GetComponent<Text>();
+        initScaleData();
     }
 
+    /// <summary>
+    /// 初始化缩放
+    /// </summary>
+    public void initScaleData()
+    {
+        if (initScale <= 0)
+        {
+            initScale = transform.localScale.x;
+            mainScale = initScale * ConstantUtils.mainRageTextScaleRate;
+        }
+    }
+    
     /// <summary>
     /// 设置文本内容
     /// </summary>
@@ -39,7 +58,7 @@ public class RageTextUI : MonoBehaviour
         showLeftTime -= Time.deltaTime;
         if (showLeftTime > 0)
         {
-            if (BattleUIManager.instance.objDict.TryGetValue(monsterUnitSerialId, out var monsterObj))
+            if (BattleUIManager.instance.monsterDict.TryGetValue(monsterUnitSerialId, out var monsterObj))
             {
                 var monsterComp = monsterObj.GetComponent<Monster>();
                 var tmpPos = monsterObj.transform.position;
@@ -48,20 +67,20 @@ public class RageTextUI : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 显示
-    /// </summary>
-    /// <param name="posVec"></param>
-    public void show(Vector2 posVec)
-    {
-        transform.gameObject.SetActive(true);
-        transform.position = posVec;
-    }
-
     public void show()
     {
+        initScaleData();
         showLeftTime = GConstant.TalkPlatformKeep;
-        transform.gameObject.SetActive(true);
+        var tmpTransform = transform;
+        tmpTransform.gameObject.SetActive(true);
+        if (BattleManager.instance.isMain())
+        {
+            tmpTransform.localScale = new Vector3(mainScale, mainScale, mainScale);    
+        }
+        else
+        {
+            tmpTransform.localScale = new Vector3(initScale, initScale, initScale);
+        }
         Update();
     }
     

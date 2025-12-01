@@ -177,13 +177,21 @@ public partial class BattleUIManager
             monsterComp.hpBar = hpBarComp;
             monsterComp.resetData();
             monsterObj.transform.position = param.pos;
-            monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
+            if (BattleManager.instance.isMain())
+            {
+                var scale = ConstantUtils.mainMonsterScaleRate * monsterConfig.scale;
+                monsterObj.transform.localScale = new Vector3(scale, scale, scale);    
+            }
+            else
+            {
+                monsterObj.transform.localScale = new Vector3(monsterConfig.scale, monsterConfig.scale, monsterConfig.scale);
+            }
 
             var spriteRender = monsterObj.GetComponent<SpriteRenderer>();
             var material = getMonsterMaterial(monsterConfig.boss == 1);
             spriteRender.material = material;
             
-            instance.objDict.Add(param.serialId, monsterObj);
+            instance.monsterDict.Add(param.serialId, monsterObj);
 
             var shapeComp = monsterObj.GetComponent<ShapeUI>();
             // 设置怪物形状
@@ -245,7 +253,7 @@ public partial class BattleUIManager
                     monsterComp.rageTextUIComp.hide();
                 }
                 // 怪物
-                instance.objDict.Remove(param.serialId);
+                instance.monsterDict.Remove(param.serialId);
                 BattleObjectPool.instance.backToPool(tmpObj);
                 
                 // 灵魂球
@@ -289,7 +297,7 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void handleShowRageText(Battle2SceneParam param)
     {
-        if (!instance.objDict.TryGetValue(param.serialId, out var monsterObj))
+        if (!instance.monsterDict.TryGetValue(param.serialId, out var monsterObj))
         {
             return;
         }
