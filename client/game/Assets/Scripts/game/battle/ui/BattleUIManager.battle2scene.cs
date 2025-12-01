@@ -219,7 +219,7 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void beAtk(Battle2SceneParam param)
     {
-        if (instance.objDict.TryGetValue(param.serialId, out var tmpObj))
+        if (instance.monsterDict.TryGetValue(param.serialId, out var tmpObj))
         {
             var monsterComp = tmpObj.GetComponent<Monster>();
             monsterComp.hpBar.changeHp(param.curHp);
