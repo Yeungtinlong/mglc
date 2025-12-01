@@ -27,7 +27,7 @@ public class ItemBattleInfo : BaseItemModel
     }
     public ItemBattleInfoLogic logic => (ItemBattleInfoLogic) _logic;
 
-    public GComponent maskComp;
+    public ItemNullBtn maskComp;
     public ItemBattleViewBtn viewBtn;
     public Transition t0;
 
@@ -53,7 +53,7 @@ public class ItemBattleInfo : BaseItemModel
         {
             if (subName == KEYS.none)
             {
-                maskComp = (GComponent)GetChildAt(0);
+                maskComp = (ItemNullBtn)GetChildAt(0);
                 viewBtn = (ItemBattleViewBtn)GetChildAt(1);
                 t0 = GetTransitionAt(0);
             }

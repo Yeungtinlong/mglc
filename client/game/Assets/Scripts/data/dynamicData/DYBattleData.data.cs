@@ -247,6 +247,9 @@ public class BattleCardData
     // 刷新次数
     public int refreshCount;
 
+    // 全都要次数
+    public int allCount;
+    
     // 已建炮台数
     public int turrentCount;
     
@@ -265,8 +268,8 @@ public class BattleCardData
     // 选择卡牌Id
     public int selectCardId;
     
-    // 是否高级刷新
-    public bool isHighRefresh;
+    // 是否广告刷新
+    public bool isAdRefresh;
     
     // 已选高级卡数量 
     public int selectHighCardCount = 0;

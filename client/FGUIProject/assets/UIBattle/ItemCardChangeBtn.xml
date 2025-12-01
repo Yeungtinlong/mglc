@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="218,87" pivot="0.5,0.5" extention="Button">
+<component size="209,83" pivot="0.5,0.5" extention="Button" designImage="ui://6xofei9fyx083g" designImageOffsetX="-132" designImageOffsetY="-937">
   <displayList>
-    <image id="n8_tyyi" name="n8" src="tyyioy1om5" fileName="textures/ic_2j_lansean.png" pkg="qqeb7ivj" xy="0,0" size="218,87"/>
-    <text id="n9_tyyi" name="titleLb" xy="60,23" pivot="0.5,0.5" size="97,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" strokeColor="#000000" strokeSize="2" text="换一批"/>
+    <image id="n8_tyyi" name="n8" src="tyyioy1om6" fileName="textures/ic_2j_lvsean.png" pkg="qqeb7ivj" xy="0,0" size="209,83" aspect="true"/>
+    <text id="n9_tyyi" name="titleLb" xy="52,18" pivot="0.5,0.5" size="100,44" font="ui://qqeb7ivjta6eeaaa33" fontSize="32" color="#ffffff" strokeColor="#000000" strokeSize="2" text="换一批"/>
+    <text id="n10_yx08" name="leftDescLb" xy="9,88" pivot="0.5,0.5" size="186,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数:[color=#4CC69C]1次[/color]"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

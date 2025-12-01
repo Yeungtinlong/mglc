@@ -29,20 +29,13 @@ public class ItemSelectCardContent : BaseItemModel
 
     public Controller refreshController;
     public FGUITextField titleLb;
-    public GGroup gTitle;
     public ItemSelectCard card1Comp;
     public ItemSelectCard card2Comp;
     public ItemSelectCard card3Comp;
     public ItemBattleViewBtn viewBtn;
     public ItemCardChangeBtn refreshBtn;
-    public FGUITextField leftDescLb;
-    public GGroup gRefresh;
-    public ItemCardChangeAdBtn adHighRefreshBtn;
-    public FGUITextField highLb;
-    public GGroup gAdHighRefresh;
+    public ItemCardChangeAdBtn adAllBtn;
     public ItemCardChangeAd1Btn adRefreshBtn;
-    public ItemRes1 soulComp;
-    public ItemRes1 adComp;
 
     public ItemSelectCardContent(string subName) : base(subName)
     {
@@ -67,21 +60,14 @@ public class ItemSelectCardContent : BaseItemModel
             if (subName == KEYS.none)
             {
                 refreshController = GetControllerAt(0);
-                titleLb = (FGUITextField)GetChildAt(2);
-                gTitle = (GGroup)GetChildAt(3);
-                card1Comp = (ItemSelectCard)GetChildAt(4);
-                card2Comp = (ItemSelectCard)GetChildAt(5);
-                card3Comp = (ItemSelectCard)GetChildAt(6);
-                viewBtn = (ItemBattleViewBtn)GetChildAt(7);
-                refreshBtn = (ItemCardChangeBtn)GetChildAt(8);
-                leftDescLb = (FGUITextField)GetChildAt(9);
-                gRefresh = (GGroup)GetChildAt(10);
-                adHighRefreshBtn = (ItemCardChangeAdBtn)GetChildAt(11);
-                highLb = (FGUITextField)GetChildAt(12);
-                gAdHighRefresh = (GGroup)GetChildAt(13);
-                adRefreshBtn = (ItemCardChangeAd1Btn)GetChildAt(14);
-                soulComp = (ItemRes1)GetChildAt(15);
-                adComp = (ItemRes1)GetChildAt(16);
+                titleLb = (FGUITextField)GetChildAt(1);
+                card1Comp = (ItemSelectCard)GetChildAt(2);
+                card2Comp = (ItemSelectCard)GetChildAt(3);
+                card3Comp = (ItemSelectCard)GetChildAt(4);
+                viewBtn = (ItemBattleViewBtn)GetChildAt(5);
+                refreshBtn = (ItemCardChangeBtn)GetChildAt(6);
+                adAllBtn = (ItemCardChangeAdBtn)GetChildAt(7);
+                adRefreshBtn = (ItemCardChangeAd1Btn)GetChildAt(8);
             }
         }
         catch (Exception e)

@@ -52,8 +52,8 @@ public static partial class AdventureSystemUtils
                         cardConfigList.add(tmpConfig);
                     }
                 });
-
-                cardIdList = getWeightedRandomCards(cardConfigList);
+                
+                cardIdList = getWeightedRandomCards(cardConfigList, 3, cardData.isAdRefresh);
             }
             else
             {
@@ -68,7 +68,7 @@ public static partial class AdventureSystemUtils
                         cardConfigList.add(tmpConfig);  
                     }
                 });
-                cardIdList = getWeightedRandomCards(cardConfigList);
+                cardIdList = getWeightedRandomCards(cardConfigList, 3, cardData.isAdRefresh);
             }
         }
         else // 无基座
@@ -83,40 +83,7 @@ public static partial class AdventureSystemUtils
                 }
             });
 
-            cardIdList = getWeightedRandomCards(cardConfigList);
-        }
-
-        // 高级刷新(必出金卡)
-        if (cardData.isHighRefresh)
-        {
-            var hasHighCard = false;
-            foreach (var cardId in cardIdList)
-            {
-                var cardConfig = GCardConfig.getG(cardId);
-                if (cardConfig.high == 1)
-                {
-                    hasHighCard = true;
-                    break;
-                }
-            }
-
-            if (!hasHighCard)
-            {
-                var cardConfigList = new SList<GCardConfig>();
-                GCardConfig.getGDic().forEachValue(tmpConfig =>
-                {
-                    cardData.cardSelectCountMap.tryGetValue(tmpConfig.id, out var selectCount);
-                    if (isTurretUnlock(tmpConfig.turret) && tmpConfig.high == 1 && cardData.turretIdList.contains(tmpConfig.turret) && 
-                        selectCount < tmpConfig.nummax)
-                    {
-                        cardConfigList.add(tmpConfig);
-                    }
-                });
-                var cardId = getWeightedRandomCards(cardConfigList, 1)[0];
-                var index = MathUtils.randomRange(0, 3);
-                cardIdList.remove(index);
-                cardIdList.insert(index, cardId);
-            }
+            cardIdList = getWeightedRandomCards(cardConfigList, 3, cardData.isAdRefresh);
         }
         
         return cardIdList;
@@ -128,15 +95,27 @@ public static partial class AdventureSystemUtils
     /// <param name="cardConfigList">卡牌配置列表</param>
     /// <param name="count">选取几个</param>
     /// <returns>选中的卡牌ID列表</returns>
-    public static SList<int> getWeightedRandomCards(SList<GCardConfig> cardConfigList, int count = 3)
+    public static SList<int> getWeightedRandomCards(SList<GCardConfig> cardConfigList, int count = 3, bool isAdRefresh = false)
     {
         if (count > cardConfigList.Count)
         {
             count = cardConfigList.Count;
         }
+        
         var resultIds = new SList<int>();
-        var tempList = cardConfigList;
-    
+        var tempList = new SList<GCardConfig>();
+        foreach (var cardConfig in cardConfigList)
+        {
+            if (isAdRefresh && GConstant.CardAdRefresh[cardConfig.quality - 1][1] > 0)
+            {
+                tempList.add(cardConfig);
+            }    
+            else if (!isAdRefresh && GConstant.CardRefresh[cardConfig.quality - 1][1] > 0)
+            {
+                tempList.add(cardConfig);
+            }
+        }
+        
         // 按权重随机选择3个不重复的卡牌
         for (int i = 0; i < count && tempList.Count > 0; i++)
         {
@@ -144,7 +123,14 @@ public static partial class AdventureSystemUtils
             int totalWeight = 0;
             for (int j = 0; j < tempList.Count; j++)
             {
-                totalWeight += tempList.get(j).Probability;
+                if (isAdRefresh)
+                {
+                    totalWeight += GConstant.CardAdRefresh[tempList.get(j).quality - 1][1];    
+                }
+                else
+                {
+                    totalWeight += GConstant.CardRefresh[tempList.get(j).quality - 1][1];
+                }
             }
         
             if (totalWeight <= 0)
@@ -163,11 +149,36 @@ public static partial class AdventureSystemUtils
             
                 for (int j = 0; j < tempList.Count; j++)
                 {
-                    currentWeight += tempList.get(j).Probability;
+                    var tmpWeight = GConstant.CardRefresh[tempList.get(j).quality - 1][1];
+                    if (isAdRefresh)
+                    {
+                        tmpWeight = GConstant.CardAdRefresh[tempList.get(j).quality - 1][1];
+                    }
+                    currentWeight += tmpWeight;
                     if (randomValue < currentWeight)
                     {
-                        resultIds.add(tempList.get(j).id);
+                        var selectCardId = tempList.get(j).id;
+                        resultIds.add(selectCardId);
                         tempList.remove(j);
+                        
+                        // 3选一超过xx次数之后，最多只有一个新建防御塔卡牌
+                        var selectCardConfig = GCardConfig.getG(selectCardId);
+                        if (selectCardConfig.build == 1)
+                        {
+                            var removeList = new SList<GCardConfig>();
+                            foreach (var tmpCardConfig in tempList)
+                            {
+                                if (tmpCardConfig.build == 1)
+                                {
+                                    removeList.add(tmpCardConfig);    
+                                }
+                            }
+
+                            foreach (var tmpCardConfig in removeList)
+                            {
+                                tempList.removeObj(tmpCardConfig);
+                            }
+                        }
                         selected = true;
                         break;
                     }
@@ -176,8 +187,28 @@ public static partial class AdventureSystemUtils
                 // 防止由于精度问题未能选中
                 if (!selected && tempList.Count > 0)
                 {
-                    resultIds.add(tempList.get(0).id);
+                    var selectCardId = tempList.get(0).id;
+                    resultIds.add(selectCardId);
                     tempList.remove(0);
+                    
+                    // 3选一超过xx次数之后，最多只有一个新建防御塔卡牌
+                    var selectCardConfig = GCardConfig.getG(selectCardId);
+                    if (selectCardConfig.build == 1)
+                    {
+                        var removeList = new SList<GCardConfig>();
+                        foreach (var tmpCardConfig in tempList)
+                        {
+                            if (tmpCardConfig.build == 1)
+                            {
+                                removeList.add(tmpCardConfig);    
+                            }
+                        }
+
+                        foreach (var tmpCardConfig in removeList)
+                        {
+                            tempList.removeObj(tmpCardConfig);
+                        }
+                    }
                 }
             }
         }
@@ -222,12 +253,7 @@ public static partial class AdventureSystemUtils
     {
         var cardData = DYBattleData.shareData().cardData;
         cardData.canSelectCardIdList = getCardCanSelectList();
-        
-        // 非高级刷新记录刷新次数
-        if (!cardData.isHighRefresh)
-        {
-            cardData.refreshCount += 1;    
-        }
+        cardData.refreshCount += 1;
         cardData.isRefresh = true;
     }
 
