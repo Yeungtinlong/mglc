@@ -32,6 +32,12 @@ public partial class BattleUIManager
             }
             
             effectObjDict[param.bulletEffectSerialId] = obj;
+            
+            // 施法音效
+            if (!string.IsNullOrEmpty(vfxConfig.sound))
+            {
+                MainC.audio.playSound(vfxConfig.sound);
+            }
         });
     }
     
