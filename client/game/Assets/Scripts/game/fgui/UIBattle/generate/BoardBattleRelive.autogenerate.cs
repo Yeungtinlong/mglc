@@ -33,6 +33,7 @@ public class BoardBattleRelive : BaseModel
     public FGUITextField msDescLb;
     public FGUITextField ztsgDescLb;
     public ItemBattleReliveBtn reliveBtn;
+    public FGUITextField leftDescLb;
     public NoThxBtn thxBtn;
     public GGroup gContent;
     public BoardBattleRelive(string subName) : base(subName)
@@ -54,8 +55,9 @@ public class BoardBattleRelive : BaseModel
                 msDescLb = (FGUITextField)GetChildAt(9);
                 ztsgDescLb = (FGUITextField)GetChildAt(10);
                 reliveBtn = (ItemBattleReliveBtn)GetChildAt(11);
-                thxBtn = (NoThxBtn)GetChildAt(12);
-                gContent = (GGroup)GetChildAt(13);
+                leftDescLb = (FGUITextField)GetChildAt(12);
+                thxBtn = (NoThxBtn)GetChildAt(13);
+                gContent = (GGroup)GetChildAt(14);
             }
         }
         catch (Exception e)

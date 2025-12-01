@@ -15,6 +15,7 @@
     <text id="n8_kib4" name="msDescLb" xy="147,777" pivot="0.5,0.5" size="165,33" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="秒杀一半的怪物"/>
     <text id="n9_kib4" name="ztsgDescLb" xy="447,775" pivot="0.5,0.5" size="146,33" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#a8a083" align="center" ubb="true" text="刷怪暂停10秒"/>
     <component id="n10_kib4" name="reliveBtn" src="kib42x" fileName="ItemBattleReliveBtn.xml" xy="265,1008" group="n16_ez21"/>
+    <text id="n17_yx08" name="leftDescLb" xy="297,972" pivot="0.5,0.5" size="139,33" group="n16_ez21" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="剩余次数:[color=#4CC69C]3/3[/color]"/>
     <component id="n15_ez21" name="thxBtn" src="ez21oy1omu" fileName="NoThxBtn.xml" pkg="qqeb7ivj" xy="280,1129" group="n16_ez21"/>
     <group id="n16_ez21" name="gContent" xy="111,101" size="585,1088" advanced="true">
       <relation target="" sidePair="center-center,middle-middle"/>

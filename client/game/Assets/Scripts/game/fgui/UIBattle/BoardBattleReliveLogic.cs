@@ -63,5 +63,14 @@ public partial class BoardBattleReliveLogic : BaseLogic
         
         model.ztsgDescLb.text = GLanguageConfig.getText("fuhuowenan2");
         model.ztsgDescLb.setTextParams(GConstant.ResurrectTime.ToString());
+        
+        // 剩余次数
+        model.leftDescLb.text = GLanguageConfig.getText("shengyucishu");
+        var leftCount = GConstant.ResurrectNum - DYBattleData.shareData().reliveCount;
+        if (leftCount < 0)
+        {
+            leftCount = 0;
+        }
+        model.leftDescLb.setTextParams(leftCount + "/" + GConstant.ResurrectNum);
     }
 }

@@ -121,10 +121,10 @@ public class ConstantUtils
     public static string challengeTxt => GLanguageConfig.getText("battletiaozhansai");
     
     // 返回选择
-    public static string returnSelectCardTxt => "返回选择";
+    public static string returnSelectCardTxt => GLanguageConfig.getText("chakanzkqx");
     
     // 查看战斗信息
-    public static string viewBattleInfoTxt => "查看战况";
+    public static string viewBattleInfoTxt => GLanguageConfig.getText("chakanzk");
     
     // 伤害
     public static string atkTxt => "伤害";
