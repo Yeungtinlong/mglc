@@ -408,6 +408,7 @@ public class RewardItemDataState
 
 public class EffectIdType
 {
+    public const int effectId1403002 = 1403002;
     public const int effectId1404001 = 1404001;
 }
 

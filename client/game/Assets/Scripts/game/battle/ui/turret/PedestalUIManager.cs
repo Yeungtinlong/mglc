@@ -157,6 +157,8 @@ public partial class PedestalUIManager : MonoBehaviour
                 
             // 休闲动画
             pedestalComp.playIdleAni();
+            
+            createParam.overCb?.Invoke();
         });
     }
 
@@ -211,6 +213,8 @@ public partial class PedestalUIManager : MonoBehaviour
                     
                     // 休闲动画
                     pedestalComp.playIdleAni();
+                    
+                    playTurretUpgradeEffect(true);
                 });
             }
         }
@@ -241,6 +245,10 @@ public partial class PedestalUIManager : MonoBehaviour
                     id = itemData.id,
                     turretType = cardConfig.model,
                     cardId = cardId,
+                    overCb = () =>
+                    {
+                        playTurretUpgradeEffect(true);
+                    }
                 });
             }
          
@@ -367,6 +375,61 @@ public partial class PedestalUIManager : MonoBehaviour
     public GameObject getTurretObj(int serialId)
     {
         return turretObjMap.tryGetValue(serialId, out var turretObj) ? turretObj : null;
+    }
+
+    /// <summary>
+    /// 播放炮台升级特效
+    /// </summary>
+    public void playTurretUpgradeEffect(bool isPlayBs = false)
+    {
+        var turretIdList = new SList<int>();
+        var cardIdList = DYBattleData.shareData().cardData.selectCardIdList;
+        foreach (var cardId in cardIdList)
+        {
+            var cardConfig = GCardConfig.getG(cardId);
+            if (cardConfig.build == 0 && (isPlayBs || cardConfig.model == 0))
+            {
+                if (!turretIdList.contains(cardConfig.turret))
+                {
+                    turretIdList.add(cardConfig.turret);
+                }
+            }
+        }
+
+        var vfxConfig = GVfxTypeConfig.getG(EffectIdType.effectId1403002);
+        BattleUIManager.instance.loadPrefab(vfxConfig.effect, prefabObj =>
+        {
+            DYBattleData.shareData().pedestalMap.forEachValue(itemData =>
+            {
+                if (itemData.unitSerialId == 0 || itemData.turretType == 0)
+                {
+                    return;
+                }
+
+                var unit = BattleManager.instance.heroUnitManager.getUnitBySerialId(itemData.unitSerialId);
+                if (unit == null)
+                {
+                    return;
+                }
+                var turretType = unit.unitId;
+                if (turretIdList.contains(turretType))
+                {
+                    if (turretObjMap.tryGetValue(itemData.unitSerialId, out var turretObj))
+                    {
+                        var effectObj = BattleObjectPool.instance.getFromPool(prefabObj);
+                        effectObj.transform.position = turretObj.transform.position;
+                        var effectUI = effectObj.GetComponent<EffectUI>();
+                        if (effectUI == null)
+                        {
+                            effectUI = effectObj.AddComponent<EffectUI>();
+                        }
+
+                        effectUI.isAutoUse = true;
+                        effectUI.effectId = vfxConfig.id;
+                    }
+                }
+            });
+        });
     }
     
     /// <summary>

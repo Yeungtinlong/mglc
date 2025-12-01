@@ -1,3 +1,5 @@
+using ShineEngine;
+
 /// <summary>
 /// 三选一
 /// </summary>
@@ -18,7 +20,12 @@ public class BattleSelectCardStateObj : BaseBattleStateObj
         
         if (!cardData.isReSelect)
         {
-            DYBattleData.shareData().cardData.canSelectCardIdList = AdventureSystemUtils.getCardCanSelectList();    
+            DYBattleData.shareData().cardData.canSelectCardIdList = AdventureSystemUtils.getCardCanSelectList();
+            if (DYBattleData.shareData().cardData.canSelectCardIdList.Count != ConstantUtils.maxCardCount)
+            {
+                Ctrl.errorLog("可供选择的卡牌不足3个, 不弹出3选一, 继续战斗");
+                targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
+            }
         }
     }
 

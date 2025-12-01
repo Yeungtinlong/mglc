@@ -23,7 +23,7 @@
     <text id="n6_tyyi" name="titleLb" xy="73,175" pivot="0.5,0.5" size="100,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#de3c41" strokeColor="#000000" strokeSize="2" text="伤害飙升">
       <gearColor controller="qualityController" pages="1,2,3,4" values="#82a7d9,#000000|#ca7ddb,#000000|#dd913c,#000000|#de3c41,#000000" default="#ccd4dd,#000000"/>
     </text>
-    <text id="n14_tyyi" name="descLb" xy="23,230" size="200,169" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#291601" align="center" ubb="true" autoSize="shrink" text="伤害[color=#C00B0B]+80%[/color]"/>
+    <text id="n14_tyyi" name="descLb" xy="23,230" size="200,169" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#291601" align="center" vAlign="middle" ubb="true" autoSize="shrink" text="伤害[color=#C00B0B]+80%[/color]"/>
     <loader id="n16_yx08" name="iconLoader" xy="54,6" size="100,100" scale="1.36,1.36" url="ui://6xofei9fyx083p" fill="scaleFree" clearOnPublish="true"/>
     <image id="n23_yx08" name="n23" src="yx083n" fileName="textures/ic_touxiang lan.png" xy="89,407">
       <gearDisplay controller="qualityController" pages="1"/>
