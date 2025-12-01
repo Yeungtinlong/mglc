@@ -7,6 +7,11 @@ public class SceneSelectCardStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
 
+        if (DYBattleData.shareData().cardData.canSelectCardIdList.Count != ConstantUtils.maxCardCount)
+        {
+            return;
+        }
+        
         targetObject.uguiUIBattle.showSelectCard();
         
         // 显示三选一

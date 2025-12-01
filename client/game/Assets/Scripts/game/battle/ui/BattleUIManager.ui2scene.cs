@@ -69,6 +69,7 @@ public partial class BattleUIManager
             {
                 type = Scene2BattleType.selectCardUse,
             });
+            pedestalUIManager.playTurretUpgradeEffect();
         }
         else if (param.type == UI2SceneType.refreshRes) // 刷新资源
         {

@@ -53,7 +53,7 @@ public static partial class AdventureSystemUtils
                     }
                 });
                 
-                cardIdList = getWeightedRandomCards(cardConfigList, 3, cardData.isAdRefresh);
+                cardIdList = getWeightedRandomCards(cardConfigList, ConstantUtils.maxCardCount, cardData.isAdRefresh);
             }
             else
             {
@@ -68,7 +68,7 @@ public static partial class AdventureSystemUtils
                         cardConfigList.add(tmpConfig);  
                     }
                 });
-                cardIdList = getWeightedRandomCards(cardConfigList, 3, cardData.isAdRefresh);
+                cardIdList = getWeightedRandomCards(cardConfigList, ConstantUtils.maxCardCount, cardData.isAdRefresh);
             }
         }
         else // 无基座
@@ -83,7 +83,7 @@ public static partial class AdventureSystemUtils
                 }
             });
 
-            cardIdList = getWeightedRandomCards(cardConfigList, 3, cardData.isAdRefresh);
+            cardIdList = getWeightedRandomCards(cardConfigList, ConstantUtils.maxCardCount, cardData.isAdRefresh);
         }
         
         return cardIdList;
@@ -95,8 +95,13 @@ public static partial class AdventureSystemUtils
     /// <param name="cardConfigList">卡牌配置列表</param>
     /// <param name="count">选取几个</param>
     /// <returns>选中的卡牌ID列表</returns>
-    public static SList<int> getWeightedRandomCards(SList<GCardConfig> cardConfigList, int count = 3, bool isAdRefresh = false)
+    public static SList<int> getWeightedRandomCards(SList<GCardConfig> cardConfigList, int count = 0, bool isAdRefresh = false)
     {
+        if (count == 0)
+        {
+            count = ConstantUtils.maxCardCount;
+        } 
+        
         if (count > cardConfigList.Count)
         {
             count = cardConfigList.Count;
@@ -235,7 +240,7 @@ public static partial class AdventureSystemUtils
             }
         }
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < ConstantUtils.maxCardCount; i++)
         {
             var randomIndex = MathUtils.randomRange(0, indexList.length());
             var randomEle = indexList.get(randomIndex);

@@ -18,6 +18,7 @@ public class SceneNewTurretStateObj : BaseUIBattleStateObj
 
         targetObject.uguiUIBattle.selectCardOver();
         targetObject.uguiUIBattle.refreshTurretUI();
+        targetObject.pedestalUIManager.playTurretUpgradeEffect();
         
         DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
         {

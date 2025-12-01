@@ -114,6 +114,9 @@ public class CreateTurretParam
 
     // 卡牌Id
     public int cardId;
+
+    // 创建完成回调
+    public Action overCb;
 }
 
 /// <summary>

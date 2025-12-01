@@ -91,6 +91,9 @@ public class ConstantUtils
     
     // 技能未找到攻击目标时间(如果该释放技能了，但未找到攻击目标，下次释放延迟时间，防止每帧都检查攻击目标)
     public static float skillNoAtkTargetCheckTime = 1F;
+
+    // 最大卡牌数
+    public static int maxCardCount = 3;
     
     // 特效层
     public static int effectLayerId = LayerMask.NameToLayer("Effect");
