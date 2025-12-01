@@ -11,7 +11,8 @@ public class BattleNewTurretStateObj : BaseBattleStateObj
     {
         base.doEnter();
 
-        AdventureSystemUtils.updateSelectCardData();
+        var selectCardId = DYBattleData.shareData().cardData.selectCardId;
+        AdventureSystemUtils.updateSelectCardData(selectCardId);
         targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 

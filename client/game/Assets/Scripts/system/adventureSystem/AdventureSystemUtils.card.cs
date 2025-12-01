@@ -262,10 +262,32 @@ public static partial class AdventureSystemUtils
     /// </summary>
     public static void selectCard(int cardId)
     {
-        DYBattleData.shareData().cardData.selectCardId = cardId;
-        
-        var cardConfig = GCardConfig.getG(cardId);
-        if (cardConfig.build == 1)
+        var cardData = DYBattleData.shareData().cardData;
+        cardData.selectCardId = 0;
+        if (cardId == 0)
+        {
+            cardData.selectCardIdList = cardData.canSelectCardIdList;
+        }
+        else
+        {
+            cardData.selectCardIdList.clear();
+            cardData.selectCardIdList.add(cardId);
+        }
+
+        foreach (var tmpCardId in cardData.selectCardIdList)
+        {
+            var cardConfig = GCardConfig.getG(tmpCardId);
+            if (cardConfig.build == 1)
+            {
+                cardData.selectCardId = tmpCardId;
+            }
+            else
+            {
+                updateSelectCardData(tmpCardId);
+            }
+        }
+
+        if (cardData.selectCardId > 0)
         {
             DYBattleData.shareData().ui2BattleAction.Invoke(new UI2BattleParam()
             {
@@ -275,7 +297,6 @@ public static partial class AdventureSystemUtils
         }
         else
         {
-            updateSelectCardData();
             DYBattleData.shareData().ui2SceneAction?.Invoke(new UI2SceneParam()
             {
                 type = UI2SceneType.selectCardUse,
@@ -286,11 +307,11 @@ public static partial class AdventureSystemUtils
     /// <summary>
     /// 选择完卡牌更新数据
     /// </summary>
-    public static void updateSelectCardData()
+    public static void updateSelectCardData(int cardId)
     {
         var cardData = DYBattleData.shareData().cardData;
         cardData.cardCount += 1;
-        var cardConfig = GCardConfig.getG(cardData.selectCardId);
+        var cardConfig = GCardConfig.getG(cardId);
         if (!cardData.turretIdList.contains(cardConfig.turret))
         {
             cardData.turretIdList.Add(cardConfig.turret);

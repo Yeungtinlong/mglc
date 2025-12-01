@@ -265,8 +265,10 @@ public class BattleCardData
     // 卡牌选择次数
     public SMap<int, int> cardSelectCountMap = new SMap<int, int>();
     
-    // 选择卡牌Id
+    // 选择卡牌Id(新建防御塔卡牌)
     public int selectCardId;
+    // 选择卡牌Id列表
+    public SList<int> selectCardIdList = new SList<int>();
     
     // 是否广告刷新
     public bool isAdRefresh;

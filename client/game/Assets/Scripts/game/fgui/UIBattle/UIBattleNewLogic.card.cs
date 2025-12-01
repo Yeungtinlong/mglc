@@ -40,6 +40,7 @@ public partial class UIBattleNewLogic : BaseLogic
         // 我全要
         model.cardComp.adAllBtn.onClick.Set(() =>
         {
+            selectCardUse();
         });
         
         // 查看战斗信息
@@ -238,16 +239,17 @@ public partial class UIBattleNewLogic : BaseLogic
     /// <summary>
     /// 卡牌选择
     /// </summary>
-    public void selectCardUse(ItemSelectCard itemCard)
+    public void selectCardUse(ItemSelectCard itemCard = null)
     {
-        var cardId = itemCard.logic.cardId;
+        var cardId = 0;
+        if (itemCard != null)
+        {
+            cardId = itemCard.logic.cardId;;
+        }
         
         var cardEvt = EventSelectCardData.create();
         cardEvt.cardId = cardId;
-        cardEvt.dispatch(() =>
-        {
-            hideSelectCard();
-        });
+        cardEvt.dispatch(hideSelectCard);
     }
     
     /// <summary>
