@@ -4,7 +4,7 @@
     <image id="n13_obox" name="n13" src="tyyioy1om5" fileName="textures/ic_2j_lansean.png" pkg="qqeb7ivj" xy="0,0" size="209,83" aspect="true"/>
     <image id="n11_tyyi" name="n11" src="tyyioy1om7" fileName="textures/icon_kanshipin.png" pkg="qqeb7ivj" xy="23,20"/>
     <text id="n12_tyyi" name="titleLb" xy="84,17" pivot="0.5,0.5" size="100,44" font="ui://qqeb7ivjta6eeaaa33" fontSize="32" color="#ffffff" strokeColor="#000000" strokeSize="2" text="换一批"/>
-    <text id="n14_yx08" name="leftDescLb" xy="10,88" size="185,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数:[color=#4CC69C]3/3[/color]"/>
+    <text id="n14_yx08" name="leftDescLb" xy="10,88" pivot="0.5,0.5" size="185,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数:[color=#4CC69C]3/3[/color]"/>
     <text id="n15_yx08" name="descLb" xy="1,-34" pivot="0.5,0.5" size="211,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="更高概率出[color=#EFCF35]高级能力[/color]"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>

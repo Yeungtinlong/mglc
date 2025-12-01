@@ -116,7 +116,6 @@ public partial class UIBattleNewLogic : BaseLogic
                 var freeLeftCount = GConstant.RespawnLowNum - cardData.refreshCount;
                 if (freeLeftCount > 0)
                 {
-                    model.cardComp.refreshBtn.leftDescLb.setTextParams(freeLeftCount.ToString());
                     selectIndex = 0;
                 }
                 else
@@ -125,7 +124,6 @@ public partial class UIBattleNewLogic : BaseLogic
                     if (adLeftCount > 0)
                     {
                         selectIndex = 2;
-                        model.cardComp.adRefreshBtn.leftDescLb.setTextParams(adLeftCount + "/" + GConstant.AdRefresh);
                     }
                     else
                     {
@@ -147,7 +145,6 @@ public partial class UIBattleNewLogic : BaseLogic
                 var freeLeftCount = GConstant.RespawnLowNum - cardData.refreshCount;
                 if (freeLeftCount > 0)
                 {
-                    model.cardComp.refreshBtn.leftDescLb.setTextParams(freeLeftCount.ToString());
                     selectIndex = 3;
                 }
                 else
@@ -156,7 +153,7 @@ public partial class UIBattleNewLogic : BaseLogic
                     if (adLeftCount > 0)
                     {
                         selectIndex = 4;
-                        model.cardComp.adRefreshBtn.leftDescLb.setTextParams(adLeftCount + "/" + GConstant.AdRefresh);
+                        
                     }
                     else
                     {
@@ -164,7 +161,6 @@ public partial class UIBattleNewLogic : BaseLogic
                         if (allLeftCount > 0)
                         {
                             selectIndex = 7;
-                            model.cardComp.adAllBtn.leftDescLb.setTextParams(allLeftCount + "/" + GConstant.CardAllMax);
                         }
                         else
                         {
@@ -174,6 +170,37 @@ public partial class UIBattleNewLogic : BaseLogic
                 }
             }
         }
+
+        // 免费刷新
+        if (selectIndex == 0 || selectIndex == 3)
+        {
+            var freeLeftCount = GConstant.RespawnLowNum - cardData.refreshCount;
+            if (freeLeftCount > 0)
+            {
+                model.cardComp.refreshBtn.leftDescLb.setTextParams(freeLeftCount.ToString());
+            }
+        }
+        
+        // 广告刷新
+        if (selectIndex == 2 || selectIndex == 4)
+        {
+            var adLeftCount = GConstant.RespawnLowNum + GConstant.AdRefresh - cardData.refreshCount;
+            if (adLeftCount > 0)
+            {
+                model.cardComp.adRefreshBtn.leftDescLb.setTextParams(adLeftCount + "/" + GConstant.AdRefresh);
+            }
+        }
+        
+        // 我全要
+        if (selectIndex == 3 || selectIndex == 4 || selectIndex == 5 || selectIndex == 7)
+        {
+            var allLeftCount = GConstant.CardAllMax - cardData.allCount;
+            if (allLeftCount > 0)
+            {
+                model.cardComp.adAllBtn.leftDescLb.setTextParams(allLeftCount + "/" + GConstant.CardAllMax);
+            }
+        }
+        
         model.cardComp.refreshController.selectedIndex = selectIndex;
     }
     

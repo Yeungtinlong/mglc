@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334" designImage="ui://6xofei9fyx083g">
-  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,4,state5,12,state6,13,state7,5,state8,6,state9" selected="2">
+  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,4,state5,12,state6,13,state7,5,state8,6,state9" selected="5">
     <remark page="0" value="前4次有免费次数"/>
     <remark page="1" value="前4次刷新之后"/>
     <remark page="2" value="前4次有广告次数"/>
@@ -22,11 +22,11 @@
       <gearDisplay controller="refreshController" pages="0,3"/>
       <gearXY controller="refreshController" pages="2,3" values="270,937|133,937" default="270,937"/>
     </component>
-    <component id="n10_tyyi" name="adAllBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="416,937">
-      <gearDisplay controller="refreshController" pages="3,4,5"/>
-      <gearXY controller="refreshController" pages="2,3,5" values="416,937|414,937|270,937" default="416,937"/>
+    <component id="n10_tyyi" name="adAllBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="270,937">
+      <gearDisplay controller="refreshController" pages="3,4,12,5"/>
+      <gearXY controller="refreshController" pages="2,3,12,5" values="416,937|414,937|270,937|270,937" default="416,937"/>
     </component>
-    <component id="n22_kcus" name="adRefreshBtn" src="obox3d" fileName="ItemCardChangeAd1Btn.xml" xy="270,935">
+    <component id="n22_kcus" name="adRefreshBtn" src="obox3d" fileName="ItemCardChangeAd1Btn.xml" xy="128,1030">
       <gearDisplay controller="refreshController" pages="2,4"/>
       <gearXY controller="refreshController" pages="0,2,4,6" values="270,937|270,935|133,937|266,913" default="128,1030"/>
     </component>
