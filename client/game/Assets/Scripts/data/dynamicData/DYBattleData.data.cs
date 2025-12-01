@@ -247,6 +247,9 @@ public class BattleCardData
     // 刷新次数
     public int refreshCount;
 
+    // 全都要次数
+    public int allCount;
+    
     // 已建炮台数
     public int turrentCount;
     

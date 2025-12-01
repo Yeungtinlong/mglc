@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334">
   <displayList>
+    <graph id="n10_yx08" name="maskGra" xy="0,0" size="750,1334" group="n8_ez21" alpha="0.9" type="rect" lineSize="0" fillColor="#ff000000">
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
     <component id="n0_tyyi" name="redComp" src="oexv21" fileName="ItemBattleRed.xml" xy="0,0" group="n8_ez21" visible="false">
       <relation target="" sidePair="width-width,height-height"/>
     </component>

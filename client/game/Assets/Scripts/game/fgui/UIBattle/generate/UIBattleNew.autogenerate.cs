@@ -26,6 +26,7 @@ public class UIBattleNew : BaseModel
     }
     public UIBattleNewLogic logic => (UIBattleNewLogic) _logic;
 
+    public GGraph maskGra;
     public ItemBattleRed redComp;
     public ItemBattleStat statComp;
     public ItemBattleWarn warnComp;
@@ -46,14 +47,15 @@ public class UIBattleNew : BaseModel
         {
             if (subName == KEYS.none)
             {
-                redComp = (ItemBattleRed)GetChildAt(0);
-                statComp = (ItemBattleStat)GetChildAt(1);
-                warnComp = (ItemBattleWarn)GetChildAt(2);
-                warnPosGra = (GGraph)GetChildAt(3);
-                cardComp = (ItemSelectCardContent)GetChildAt(4);
-                infoComp = (ItemBattleInfo)GetChildAt(5);
-                selectPedestalComp = (ItemBattleSelectPedestal)GetChildAt(6);
-                loadingComp = (ItemBattleLoading)GetChildAt(7);
+                maskGra = (GGraph)GetChildAt(0);
+                redComp = (ItemBattleRed)GetChildAt(1);
+                statComp = (ItemBattleStat)GetChildAt(2);
+                warnComp = (ItemBattleWarn)GetChildAt(3);
+                warnPosGra = (GGraph)GetChildAt(4);
+                cardComp = (ItemSelectCardContent)GetChildAt(5);
+                infoComp = (ItemBattleInfo)GetChildAt(6);
+                selectPedestalComp = (ItemBattleSelectPedestal)GetChildAt(7);
+                loadingComp = (ItemBattleLoading)GetChildAt(8);
             }
         }
         catch (Exception e)

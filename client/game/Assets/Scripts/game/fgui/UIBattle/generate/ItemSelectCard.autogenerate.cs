@@ -27,13 +27,11 @@ public class ItemSelectCard : BaseButtonModel
     }
     public ItemSelectCardLogic logic => (ItemSelectCardLogic) _logic;
 
-    public Controller resController;
     public Controller qualityController;
-    public Controller stateController;
     public FGUITextField titleLb;
-    public FGUILoader iconLoader;
-    public FGUITextField soulNumLb;
     public FGUITextField descLb;
+    public FGUILoader iconLoader;
+    public FGUILoader turretIconLoader;
 
     public ItemSelectCard(string subName) : base(subName)
     {
@@ -57,13 +55,11 @@ public class ItemSelectCard : BaseButtonModel
         {
             if (subName == KEYS.none)
             {
-                resController = GetControllerAt(0);
-                qualityController = GetControllerAt(1);
-                stateController = GetControllerAt(2);
-                titleLb = (FGUITextField)GetChildAt(2);
-                iconLoader = (FGUILoader)GetChildAt(3);
-                soulNumLb = (FGUITextField)GetChildAt(5);
+                qualityController = GetControllerAt(0);
+                titleLb = (FGUITextField)GetChildAt(5);
                 descLb = (FGUITextField)GetChildAt(6);
+                iconLoader = (FGUILoader)GetChildAt(7);
+                turretIconLoader = (FGUILoader)GetChildAt(12);
             }
         }
         catch (Exception e)

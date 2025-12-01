@@ -131,6 +131,20 @@
     <component id="obox3d" name="ItemCardChangeAd1Btn.xml" path="/"/>
     <component id="obox3e" name="ItemBattleLoading.xml" path="/"/>
     <image id="k85r3f" name="复活界面1334-字号.jpg" path="/textures/"/>
+    <image id="yx083g" name="效果图-1334换一批+我全要.jpg" path="/textures/"/>
+    <image id="yx083h" name="bg_ka cheng.png" path="/textures/"/>
+    <image id="yx083i" name="bg_ka hong.png" path="/textures/"/>
+    <image id="yx083j" name="bg_ka lan.png" path="/textures/"/>
+    <image id="yx083k" name="bg_ka zi.png" path="/textures/"/>
+    <image id="yx083l" name="ic_touxiang cheng.png" path="/textures/"/>
+    <image id="yx083m" name="ic_touxiang hong.png" path="/textures/"/>
+    <image id="yx083n" name="ic_touxiang lan.png" path="/textures/"/>
+    <image id="yx083o" name="ic_touxiang zi.png" path="/textures/"/>
+    <image id="yx083p" name="203.png" path="/textures/"/>
+    <image id="yx083q" name="ic_tait.png" path="/textures/"/>
+    <image id="yx083r" name="icon_chakan.png" path="/textures/"/>
+    <image id="yx083s" name="icon_chakan2.png" path="/textures/"/>
+    <image id="yx083t" name="110104_1.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

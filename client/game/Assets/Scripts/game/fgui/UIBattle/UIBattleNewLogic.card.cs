@@ -10,9 +10,12 @@ public partial class UIBattleNewLogic : BaseLogic
 
         model.cardComp.titleLb.text = GLanguageConfig.getText("xuanzexinliliang");
         model.cardComp.refreshBtn.text = GLanguageConfig.getText("huanyipi");
+        model.cardComp.refreshBtn.leftDescLb.text = GLanguageConfig.getText("benguanshengyucishu");
         model.cardComp.adRefreshBtn.text = GLanguageConfig.getText("huanyipi");
-        model.cardComp.adHighRefreshBtn.text = GLanguageConfig.getText("huanyipi");
-        model.cardComp.leftDescLb.text = GLanguageConfig.getText("benguanshengyucishu");
+        model.cardComp.adRefreshBtn.descLb.text = GLanguageConfig.getText("genggaochugjnl");
+        model.cardComp.adRefreshBtn.leftDescLb.text = GLanguageConfig.getText("shengyucishu");
+        model.cardComp.adAllBtn.text = GLanguageConfig.getText("woquanyao");
+        model.cardComp.adAllBtn.leftDescLb.text = GLanguageConfig.getText("shengyucishu");
         
         // 查看战斗信息
         model.cardComp.viewBtn.text = ConstantUtils.viewBattleInfoTxt;
@@ -34,8 +37,8 @@ public partial class UIBattleNewLogic : BaseLogic
             EventCardRefreshData.create().dispatch();
         });
         
-        // 广告高级换一个
-        model.cardComp.adHighRefreshBtn.onClick.Set(() =>
+        // 我全要
+        model.cardComp.adAllBtn.onClick.Set(() =>
         {
             DYBattleData.shareData().cardData.isHighRefresh = true;
             EventCardRefreshData.create().dispatch();
@@ -75,6 +78,8 @@ public partial class UIBattleNewLogic : BaseLogic
     /// </summary>
     public void showSelectCard()
     {
+        showMask();
+        
         model.cardComp.visible = true;
 
         // 卡牌信息
@@ -91,12 +96,6 @@ public partial class UIBattleNewLogic : BaseLogic
     /// </summary>
     public void refreshRes()
     {
-        // 灵魂球
-        model.cardComp.soulComp.numLb.text = DYBattleData.shareData().soulBallNum.ToString();
-        
-        // 免广告圈
-        model.cardComp.adComp.icon = GItemConfig.getG(EnumResType.adTicket).icon1;
-        model.cardComp.adComp.numLb.text = ResSystemUtils.getResCount(EnumResType.adTicket).ToString();
     }
     
     /// <summary>
@@ -116,34 +115,68 @@ public partial class UIBattleNewLogic : BaseLogic
             }
             else
             {
-                selectIndex = cardData.refreshCount >= GConstant.RespawnLowNum ? 2 : 0;
+                var freeLeftCount = GConstant.RespawnLowNum - cardData.refreshCount;
+                if (freeLeftCount > 0)
+                {
+                    model.cardComp.refreshBtn.leftDescLb.setTextParams(freeLeftCount.ToString());
+                    selectIndex = 0;
+                }
+                else
+                {
+                    var adLeftCount = GConstant.RespawnLowNum + GConstant.AdRefresh - cardData.refreshCount;
+                    if (adLeftCount > 0)
+                    {
+                        selectIndex = 2;
+                        model.cardComp.adRefreshBtn.leftDescLb.setTextParams(adLeftCount + "/" + GConstant.AdRefresh);
+                    }
+                    else
+                    {
+                        selectIndex = 1;
+                    }
+                }
             }
         }
         else
         {
-            var isHaveHighCard = AdventureSystemUtils.isHaveHighCard();
-            var isShowHighRefresh = AdventureSystemUtils.isCardShowHighRefresh();
-            if (cardData.isRefresh) // 刷新后
+            if (cardData.isRefresh)
             {
-                selectIndex = isShowHighRefresh && !isHaveHighCard ? 7 : 8;
+                var allLeftCount = GConstant.CardAllMax - cardData.allCount;
+                selectIndex = allLeftCount > 0 ? 5 : 6;
             }
-            else // 刷新前
+            else
             {
-                if (cardData.refreshCount < GConstant.RespawnLowNum)
+                // 免费
+                var freeLeftCount = GConstant.RespawnLowNum - cardData.refreshCount;
+                if (freeLeftCount > 0)
                 {
-                    selectIndex = isShowHighRefresh && !isHaveHighCard ? 3 : 5;
+                    model.cardComp.refreshBtn.leftDescLb.setTextParams(freeLeftCount.ToString());
+                    selectIndex = 3;
                 }
                 else
                 {
-                    selectIndex = isShowHighRefresh && !isHaveHighCard ? 4 : 6;
+                    var adLeftCount = GConstant.RespawnLowNum + GConstant.AdRefresh - cardData.refreshCount;
+                    if (adLeftCount > 0)
+                    {
+                        selectIndex = 4;
+                        model.cardComp.adRefreshBtn.leftDescLb.setTextParams(adLeftCount + "/" + GConstant.AdRefresh);
+                    }
+                    else
+                    {
+                        var allLeftCount = GConstant.CardAllMax - cardData.allCount;
+                        if (allLeftCount > 0)
+                        {
+                            selectIndex = 7;
+                            model.cardComp.adAllBtn.leftDescLb.setTextParams(allLeftCount + "/" + GConstant.CardAllMax);
+                        }
+                        else
+                        {
+                            selectIndex = 8;
+                        }
+                    }
                 }
             }
         }
         model.cardComp.refreshController.selectedIndex = selectIndex;
-
-        var leftCount = GConstant.RespawnLowNum - DYBattleData.shareData().cardData.refreshCount;
-        leftCount = leftCount < 0 ? 0 : leftCount;
-        model.cardComp.leftDescLb.setTextParams(leftCount + "/" + GConstant.RespawnLowNum);
     }
     
     /// <summary>
@@ -168,32 +201,13 @@ public partial class UIBattleNewLogic : BaseLogic
         var cardConfig = GCardConfig.getG(cardId);
         var turretConfig = GTurretConfig.getG(cardConfig.turret);
         var modelConfig = GModelConfig.getG(turretConfig.model);
-        var soulNum = DYBattleData.shareData().soulBallNum;
-
-        itemCard.resController.selectedIndex = soulNum < cardConfig.price ? 0 : 1;
-        itemCard.qualityController.selectedIndex = cardConfig.high;
-        itemCard.stateController.selectedIndex = cardConfig.build == 1 ? 0 : 1;
         
+        itemCard.qualityController.selectedIndex = cardConfig.quality;
         itemCard.titleLb.text = GLanguageConfig.getText(cardConfig.name);
         itemCard.descLb.text = GLanguageConfig.getText(cardConfig.desc);
-        itemCard.iconLoader.url = modelConfig.icon1;
-
+        itemCard.iconLoader.url = cardConfig.icon;
+        itemCard.turretIconLoader.url = modelConfig.icon;
         itemCard.logic.cardId = cardId;
-
-        // 价格
-        var price = cardConfig.price;
-        if (cardData.isHighRefresh && cardConfig.high == 1)
-        {
-            price = 0;
-        }
-        if (price == 0)
-        {
-            itemCard.soulNumLb.text = GLanguageConfig.getText("mianfei");
-        }
-        else
-        {
-            itemCard.soulNumLb.text = price.ToString();
-        }
     }
 
     /// <summary>
@@ -202,24 +216,12 @@ public partial class UIBattleNewLogic : BaseLogic
     public void selectCardUse(ItemSelectCard itemCard)
     {
         var cardId = itemCard.logic.cardId;
-        var cardConfig = GCardConfig.getG(cardId);
-        var price = cardConfig.price;
-        if (DYBattleData.shareData().cardData.isHighRefresh && cardConfig.high == 1)
-        {
-            price = 0;
-        }
-
-        if (DYBattleData.shareData().soulBallNum < price && false)
-        {
-            TopTextInfoLogic.show(ConstantUtils.soulNumNotEnoughTxt);
-            return;
-        }
         
         var cardEvt = EventSelectCardData.create();
         cardEvt.cardId = cardId;
         cardEvt.dispatch(() =>
         {
-            model.cardComp.visible = false;
+            hideSelectCard();
         });
     }
     
@@ -229,6 +231,7 @@ public partial class UIBattleNewLogic : BaseLogic
     /// <param name="showBattleUI"></param>
     public void hideSelectCard()
     {
+        hideMask();
         model.cardComp.visible = false;
     }
 }

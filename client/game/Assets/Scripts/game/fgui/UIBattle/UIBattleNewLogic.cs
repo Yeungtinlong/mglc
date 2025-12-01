@@ -34,6 +34,8 @@ public partial class UIBattleNewLogic : BaseLogic
         model.warnComp.logic.initPos(model.warnPosGra.position);
         
         addIntervalFunc(onUpdate, 16);
+        
+        hideMask();
     }
 
     public override void onBindUIEvent()
@@ -75,6 +77,16 @@ public partial class UIBattleNewLogic : BaseLogic
         });
     }
 
+    public void showMask()
+    {
+        model.maskGra.visible = true;
+    }
+
+    public void hideMask()
+    {
+        model.maskGra.visible = false;
+    }
+    
     /// <summary>
     /// 复活
     /// </summary>

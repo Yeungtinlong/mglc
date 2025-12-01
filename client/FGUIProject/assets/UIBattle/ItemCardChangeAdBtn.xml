@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="218,87" pivot="0.5,0.5" extention="Button">
+<component size="209,83" pivot="0.5,0.5" extention="Button">
   <displayList>
-    <image id="n10_tyyi" name="n10" src="tyyioy1oma" fileName="textures/ic_2j_huangsean.png" pkg="qqeb7ivj" xy="0,0" size="218,87"/>
-    <image id="n11_tyyi" name="n11" src="tyyioy1om7" fileName="textures/icon_kanshipin.png" pkg="qqeb7ivj" xy="25,28"/>
-    <text id="n12_tyyi" name="titleLb" xy="89,25" pivot="0.5,0.5" size="97,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#ffffff" strokeColor="#000000" strokeSize="2" text="换一批"/>
+    <image id="n13_yx08" name="n13" src="tyyioy1oma" fileName="textures/ic_2j_huangsean.png" pkg="qqeb7ivj" xy="0,-1" size="209,83" aspect="true"/>
+    <image id="n14_yx08" name="n14" src="tyyioy1om7" fileName="textures/icon_kanshipin.png" pkg="qqeb7ivj" xy="22,19"/>
+    <text id="n15_yx08" name="titleLb" xy="83,16" pivot="0.5,0.5" size="100,44" font="ui://qqeb7ivjta6eeaaa33" fontSize="32" color="#ffffff" strokeColor="#000000" strokeSize="2" text="我全要"/>
+    <text id="n16_yx08" name="leftDescLb" xy="10,88" pivot="0.5,0.5" size="185,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#ffffff" ubb="true" text="本关剩余次数:[color=#4CC69C]3/3[/color]"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

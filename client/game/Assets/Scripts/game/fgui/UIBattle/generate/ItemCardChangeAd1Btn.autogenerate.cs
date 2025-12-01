@@ -28,6 +28,8 @@ public class ItemCardChangeAd1Btn : BaseButtonModel
     public ItemCardChangeAd1BtnLogic logic => (ItemCardChangeAd1BtnLogic) _logic;
 
     public FGUITextField titleLb;
+    public FGUITextField leftDescLb;
+    public FGUITextField descLb;
 
     public ItemCardChangeAd1Btn(string subName) : base(subName)
     {
@@ -52,6 +54,8 @@ public class ItemCardChangeAd1Btn : BaseButtonModel
             if (subName == KEYS.none)
             {
                 titleLb = (FGUITextField)GetChildAt(2);
+                leftDescLb = (FGUITextField)GetChildAt(3);
+                descLb = (FGUITextField)GetChildAt(4);
             }
         }
         catch (Exception e)
