@@ -55,12 +55,11 @@ public partial class UIBattleNewLogic : BaseLogic
     /// </summary>
     public void exitBattle()
     {
-        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+        LayerMainLogic.logic.enterGameUIWithLoading(() =>
         {
-            type = UI2BattleType.alterHelperState,
-            helperState = EnumSysBattleState.destory
+            LayerMainLogic.logic.exitBattle();
         });
-        EventBattleLevelExitData.create().dispatch();
+        
         dispose();
     }
     
