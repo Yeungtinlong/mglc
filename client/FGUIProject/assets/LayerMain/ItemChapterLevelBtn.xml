@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="100,143" pivot="0.5,0.5" extention="Button" designImage="ui://jnq181g9lf1a1b" designImageOffsetX="-205" designImageOffsetY="-743">
-  <controller name="stateController" pages="0,pass,1,select,3,star3Pass,4,star3Select,2,unpass" selected="3">
+  <controller name="stateController" pages="0,pass,1,select,3,star3Pass,4,star3Select,2,unpass" selected="0">
     <remark page="0" value="通过"/>
     <remark page="1" value="选中"/>
     <remark page="2" value="3星通过"/>
@@ -52,5 +52,5 @@
     </component>
     <component id="n28_rdox" name="redPointComp" src="12uxmeaaa9o" fileName="ItemRedPoint.xml" pkg="qqeb7ivj" xy="62,44"/>
   </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
+  <Button sound="ui://qqeb7ivjlrrnoy1on1" downEffect="scale" downEffectValue=".8"/>
 </component>

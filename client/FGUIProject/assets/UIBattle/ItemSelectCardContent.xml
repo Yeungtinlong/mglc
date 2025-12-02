@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="750,1334" designImage="ui://6xofei9fyx083g" designImageAlpha="0">
-  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,16,state5,4,state6,17,state7,12,state8,13,state9,5,state10,6,state11" selected="4">
+  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,16,state5,4,state6,17,state7,12,state8,13,state9,5,state10,6,state11" selected="0">
     <remark page="0" value="前4次有免费次数"/>
     <remark page="1" value="前4次刷新之后"/>
     <remark page="2" value="前4次有广告次数"/>
@@ -16,21 +16,32 @@
   <displayList>
     <image id="n25_yx08" name="n25" src="yx083q" fileName="textures/ic_tait.png" xy="234,236"/>
     <text id="n4_tyyi" name="titleLb" xy="299,270" pivot="0.5,0.5" size="144,39" font="ui://qqeb7ivjta6eeaaa33" fontSize="28" color="#b6a79a" strokeColor="#000000" strokeSize="3" text="请选择能力"/>
-    <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="10,406"/>
-    <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="253,411"/>
-    <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="495,406"/>
-    <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="577,1175" controller="stateController,0"/>
+    <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="10,406">
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
+    </component>
+    <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="253,411">
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
+    </component>
+    <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="495,406">
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
+    </component>
+    <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="577,1175" controller="stateController,0">
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
+    </component>
     <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="270,995">
       <gearDisplay controller="refreshController" pages="0,3,16"/>
       <gearXY controller="refreshController" pages="0,2,3,16,12" values="270,995|270,937|133,995|270,995|270,937" default="270,937"/>
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
-    <component id="n10_tyyi" name="adAllBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="416,937">
+    <component id="n10_tyyi" name="adAllBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="416,969">
       <gearDisplay controller="refreshController" pages="3,4,12,5"/>
       <gearXY controller="refreshController" pages="0,2,3,4,12,5" values="416,969|416,937|414,995|416,995|270,995|270,995" default="416,937"/>
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
-    <component id="n22_kcus" name="adRefreshBtn" src="obox3d" fileName="ItemCardChangeAd1Btn.xml" xy="128,1030">
+    <component id="n22_kcus" name="adRefreshBtn" src="obox3d" fileName="ItemCardChangeAd1Btn.xml" xy="270,970">
       <gearDisplay controller="refreshController" pages="2,4,17"/>
       <gearXY controller="refreshController" pages="0,2,4,17,6" values="270,970|270,995|133,995|270,995|266,913" default="128,1030"/>
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
   </displayList>
 </component>

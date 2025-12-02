@@ -5,18 +5,21 @@ public partial class LayerMainLogic : BaseLogic
         // 钻石
         model.contentComp.diamondComp.onClick.Set(() =>
         {
+            AudioUtils.playClickSound();
             LayerGameLogic.gotoPanel(WayGoType.navShop);
         });  
         
         // 金币
         model.contentComp.goldComp.onClick.Set(() =>
         {
+            AudioUtils.playClickSound();
             LayerGameLogic.gotoPanel(WayGoType.navShop);
         });  
         
         // 售票处(体力)
         model.contentComp.energyComp.onClick.Set(() =>
         {
+            AudioUtils.playClickSound();
             BoardTicketShopLogic.show();
         });
     }

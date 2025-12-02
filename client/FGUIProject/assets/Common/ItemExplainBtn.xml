@@ -3,5 +3,5 @@
   <displayList>
     <image id="n5_rdox" name="n5" src="rdoxoy1ol6" fileName="textures/icon_!.png" xy="0,0"/>
   </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
+  <Button sound="ui://qqeb7ivjlrrnoy1on1" downEffect="scale" downEffectValue=".8"/>
 </component>
