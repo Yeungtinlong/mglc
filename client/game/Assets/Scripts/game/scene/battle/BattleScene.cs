@@ -6,7 +6,7 @@ public class BattleScene : BaseScene
     {
         _sceneDefine = new SceneDefine();
         _sceneDefine.sceneName = "BattleScene";
-        _sceneDefine.addLoadRes("scene/battle/BattleScene.unity");
+        _sceneDefine.addLoadRes("battle/scene/BattleScene.unity");
         return _sceneDefine;
     }
 
