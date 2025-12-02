@@ -106,7 +106,7 @@ public partial class UIBattleNewLogic : BaseLogic
         var cardData = DYBattleData.shareData().cardData;
         
         // 前4次不显示
-        if (cardData.cardCount <= GConstant.TurretRefresh)
+        if (cardData.cardCount < GConstant.TurretRefresh)
         {
             if (cardData.isRefresh)
             {
@@ -138,7 +138,7 @@ public partial class UIBattleNewLogic : BaseLogic
             if (cardData.isRefresh)
             {
                 var allLeftCount = GConstant.CardAllMax - cardData.allCount;
-                selectIndex = allLeftCount > 0 ? 5 : 6;
+                selectIndex = allLeftCount > 0 ? 7 : 8;
             }
             else
             {
@@ -147,33 +147,44 @@ public partial class UIBattleNewLogic : BaseLogic
                 if (freeLeftCount > 0)
                 {
                     selectIndex = 3;
+                    var allLeftCount = GConstant.CardAllMax - cardData.allCount;
+                    if (allLeftCount <= 0)
+                    {
+                        selectIndex = 4;
+                    }
                 }
                 else
                 {
                     var adLeftCount = GConstant.RespawnLowNum + GConstant.AdRefresh - cardData.refreshCount;
+                    var allLeftCount = GConstant.CardAllMax - cardData.allCount;
                     if (adLeftCount > 0)
                     {
-                        selectIndex = 4;
-                        
-                    }
-                    else
-                    {
-                        var allLeftCount = GConstant.CardAllMax - cardData.allCount;
                         if (allLeftCount > 0)
                         {
-                            selectIndex = 7;
+                            selectIndex = 5;    
                         }
                         else
                         {
-                            selectIndex = 8;
+                            selectIndex = 6;   
                         }
+                    }
+                    else
+                    {
+                        if (allLeftCount > 0)
+                        {
+                            selectIndex = 9;    
+                        }
+                        else
+                        {
+                            selectIndex = 10;   
+                        } 
                     }
                 }
             }
         }
 
         // 免费刷新
-        if (selectIndex == 0 || selectIndex == 3)
+        if (selectIndex == 0 || selectIndex == 3 || selectIndex == 4)
         {
             var freeLeftCount = GConstant.RespawnLowNum - cardData.refreshCount;
             if (freeLeftCount > 0)
@@ -183,7 +194,7 @@ public partial class UIBattleNewLogic : BaseLogic
         }
         
         // 广告刷新
-        if (selectIndex == 2 || selectIndex == 4)
+        if (selectIndex == 2 || selectIndex == 5 || selectIndex == 6)
         {
             var adLeftCount = GConstant.RespawnLowNum + GConstant.AdRefresh - cardData.refreshCount;
             if (adLeftCount > 0)
@@ -193,7 +204,7 @@ public partial class UIBattleNewLogic : BaseLogic
         }
         
         // 我全要
-        if (selectIndex == 3 || selectIndex == 4 || selectIndex == 5 || selectIndex == 7)
+        if (selectIndex == 3 || selectIndex == 5 || selectIndex == 7 || selectIndex == 9)
         {
             var allLeftCount = GConstant.CardAllMax - cardData.allCount;
             if (allLeftCount > 0)

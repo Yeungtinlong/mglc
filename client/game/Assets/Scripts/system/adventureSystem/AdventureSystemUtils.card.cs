@@ -271,6 +271,7 @@ public static partial class AdventureSystemUtils
         cardData.selectCardId = 0;
         if (cardId == 0)
         {
+            cardData.allCount += 1;
             cardData.selectCardIdList = cardData.canSelectCardIdList;
         }
         else
