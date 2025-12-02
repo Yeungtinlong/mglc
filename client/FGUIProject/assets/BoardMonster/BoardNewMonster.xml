@@ -2,7 +2,7 @@
 <component size="652,395" designImage="ui://kc8a0uaskcusk" designImageOffsetX="-44" designImageOffsetY="-597" hideSound="ui://qqeb7ivjlrrnoy1on1">
   <displayList>
     <image id="n0_kcus" name="n0" src="kcusl" fileName="textures/bg_xgw.png" xy="5,11"/>
-    <loader id="n1_kcus" name="iconLoader" xy="28,99" size="410,400" scale="0.55,0.55" url="ui://kc8a0uasnej26"/>
+    <loader id="n1_kcus" name="iconLoader" xy="28,99" size="410,400" scale="0.55,0.55" url="ui://kc8a0uasnej26" clearOnPublish="true"/>
     <text id="n2_kcus" name="nameLb" xy="303,97" size="58,38" font="ui://qqeb7ivjta6eeaaa33" fontSize="27" color="#59432c" align="center" text="醉汉"/>
     <text id="n3_kcus" name="descLb" xy="303,144" size="308,86" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#846838" leading="-1" autoSize="shrink" text="具备治疗周围不死单位的能力。难以被麻潇和冰冻。"/>
     <list id="n6_kcus" name="tagList" xy="307,233" size="303,118" lineGap="-5" defaultItem="ui://kc8a0uaskcusn">

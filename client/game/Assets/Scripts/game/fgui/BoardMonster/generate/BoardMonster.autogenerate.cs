@@ -41,9 +41,9 @@ public class BoardMonster : BaseModel
         {
             if (subName == KEYS.none)
             {
-                closeBtn = (GButton)GetChildAt(2);
-                titleLb = (FGUITextField)GetChildAt(5);
-                monsterList = (GList)GetChildAt(6);
+                closeBtn = (GButton)GetChildAt(1);
+                titleLb = (FGUITextField)GetChildAt(4);
+                monsterList = (GList)GetChildAt(5);
             }
         }
         catch (Exception e)

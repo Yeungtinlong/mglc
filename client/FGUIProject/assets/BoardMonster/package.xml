@@ -3,13 +3,10 @@
   <resources>
     <component id="nej20" name="BoardMonster.xml" path="/" exported="true"/>
     <image id="nej21" name="本关怪物字号-1334.png" path="/textures/"/>
-    <image id="nej22" name="bg_benguangw1.png" path="/textures/" scale="9grid" scale9grid="149,210,298,17"/>
-    <image id="nej23" name="bg_benguangw2.png" path="/textures/"/>
     <image id="nej24" name="bg_bggw.png" path="/textures/"/>
     <image id="nej25" name="bg_bggwx.png" path="/textures/"/>
     <image id="nej26" name="上班族.png" path="/textures/"/>
     <component id="nej27" name="ItemMonsterInfo.xml" path="/"/>
-    <image id="oexv8" name="bg_hongbian.png" path="/textures/" scale9grid="733,416,15,832"/>
     <image id="oexv9" name="ic_jingyg.png" path="/textures/"/>
     <component id="oexva" name="BoardLevelMonsterInfo.xml" path="/" exported="true"/>
     <image id="oexvb" name="三级界面-1667.png" path="/textures/"/>
@@ -23,6 +20,7 @@
     <image id="kcusl" name="bg_xgw.png" path="/textures/"/>
     <image id="kcusm" name="本关怪物-1667.png" path="/textures/"/>
     <component id="kcusn" name="ItemNewMonsterDesc.xml" path="/"/>
+    <image id="yx08o" name="bg_benguangw1.png" path="/textures/" scale="9grid" scale9grid="154,220,308,50"/>
   </resources>
   <publish name=""/>
 </packageDescription>
