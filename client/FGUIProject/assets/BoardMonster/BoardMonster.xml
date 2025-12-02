@@ -20,4 +20,5 @@
       <item/>
     </list>
   </displayList>
+  <relation target="n11_nej2" sidePair="bottomext-bottom"/>
 </component>
