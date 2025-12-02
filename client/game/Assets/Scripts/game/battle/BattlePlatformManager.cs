@@ -1,6 +1,6 @@
 using ShineEngine;
 
-public class BattlePlatformManager
+public partial class BattlePlatformManager
 {
     // 站台配置(销毁战斗千万不能clear)
     public SList<GLevelPlatformConfig> platformConfigList;
@@ -114,7 +114,14 @@ public class BattlePlatformManager
             else if (trainState == BattleTrainState.prepareEnterStation) // 准备进站 -> 进站中
             {
                 trainState = BattleTrainState.enterStation;
-                stateTime = ConstantUtils.trainEnterStationTime;
+                if (DYBattleData.shareData().isLastPlatform)
+                {
+                    stateTime = ConstantUtils.trainEnterStationTime;    
+                }
+                else
+                {
+                    stateTime = ConstantUtils.trainEnterStationTime1;
+                }
             }
             else if (trainState == BattleTrainState.enterStation) // 进站中 -> 开窗
             {
@@ -153,6 +160,7 @@ public class BattlePlatformManager
         else if (trainState == BattleTrainState.move) // 行驶中
         {
             DYBattleData.shareData().trainTravelTime += delay;
+            checkMonsterCount(delay);
         }
         else if (trainState == BattleTrainState.enterStation) // 进站中
         {

@@ -72,6 +72,8 @@ public class ConstantUtils
     public static float trainPrepareEnterStationTime = 2.5F;
     // 进站时间
     public static float trainEnterStationTime = 12F;
+    public static float trainEnterStationTime1 = 0.5F;
+    
     // 列车进站前时间, 开窗之后的时间，轮子动画停止(UI效果使用的)
     public static float trainBeforeEnterStationTime = 0.5F;
     // 子弹最大存活时间
