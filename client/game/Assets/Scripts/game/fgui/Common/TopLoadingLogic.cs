@@ -34,6 +34,8 @@ public partial class TopLoadingLogic : BaseLogic
         maskComp = model.maskComp;
         
         initEffect();
+        
+        maskComp.visible = false;
     }
 
     /// <summary>
@@ -107,12 +109,32 @@ public partial class TopLoadingLogic : BaseLogic
     /// </summary>
     public static void hideLoading()
     {
+        if (hideAni == null)
+        {
+            return;
+        }
         hideAni.Play(() =>
         {
-            leftObj.SetActive(false);
-            rightObj.SetActive(false);
-            leftEffectObj.visible = false;
-            rightEffectObj.visible = false;
+            if (leftObj != null)
+            {
+                leftObj.SetActive(false);    
+            }
+            
+            if (rightObj != null)
+            {
+                rightObj.SetActive(false);    
+            }
+
+            if (leftEffectObj != null)
+            {
+                leftEffectObj.visible = false;    
+            }
+
+            if (rightEffectObj != null)
+            {
+                rightEffectObj.visible = false;    
+            }
+            
             maskComp.visible = false;
         });
     }
