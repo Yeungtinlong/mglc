@@ -2,7 +2,7 @@
 <component size="130,160" pivot="0.5,0.5" extention="Button">
   <displayList>
     <image id="n14_oexv" name="n14" src="oexvg" fileName="textures/bg_3j_kuang.png" xy="0,0"/>
-    <loader id="n15_oexv" name="iconLoader" xy="3,7" size="410,400" scale="0.3,0.3" url="ui://kc8a0uasnej26"/>
+    <loader id="n15_oexv" name="iconLoader" xy="3,7" size="410,400" scale="0.3,0.3" url="ui://kc8a0uasnej26" clearOnPublish="true"/>
     <text id="n16_oexv" name="nameLb" xy="33,132" pivot="0.5,0.5" size="61,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#554023" align="center" text="上班族"/>
   </displayList>
   <Button sound="ui://qqeb7ivjlrrnoy1on1" downEffect="scale" downEffectValue=".8"/>
