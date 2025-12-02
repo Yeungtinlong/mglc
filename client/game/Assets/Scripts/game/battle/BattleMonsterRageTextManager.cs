@@ -6,13 +6,26 @@ public class BattleMonsterRageTextManager
     public SList<BattleTmpRageTextData> dataList = new();
     public BattleMonsterRageTextManager()
     {
+    }
+
+    /// <summary>
+    /// 初始化气泡数据
+    /// </summary>
+    public void initRangeTextData()
+    {
+        dataList.clear();
         for (int i = 0; i < GConstant.TalkPlatformNumMax; i++)
         {
+            var tmpTime = MathUtils.randomRange2(500, 800);
+            if (i > 0)
+            {
+                tmpTime = MathUtils.randomRange2(2500, 3000);
+            }
             dataList.add(new BattleTmpRageTextData()
             {
-                nextShowTime = 0
+                nextShowTime = Time.time + tmpTime / 1000F
             });
-        }
+        }    
     }
     
     /// <summary>
@@ -26,7 +39,7 @@ public class BattleMonsterRageTextManager
         {
             if (Time.time > tmpData.nextShowTime)
             {
-                var tmpTime = MathUtils.randomRange2(GConstant.TalkPlatformInterval[0], GConstant.TalkPlatformInterval[1]);
+                var tmpTime = MathUtils.randomRange2(GConstant.TalkPlatformInterval[0] * 1000, GConstant.TalkPlatformInterval[1] * 1000) / 1000F;
                 tmpData.nextShowTime = Time.time + GConstant.TalkPlatformKeep + tmpTime;
                 tmpData.canShow = true;
                 canShow = true;
@@ -58,16 +71,13 @@ public class BattleMonsterRageTextManager
                 tmpData.canShow = false;
                 var tmpUnit = tmpList[MathUtils.randomRange2(0, tmpList.size() - 1)];
 
-                TimeDriver.instance.setTimeOut(() =>
+                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
                 {
-                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                    {
-                        type = Battle2SceneType.showRageText,
-                        serialId = tmpUnit.unitSerialId, 
-                        unitId = tmpUnit.unitId,
-                        isStation = true,
-                    });
-                }, 1000);
+                    type = Battle2SceneType.showRageText,
+                    serialId = tmpUnit.unitSerialId, 
+                    unitId = tmpUnit.unitId,
+                    isStation = true,
+                });
             }
         }
     }
