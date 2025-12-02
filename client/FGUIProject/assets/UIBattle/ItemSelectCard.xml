@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="245,490" pivot="0.5,0.5" extention="Button" designImage="ui://6xofei9fyx083g" designImageOffsetX="-10" designImageOffsetY="-408">
-  <controller name="qualityController" pages="0,none,1,blue,2,purple,3,orange,4,red" selected="4">
+  <controller name="qualityController" pages="0,none,1,blue,2,purple,3,orange,4,red" selected="0">
     <remark page="1" value="蓝色"/>
     <remark page="2" value="紫色"/>
     <remark page="3" value="橙色"/>
@@ -20,10 +20,22 @@
     <image id="n19_yx08" name="n19" src="yx083i" fileName="textures/bg_ka hong.png" xy="13,41">
       <gearDisplay controller="qualityController" pages="4"/>
     </image>
-    <text id="n6_tyyi" name="titleLb" xy="73,175" pivot="0.5,0.5" size="100,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#de3c41" strokeColor="#000000" strokeSize="2" text="伤害飙升">
+    <text id="n6_tyyi" name="titleLb" xy="73,175" pivot="0.5,0.5" size="100,34" font="ui://qqeb7ivjta6eeaaa33" fontSize="24" color="#ccd4dd" strokeColor="#000000" strokeSize="2" text="伤害飙升">
       <gearColor controller="qualityController" pages="1,2,3,4" values="#82a7d9,#000000|#ca7ddb,#000000|#dd913c,#000000|#de3c41,#000000" default="#ccd4dd,#000000"/>
     </text>
     <text id="n14_tyyi" name="descLb" xy="23,230" size="200,169" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#291601" align="center" vAlign="middle" ubb="true" autoSize="shrink" text="伤害[color=#C00B0B]+80%[/color]"/>
+    <image id="n29_yx08" name="n29" src="yx083w" fileName="textures/bg_lan.png" xy="54,6" scale="1.36,1.36">
+      <gearDisplay controller="qualityController" pages="1"/>
+    </image>
+    <image id="n25_yx08" name="n25" src="yx083x" fileName="textures/bg_zi.png" xy="54,6" scale="1.36,1.36">
+      <gearDisplay controller="qualityController" pages="2"/>
+    </image>
+    <image id="n27_yx08" name="n27" src="yx083u" fileName="textures/bg_cheng.png" xy="54,6" scale="1.36,1.36">
+      <gearDisplay controller="qualityController" pages="3"/>
+    </image>
+    <image id="n28_yx08" name="n28" src="yx083v" fileName="textures/bg_hong.png" xy="54,6" scale="1.36,1.36">
+      <gearDisplay controller="qualityController" pages="4"/>
+    </image>
     <loader id="n16_yx08" name="iconLoader" xy="54,6" size="100,100" scale="1.36,1.36" url="ui://6xofei9fyx083p" fill="scaleFree" clearOnPublish="true"/>
     <image id="n23_yx08" name="n23" src="yx083n" fileName="textures/ic_touxiang lan.png" xy="89,407">
       <gearDisplay controller="qualityController" pages="1"/>

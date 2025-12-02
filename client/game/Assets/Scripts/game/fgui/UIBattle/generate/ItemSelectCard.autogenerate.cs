@@ -58,8 +58,8 @@ public class ItemSelectCard : BaseButtonModel
                 qualityController = GetControllerAt(0);
                 titleLb = (FGUITextField)GetChildAt(5);
                 descLb = (FGUITextField)GetChildAt(6);
-                iconLoader = (FGUILoader)GetChildAt(7);
-                turretIconLoader = (FGUILoader)GetChildAt(12);
+                iconLoader = (FGUILoader)GetChildAt(11);
+                turretIconLoader = (FGUILoader)GetChildAt(16);
             }
         }
         catch (Exception e)
