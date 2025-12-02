@@ -2,6 +2,24 @@
 {
     "versionRecordInfoList" : [
         {
+            "versionName" : "0.0.6",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764678173222,
+            "assetVersion"      : 1,
+            "appVersion"        : 74,
+            "hotFixVersion"     : 74,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.5",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764655069134,
+            "assetVersion"      : 1,
+            "appVersion"        : 73,
+            "hotFixVersion"     : 73,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
             "versionName" : "0.0.5",
             "storeVersion" : "0.0.0",
             "versionCreateTime" : 1764650756286,
@@ -488,16 +506,16 @@
             "buildDevice"       : "CLJD"
         },
         {
-            "versionName" : "0.0.5",
+            "versionName" : "0.0.6",
             "storeVersion" : "0.0.0",
-            "versionCreateTime" : 1764655069134,
+            "versionCreateTime" : 1764680073510,
             "assetVersion"      : 1,
-            "appVersion"        : 73,
-            "hotFixVersion"     : 73,
+            "appVersion"        : 76,
+            "hotFixVersion"     : 76,
             "buildDevice"       : "DESKTOP-MA56VUA"
         }
     ],
-    "releaseTitle"          : "0.0.5",
+    "releaseTitle"          : "0.0.6",
     "releaseContent"        : "",
     "sdkMap"                : {
         "wxp8" : {
@@ -556,12 +574,12 @@
     "buildAppBundle"        : false,
     "exportProject"         : false,
     "serverAppId"           : "mglc",
-    "gameVersion"           : "0.0.5",
+    "gameVersion"           : "0.0.6",
     "tsUrl"                 : "",
     "cdnURL"                : "https://cdn01.youwanshe.cn",
-    "appVersion"            : 73,
+    "appVersion"            : 76,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 73,
+    "hotFixVersion"         : 76,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",
