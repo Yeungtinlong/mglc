@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1334" designImage="ui://6xofei9fyx083g">
-  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,4,state5,12,state6,13,state7,5,state8,6,state9" selected="8">
+<component size="750,1334" designImage="ui://6xofei9fyx083g" designImageAlpha="0">
+  <controller name="refreshController" pages="0,state1,1,state2,2,state3,3,state4,16,state5,4,state6,17,state7,12,state8,13,state9,5,state10,6,state11" selected="4">
     <remark page="0" value="前4次有免费次数"/>
     <remark page="1" value="前4次刷新之后"/>
     <remark page="2" value="前4次有广告次数"/>
-    <remark page="3" value="4次以后有免费次数并且显示我全要"/>
-    <remark page="4" value="4次以后有广告次数并且显示高级刷新"/>
-    <remark page="5" value="4次以后刷新后有我全要次数"/>
-    <remark page="6" value="4次以后刷新后无我全要次数"/>
-    <remark page="7" value="4次以后无刷新次数有我全要"/>
-    <remark page="8" value="4次以后无刷新次数并且无我全要"/>
+    <remark page="3" value="4次后有免费并我全要"/>
+    <remark page="4" value="4次后有免费无我全要"/>
+    <remark page="5" value="4次后有广告并我全要"/>
+    <remark page="6" value="4次后有广告无我全要"/>
+    <remark page="7" value="4次后刷新后有我全要"/>
+    <remark page="8" value="4次后刷新后无我全要"/>
+    <remark page="9" value="4次后无刷新有我全要"/>
+    <remark page="10" value="4次后无刷新并无我全要"/>
   </controller>
   <displayList>
     <image id="n25_yx08" name="n25" src="yx083q" fileName="textures/ic_tait.png" xy="234,236"/>
@@ -18,17 +20,17 @@
     <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="253,411"/>
     <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="495,406"/>
     <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="577,1175" controller="stateController,0"/>
-    <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="270,937">
-      <gearDisplay controller="refreshController" pages="0,3"/>
-      <gearXY controller="refreshController" pages="0,2,3,12" values="270,995|270,937|133,995|270,937" default="270,937"/>
+    <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="270,995">
+      <gearDisplay controller="refreshController" pages="0,3,16"/>
+      <gearXY controller="refreshController" pages="0,2,3,16,12" values="270,995|270,937|133,995|270,995|270,937" default="270,937"/>
     </component>
     <component id="n10_tyyi" name="adAllBtn" src="tyyi8" fileName="ItemCardChangeAdBtn.xml" xy="416,937">
       <gearDisplay controller="refreshController" pages="3,4,12,5"/>
       <gearXY controller="refreshController" pages="0,2,3,4,12,5" values="416,969|416,937|414,995|416,995|270,995|270,995" default="416,937"/>
     </component>
-    <component id="n22_kcus" name="adRefreshBtn" src="obox3d" fileName="ItemCardChangeAd1Btn.xml" xy="266,913">
-      <gearDisplay controller="refreshController" pages="2,4"/>
-      <gearXY controller="refreshController" pages="0,2,4,6" values="270,970|270,995|133,995|266,913" default="128,1030"/>
+    <component id="n22_kcus" name="adRefreshBtn" src="obox3d" fileName="ItemCardChangeAd1Btn.xml" xy="128,1030">
+      <gearDisplay controller="refreshController" pages="2,4,17"/>
+      <gearXY controller="refreshController" pages="0,2,4,17,6" values="270,970|270,995|133,995|270,995|266,913" default="128,1030"/>
     </component>
   </displayList>
 </component>
