@@ -7,6 +7,8 @@ public class SceneSelectCardStateObj : BaseUIBattleStateObj
     {
         base.onEnter();
 
+        BattleUIManager.instance.uguiUIPedestal.cancelNewTurret();
+        
         if (DYBattleData.shareData().cardData.canSelectCardIdList.Count != ConstantUtils.maxCardCount)
         {
             return;

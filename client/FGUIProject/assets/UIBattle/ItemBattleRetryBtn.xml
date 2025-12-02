@@ -6,5 +6,5 @@
     <loader id="n9_k7ei" name="iconLoader" xy="71,48" size="50,50" scale="0.5,0.5" url="ui://qqeb7ivjkcusoy1omf" clearOnPublish="true"/>
     <text id="n10_k7ei" name="numLb" xy="98,44" pivot="0.5,0.5" size="30,33" font="ui://qqeb7ivjta6eeaaa33" fontSize="23" color="#333333" align="center" ubb="true" text="x5"/>
   </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
+  <Button sound="ui://qqeb7ivjlrrnoy1on1" downEffect="scale" downEffectValue=".8"/>
 </component>

@@ -6,5 +6,5 @@
     <text id="n68_mlww" name="numLb" xy="53,52" pivot="1,0" size="24,25" font="ui://qqeb7ivjta6eeaaa33" fontSize="17" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="50"/>
     <image id="n69_mlww" name="pieceImg" src="k7eioy1omn" fileName="textures/icon_suipian.png" xy="20,15" scale="0.5,0.5" visible="false"/>
   </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
+  <Button sound="ui://qqeb7ivjlrrnoy1on1" downEffect="scale" downEffectValue=".8"/>
 </component>

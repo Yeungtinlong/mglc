@@ -51,6 +51,7 @@ public partial class UguiUIBattle : MonoBehaviour
     /// </summary>
     public void onStatClick()
     {
+        AudioUtils.playClickSound();
         btnStateClick(false);
         DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
         {
@@ -76,6 +77,7 @@ public partial class UguiUIBattle : MonoBehaviour
     /// </summary>
     public void onSpeedClick()
     {
+        AudioUtils.playClickSound();
         speedBtn.isOn = false;
         DYBattleData.shareData().scene2UIAction?.Invoke(new Scene2UIParam()
         {
@@ -89,6 +91,7 @@ public partial class UguiUIBattle : MonoBehaviour
     /// </summary>
     public void onAutoClick()
     {
+        AudioUtils.playClickSound();
         if (!isAutoBtnInit)
         {
             return;

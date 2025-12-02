@@ -46,6 +46,7 @@ public class UguiUIPedestalItem : MonoBehaviour
             return;
         }
 
+        AudioUtils.playClickSound();
         BattleUIManager.instance.uguiUIPedestal.startNewTurret(id);
         pedestalBtn.gameObject.SetActive(false);
     }
@@ -55,6 +56,7 @@ public class UguiUIPedestalItem : MonoBehaviour
     /// </summary>
     public void onNoClick()
     {
+        AudioUtils.playClickSound();
         BattleUIManager.instance.uguiUIPedestal.cancelNewTurret();
     }
 
@@ -63,6 +65,7 @@ public class UguiUIPedestalItem : MonoBehaviour
     /// </summary>
     public void onYesClick()
     {
+        AudioUtils.playClickSound();
         gameObject.SetActive(false);
 
         DYBattleData.shareData().selectPedestalId = id;

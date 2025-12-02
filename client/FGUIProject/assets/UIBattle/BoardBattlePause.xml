@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="709,1090" designImage="ui://6xofei9fkcus2j">
+<component size="709,1090" designImage="ui://6xofei9fkcus2j" showSound="ui://qqeb7ivjlrrnoy1on1" hideSound="ui://qqeb7ivjlrrnoy1on1">
   <displayList>
     <text id="n28_kcus" name="titleLb" xy="322,1" pivot="0.5,0.5" size="102,65" font="ui://qqeb7ivjta6eeaaa33" fontSize="49" color="#ffffff" align="center" text="暂停"/>
     <text id="n27_kcus" name="damageRankLb" xy="297,90" pivot="0.5,0.5" size="152,43" font="ui://qqeb7ivjta6eeaaa33" fontSize="31" color="#dcd15b" align="center" letterSpacing="8" text="伤害排行"/>
@@ -21,11 +21,13 @@
     </list>
     <image id="n5_sztf" name="n5" src="sztfoy1ole" fileName="textures/bg_jixd.png" pkg="qqeb7ivj" xy="34,968"/>
     <component id="n6_sztf" name="continueBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="273,984">
-      <Button title="继续挑战" icon="ui://qqeb7ivjsztfoy1ol8"/>
+      <Button title="继续挑战" icon="ui://qqeb7ivjsztfoy1ol8" sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
-    <component id="n8_sztf" name="settingBtn" src="sztfoy1olh" fileName="ItemIconBtn.xml" pkg="qqeb7ivj" xy="544,974"/>
+    <component id="n8_sztf" name="settingBtn" src="sztfoy1olh" fileName="ItemIconBtn.xml" pkg="qqeb7ivj" xy="544,974">
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
+    </component>
     <component id="n9_sztf" name="mainBtn" src="sztfoy1olh" fileName="ItemIconBtn.xml" pkg="qqeb7ivj" xy="96,973">
-      <Button icon="ui://qqeb7ivjsztfoy1olg"/>
+      <Button icon="ui://qqeb7ivjsztfoy1olg" sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
   </displayList>
 </component>

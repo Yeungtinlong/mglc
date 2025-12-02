@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using ShineEngine;
+using UnityEngine;
 
 /// <summary>
 /// 复活
@@ -22,6 +23,11 @@ public class SceneBattleReliveStateObj : BaseUIBattleStateObj
             }
             effectUI.init();
             reliveEffectObj.SetActive(true);
+
+            TimeDriver.instance.setTimeOut(() =>
+            {
+                AudioUtils.playReliveSound();    
+            }, 500);
         });
     }
 

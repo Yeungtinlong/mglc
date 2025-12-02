@@ -6,7 +6,7 @@
     <image id="n107_lf1a" name="n107" src="lf1a19" fileName="textures/icon_ks.png" xy="21,25"/>
     <image id="n108_lf1a" name="n108" src="lf1a1a" fileName="textures/icon_yx.png" xy="271,25"/>
   </displayList>
-  <Button downEffect="scale" downEffectValue=".8"/>
+  <Button sound="ui://qqeb7ivjlrrnoy1on1" downEffect="scale" downEffectValue=".8"/>
   <transition name="t0" autoPlay="true" autoPlayRepeat="-1">
     <item time="0" type="XY" target="n107_lf1a" tween="true" startValue="21,-" endValue="33,-" duration="5" ease="Linear"/>
     <item time="0" type="XY" target="n108_lf1a" tween="true" startValue="273,-" endValue="260,-" duration="5" ease="Linear"/>

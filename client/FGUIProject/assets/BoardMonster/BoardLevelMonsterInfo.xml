@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="580,583" designImage="ui://kc8a0uasoexvb" designImageOffsetX="-85" designImageOffsetY="-466">
+<component size="580,583" designImage="ui://kc8a0uasoexvb" designImageOffsetX="-85" designImageOffsetY="-466" hideSound="ui://qqeb7ivjlrrnoy1on1">
   <displayList>
     <image id="n2_oexv" name="n2" src="oexve" fileName="textures/bg_3j_diban.png" pkg="qqeb7ivj" xy="6,11" size="567,565"/>
     <image id="n0_oexv" name="n0" src="oexvf" fileName="textures/bg_3j_dibant.png" pkg="qqeb7ivj" xy="4,8"/>
