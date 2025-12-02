@@ -45,10 +45,29 @@ public partial class BoardLevelMonsterInfoLogic : BaseLogic
     public void refreshMonsterUI()
     {
         var monsterIdList = AdventureSystemUtils.getMonsterIdList(showData.level);
+        var monsterList = new SList<TmpMonsterItemata>();
+        foreach (var monsterId in monsterIdList)
+        {
+            var monsterConfig = GMonsterConfig.getG(monsterId);
+            monsterList.add(new TmpMonsterItemata()
+            {
+                id = monsterId,
+                boss = monsterConfig.boss
+            });
+        }
+        monsterList.sort((o1, o2) =>
+        {
+            if (o1.boss == o2.boss)
+            {
+                return o1.id - o2.id;
+            }
 
+            return o2.boss - o1.boss;
+        });
+        
         model.monsterList.itemRenderer = (index, item) =>
         {
-            var monsterConfig = GMonsterConfig.getG(monsterIdList[index]);
+            var monsterConfig = GMonsterConfig.getG(monsterList[index].id);
             var itemInfo = item as ItemLevelMonsterInfo;
             itemInfo.nameLb.text = GLanguageConfig.getText(monsterConfig.name);
             itemInfo.iconLoader.url = GModelConfig.getG(monsterConfig.model).icon1;
@@ -57,12 +76,12 @@ public partial class BoardLevelMonsterInfoLogic : BaseLogic
             {
                 BoardNewMonsterLogic.show(new BoardNewMonsterData()
                 {
-                    monsterId = monsterIdList[index],
+                    monsterId = monsterConfig.id,
                     isInBattle = false
                 });
             });
         }; 
-        model.monsterList.numItems = monsterIdList.Count;
+        model.monsterList.numItems = monsterList.Count;
     }
     
     /// <summary>
@@ -103,4 +122,13 @@ public partial class BoardLevelMonsterInfoLogic : BaseLogic
         };
         model.rewardList.numItems = rewardList.Count;
     }
+}
+
+public class TmpMonsterItemata
+{
+    // 怪物Id
+    public int id;
+
+    // 是否boss 1是 0否
+    public int boss;
 }

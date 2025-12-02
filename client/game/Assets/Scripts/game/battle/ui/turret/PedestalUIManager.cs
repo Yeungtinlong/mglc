@@ -158,6 +158,8 @@ public partial class PedestalUIManager : MonoBehaviour
             // 休闲动画
             pedestalComp.playIdleAni();
             
+            BattleUIManager.instance.uguiUIPedestal.selectPedestalOver();
+            
             createParam.overCb?.Invoke();
         });
     }

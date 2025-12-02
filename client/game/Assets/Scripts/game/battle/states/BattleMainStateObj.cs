@@ -14,6 +14,8 @@ public class BattleMainStateObj : BaseBattleStateObj
         var battleData = DYBattleData.shareData();
         var platformList = GLevelPlatformConfigEx.levelPlatformMap[battleData.level];
         BattleManager.instance.monsterSpawnManager.initMonsterSpawnData(platformList);
+        
+        BattleManager.instance.rageTextManager.initRangeTextData();
     }
 
     public override void doUpdate(int dt)
