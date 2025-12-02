@@ -9,7 +9,16 @@ public class AudioUtils
     /// </summary>
     public static void playClickSound()
     {
-        PackageItem gaozi = UIPackage.GetItemByURL(UIPackage.GetItemURL("Common", "1500001"));
-        MainC.audio.playSound("automatic_fgui_sound/" + gaozi.owner.name + "_" + gaozi.file);
+        PackageItem sound = UIPackage.GetItemByURL(UIPackage.GetItemURL("Common", "1500001"));
+        MainC.audio.playSound("automatic_fgui_sound/" + sound.owner.name + "_" + sound.file);
+    }
+    
+    /// <summary>
+    /// 播放复活音效
+    /// </summary>
+    public static void playReliveSound()
+    {
+        PackageItem sound = UIPackage.GetItemByURL(UIPackage.GetItemURL("Common", "1500002"));
+        MainC.audio.playSound("automatic_fgui_sound/" + sound.owner.name + "_" + sound.file);
     }
 }
