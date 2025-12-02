@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: New Sprite Atlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 1
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 6b636ff2835c3fd42bfce27931cce8d7, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - f5f289227e5a1c24586eeaf97313e9aa: 21300000
+    - a3154b737ee32f243b46fcd27bca2ba1: 21300000
+    - b6ddd25e5c3559840a72c7cf419c5ad3: 21300000
+    - b10c878e45279ed4cbc505997b58bbc7: 21300000
+    - 05ff294feedfda74f86f6010bcf6ac58: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: f5f289227e5a1c24586eeaf97313e9aa, type: 3}
+  - {fileID: 21300000, guid: a3154b737ee32f243b46fcd27bca2ba1, type: 3}
+  - {fileID: 21300000, guid: b6ddd25e5c3559840a72c7cf419c5ad3, type: 3}
+  - {fileID: 21300000, guid: b10c878e45279ed4cbc505997b58bbc7, type: 3}
+  - {fileID: 21300000, guid: 05ff294feedfda74f86f6010bcf6ac58, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 2
+  - 0
+  - 3
+  - 1
+  - 0
+  m_RenderDataMap: {}
+  m_Tag: New Sprite Atlas
+  m_IsVariant: 0

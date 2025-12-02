@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: New Sprite Atlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 1
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: f9ec38b979c223748a05af25ca0daa22, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - f2b21a61bc39f5b4bb059655e8f59aba: 21300000
+    - f41dccc39ea7a194894d5a31d6e36a48: 21300000
+    - 7b509614636a2404fb6ceca6229d5451: 21300000
+    - 2a8014e75d7702141ba735ffb0afcfad: 21300000
+    - 2aef5e79b38e60b4999af48dcf25e4a8: 21300000
+    - c921eee9aeb41ff46a3854b0d774d531: 21300000
+    - c79076baf82d81d45a30193e76feac71: 21300000
+    - 78458d7bc6e9efa448c3448bd218326c: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: f2b21a61bc39f5b4bb059655e8f59aba, type: 3}
+  - {fileID: 21300000, guid: f41dccc39ea7a194894d5a31d6e36a48, type: 3}
+  - {fileID: 21300000, guid: 7b509614636a2404fb6ceca6229d5451, type: 3}
+  - {fileID: 21300000, guid: 2a8014e75d7702141ba735ffb0afcfad, type: 3}
+  - {fileID: 21300000, guid: 2aef5e79b38e60b4999af48dcf25e4a8, type: 3}
+  - {fileID: 21300000, guid: c921eee9aeb41ff46a3854b0d774d531, type: 3}
+  - {fileID: 21300000, guid: c79076baf82d81d45a30193e76feac71, type: 3}
+  - {fileID: 21300000, guid: 78458d7bc6e9efa448c3448bd218326c, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 2
+  - 1
+  - 3
+  - 0
+  - 3
+  - 0
+  - 1
+  - 2
+  m_RenderDataMap: {}
+  m_Tag: New Sprite Atlas
+  m_IsVariant: 0

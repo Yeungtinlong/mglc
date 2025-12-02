@@ -32,10 +32,6 @@ SpriteAtlas:
     secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
-    - {fileID: 2800000, guid: 5d6d3fa45be7a4354b66c5a4f9b7ecfd, type: 3}
-    - {fileID: 2800000, guid: c91945cd697114119ad6ea77aefeb88c, type: 3}
-    - {fileID: 2800000, guid: 3d7d88bbb24df49ef9f4f08acf1ae2cb, type: 3}
-    - {fileID: 2800000, guid: bc64949e6421d4636b1fc41536a84ecf, type: 3}
     - {fileID: 102900000, guid: ea748052188dd4542b8ff0fa730c276e, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
