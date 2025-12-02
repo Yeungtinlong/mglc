@@ -145,6 +145,10 @@
     <image id="yx083r" name="icon_chakan.png" path="/textures/"/>
     <image id="yx083s" name="icon_chakan2.png" path="/textures/"/>
     <image id="yx083t" name="110104_1.png" path="/textures/"/>
+    <image id="yx083u" name="bg_cheng.png" path="/textures/"/>
+    <image id="yx083v" name="bg_hong.png" path="/textures/"/>
+    <image id="yx083w" name="bg_lan.png" path="/textures/"/>
+    <image id="yx083x" name="bg_zi.png" path="/textures/"/>
   </resources>
   <publish name=""/>
 </packageDescription>
