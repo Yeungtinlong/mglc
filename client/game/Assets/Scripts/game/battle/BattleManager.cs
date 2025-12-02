@@ -200,6 +200,23 @@ public partial class BattleManager
     }
 
     /// <summary>
+    /// 获取怪物数量
+    /// </summary>
+    /// <returns></returns>
+    public int getMonsterCount()
+    {
+        int count = 0;
+        foreach (var kv in getAllMonsterUnit())
+        {
+            if (kv.Value.isMonsterCanSelect())
+            {
+                count += 1;
+            }
+        }
+        return count;
+    }
+    
+    /// <summary>
     /// 销毁战斗
     /// </summary>
     public void destoryBattle()
