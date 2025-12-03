@@ -51,11 +51,11 @@ public partial class BattleUIManager
         var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid2);
 
         // 暂时去掉
-        if (!string.IsNullOrEmpty(vfxConfig.effect1) && false)
-        {
-            // playBulletHitEffect1(param, vfxConfig);
-            return;
-        }
+        // if (!string.IsNullOrEmpty(vfxConfig.effect1) && false)
+        // {
+        //     // playBulletHitEffect1(param, vfxConfig);
+        //     return;
+        // }
         
         loadPrefab(vfxConfig.effect, prefabObj =>
         {
@@ -96,7 +96,7 @@ public partial class BattleUIManager
     /// <param name="vfxConfig"></param>
     public void playBulletHitEffect1(Battle2SceneParam param, GVfxTypeConfig vfxConfig)
     {
-        loadPrefab(vfxConfig.effect1, prefabObj =>
+        loadPrefab(vfxConfig.effect, prefabObj =>
         {
             GameObject obj = BattleObjectPool.instance.getFromPool(prefabObj);
 
