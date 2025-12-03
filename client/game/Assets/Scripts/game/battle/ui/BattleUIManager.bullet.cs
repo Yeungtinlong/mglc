@@ -49,6 +49,13 @@ public partial class BattleUIManager
     {
         var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
         var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid2);
+
+        // 暂时去掉
+        if (!string.IsNullOrEmpty(vfxConfig.effect1) && false)
+        {
+            // playBulletHitEffect1(param, vfxConfig);
+            return;
+        }
         
         loadPrefab(vfxConfig.effect, prefabObj =>
         {
@@ -76,6 +83,39 @@ public partial class BattleUIManager
             }
             
             // 施法音效
+            if (!string.IsNullOrEmpty(vfxConfig.sound))
+            {
+                MainC.audio.playSound(vfxConfig.sound);
+            }
+        });
+    }
+
+    /// <summary>
+    /// 序列帧命中特效
+    /// </summary>
+    /// <param name="vfxConfig"></param>
+    public void playBulletHitEffect1(Battle2SceneParam param, GVfxTypeConfig vfxConfig)
+    {
+        loadPrefab(vfxConfig.effect1, prefabObj =>
+        {
+            GameObject obj = BattleObjectPool.instance.getFromPool(prefabObj);
+
+            var pos = param.pos;
+            if (param.serialId > 0 && instance.objDict.TryGetValue(param.serialId, out var monsterObj))
+            {
+                pos = monsterObj.transform.position;
+            }
+            obj.transform.position = pos;
+            obj.transform.localScale = new Vector3(vfxConfig.scale, vfxConfig.scale, vfxConfig.scale);
+
+            var beAtkEffect = obj.GetComponent<EffectBeAtkUI>();
+            if (beAtkEffect == null)
+            {
+                beAtkEffect = obj.AddComponent<EffectBeAtkUI>();
+            }
+            beAtkEffect.playAniName();
+            
+            // 命中音效
             if (!string.IsNullOrEmpty(vfxConfig.sound))
             {
                 MainC.audio.playSound(vfxConfig.sound);
