@@ -91,6 +91,7 @@ public class TurretBxTlzsEmitItemData : EmitItemData
     {
         if (sourceUnit.bxUnitData.tlzsAoeEmiter != null)
         {
+            sourceUnit.bxUnitData.tlzsAoeEmiter.pos = itemPos;
             sourceUnit.bxUnitData.tlzsAoeEmiter.resetData();
         }
     }
