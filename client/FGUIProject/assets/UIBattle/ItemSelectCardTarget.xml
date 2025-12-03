@@ -11,7 +11,7 @@
     <image id="n31_yx08" name="n31" src="yx083y" fileName="textures/icon_di.png" xy="0,0" scale="1.1,1.1">
       <gearDisplay controller="targetController" pages="2"/>
     </image>
-    <text id="n32_yx08" name="descLb" xy="23,13" pivot="0.5,0.5" size="24,29" font="ui://qqeb7ivjta6eeaaa33" fontSize="20" color="#ffffff" strokeColor="#000000" text="空">
+    <text id="n32_yx08" name="descLb" xy="22,13" pivot="0.5,0.5" size="25,30" font="ui://qqeb7ivjta6eeaaa33" fontSize="21" color="#ffffff" strokeColor="#000000" text="空">
       <gearText controller="targetController" pages="2" values="地" default="空"/>
     </text>
   </displayList>
