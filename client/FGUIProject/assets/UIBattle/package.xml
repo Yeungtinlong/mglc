@@ -149,6 +149,10 @@
     <image id="yx083v" name="bg_hong.png" path="/textures/"/>
     <image id="yx083w" name="bg_lan.png" path="/textures/"/>
     <image id="yx083x" name="bg_zi.png" path="/textures/"/>
+    <image id="yx083y" name="icon_di.png" path="/textures/"/>
+    <image id="yx083z" name="icon_kong.png" path="/textures/"/>
+    <image id="yx0840" name="效果图标注.jpg" path="/textures/"/>
+    <component id="yx0841" name="ItemSelectCardTarget.xml" path="/"/>
   </resources>
   <publish name=""/>
 </packageDescription>

@@ -170,7 +170,11 @@ public class ConstantUtils
     public static string rewardError1Txt => "奖励已领取";
     // 奖励不可领取
     public static string rewardError2Txt => "奖励不可领取";
-    
+
+    // 对空
+    public static string skyTargetTxt => "空";
+    // 对地
+    public static string groundTargetTxt => "地";
     #endregion
     
 

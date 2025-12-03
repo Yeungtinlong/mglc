@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="60,38">
+  <controller name="targetController" exported="true" pages="0,none,1,sky,2,ground" selected="2">
+    <remark page="1" value="空"/>
+    <remark page="2" value="地"/>
+  </controller>
+  <displayList>
+    <image id="n30_yx08" name="n30" src="yx083z" fileName="textures/icon_kong.png" xy="0,0">
+      <gearDisplay controller="targetController" pages="1"/>
+    </image>
+    <image id="n31_yx08" name="n31" src="yx083y" fileName="textures/icon_di.png" xy="0,0">
+      <gearDisplay controller="targetController" pages="2"/>
+    </image>
+    <text id="n32_yx08" name="descLb" xy="23,13" pivot="0.5,0.5" size="20,24" font="ui://qqeb7ivjta6eeaaa33" fontSize="16" color="#ffffff" strokeColor="#000000" text="地">
+      <gearText controller="targetController" pages="2" values="地" default="空"/>
+    </text>
+  </displayList>
+</component>

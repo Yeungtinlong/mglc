@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="245,490" pivot="0.5,0.5" extention="Button" designImage="ui://6xofei9fyx083g" designImageOffsetX="-10" designImageOffsetY="-408">
+<component size="245,490" pivot="0.5,0.5" extention="Button" designImage="ui://6xofei9fyx0840" designImageOffsetX="-10" designImageOffsetY="-408">
   <controller name="qualityController" pages="0,none,1,blue,2,purple,3,orange,4,red" selected="1">
     <remark page="1" value="蓝色"/>
     <remark page="2" value="紫色"/>
@@ -50,6 +50,8 @@
       <gearDisplay controller="qualityController" pages="4"/>
     </image>
     <loader id="n24_yx08" name="turretIconLoader" xy="91,408" size="66,66" url="ui://6xofei9fyx083t" fill="scaleFree" clearOnPublish="true"/>
+    <component id="n30_yx08" name="skyTargetComp" src="yx0841" fileName="ItemSelectCardTarget.xml" xy="189,91" controller="targetController,1"/>
+    <component id="n33_yx08" name="groundTargetComp" src="yx0841" fileName="ItemSelectCardTarget.xml" xy="189,122" controller="targetController,2"/>
   </displayList>
   <Button downEffect="scale" downEffectValue=".8"/>
 </component>

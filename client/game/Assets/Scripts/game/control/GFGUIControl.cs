@@ -165,6 +165,7 @@ public class GFGUIControl : FGUIControl
 		ItemBattleViewBtn.KEYS.registFGUI();
 		ItemCardChangeBtn.KEYS.registFGUI();
 		ItemCardChangeAdBtn.KEYS.registFGUI();
+		ItemSelectCardTarget.KEYS.registFGUI();
 
 		// auto add pkg LayerMain
 		LayerMain.KEYS.registFGUI();
