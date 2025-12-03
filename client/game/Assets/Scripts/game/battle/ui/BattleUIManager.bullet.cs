@@ -108,10 +108,10 @@ public partial class BattleUIManager
             obj.transform.position = pos;
             obj.transform.localScale = new Vector3(vfxConfig.scale, vfxConfig.scale, vfxConfig.scale);
 
-            var beAtkEffect = obj.GetComponent<EffectBeAtkUI>();
+            var beAtkEffect = obj.GetComponent<EffectAniUI>();
             if (beAtkEffect == null)
             {
-                beAtkEffect = obj.AddComponent<EffectBeAtkUI>();
+                beAtkEffect = obj.AddComponent<EffectAniUI>();
             }
             beAtkEffect.playAniName();
             

@@ -3,9 +3,9 @@ using ShineEngine;
 using UnityEngine;
 
 /// <summary>
-/// 序列帧手机特效
+/// 序列帧特效
 /// </summary>
-public class EffectBeAtkUI : MonoBehaviour
+public class EffectAniUI : MonoBehaviour
 {
     private Animator _ani;
 
@@ -33,19 +33,19 @@ public class EffectBeAtkUI : MonoBehaviour
 
         if (string.IsNullOrEmpty(aniName))
         {
-            aniName = "effect_beatk";
+            aniName = "ani";
         }
         
         var clip = getAnimationClip(aniName);
         if (clip == null)
         {
-            Ctrl.errorLog(string.Format("播放受击特效动画失败, clipName: {0} 未找到", aniName));
+            Ctrl.errorLog(string.Format("播放特效动画失败, clipName: {0} 未找到", aniName));
             return;
         }
 
         if (clip.isLooping)
         {
-            Ctrl.errorLog(string.Format("播放受击特效动画失败, clipName: {0} 是循环特效", aniName));
+            Ctrl.errorLog(string.Format("播放特效动画失败, clipName: {0} 是循环特效", aniName));
             return;
         }
 
