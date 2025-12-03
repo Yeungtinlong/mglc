@@ -98,10 +98,13 @@ public partial class LayerMainLogic : BaseLogic
     /// </summary>
     public void exitBattle()
     {
-        DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+        TopLoadingLogic.playLoading(() =>
         {
-            type = UI2BattleType.alterHelperState,
-            helperState = EnumSysBattleState.destory
+            DYBattleData.shareData().ui2BattleAction?.Invoke(new UI2BattleParam()
+            {
+                type = UI2BattleType.alterHelperState,
+                helperState = EnumSysBattleState.destory
+            });
         });
     }
 }

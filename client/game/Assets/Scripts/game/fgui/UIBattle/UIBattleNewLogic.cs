@@ -57,11 +57,7 @@ public partial class UIBattleNewLogic : BaseLogic
     /// </summary>
     public void exitBattle()
     {
-        LayerMainLogic.logic.enterGameUIWithLoading(() =>
-        {
-            LayerMainLogic.logic.exitBattle();
-        });
-        
+        LayerMainLogic.logic.exitBattle();
         dispose();
     }
     
