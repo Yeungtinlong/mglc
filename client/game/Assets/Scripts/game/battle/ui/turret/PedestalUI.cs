@@ -176,18 +176,6 @@ public class PedestalUI : MonoBehaviour
                 {
                     onClick();
                 }
-                else
-                {
-                    Ray ray = Camera.main.ScreenPointToRay(touch.position);
-                    RaycastHit2D hit = Physics2D.GetRayIntersection(ray, Mathf.Infinity);
-                    
-                    Ctrl.log("测试--射线检测结果:", hit.collider);
-                    
-                    if (hit.collider != null && hit.collider.gameObject == gameObject)
-                    {
-                        onClick();
-                    }
-                }
             }
         }
         
