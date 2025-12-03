@@ -1,7 +1,5 @@
-using System;
 using ShineEngine;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 /// <summary>
 /// 炮塔基座
@@ -40,8 +38,13 @@ public class PedestalUI : MonoBehaviour
     {
         // GetComponent<SpriteRenderer>().enabled = false;
     }
-
-    private void OnMouseDown()
+    
+    private void OnMouseDown01()
+    {
+        onClick();
+    }
+    
+    public void onClick()
     {
         if (!BattleUIManager.instance.stateHelper.isBattle())
         {
@@ -127,6 +130,8 @@ public class PedestalUI : MonoBehaviour
 
     public void Update()
     {
+        checkClick();
+        
         if (_ani == null)
         {
             return;
@@ -142,6 +147,67 @@ public class PedestalUI : MonoBehaviour
             checkAniTime = maxCheckAniTime;
             checkBxAni();
         }
+    }
+
+    public void checkClick()
+    {
+        // 检测触摸
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+            if (touch.phase == TouchPhase.Began)
+            {
+                Vector3 screenPos = touch.position;
+                screenPos.z = Camera.main.WorldToScreenPoint(transform.position).z;
+                Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
+                Vector2 pos2D = new Vector2(worldPos.x, worldPos.y);
+                
+                Collider2D hitCollider = Physics2D.OverlapPoint(pos2D, LayerMask.GetMask("Unit"));
+                
+                Ctrl.log("测试--触摸位置:", touch.position, GetComponent<BoxCollider2D>());
+                Ctrl.log("测试--对象Layer:", LayerMask.LayerToName(gameObject.layer));
+                
+                if (hitCollider != null)
+                {
+                    Ctrl.log("测试--碰撞体Layer:", LayerMask.LayerToName(hitCollider.gameObject.layer));
+                }
+                
+                if (hitCollider != null && hitCollider.gameObject == gameObject)
+                {
+                    onClick();
+                }
+            }
+        }
+        
+        // PC/编辑器下也支持鼠标点击（方便调试）
+#if UNITY_EDITOR || UNITY_STANDALONE
+        if (Input.GetMouseButtonDown(0))
+        {
+            // 使用对象自身的Z值
+            Vector3 screenPos = Input.mousePosition;
+            screenPos.z = Camera.main.WorldToScreenPoint(transform.position).z;
+            Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
+            Vector2 pos2D = new Vector2(worldPos.x, worldPos.y);
+            
+            Collider2D hitCollider = Physics2D.OverlapPoint(pos2D);
+            
+            if (hitCollider != null && hitCollider.gameObject == gameObject)
+            {
+                onClick();
+            }
+            else
+            {
+                // 备用：射线检测
+                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+                RaycastHit2D hit = Physics2D.GetRayIntersection(ray, Mathf.Infinity);
+                
+                if (hit.collider != null && hit.collider.gameObject == gameObject)
+                {
+                    onClick();
+                }
+            }
+        }
+#endif
     }
     
     /// <summary>

@@ -195,7 +195,9 @@ public class UguiUIPedestalItem : MonoBehaviour
     public void cancelNewTurret(int id)
     {
         buildObj.SetActive(false);
-        pedestalBtn.gameObject.SetActive(true);
+        var isActive = DYBattleData.shareData().pedestalMap.tryGetValue(id, out var itemData) &&
+                       itemData.turretType == 0;
+        pedestalBtn.gameObject.SetActive(isActive);
         
         // 移除临时炮台对象
         BattleUIManager.instance.pedestalUIManager.removeTmpTurretObj(id);

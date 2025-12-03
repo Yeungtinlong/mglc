@@ -31,7 +31,7 @@ public static partial class AdventureSystemUtils
         // 前4次
         if (cardData.cardCount < GConstant.TurretRefresh)
         {
-            return getCardNewTurretList();
+            return getCardNewTurretList(cardData.isAdRefresh);
         }
 
         // 是否有基座
@@ -225,27 +225,96 @@ public static partial class AdventureSystemUtils
     /// 返回新建炮台卡牌Id
     /// </summary>
     /// <returns></returns>
-    public static SList<int> getCardNewTurretList()
+    public static SList<int> getCardNewTurretList(bool isAdRefresh = false)
     {
         var idList = new SList<int>();
-
         var newList = GCardConfigEx.newList;
-        var indexList = new SList<int>();
-        for (int i = 0; i < newList.Count; i++)
+        var availableCards = new SList<GCardConfig>();
+        
+        // 收集所有已解锁的可建造卡牌
+        foreach (var cardId in newList)
         {
-            var cardConfig = GCardConfig.getG(newList[i]);
-            if (isTurretUnlock(cardConfig.turret))
+            var cardConfig = GCardConfig.getG(cardId);
+            if (cardConfig != null && isTurretUnlock(cardConfig.turret))
             {
-                indexList.add(i);    
+                if (isAdRefresh && GConstant.CardAdRefresh[cardConfig.quality - 1][1] > 0)
+                {
+                    availableCards.add(cardConfig);
+                }
+                else if (!isAdRefresh && GConstant.CardRefresh[cardConfig.quality - 1][1] > 0)
+                {
+                    availableCards.add(cardConfig);
+                }
             }
         }
-
-        for (int i = 0; i < ConstantUtils.maxCardCount; i++)
+        
+        // 如果可用卡牌数量少于需要的数量，直接返回所有可用卡牌
+        if (availableCards.Count <= ConstantUtils.maxCardCount)
         {
-            var randomIndex = MathUtils.randomRange(0, indexList.length());
-            var randomEle = indexList.get(randomIndex);
-            idList.add(newList[randomEle]);
-            indexList.removeObj(randomEle);
+            foreach (var cardConfig in availableCards)
+            {
+                idList.add(cardConfig.id);
+            }
+            return idList;
+        }
+        
+        // 按品质权重随机选择
+        var selectedCards = new SList<GCardConfig>();
+        var tempList = availableCards;
+        
+        for (int i = 0; i < ConstantUtils.maxCardCount && tempList.Count > 0; i++)
+        {
+            // 计算总权重
+            int totalWeight = 0;
+            foreach (var cardConfig in tempList)
+            {
+                if (isAdRefresh)
+                {
+                    totalWeight += GConstant.CardAdRefresh[cardConfig.quality - 1][1];    
+                }
+                else
+                {
+                    totalWeight += GConstant.CardRefresh[cardConfig.quality - 1][1];
+                }
+            }
+            
+            // 按权重随机选择一张卡牌
+            int randomValue = MathUtils.randomRange(0, totalWeight);
+            int currentWeight = 0;
+            GCardConfig selectedCard = null;
+            int selectedIndex = -1;
+            
+            for (int j = 0; j < tempList.Count; j++)
+            {
+                var cardConfig = tempList.get(j);
+                var tmpWeight = GConstant.CardRefresh[tempList.get(j).quality - 1][1];
+                if (isAdRefresh)
+                {
+                    tmpWeight = GConstant.CardAdRefresh[tempList.get(j).quality - 1][1];
+                }
+                
+                currentWeight += tmpWeight;
+                if (randomValue < currentWeight)
+                {
+                    selectedCard = cardConfig;
+                    selectedIndex = j;
+                    break;
+                }
+            }
+            
+            // 如果因为精度问题没有选中，则选择第一个
+            if (selectedCard == null && tempList.Count > 0)
+            {
+                selectedCard = tempList.get(0);
+                selectedIndex = 0;
+            }
+            
+            if (selectedCard != null)
+            {
+                idList.add(selectedCard.id);
+                selectedCards.add(selectedCard);
+                tempList.remove(selectedIndex);
+            }
         }
         
         return idList;
