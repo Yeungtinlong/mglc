@@ -32,6 +32,8 @@ public class ItemSelectCard : BaseButtonModel
     public FGUITextField descLb;
     public FGUILoader iconLoader;
     public FGUILoader turretIconLoader;
+    public ItemSelectCardTarget skyTargetComp;
+    public ItemSelectCardTarget groundTargetComp;
 
     public ItemSelectCard(string subName) : base(subName)
     {
@@ -60,6 +62,8 @@ public class ItemSelectCard : BaseButtonModel
                 descLb = (FGUITextField)GetChildAt(6);
                 iconLoader = (FGUILoader)GetChildAt(11);
                 turretIconLoader = (FGUILoader)GetChildAt(16);
+                skyTargetComp = (ItemSelectCardTarget)GetChildAt(17);
+                groundTargetComp = (ItemSelectCardTarget)GetChildAt(18);
             }
         }
         catch (Exception e)
