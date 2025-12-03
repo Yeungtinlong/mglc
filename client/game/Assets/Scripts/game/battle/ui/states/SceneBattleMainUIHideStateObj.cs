@@ -13,7 +13,5 @@ public class SceneBattleMainUIHideStateObj : BaseUIBattleStateObj
         {
             type = Scene2MainUIType.mainUIHide
         });
-        
-        MainC.audio.playMusic(ConstantUtils.bgmBattleMusic, true);
     }
 }

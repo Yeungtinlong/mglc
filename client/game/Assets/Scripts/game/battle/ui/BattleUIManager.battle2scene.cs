@@ -61,6 +61,7 @@ public partial class BattleUIManager
         else if (param.type == Battle2SceneType.trainWheelAniStart) // 车轮启动
         {
             instance.trainUIManager.playWheelStart();
+            MainC.audio.playMusic(AudioUtils.bgmBattleMusic);
         }
         else if (param.type == Battle2SceneType.trainOpenWindow) // 开窗
         {
@@ -68,6 +69,9 @@ public partial class BattleUIManager
             instance.bgMoveUIComp.canMove = false;
             instance.trainUIManager.playWindowOpenAni();
             instance.trainUIManager.playLadderOpenAni();
+            
+            MainC.audio.playSound(AudioUtils.soundTrainStop);
+            MainC.audio.playMusic(AudioUtils.bgmMusic);
         }
         else if (param.type == Battle2SceneType.refreshExp) // 刷新经验值
         {

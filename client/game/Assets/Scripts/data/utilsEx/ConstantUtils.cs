@@ -78,10 +78,6 @@ public class ConstantUtils
     public static float trainBeforeEnterStationTime = 0.5F;
     // 子弹最大存活时间
     public static float bulletMaxTime = 10F;
-    
-    // 背景音乐
-    public static string bgmMusic = "sound/bgm.mp3";
-    public static string bgmBattleMusic = "sound/bgmbattle.mp3";
 
     // 射程比例 
     public static float rangeRate = 0.406504065F; // 100/492 图片是492*492的

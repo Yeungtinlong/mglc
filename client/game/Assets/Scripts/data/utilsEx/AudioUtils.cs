@@ -3,6 +3,13 @@ using FairyGUI;
 public class AudioUtils
 {
     public const string uiUpgradeSound = "sound/ui_upgrade.mp3";
+
+    // 列车停止
+    public const string soundTrainStop = "sound/bgmbattlestop.mp3";
+    
+    // 背景音乐
+    public static string bgmMusic = "sound/bgm.mp3";
+    public static string bgmBattleMusic = "sound/bgmbattle.mp3";
     
     /// <summary>
     /// 播放通用点击音效

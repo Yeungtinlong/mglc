@@ -21,6 +21,8 @@ public class SceneBattleMainTrainMoveStateObj : BaseUIBattleStateObj
         
         // 设置战斗怪物缩放比例
         BattleUIManager.instance.setBattleMonsterScaleRate();
+        
+        MainC.audio.playMusic(AudioUtils.bgmBattleMusic, true);
     }
 
     public override void onExit()
@@ -31,5 +33,8 @@ public class SceneBattleMainTrainMoveStateObj : BaseUIBattleStateObj
         BattleUIManager.instance.trainUIManager.playLadderOpenAni();
         BattleUIManager.instance.trainUIManager.playWheelStop();
         BattleUIManager.instance.trainUIManager.stopWheelMoveEffect();
+        
+        MainC.audio.playMusic(AudioUtils.bgmMusic, true);
+        MainC.audio.playSound(AudioUtils.soundTrainStop);
     }
 }

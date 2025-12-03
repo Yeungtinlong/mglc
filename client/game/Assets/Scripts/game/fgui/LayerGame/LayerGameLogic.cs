@@ -21,7 +21,7 @@ public partial class LayerGameLogic : BaseLogic
         
         UserSystemUtils.updateAchievementPro(AchievementType.login);
         
-        addTimeOutFunc((() => { MainC.audio.playMusic(ConstantUtils.bgmMusic, true); }), 1000);
+        addTimeOutFunc((() => { MainC.audio.playMusic(AudioUtils.bgmMusic, true); }), 1000);
     }
 
     public override void onBindUIEvent()

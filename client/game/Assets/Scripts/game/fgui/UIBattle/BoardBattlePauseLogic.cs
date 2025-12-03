@@ -32,6 +32,7 @@ public partial class BoardBattlePauseLogic : BaseLogic
             DYBattleData.shareData().exit = true;
             UIBattleNewLogic.logic.exitBattle();
             dispose();
+            MainC.audio.playMusic(AudioUtils.bgmMusic, true);
         });
         
         // 设置

@@ -38,6 +38,7 @@ public partial class BoardBattleFailLogic : BaseLogic
         model.exitBtn.onClick.Set(() => {
             UIBattleNewLogic.logic.exitBattle();
             dispose();    
+            MainC.audio.playMusic(AudioUtils.bgmMusic, true);
         });
     }
 

@@ -134,5 +134,6 @@ public partial class BoardBattleWinLogic : BaseLogic
         dispose();
             
         UIBattleNewLogic.logic.exitBattle();
+        MainC.audio.playMusic(AudioUtils.bgmMusic, true);
     }
 }
