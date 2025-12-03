@@ -16,16 +16,16 @@
   <displayList>
     <image id="n25_yx08" name="n25" src="yx083q" fileName="textures/ic_tait.png" xy="234,236"/>
     <text id="n4_tyyi" name="titleLb" xy="299,270" pivot="0.5,0.5" size="144,39" font="ui://qqeb7ivjta6eeaaa33" fontSize="28" color="#b6a79a" strokeColor="#000000" strokeSize="3" text="请选择能力"/>
-    <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="10,406">
-      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
-    </component>
-    <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="253,411">
-      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
-    </component>
     <component id="n7_tyyi" name="card3Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="495,406">
       <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
     <component id="n16_tyyi" name="viewBtn" src="tyyi6" fileName="ItemBattleViewBtn.xml" xy="577,1175" controller="stateController,0">
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
+    </component>
+    <component id="n6_tyyi" name="card2Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="253,406">
+      <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
+    </component>
+    <component id="n5_tyyi" name="card1Comp" src="tyyi5" fileName="ItemSelectCard.xml" xy="10,406">
       <Button sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
     <component id="n8_tyyi" name="refreshBtn" src="tyyi7" fileName="ItemCardChangeBtn.xml" xy="270,995">
