@@ -29,10 +29,10 @@ public class ItemSelectCardContent : BaseItemModel
 
     public Controller refreshController;
     public FGUITextField titleLb;
-    public ItemSelectCard card1Comp;
-    public ItemSelectCard card2Comp;
     public ItemSelectCard card3Comp;
     public ItemBattleViewBtn viewBtn;
+    public ItemSelectCard card2Comp;
+    public ItemSelectCard card1Comp;
     public ItemCardChangeBtn refreshBtn;
     public ItemCardChangeAdBtn adAllBtn;
     public ItemCardChangeAd1Btn adRefreshBtn;
@@ -61,10 +61,10 @@ public class ItemSelectCardContent : BaseItemModel
             {
                 refreshController = GetControllerAt(0);
                 titleLb = (FGUITextField)GetChildAt(1);
-                card1Comp = (ItemSelectCard)GetChildAt(2);
-                card2Comp = (ItemSelectCard)GetChildAt(3);
-                card3Comp = (ItemSelectCard)GetChildAt(4);
-                viewBtn = (ItemBattleViewBtn)GetChildAt(5);
+                card3Comp = (ItemSelectCard)GetChildAt(2);
+                viewBtn = (ItemBattleViewBtn)GetChildAt(3);
+                card2Comp = (ItemSelectCard)GetChildAt(4);
+                card1Comp = (ItemSelectCard)GetChildAt(5);
                 refreshBtn = (ItemCardChangeBtn)GetChildAt(6);
                 adAllBtn = (ItemCardChangeAdBtn)GetChildAt(7);
                 adRefreshBtn = (ItemCardChangeAd1Btn)GetChildAt(8);
