@@ -248,20 +248,23 @@ public partial class UIBattleNewLogic : BaseLogic
 
         itemCard.skyTargetComp.visible = false;
         itemCard.groundTargetComp.visible = false;
-        itemCard.skyTargetComp.descLb.text = ConstantUtils.skyTargetTxt;
-        itemCard.groundTargetComp.descLb.text = ConstantUtils.groundTargetTxt;
-        if (turretConfig.airground == 1)
+        if (cardConfig.build == 1)
         {
-            itemCard.skyTargetComp.visible = true;
-            itemCard.groundTargetComp.visible = true;
-        }
-        else if (turretConfig.airground == 2)
-        {
-            itemCard.groundTargetComp.visible = true;
-        }
-        else if (turretConfig.airground == 3)
-        {
-            itemCard.skyTargetComp.visible = true;
+            itemCard.skyTargetComp.descLb.text = ConstantUtils.skyTargetTxt;
+            itemCard.groundTargetComp.descLb.text = ConstantUtils.groundTargetTxt;
+            if (turretConfig.airground == 1)
+            {
+                itemCard.skyTargetComp.visible = true;
+                itemCard.groundTargetComp.visible = true;
+            }
+            else if (turretConfig.airground == 2)
+            {
+                itemCard.groundTargetComp.visible = true;
+            }
+            else if (turretConfig.airground == 3)
+            {
+                itemCard.skyTargetComp.visible = true;
+            }
         }
     }
 
