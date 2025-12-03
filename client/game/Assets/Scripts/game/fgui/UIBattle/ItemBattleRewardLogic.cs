@@ -15,7 +15,7 @@ public partial class ItemBattleRewardLogic : ItemLogic
             itemReward.bgLoader.url = GQualityConfig.getG(itemConfig.quality).boxPath;
             itemReward.iconLoader.url = itemConfig.icon;
             itemReward.numLb.text = rewardList[index].rewardNum.ToString();
-            
+            itemReward.pieceImg.visible = EnumResType.isHeroPiece(rewardList[index].rewardResId);
             itemReward.onClick.Set(() =>
             {
                 BoardResDetailLogic.show(new BoardResDetailData()

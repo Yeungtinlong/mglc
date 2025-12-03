@@ -81,6 +81,7 @@ public partial class BoardBattlePauseLogic : BaseLogic
             itemReward.bgLoader.url = GQualityConfig.getG(itemConfig.quality).boxPath;
             itemReward.iconLoader.url = itemConfig.icon;
             itemReward.numLb.text = rewardList[index].rewardNum.ToString();
+            itemReward.pieceImg.visible = EnumResType.isHeroPiece(rewardList[index].rewardResId);
         };
         model.rewardList.numItems = rewardList.Count;
     }
