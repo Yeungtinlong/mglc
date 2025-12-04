@@ -128,6 +128,7 @@ public class FanEmiter : BaseEmiter
                 direction = bulletDirection,
                 bulletEffectSerialId = bulletEffectSerialId,
                 bulletFlyMaxRange = bulletFlyMaxRange,
+                bulletNum = i + 1,
             });
             
             // // 创建发射物数据

@@ -93,6 +93,13 @@ public partial class EmitItemData
     // 子弹完成回调
     public Action overCb;
     
+    // 子弹命中特效Id
+    public int bulletHitEffectSerialId;
+
+    // 单个方向子弹最大命中目标数
+    public int maxDirHitNum;
+    public int dirHitNum;
+    
     public void onUpdate(float delay)
     {
         checkCreateBullet();
@@ -267,6 +274,30 @@ public partial class EmitItemData
     }
 
     /// <summary>
+    /// 处理方向子弹达到目标
+    /// </summary>
+    /// <param name="target"></param>
+    public virtual void handleDirectionArriveTarget(BaseUnit target)
+    {
+        // 伤害
+        createDamage(target);
+                
+        // 设置为可销毁
+        if (ctCount > 0)
+        {
+            ctCount -= 1;
+            canDestroy = ctCount <= 0;
+        }
+        else
+        {
+            canDestroy = true;    
+        }
+                
+        // 命中特效
+        playHitEffectWithTarget(target);
+    }
+    
+    /// <summary>
     /// 检查技能是否施法完成
     /// </summary>
     public virtual void checkSkillCastOver()
@@ -300,31 +331,10 @@ public partial class EmitItemData
             // 是否发生碰撞
             if (isCollider(target))
             {
-                // 伤害
-                createDamage(target);
-                
-                // 设置为可销毁
-                if (ctCount > 0)
+                if (maxDirHitNum == 0 || dirHitNum < maxDirHitNum)
                 {
-                    ctCount -= 1;
-                    canDestroy = ctCount <= 0;
-                }
-                else
-                {
-                    canDestroy = true;    
-                }
-                
-                // 命中特效
-                var bulletConfig = GBattleBulletConfig.getG(bulletId);
-                if (bulletConfig.effectid2 > 0)
-                {
-                    DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
-                    {
-                        type = Battle2SceneType.bulletHitEffect,
-                        bulletId = bulletId,
-                        pos = itemPos,
-                        serialId = target.unitSerialId,
-                    });
+                    handleDirectionArriveTarget(target);
+                    dirHitNum += 1;
                 }
             }
         }
@@ -456,6 +466,47 @@ public partial class EmitItemData
         }
     }
 
+    /// <summary>
+    /// 播放命中特效
+    /// </summary>
+    public virtual void playHitEffect()
+    {
+       // 子弹命中特效
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        if (bulletConfig.effectid2 > 0)
+        {
+            bulletHitEffectSerialId = BattleManager.instance.getAndIncrSerialId();
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bulletHitEffect,
+                bulletId = bulletId,
+                pos = itemPos,
+            });
+        }
+    }
+
+    /// <summary>
+    /// 带目标的命中特效
+    /// </summary>
+    /// <param name="target"></param>
+    public virtual void playHitEffectWithTarget(BaseUnit target)
+    {
+        // 命中特效
+        var bulletConfig = GBattleBulletConfig.getG(bulletId);
+        if (bulletConfig.effectid2 > 0)
+        {
+            bulletHitEffectSerialId = BattleManager.instance.getAndIncrSerialId();
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.bulletHitEffect,
+                bulletId = bulletId,
+                pos = itemPos,
+                serialId = target.unitSerialId,
+                bulletHitEffectSerialId = bulletHitEffectSerialId,
+            });
+        }
+    }
+    
     /// <summary>
     /// 是否笔仙(思密达修士)子弹
     /// </summary>

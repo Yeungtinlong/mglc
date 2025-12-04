@@ -245,4 +245,19 @@ public partial class BattleUnitUtils
         
         return unit;
     }
+    
+    /// <summary>
+    /// 销毁子弹命中特效
+    /// </summary>
+    public static void destoryBulletHitEffect(int bulletHitEffectSerialId)
+    {
+        if (bulletHitEffectSerialId > 0)
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.destroyBulletEffect,
+                bulletHitEffectSerialId = bulletHitEffectSerialId,
+            });
+        }
+    }
 }

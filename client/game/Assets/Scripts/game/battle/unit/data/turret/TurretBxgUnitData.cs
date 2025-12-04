@@ -19,6 +19,9 @@ public class TurretBxgUnitData
     // 恶鬼突袭无目标时间
     public float egtxNoTargetTime;
 
+    // 恶鬼突袭命中后产生持续伤害
+    public SList<DamageEmiter> egtxEmiterList;
+    
     // 口水有毒技能
     public UnitSkillObj ksydSkillObj;
     

@@ -20,6 +20,9 @@ public class EffectUI : MonoBehaviour
 
     // 特效Id
     public int effectId;
+
+    // 特效唯一标识
+    public int effectSerialId;
     
     private void Start()
     {
@@ -126,6 +129,12 @@ public class EffectUI : MonoBehaviour
         if (allStopped) 
         {
             BattleObjectPool.instance.backToPool(gameObject);
+
+            if (effectSerialId > 0)
+            {
+                BattleUIManager.instance.effectObjDict.Remove(effectSerialId);
+                effectSerialId = 0;
+            }
         }
     }
 

@@ -132,6 +132,22 @@ public partial class BattleUnitUtils
                 unit.playIdleAni();
             };
             unit.bxgUnitData.egtxSkillObj = cardSkillObj;
+
+            // 恶鬼突袭子弹命中后的发射器
+            var emiterConfig = GBattleEmiterConfig.getG(EmiterIdType.emiter2004);
+            unit.bxgUnitData.egtxEmiterList = new SList<DamageEmiter>();
+            for (int i = 0; i < GBattleEmiterConfig.getG(cardSkillObj.emiter.id).num; i++)
+            {
+                unit.bxgUnitData.egtxEmiterList.add(new DamageEmiter()
+                {
+                    id = emiterConfig.id,
+                    fireRate = emiterConfig.coolTime,
+                    num = emiterConfig.num,
+                    curNum = emiterConfig.num,
+                    atkRate = cardSkillObj.skillConfig.physics1,
+                    unit = unit,
+                });
+            }
         }
     }
 

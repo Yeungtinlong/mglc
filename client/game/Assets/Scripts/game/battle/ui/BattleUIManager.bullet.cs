@@ -24,6 +24,7 @@ public partial class BattleUIManager
             }
             effectUI.effectId = vfxConfig.id;
             effectUI.isAutoUse = true;
+            effectUI.effectSerialId = param.bulletEffectSerialId;
             effectUI.init();
             
             if (AdventureSystemUtils.noAutoUseEffectIdList.contains(bulletConfig.effectid))
@@ -75,11 +76,26 @@ public partial class BattleUIManager
             }
             effectUI.effectId = vfxConfig.id;
             effectUI.isAutoUse = true;
+            if (param.bulletEffectSerialId > 0)
+            {
+                effectUI.effectSerialId = param.bulletEffectSerialId;
+            }
+            if (param.bulletHitEffectSerialId > 0)
+            {
+                effectUI.effectSerialId = param.bulletHitEffectSerialId;
+            }
             effectUI.init();
             
+            // 施法特效
             if (param.bulletEffectSerialId > 0)
             {
                 effectObjDict[param.bulletEffectSerialId] = obj;
+            }
+
+            // 命中特效
+            if (param.bulletHitEffectSerialId > 0)
+            {
+                effectObjDict[param.bulletHitEffectSerialId] = obj;
             }
             
             // 施法音效
@@ -317,9 +333,22 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void handleDestroyBulletEffect(Battle2SceneParam param)
     {
-        if (effectObjDict.TryGetValue(param.bulletEffectSerialId, out var tmpObj))
+        // 施法特效
+        if (param.bulletEffectSerialId > 0)
         {
-            BattleObjectPool.instance.backToPool(tmpObj);
+            if (effectObjDict.TryGetValue(param.bulletEffectSerialId, out var tmpObj))
+            {
+                BattleObjectPool.instance.backToPool(tmpObj);
+            }    
+        }
+
+        // 命中特效
+        if (param.bulletHitEffectSerialId > 0)
+        {
+            if (effectObjDict.TryGetValue(param.bulletHitEffectSerialId, out var tmpObj))
+            {
+                BattleObjectPool.instance.backToPool(tmpObj);
+            }
         }
     }
 }

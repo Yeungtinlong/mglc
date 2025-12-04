@@ -106,6 +106,12 @@ public partial class BattleEmiterItemManager
             return createTurretBxTlzsEmitItemData(param, bulletConfig);
         }
         
+        // 宝箱鬼--恶鬼突袭子弹
+        if (param.bulletId == BulletIdType.bullet2003)
+        {
+            return createTurretBxgEgtxEmitItemData(param);
+        }
+        
         if (param.bulletId == 2001)
         {
             return new TurretBxgEmitItemData()
@@ -259,6 +265,36 @@ public partial class BattleEmiterItemManager
             bulletNum = param.bulletNum,
             overCb = param.overCb,
             isCt = param.isCt,
+        };
+    }
+    
+    /// <summary>
+    /// 宝箱鬼--恶鬼突袭子弹
+    /// </summary>
+    /// <param name="param"></param>
+    /// <returns></returns>
+    public EmitItemData createTurretBxgEgtxEmitItemData(BattleEmitItemDataCreateParam param)
+    {
+        return new TurretBxgEgtxEmitItemData()
+        {
+            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
+            firePos = param.firePos,
+            itemPos = param.bulletPos,
+            sourceUnit = param.unit,
+            targetUnit = param.targetUnit,
+            speed = param.moveSpeed,
+            damageType = param.damageType,
+            bulletId = param.bulletId,
+            isCreateBullet = false,
+            atkRate = param.atkRate,
+            direction = param.direction,
+            bulletEffectSerialId = param.bulletEffectSerialId,
+            ctCount = 0,
+            emiterIndex = param.emiterIndex,
+            bulletFlyMaxRange = param.bulletFlyMaxRange,
+            bulletNum = param.bulletNum,
+            maxDirHitNum = 1,
+            dirHitNum = 0,
         };
     }
     
