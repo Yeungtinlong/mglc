@@ -32,6 +32,10 @@ public partial class LayerMainLogic : BaseLogic
             GFGUIUtils.hideTransformScene();
             TopLoadingLogic.hideLoading();
         }
+        else if (param.type == Scene2MainUIType.retryBattle)
+        {
+            startBattle();
+        }
     }
 
     /// <summary>

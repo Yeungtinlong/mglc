@@ -12,7 +12,7 @@ public class BattleBeginStateObj : BaseBattleStateObj
         base.doEnter();
         showLog("[系统战斗状态] 准备开始战斗 ", targetObject.dyData().serialID);
         targetObject.dyData().beginBattleTime = 0;
-        
+        targetObject.dyData().isRetry = false;
         targetObject.stateHelper.alterState(EnumSysBattleState.inBattle);
     }
 

@@ -82,12 +82,18 @@ public class SkillIdType
 
 public class BulletIdType
 {
+    // 宝箱鬼--恶鬼突袭子弹
+    public const int bullet2003 = 2003;
+    
     // 笔仙(思密达修士)子弹
     public const int bullet2403 = 2403;
 }
 
 public class EmiterIdType
 {
+    // 宝箱鬼--恶鬼突袭子弹命中后
+    public const int emiter2004 = 2004;
+    
     // 笔仙(思密达修士)aoe伤害发射器
     public const int emiter2411 = 2411;
 }
@@ -787,4 +793,15 @@ public class UnitSkillObjData
     public bool isValid;
 
     public int effectSerialId;
+}
+
+/// <summary>
+/// 怪物定身类型
+/// </summary>
+public class MonsterDsType
+{
+    public const int none = 0;
+
+    // 宝箱鬼--恶鬼突袭
+    public const int egtxDs = 1;
 }

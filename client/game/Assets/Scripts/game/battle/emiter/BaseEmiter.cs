@@ -54,6 +54,9 @@ public class BaseEmiter : IEmiter
     // 目标Id
     public int targeUnitSerialId;
     
+    // 子弹命中特效Id
+    public int bulletHitEffectSerialId;
+    
     /// <summary>
     /// 帧更新
     /// </summary>
@@ -140,6 +143,23 @@ public class BaseEmiter : IEmiter
         else
         {
             cb.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// 销毁子弹命中特效
+    /// </summary>
+    public void destoryBulletHitEffect()
+    {
+        if (bulletHitEffectSerialId > 0)
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.destroyBulletEffect,
+                bulletHitEffectSerialId = bulletHitEffectSerialId,
+            });
+
+            bulletHitEffectSerialId = 0;
         }
     }
 }

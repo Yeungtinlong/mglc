@@ -62,7 +62,16 @@ public partial class BaseUnit
             {
                 bxgUnitData.egtxSkillObj.emiter?.update(delay);
             }
-
+            
+            // 恶鬼突袭子弹命中后的持续伤害
+            if (bxgUnitData.egtxEmiterList != null)
+            {
+                foreach (var tmpEmiter in bxgUnitData.egtxEmiterList)
+                {
+                    tmpEmiter?.update(delay);
+                }    
+            }
+            
             // 口水有毒
             foreach (var skillObjData in bxgUnitData.ksydSkillObjList)
             {

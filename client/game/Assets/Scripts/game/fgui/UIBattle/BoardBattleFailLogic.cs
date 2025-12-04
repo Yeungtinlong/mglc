@@ -99,8 +99,6 @@ public partial class BoardBattleFailLogic : BaseLogic
     /// </summary>
     public void onRetry()
     {
-        UIBattleNewLogic.logic.exitBattle();
-        
         // 战斗进行中
         if (DYBattleData.shareData().isUIBattleStart)
         {
@@ -121,7 +119,9 @@ public partial class BoardBattleFailLogic : BaseLogic
             if (goEvt.code == ErrorCode.ERROR_CODE_OK)
             {
                 dispose();
-                LayerMainLogic.logic.startBattle();
+                UIBattleNewLogic.logic.exitBattle();
+                DYBattleData.shareData().isRetry = true;
+                MainC.audio.playMusic(AudioUtils.bgmMusic, true);
             }
             else
             {

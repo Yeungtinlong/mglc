@@ -29,6 +29,9 @@ public class Scene2MainUIType
     
     // 隐藏加载界面
     public const int hideBattleLoading = 4;
+
+    // 重试本关
+    public const int retryBattle = 5;
 }
 
 /// <summary>

@@ -130,6 +130,9 @@ public partial class DYBattleData : BaseDynamicData
 
     // 解锁防御塔
     public SMap<int, bool> unlockTurretMap = new SMap<int, bool>();
+
+    // 是否重试
+    public bool isRetry = false;
     
     /// <summary>
     /// 销毁战斗
