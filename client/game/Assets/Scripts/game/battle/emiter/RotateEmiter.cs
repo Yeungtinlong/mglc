@@ -174,5 +174,6 @@ public partial class RotateEmiter : BaseEmiter
         base.resetData();
         isInit = false;
         _isRotating = false;
+        nextFireTime = GBattleBulletConfig.getG(bulletId).bullettime;
     }
 }
