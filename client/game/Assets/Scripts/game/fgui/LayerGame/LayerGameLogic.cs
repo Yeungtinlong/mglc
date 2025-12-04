@@ -68,9 +68,12 @@ public partial class LayerGameLogic : BaseLogic
     /// </summary>
     public void battleExit()
     {
-        LayerMainLogic.logic.model.visible = true;
+        if (!DYBattleData.shareData().isRetry)
+        {
+            LayerMainLogic.logic.model.visible = true;
+            UINavigationLogic.logic.showNav();    
+        }
         LayerMainLogic.logic.enterGameUI();
-        UINavigationLogic.logic.showNav();
     }
 
     /// <summary>

@@ -17,5 +17,14 @@ public class SceneBattleMainStateObj : BaseUIBattleStateObj
 
         // 设置英雄缩放比例
         BattleUIManager.instance.unitUIManager.setMainHeroScaleRate();
+
+        // 重试本关
+        if (DYBattleData.shareData().isRetry)
+        {
+            DYBattleData.shareData().scene2MainUIAction?.Invoke(new Scene2MainUIParam()
+            {
+                type = Scene2MainUIType.retryBattle,
+            });
+        }
     }
 }
