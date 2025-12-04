@@ -6,6 +6,9 @@ public class AudioUtils
 
     // 列车停止
     public const string soundTrainStop = "sound/bgmbattlestop.mp3";
+
+    // 关门
+    public const string closethedoor = "sound/closethedoor.mp3";
     
     // 背景音乐
     public static string bgmMusic = "sound/bgm.mp3";

@@ -57,6 +57,7 @@ public partial class BattleUIManager
         {
             instance.trainUIManager.playLadderCompCloseAni();
             instance.trainUIManager.playWindowCloseAni();
+            MainC.audio.playSound(AudioUtils.closethedoor);
         }
         else if (param.type == Battle2SceneType.trainWheelAniStart) // 车轮启动
         {
