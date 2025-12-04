@@ -11,7 +11,7 @@ public partial class BattleUnitUtils
     /// <param name="startPos">起始位置</param>
     /// <param name="range">范围</param>
     /// <returns>随机选取的在射程范围内的目标单位列表</returns>
-    public static SList<BaseUnit> findRandomTargets(int count, Vector2 startPos, float range)
+    public static SList<BaseUnit> findRandomTargets(BaseUnit unit, int count, Vector2 startPos, float range)
     {
         range *= range;
         var unitMap = BattleManager.instance.monsterUnitManager.unitMap;
@@ -21,7 +21,7 @@ public partial class BattleUnitUtils
         foreach (var kv in unitMap)
         {
             var target = kv.Value;
-            if (target != null && !target.isDie && target.isEntry)
+            if (target.isMonsterCanSelect() && !unit.heroData.noAtkUnitMap.tryGetValue(target.unitId, out var _))
             {
                 // 检查目标是否在攻击范围内
                 float distanceSqr = (target.posVec - startPos).sqrMagnitude;

@@ -1,4 +1,5 @@
 using System;
+using ShineEngine;
 using UnityEngine;
 
 /// <summary>
@@ -99,6 +100,9 @@ public class Battle2SceneType
     
     // 笔仙(思密达修士)头隐藏
     public const int bxHeadHide = 28;
+
+    // 隐藏子弹对象
+    public const int hideBullet = 29;
 }
 
 /// <summary>
@@ -180,4 +184,19 @@ public class Battle2SceneParam
 
     // 是否暴击
     public bool isCrit = false;
+
+    // 旋转子弹参数
+    public SList<RotateBulletCreateParam> rotateBulletParamList;
+}
+
+/// <summary>
+/// 旋转子弹参数
+/// </summary>
+public class RotateBulletCreateParam
+{
+    // 位置
+    public Vector3 pos;
+    
+    // 角度
+    public float angle;
 }

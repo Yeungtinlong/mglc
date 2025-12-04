@@ -140,6 +140,8 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         }
         
         _stateHelper.update(delay);
+
+        bullet2401Update(tmpDelay);
         
         checkMouseClick();
     }
@@ -177,6 +179,8 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         destoryMonster();
         
         effectObjDict.Clear();
+        
+        destory2401Bullet();
         
         // 关卡对象
         if (levelObj != null)

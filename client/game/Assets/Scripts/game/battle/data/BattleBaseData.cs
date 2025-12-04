@@ -85,6 +85,10 @@ public class BulletIdType
     // 宝箱鬼--恶鬼突袭子弹
     public const int bullet2003 = 2003;
     
+    // 笔仙(思密达修士)普通子弹
+    public const int bullet2401 = 2401;
+    public const int bullet2402 = 2402;
+    
     // 笔仙(思密达修士)子弹
     public const int bullet2403 = 2403;
 }
@@ -93,6 +97,9 @@ public class EmiterIdType
 {
     // 宝箱鬼--恶鬼突袭子弹命中后
     public const int emiter2004 = 2004;
+    
+    // 笔仙(思密达修士)普攻发射器
+    public const int emiter2401 = 2401;
     
     // 笔仙(思密达修士)aoe伤害发射器
     public const int emiter2411 = 2411;
