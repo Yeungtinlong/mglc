@@ -4,6 +4,15 @@
         {
             "versionName" : "0.0.7",
             "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764741548011,
+            "assetVersion"      : 1,
+            "appVersion"        : 79,
+            "hotFixVersion"     : 79,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.7",
+            "storeVersion" : "0.0.0",
             "versionCreateTime" : 1764735423300,
             "assetVersion"      : 1,
             "appVersion"        : 78,
@@ -535,10 +544,10 @@
         {
             "versionName" : "0.0.7",
             "storeVersion" : "0.0.0",
-            "versionCreateTime" : 1764741548011,
+            "versionCreateTime" : 1764766358823,
             "assetVersion"      : 1,
-            "appVersion"        : 79,
-            "hotFixVersion"     : 79,
+            "appVersion"        : 80,
+            "hotFixVersion"     : 80,
             "buildDevice"       : "DESKTOP-MA56VUA"
         }
     ],
@@ -604,9 +613,9 @@
     "gameVersion"           : "0.0.7",
     "tsUrl"                 : "",
     "cdnURL"                : "https://cdn01.youwanshe.cn",
-    "appVersion"            : 79,
+    "appVersion"            : 80,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 79,
+    "hotFixVersion"         : 80,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",

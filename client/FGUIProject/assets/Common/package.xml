@@ -142,7 +142,7 @@
     <image id="lf1aoy1onq" name="新主界面.png" path="/textures/"/>
     <sound id="lapjoy1on2" name="1500002.mp3" path="/sound/" exported="true"/>
     <component id="lf1aoy1onv" name="TopLoading.xml" path="/" exported="true"/>
-    <sound id="lvq1oy1onw" name="1500003.mp3" path="/sound/" exported="true"/>
+    <sound id="fstfoy1onx" name="1500003.mp3" path="/sound/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
