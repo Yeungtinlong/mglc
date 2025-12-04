@@ -31,7 +31,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.16666667
+        time: 0.05
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -52,22 +52,24 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 21300000, guid: f5121b1d91e954558a98c336cb070ac9, type: 3}
-    - time: 0.16666667
+    - time: 0.05
       value: {fileID: 21300000, guid: 27e3189a0c20e438396c41303e552397, type: 3}
-    - time: 0.33333334
+    - time: 0.1
       value: {fileID: 21300000, guid: f14e0cace69014eb0951b84387c5a381, type: 3}
-    - time: 0.5
+    - time: 0.15
       value: {fileID: 21300000, guid: b032e0bd70fca43a2a2d6fd40f412a4b, type: 3}
-    - time: 0.6666667
+    - time: 0.2
       value: {fileID: 21300000, guid: 85ed8c9c44401434681b1aaa728c799e, type: 3}
-    - time: 0.8333333
+    - time: 0.25
       value: {fileID: 21300000, guid: aa863e2d6834e43ae8bbeb513422bb1e, type: 3}
+    - time: 0.3
+      value: {fileID: 21300000, guid: 2ac331071a376ae42ac3bf18c17c510f, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 6
+  m_SampleRate: 20
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -99,12 +101,13 @@ AnimationClip:
     - {fileID: 21300000, guid: b032e0bd70fca43a2a2d6fd40f412a4b, type: 3}
     - {fileID: 21300000, guid: 85ed8c9c44401434681b1aaa728c799e, type: 3}
     - {fileID: 21300000, guid: aa863e2d6834e43ae8bbeb513422bb1e, type: 3}
+    - {fileID: 21300000, guid: 2ac331071a376ae42ac3bf18c17c510f, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1
+    m_StopTime: 0.35000002
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -134,7 +137,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.16666667
+        time: 0.05
         value: 1
         inSlope: Infinity
         outSlope: Infinity
