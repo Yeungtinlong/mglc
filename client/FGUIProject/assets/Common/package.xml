@@ -143,6 +143,7 @@
     <sound id="lapjoy1on2" name="1500002.mp3" path="/sound/" exported="true"/>
     <component id="lf1aoy1onv" name="TopLoading.xml" path="/" exported="true"/>
     <sound id="fstfoy1onx" name="1500003.mp3" path="/sound/" exported="true"/>
+    <sound id="n035oy1ony" name="1500004.mp3" path="/sound/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
