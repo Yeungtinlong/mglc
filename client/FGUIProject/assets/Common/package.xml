@@ -144,6 +144,7 @@
     <component id="lf1aoy1onv" name="TopLoading.xml" path="/" exported="true"/>
     <sound id="fstfoy1onx" name="1500003.mp3" path="/sound/" exported="true"/>
     <sound id="n035oy1ony" name="1500004.mp3" path="/sound/" exported="true"/>
+    <sound id="vkcxoy1onz" name="1500005.mp3" path="/sound/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>
