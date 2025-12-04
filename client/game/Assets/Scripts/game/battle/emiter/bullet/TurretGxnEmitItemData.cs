@@ -130,8 +130,10 @@ public class TurretGxnEmitItemData : EmitItemData
             
             var targetList = sourceUnit.findTarget(new BattleFindTargetParam()
             {
-                findTargetType = sourceUnit.skillObjList[0].skillConfig.targeting,
+                findTargetType = BattleFindTargetType.random,
                 emiter = sourceUnit.skillObjList[0].emiter,
+                count = 1,
+                isMaxRange = true,
             });
             if (targetList.Count == 0)
             {
