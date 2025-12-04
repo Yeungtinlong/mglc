@@ -69,7 +69,7 @@ public class DamageRangeEmiter : BaseEmiter
             return;
         }
         
-        var targetList = BattleUnitUtils.findRandomTargets(Int32.MaxValue, pos, range);
+        var targetList = BattleUnitUtils.findRandomTargets(unit, Int32.MaxValue, pos, range);
         foreach (var targetUnit in targetList)
         {
             BattleManager.instance.damageManager.addDamage(new DamageItemData()
@@ -88,7 +88,7 @@ public class DamageRangeEmiter : BaseEmiter
     /// </summary>
     public void turretGzcxDamage()
     {
-        var targetList = BattleUnitUtils.findRandomTargets(Int32.MaxValue, pos, range);
+        var targetList = BattleUnitUtils.findRandomTargets(unit, Int32.MaxValue, pos, range);
         foreach (var targetUnit in targetList)
         {
             var tmpAtkRate = atkRate;

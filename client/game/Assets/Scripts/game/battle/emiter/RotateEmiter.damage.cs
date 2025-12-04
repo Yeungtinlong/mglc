@@ -20,7 +20,7 @@ public partial class RotateEmiter
         }
 
         nextFireTime = fireRate;
-        var targetList = BattleUnitUtils.findRandomTargets(Int32.MaxValue, unit.posVec, range);
+        var targetList = BattleUnitUtils.findRandomTargets(unit, Int32.MaxValue, unit.posVec, range);
         foreach (var targetUnit in targetList)
         {
             BattleManager.instance.damageManager.addDamage(new DamageItemData()

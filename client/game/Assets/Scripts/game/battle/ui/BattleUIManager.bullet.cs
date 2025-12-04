@@ -156,6 +156,13 @@ public partial class BattleUIManager
             return;
         }
 
+        // 笔仙(思密达修士)
+        if (param.bulletId == BulletIdType.bullet2401 || param.bulletId == BulletIdType.bullet2402)
+        {
+            handleCreateBullet2401(param);
+            return;
+        }
+        
         if (param.bulletId == BulletIdType.bullet2403)
         {
             param.angle = 0;
@@ -349,6 +356,19 @@ public partial class BattleUIManager
             {
                 BattleObjectPool.instance.backToPool(tmpObj);
             }
+        }
+    }
+
+    /// <summary>
+    /// 隐藏子弹
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleHideBullet(Battle2SceneParam param)
+    {
+        if (param.bulletId == BulletIdType.bullet2401 || param.bulletId == BulletIdType.bullet2402)
+        {
+            handleHideBullet2401(param);
+            return;
         }
     }
 }

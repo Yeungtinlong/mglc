@@ -540,7 +540,7 @@ public partial class BattleUnitUtils
                     var rotateEmiter = kv.Value.skillObjList[0].emiter as RotateEmiter;
                     if (rotateEmiter != null)
                     {
-                        rotateEmiter.bulletNum += itemData.bulletNum;
+                        rotateEmiter.bulletNum = GBattleEmiterConfig.getG(rotateEmiter.id).num + itemData.bulletNum;
                         rotateEmiter.fireRate /= 2;
                         rotateEmiter.resetData();
                     }

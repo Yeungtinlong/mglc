@@ -138,6 +138,10 @@ public partial class BattleUIManager
         {
             instance.pedestalUIManager.bxHeadHide(param);
         }
+        else if (param.type == Battle2SceneType.hideBullet)
+        {
+            handleHideBullet(param);
+        }
     }
 
     /// <summary>

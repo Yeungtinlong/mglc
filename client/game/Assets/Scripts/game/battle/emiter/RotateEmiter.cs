@@ -1,9 +1,8 @@
-using System.Collections.Generic;
 using ShineEngine;
 using UnityEngine;
 
 /// <summary>
-/// 旋转发射器：发射可配置数量的大刀子弹，围绕主角旋转
+/// 旋转发射器：发射可配置数量的大刀子弹，围绕主角旋转（这个发射器发射的子弹直接交给scene来旋转，子弹manager不负责处理了）
 /// </summary>
 public partial class RotateEmiter : BaseEmiter
 {
@@ -19,7 +18,9 @@ public partial class RotateEmiter : BaseEmiter
     // 离防御塔的距离
     public float distance = 0.3f;
 
-    private readonly List<int> bulletSerialIds = new List<int>();
+    // 是否旋转中
+    public bool _isRotating;
+    
     private bool isInit;
 
     // 是否启动
@@ -50,50 +51,44 @@ public partial class RotateEmiter : BaseEmiter
             bulletFireEffect();
             emit();  
             unit.bxHeadShow();
+            _isRotating = true;
         }
     }
 
     public void emit()
     {
+        var paramList = new SList<RotateBulletCreateParam>();
+        
+        float angleStep = 360f / Mathf.Max(1, bulletNum);
         for (int i = 0; i < bulletNum; i++)
         {
-            emitBullet(i);
+            float initialAngle = angleStep * i;
+            Vector2 ownerPos = unit.posVec;
+            float rad = initialAngle * Mathf.Deg2Rad;
+            Vector2 startPos = ownerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * distance;
+        
+            if (initialAngle >= 360f) initialAngle -= 360f;
+            if (initialAngle < 0f) initialAngle += 360f;
+        
+            var angle = initialAngle - 90f;
+            
+            paramList.add(new RotateBulletCreateParam()
+            {
+                pos = startPos,
+                angle = angle,
+            });
         }
-    }
-    
-    /// <summary>
-    /// 发射子弹
-    /// </summary>
-    /// <param name="index"></param>
-    private void emitBullet(int index)
-    {
-        float angleStep = 360f / Mathf.Max(1, bulletNum);
-        float initialAngle = angleStep * index;
-        Vector2 ownerPos = unit.posVec;
-        float rad = initialAngle * Mathf.Deg2Rad;
-        Vector2 startPos = ownerPos + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * distance;
 
-        var itemData = new RotateEmitItemData
+        if (paramList.Count > 0)
         {
-            itemSerialId = BattleManager.instance.getAndIncrSerialId(),
-            firePos = ownerPos,
-            itemPos = startPos,
-            sourceUnit = unit,
-            speed = 0f,
-            damageType = damageType,
-            bulletId = bulletId,
-            isCreateBullet = false,
-            atkRate = atkRate,
-            bulletEffectSerialId = bulletEffectSerialId,
-            range = range,
-            distance = distance,
-            rotateSpeed = rotateSpeed,
-            initialAngle = initialAngle,
-        };
-
-        bulletSerialIds.Add(itemData.itemSerialId);
-        BattleManager.instance.emiterItemManager.addEmitItemData(itemData);
-        itemData.maxLifeTime = int.MaxValue;
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.createBullet,
+                serialId = unit.unitSerialId,
+                bulletId = bulletId,
+                rotateBulletParamList = paramList,
+            });
+        }
     }
 
     /// <summary>
@@ -108,11 +103,15 @@ public partial class RotateEmiter : BaseEmiter
             
             if (targetList.Count == 0)
             {
-                destoryBullet();
-                unit.playIdleAni();
-                unit.bxHeadHide();
+                if (_isRotating)
+                {
+                    destoryBullet();
+                    unit.playIdleAni();
+                    unit.bxHeadHide();
+                    _isRotating = false;    
+                }
             }
-            else if (bulletSerialIds.Count == 0)
+            else if (!_isRotating)
             {
                 resetData();
                 unit.playPgAtkAni();
@@ -120,18 +119,17 @@ public partial class RotateEmiter : BaseEmiter
         }
     }
 
+    /// <summary>
+    /// 销毁子弹
+    /// </summary>
     public void destoryBullet()
     {
-        // 线销毁原来子弹
-        foreach (var bulletSerialId in bulletSerialIds)
+        DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
-            var itemData = BattleManager.instance.emiterItemManager.getEmitItemData(bulletSerialId);
-            if (itemData != null)
-            {
-                itemData.canDestroy = true;
-            }
-        }
-        bulletSerialIds.Clear();
+            type = Battle2SceneType.hideBullet,
+            serialId = unit.unitSerialId,
+            bulletId = bulletId,
+        });
     }
 
     /// <summary>
@@ -168,13 +166,13 @@ public partial class RotateEmiter : BaseEmiter
     /// <returns></returns>
     public bool isRotating()
     {
-        return bulletSerialIds.Count > 0;
+        return _isRotating;
     }
     
     public override void resetData()
     {
         base.resetData();
         isInit = false;
-        destoryBullet();
+        _isRotating = false;
     }
 }

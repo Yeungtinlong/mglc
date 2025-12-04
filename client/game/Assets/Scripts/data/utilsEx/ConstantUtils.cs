@@ -92,6 +92,12 @@ public class ConstantUtils
 
     // 最大卡牌数
     public static int maxCardCount = 3;
+
+    // 笔仙(思密达修士) 子弹隐藏时间(最小显示时间)
+    public static float bxBulletHideTime = 1F;
+
+    // 笔仙(思密达修士) 子弹缩放时间
+    public static float bxBulletScaleTime = 0.25F;
     
     // 特效层
     public static int effectLayerId = LayerMask.NameToLayer("Effect");

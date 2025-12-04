@@ -30,18 +30,18 @@ public class RotateEmitItemData : EmitItemData
 
     public override void updatePos(float delay)
     {
-        _currentAngle += rotateSpeed * delay;
-        if (_currentAngle >= 360f) _currentAngle -= 360f;
-        if (_currentAngle < 0f) _currentAngle += 360f;
-
-        Vector2 center = sourceUnit.posVec;
-        float rad = _currentAngle * Mathf.Deg2Rad;
-        Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * distance;
-        Vector2 newPos = center + offset;
-
-        itemPos = newPos;
-        angle = _currentAngle - 90f;
-        updateEmitItemDataPos(newPos, angle);
+        // _currentAngle += rotateSpeed * delay;
+        // if (_currentAngle >= 360f) _currentAngle -= 360f;
+        // if (_currentAngle < 0f) _currentAngle += 360f;
+        //
+        // Vector2 center = sourceUnit.posVec;
+        // float rad = _currentAngle * Mathf.Deg2Rad;
+        // Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * distance;
+        // Vector2 newPos = center + offset;
+        //
+        // itemPos = newPos;
+        // angle = _currentAngle - 90f;
+        // updateEmitItemDataPos(newPos, angle);
     }
     
     public override void checkScreenBounds()
