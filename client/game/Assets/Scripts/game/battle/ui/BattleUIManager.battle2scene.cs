@@ -184,6 +184,7 @@ public partial class BattleUIManager
             monsterComp.unitSerialId = param.serialId;
             monsterComp.preMonsterPosId = param.preMonsterPosId;
             monsterComp.hpBar = hpBarComp;
+            monsterComp.isBoss = monsterConfig.boss == 1;
             monsterComp.resetData();
             monsterObj.transform.position = param.pos;
             if (BattleManager.instance.isMain())
@@ -278,6 +279,10 @@ public partial class BattleUIManager
                 }
                 
                 // playMonsterDieEffect(tmpObj);
+            }
+            else
+            {
+                monsterComp.beAtk();
             }
         }
     }
