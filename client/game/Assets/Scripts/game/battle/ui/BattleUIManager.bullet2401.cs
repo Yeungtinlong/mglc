@@ -4,10 +4,6 @@ using UnityEngine.Serialization;
 
 public partial class BattleUIManager
 {
-    // 笔仙(思密达修士) 子弹
-    [HideInInspector]
-    public int bxBulletId;
-
     // 旋转速度
     [HideInInspector]
     public float bxBulletRotateSpeed;
@@ -46,21 +42,8 @@ public partial class BattleUIManager
             return;
         }
 
-        var bulletId = param.bulletId;
-        if (bulletId != bxBulletId)
-        {
-            if (bxBulletMap.tryGetValue(itemData.id, out var bulletParam))
-            {
-                for (int i = bulletParam.bulletObj.transform.childCount - 1; i >= 0; i--)
-                {
-                    DestroyImmediate(bulletParam.bulletObj.transform.GetChild(i).gameObject);
-                }
-            }
-        }
-
         var emiterConfig = GBattleEmiterConfig.getG(EmiterIdType.emiter2401);
         emiterBulletNum = emiterConfig.num;
-        bxBulletId = bulletId;
         bxBulletRotateSpeed = 360 / emiterConfig.rotational;
         if (!bxBulletMap.tryGetValue(itemData.id, out var turretBulletParam))
         {
@@ -75,8 +58,9 @@ public partial class BattleUIManager
         }
 
         // 子弹数发生变化
-        if (turretBulletParam.bulletObj.transform.childCount > 0 && 
+        if ((turretBulletParam.bulletObj.transform.childCount > 0 && 
             turretBulletParam.bulletObj.transform.childCount != param.rotateBulletParamList.Count)
+            || turretBulletParam.bxBulletId != param.bulletId)
         {
             for (int i = turretBulletParam.bulletObj.transform.childCount - 1; i >= 0; i--)
             {
@@ -90,6 +74,8 @@ public partial class BattleUIManager
         turretBulletParam.state = 1;
         turretBulletParam.hideTime = 0;
         
+        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
+        
         // 设置每个子弹的显示时间
         var tmpBulletShowTime = bxBulletShowTime;
         if (param.rotateBulletParamList.Count > emiterConfig.num)
@@ -98,7 +84,7 @@ public partial class BattleUIManager
         }
         if (turretBulletParam.bulletObj.transform.childCount > 0)
         {
-            var initTime = Time.time;
+            var initTime = Time.time + bulletConfig.bullettime;
             foreach (Transform child in turretBulletParam.bulletObj.transform)
             {
                 turretBulletParam.showTimeList.add(initTime);
@@ -107,14 +93,14 @@ public partial class BattleUIManager
             return;
         }
         
-        var bulletConfig = GBattleBulletConfig.getG(param.bulletId);
+        
         var vfxConfig = GVfxTypeConfig.getG(bulletConfig.effectid1);
         loadPrefab(vfxConfig.effect, prefabObj =>
         {
             turretBulletParam.bulletObj.transform.position = Vector3.zero;
             turretBulletParam.bulletObj.transform.eulerAngles = Vector3.zero;
             
-            var initTime = Time.time;
+            var initTime = Time.time + bulletConfig.bullettime;
             foreach (var bulletParam in param.rotateBulletParamList)
             {
                 var bulletObj = Instantiate(prefabObj, turretBulletParam.bulletObj.transform);
@@ -281,12 +267,13 @@ public partial class BattleUIManager
             Destroy(param.bulletObj);
         });
         bxBulletMap.clear();
-        bxBulletId = 0;
     }
 }
 
 public class BxBulletParam
 {
+    public int bxBulletId;
+    
     public GameObject bulletObj;
 
     public bool isActive;
