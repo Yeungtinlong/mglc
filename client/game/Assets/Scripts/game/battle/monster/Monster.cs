@@ -65,11 +65,22 @@ public partial class Monster : MonoBehaviour
     // 等待排队状态标识
     private bool waitTrainFlag;
 
+    private Color _initColor;
+    private static Color _atkColor;
+
+    private float _atkTime;
+    private float _maxAtkTime = 0.3F;
+
+    [HideInInspector]
+    public bool isBoss;
+    
     void Start()
     {
         // 显示怪物显示层级
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
+        _initColor = _spriteRenderer.color;
+        ColorUtility.TryParseHtmlString("#FF2F21", out _atkColor);
     }
 
     public void initMonsterData()
@@ -80,6 +91,15 @@ public partial class Monster : MonoBehaviour
     void Update()
     {
         updatePos();
+
+        if (_atkTime > 0)
+        {
+            _atkTime -= Time.deltaTime;
+            if (_atkTime <= 0)
+            {
+                _spriteRenderer.color = _initColor;
+            }
+        }
     }
 
     /// <summary>
@@ -246,6 +266,18 @@ public partial class Monster : MonoBehaviour
             targetAnimation = ConstantUtils.idleLeft;
         }
         _animator.CrossFade(targetAnimation, 0F);
+    }
+
+    /// <summary>
+    /// 被攻击
+    /// </summary>
+    public void beAtk()
+    {
+        if (_atkColor != null)
+        {
+            _spriteRenderer.color = _atkColor;
+            _atkTime = _maxAtkTime;
+        }
     }
     
     /// <summary>
