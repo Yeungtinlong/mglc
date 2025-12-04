@@ -266,10 +266,10 @@
     "releaseTitle"          : "",
     "releaseContent"        : "",
     "sdkMap"                : {
-        "taSDK" : {
+        "wxp8" : {
             "isUse" : false
         },
-        "IAP"   : {
+        "IAP"  : {
             "isUse" : false
         },
         "taptap" : {
@@ -311,7 +311,7 @@
         "dnAppSDK"   : {
             "isUse" : false
         },
-        "wxp8"       : {
+        "taSDK"      : {
             "isUse" : false
         }
     },
@@ -322,7 +322,7 @@
     "buildAppBundle"        : false,
     "exportProject"         : false,
     "serverAppId"           : "mglc",
-    "gameVersion"           : "0.0.7",
+    "gameVersion"           : "0.0.8",
     "tsUrl"                 : "",
     "cdnURL"                : "https://cdn01.youwanshe.cn",
     "appVersion"            : 2,

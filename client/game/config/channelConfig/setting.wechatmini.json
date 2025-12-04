@@ -2,6 +2,51 @@
 {
     "versionRecordInfoList" : [
         {
+            "versionName" : "0.0.8",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764839769694,
+            "assetVersion"      : 1,
+            "appVersion"        : 84,
+            "hotFixVersion"     : 84,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.8",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764839652634,
+            "assetVersion"      : 1,
+            "appVersion"        : 83,
+            "hotFixVersion"     : 83,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.8",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764839600701,
+            "assetVersion"      : 1,
+            "appVersion"        : 82,
+            "hotFixVersion"     : 82,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.8",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764839299478,
+            "assetVersion"      : 1,
+            "appVersion"        : 81,
+            "hotFixVersion"     : 81,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.7",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764766358823,
+            "assetVersion"      : 1,
+            "appVersion"        : 80,
+            "hotFixVersion"     : 80,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
             "versionName" : "0.0.7",
             "storeVersion" : "0.0.0",
             "versionCreateTime" : 1764741548011,
@@ -542,22 +587,22 @@
             "buildDevice"       : "CLJD"
         },
         {
-            "versionName" : "0.0.7",
+            "versionName" : "0.0.8",
             "storeVersion" : "0.0.0",
-            "versionCreateTime" : 1764766358823,
+            "versionCreateTime" : 1764839823642,
             "assetVersion"      : 1,
-            "appVersion"        : 80,
-            "hotFixVersion"     : 80,
+            "appVersion"        : 85,
+            "hotFixVersion"     : 85,
             "buildDevice"       : "DESKTOP-MA56VUA"
         }
     ],
-    "releaseTitle"          : "0.0.7",
+    "releaseTitle"          : "0.0.8",
     "releaseContent"        : "",
     "sdkMap"                : {
-        "wxp8" : {
-            "isUse" : true
+        "taSDK" : {
+            "isUse" : false
         },
-        "IAP"  : {
+        "IAP"   : {
             "isUse" : false
         },
         "taptap" : {
@@ -599,8 +644,8 @@
         "DySDK"      : {
             "isUse" : false
         },
-        "taSDK"      : {
-            "isUse" : false
+        "wxp8"       : {
+            "isUse" : true
         }
     },
     "buildAlias"            : "",
@@ -610,12 +655,12 @@
     "buildAppBundle"        : false,
     "exportProject"         : false,
     "serverAppId"           : "mglc",
-    "gameVersion"           : "0.0.7",
+    "gameVersion"           : "0.0.8",
     "tsUrl"                 : "",
     "cdnURL"                : "https://cdn01.youwanshe.cn",
-    "appVersion"            : 80,
+    "appVersion"            : 85,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 80,
+    "hotFixVersion"         : 85,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",
