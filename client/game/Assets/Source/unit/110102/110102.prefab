@@ -71,7 +71,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 224129337
-  m_SortingLayer: 10
+  m_SortingLayer: 12
   m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: cf9ca02b070c64466b471d62e60f805c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -195,7 +195,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 224129337
-  m_SortingLayer: 10
+  m_SortingLayer: 12
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 7d288afac667caa4e9dfdc776324509d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -225,6 +225,8 @@ MonoBehaviour:
   pedestalPosObj: {fileID: 0}
   isFlipX: 0
   turretPos: {x: 0, y: 0}
+  checkAniTime: 0
+  maxCheckAniTime: 0.5
 --- !u!95 &8150557456060762432
 Animator:
   serializedVersion: 5
@@ -381,7 +383,7 @@ PrefabInstance:
     - target: {fileID: 6384767778411605604, guid: 6a4c5fc77c4f342378677e425cc499fb,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.422
+      value: -0.569
       objectReference: {fileID: 0}
     - target: {fileID: 6384767778411605604, guid: 6a4c5fc77c4f342378677e425cc499fb,
         type: 3}
