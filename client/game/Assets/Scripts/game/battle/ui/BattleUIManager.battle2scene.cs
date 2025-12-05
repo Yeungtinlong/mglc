@@ -50,7 +50,8 @@ public partial class BattleUIManager
         {
             if (param.isLastPlatform)
             {
-                instance.cameraMoveUI.trainStop();    
+                instance.cameraMoveUI.trainStop();   
+                AudioUtils.playUnitySound(AudioUtils.trainhonk);
             }
         }
         else if (param.type == Battle2SceneType.trainCloseWindow) // 关窗
