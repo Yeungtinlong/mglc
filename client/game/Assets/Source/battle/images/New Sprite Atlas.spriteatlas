@@ -52,6 +52,7 @@ SpriteAtlas:
     - 3eb30043c1ebf435c9f33eae58254942: 21300000
     - 010292646830a49a9ae10a22855e1722: 21300000
     - 5d6d3fa45be7a4354b66c5a4f9b7ecfd: 21300000
+    - 01ca0de467cdc4c669d18ab90afd7da1: 21300000
     - 818846f5534704c0e9e20ab11d7fd028: 21300000
     - 71cedca695f2f4588908d077206b07fc: 21300000
     - e8ff54b676f9244aeb4d4d87626a4de4: 21300000
@@ -104,6 +105,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 3eb30043c1ebf435c9f33eae58254942, type: 3}
   - {fileID: 21300000, guid: 010292646830a49a9ae10a22855e1722, type: 3}
   - {fileID: 21300000, guid: 5d6d3fa45be7a4354b66c5a4f9b7ecfd, type: 3}
+  - {fileID: 21300000, guid: 01ca0de467cdc4c669d18ab90afd7da1, type: 3}
   - {fileID: 21300000, guid: 818846f5534704c0e9e20ab11d7fd028, type: 3}
   - {fileID: 21300000, guid: 71cedca695f2f4588908d077206b07fc, type: 3}
   - {fileID: 21300000, guid: e8ff54b676f9244aeb4d4d87626a4de4, type: 3}
@@ -153,8 +155,9 @@ SpriteAtlas:
   - bg_tai2
   - icon_xdi
   - icon_shengcheng
-  - 2
+  - ren_0_2
   - ic_guaiwt1
+  - ren_1_0
   - icon_yx5
   - bg_jizuo2
   - bg_renshutiao1
@@ -174,8 +177,8 @@ SpriteAtlas:
   - icon_yx2
   - 100101_1
   - icon_xnew
-  - 1
-  - 0
+  - ren_0_1
+  - ren_0_0
   - ic_jibaoren
   - bg_zuobiaotiao1
   - bg_jizuo
