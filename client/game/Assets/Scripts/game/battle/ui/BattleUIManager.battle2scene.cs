@@ -377,18 +377,14 @@ public partial class BattleUIManager
             param.skillType = EnumBattleSkillType.bxgTu;
             instance.pedestalUIManager.playUnitSkillAni(param);
         }
-
+        
         TimeDriver.instance.setTimeOut(() =>
         {
             // 灵魂球
             if (param.soulNum > 0)
             {
                 var soulObj = getSoulObj();
-                var soulComp = soulObj.GetComponent<UguiBattleItemSoul>();
-                if (soulComp == null)
-                {
-                    soulComp = soulObj.AddComponent<UguiBattleItemSoul>();
-                }
+                var soulComp = soulObj.GetComponentInChildren<UguiBattleItemSoul>();
                 soulComp.show(param.pos, param.soulNum);
             }
         }, 400);

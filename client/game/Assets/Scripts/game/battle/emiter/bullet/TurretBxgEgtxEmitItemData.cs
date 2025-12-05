@@ -10,18 +10,14 @@ public class TurretBxgEgtxEmitItemData : EmitItemData
         base.handleDirectionArriveTarget(target);
         
         // 被冻结
-        target.monsterData.isAtkFrozen = true;
+        target.monsterData.isBxgDs = true;
         
         var emiter = sourceUnit.bxgUnitData.egtxEmiterList[bulletNum - 1];
         emiter.targetUnit = target;
         target.monsterData.bulletHitEffectSerialId = bulletHitEffectSerialId;
         emiter.emitOverCb = () =>
         {
-            if (target.isMonsterCanSelect())
-            {
-                target.monsterData.isAtkFrozen = false;
-            }
-
+            target.monsterData.isBxgDs = false;
             if (bulletHitEffectSerialId > 0)
             {
                 BattleUnitUtils.destoryBulletHitEffect(bulletHitEffectSerialId);

@@ -35,4 +35,7 @@ public class MonsterUnitData
 
     // 怪物受击特效
     public int bulletHitEffectSerialId;
+
+    // 是否被宝箱鬼定身
+    public bool isBxgDs;
 }

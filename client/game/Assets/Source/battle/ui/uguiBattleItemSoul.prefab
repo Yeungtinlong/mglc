@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 7713026450976641962}
   - component: {fileID: 7491202940807345709}
   - component: {fileID: 5944130097576642238}
+  - component: {fileID: 2550058816928627175}
   m_Layer: 5
   m_Name: uguiBattleItemSoul
   m_TagString: Untagged
@@ -275,7 +276,7 @@ Animator:
   m_GameObject: {fileID: 7423197363349614736}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2c5f452d285544a33bf7a95f6d173f6b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 639f4e1f80a9d4de3b324e02ca62c03e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -299,3 +300,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   numLb: {fileID: 5116471110471152346}
+--- !u!225 &2550058816928627175
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7423197363349614736}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0

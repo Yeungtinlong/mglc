@@ -187,7 +187,7 @@ public partial class BaseUnit : IPoolObject
                 return;
             }
             
-            if (monsterData.isWaitEnterTrain || monsterData.isAtkFrozen)
+            if (monsterData.isWaitEnterTrain || monsterData.isAtkFrozen || monsterData.isBxgDs)
             {
                 return;
             }
