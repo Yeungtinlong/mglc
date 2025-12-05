@@ -1,3 +1,5 @@
+using ShineEngine;
+
 /// <summary>
 /// 宝箱鬼--恶鬼突袭子弹
 /// </summary>
@@ -12,6 +14,7 @@ public class TurretBxgEgtxEmitItemData : EmitItemData
         
         var emiter = sourceUnit.bxgUnitData.egtxEmiterList[bulletNum - 1];
         emiter.targetUnit = target;
+        target.monsterData.bulletHitEffectSerialId = bulletHitEffectSerialId;
         emiter.emitOverCb = () =>
         {
             if (target.isMonsterCanSelect())

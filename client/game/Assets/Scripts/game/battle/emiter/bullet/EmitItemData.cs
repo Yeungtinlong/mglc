@@ -500,7 +500,7 @@ public partial class EmitItemData
             {
                 type = Battle2SceneType.bulletHitEffect,
                 bulletId = bulletId,
-                pos = itemPos,
+                pos = target.posVec,
                 serialId = target.unitSerialId,
                 bulletHitEffectSerialId = bulletHitEffectSerialId,
             });

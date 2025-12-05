@@ -32,4 +32,7 @@ public class MonsterUnitData
 
     // 是否boss
     public bool isBoss;
+
+    // 怪物受击特效
+    public int bulletHitEffectSerialId;
 }

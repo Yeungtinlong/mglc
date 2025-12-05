@@ -182,6 +182,13 @@ public class BattleDamageManager
                     type = Battle2SceneType.refreshRes,
                 });
             }
+
+            // 如果怪物身上有命中特效，需要清除
+            if (defUnit.monsterData.bulletHitEffectSerialId > 0)
+            {
+                BattleUnitUtils.destoryBulletHitEffect(defUnit.monsterData.bulletHitEffectSerialId);
+                defUnit.monsterData.bulletHitEffectSerialId = 0;
+            }
         }
     }
 
