@@ -11,12 +11,19 @@ public class AudioUtils
     // 关门
     public const string closethedoor = "sound/closethedoor.mp3";
     
+    // 首次启动/到达终点
+    public const string trainhonk = "sound/trainhonk.mp3";
+    
     // 背景音乐
     public static string bgmMusic = "sound/bgm.mp3";
     public static string bgmBattleMusic = "sound/bgmbattle.mp3";
     
     // fgui common目录下音效
+    // 防御塔升级
+    public static string commonSound1500003 = "1500003";
+    // 怪物到达警告线
     public static string commonSound1500004 = "1500004";
+    // 被挤爆
     public static string commonSound1500005 = "1500005";
     
     /// <summary>

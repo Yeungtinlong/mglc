@@ -398,6 +398,7 @@ public partial class PedestalUIManager : MonoBehaviour
             }
         }
 
+        var isPlaySound = false;
         var vfxConfig = GVfxTypeConfig.getG(EffectIdType.effectId1403002);
         BattleUIManager.instance.loadPrefab(vfxConfig.effect, prefabObj =>
         {
@@ -428,6 +429,12 @@ public partial class PedestalUIManager : MonoBehaviour
 
                         effectUI.isAutoUse = true;
                         effectUI.effectId = vfxConfig.id;
+
+                        if (!isPlaySound)
+                        {
+                            isPlaySound = true;
+                            AudioUtils.playFguiCommonSound(AudioUtils.commonSound1500003);
+                        }
                     }
                 }
             });
