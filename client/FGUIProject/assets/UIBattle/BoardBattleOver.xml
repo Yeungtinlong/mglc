@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="495,371" designImage="ui://6xofei9fnej21n" designImageOffsetX="-129" designImageOffsetY="-486" hideSound="ui://qqeb7ivjlrrnoy1on1">
+<component size="495,371" designImage="ui://6xofei9fnej21n" designImageOffsetX="-129" designImageOffsetY="-486" showSound="ui://qqeb7ivjvkcxoy1onz" hideSound="ui://qqeb7ivjlrrnoy1on1">
   <displayList>
     <image id="n1_nej2" name="n1" src="nej21p" fileName="textures/bg_jibao.png" xy="1,0" pivot="0.5,0.5"/>
     <text id="n6_nej2" name="titleLb" xy="134,43" pivot="0.5,0.5" size="226,50" font="ui://qqeb7ivjta6eeaaa33" fontSize="37" color="#f01700" align="center" strokeColor="#000000" strokeSize="3" text="列车被挤爆了"/>

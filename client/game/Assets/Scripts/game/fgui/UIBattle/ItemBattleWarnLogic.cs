@@ -64,6 +64,7 @@ public partial class ItemBattleWarnLogic : ItemLogic
         isCanShow = false;
         model.visible = true;
         model.openAni.Play(1, 0, () => {});
+        AudioUtils.playFguiCommonSound(AudioUtils.commonSound1500004);
     }
 
     /// <summary>
