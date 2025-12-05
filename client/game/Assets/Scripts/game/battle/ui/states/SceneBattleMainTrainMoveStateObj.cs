@@ -23,6 +23,7 @@ public class SceneBattleMainTrainMoveStateObj : BaseUIBattleStateObj
         BattleUIManager.instance.setBattleMonsterScaleRate();
         
         MainC.audio.playMusic(AudioUtils.bgmBattleMusic, true);
+        AudioUtils.playUnitySound(AudioUtils.trainhonk);
     }
 
     public override void onExit()

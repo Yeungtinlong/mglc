@@ -58,4 +58,13 @@ public class AudioUtils
         }
         MainC.audio.playSound("automatic_fgui_sound/" + sound.owner.name + "_" + sound.file);
     }
+
+    /// <summary>
+    /// 播放unity目录下音效
+    /// </summary>
+    /// <param name="soundName"></param>
+    public static void playUnitySound(string soundName)
+    {
+        MainC.audio.playSound(soundName);
+    }
 }

@@ -26,6 +26,8 @@ public class SceneBattleEndStateObj : BaseUIBattleStateObj
                 {
                     type = Scene2UIType.showArriveWin
                 });  
+                
+                AudioUtils.playUnitySound(AudioUtils.trainhonk);
             }         
         }
         else if (dyBattleData.battleResult == 2) // 失败
