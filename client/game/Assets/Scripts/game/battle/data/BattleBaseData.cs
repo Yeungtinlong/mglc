@@ -776,6 +776,9 @@ public class CardUseParam
 
     // 变身
     public bool isUseBs2 = true;
+
+    // 单位
+    public BaseUnit unit;
 }
 
 public class BattleEffectData

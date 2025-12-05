@@ -117,6 +117,7 @@ public partial class BattleUnitUtils
                     cardId = cardId,
                     isUseBs1 = false,
                     isUseBs2 = false,
+                    unit = unit,
                 });
             }
         }

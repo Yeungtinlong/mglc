@@ -1,3 +1,4 @@
+using System;
 using ShineEngine;
 
 public partial class BattleUnitUtils
@@ -6,7 +7,7 @@ public partial class BattleUnitUtils
     /// 炮台使用卡牌能力
     /// </summary>
     /// <param name="cardId"></param>
-    public static void turretCardUse(int cardId)
+    public static void turretCardUse(int cardId, BaseUnit targetUnit = null)
     {
         var cardConfig = GCardConfig.getG(cardId);
 
@@ -14,7 +15,7 @@ public partial class BattleUnitUtils
         {
             var unit = kv.Value;
 
-            if (unit.canDestroy)
+            if (unit.canDestroy || (targetUnit != null && targetUnit.unitSerialId != unit.unitSerialId))
             {
                 continue;
             }
@@ -329,7 +330,7 @@ public partial class BattleUnitUtils
 
         if (cardConfig.skillId > 0)
         {
-            turretCardUse(cardId);
+            turretCardUse(cardId, param.unit);
         }
 
         if (cardConfig.attribute.Length > 0)
@@ -339,35 +340,35 @@ public partial class BattleUnitUtils
                 var cardType = attr[0];
                 if (cardType == CardAddType.digest)
                 {
-                    handleTurretDigest(cardConfig.turret);
+                    handleTurretDigest(cardConfig.turret, param.unit);
                 }
                 else if (cardType == CardAddType.damage)
                 {
-                    handleTurretCardDamage(cardConfig.turret);
+                    handleTurretCardDamage(cardConfig.turret, param.unit);
                 }
                 else if (cardType == CardAddType.ct)
                 {
-                    handleTurretCardCt(cardConfig.turret);
+                    handleTurretCardCt(cardConfig.turret, param.unit);
                 }
                 else if (cardType == CardAddType.digestMax)
                 {
-                    handleTurretDigestMax(cardConfig.turret);
+                    handleTurretDigestMax(cardConfig.turret, param.unit);
                 }
                 else if (cardType == CardAddType.bs1 && param.isUseBs1)
                 {
-                    handleTurretCardBs1(cardId, cardConfig.turret);
+                    handleTurretCardBs1(cardId, cardConfig.turret, param.unit);
                 }
                 else if (cardType == CardAddType.bs2 && param.isUseBs2)
                 {
-                    handleTurretCardBs2(cardId, cardConfig.turret);
+                    handleTurretCardBs2(cardId, cardConfig.turret, param.unit);
                 }
                 else if (cardType == CardAddType.range) // 射程
                 {
-                    handleTurretRange(cardConfig.turret);
+                    handleTurretRange(cardConfig.turret, param.unit);
                 }
                 else if (cardType == CardAddType.bulletNum) // 子弹数
                 {
-                    handleTurretBulletNum(cardConfig.turret);
+                    handleTurretBulletNum(cardConfig.turret, param.unit);
                 }
             }
         }
@@ -377,7 +378,7 @@ public partial class BattleUnitUtils
     /// 消化加速
     /// </summary>
     /// <param name="turretType"></param>
-    public static void handleTurretDigest(int turretType)
+    public static void handleTurretDigest(int turretType, BaseUnit targetUnit = null)
     {
         if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
         {
@@ -386,7 +387,14 @@ public partial class BattleUnitUtils
         
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType && kv.Value.bxgUnitData != null)
+            if (targetUnit != null)
+            {
+                if (kv.Value.unitId == targetUnit.unitId)
+                {
+                    kv.Value.bxgUnitData.digestAddSpeed = itemData.digestAddVal;
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType && kv.Value.bxgUnitData != null)
             {
                 kv.Value.bxgUnitData.digestAddSpeed = itemData.digestAddVal;
             }
@@ -397,7 +405,7 @@ public partial class BattleUnitUtils
     /// 消化上限
     /// </summary>
     /// <param name="turretType"></param>
-    public static void handleTurretDigestMax(int turretType)
+    public static void handleTurretDigestMax(int turretType, BaseUnit targetUnit = null)
     {
         if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
         {
@@ -406,7 +414,14 @@ public partial class BattleUnitUtils
         
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType && kv.Value.bxgUnitData != null)
+            if (targetUnit != null)
+            {
+                if (kv.Value.unitId == targetUnit.unitId)
+                {
+                    kv.Value.bxgUnitData.digestAddMax = itemData.digestMax;
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType && kv.Value.bxgUnitData != null)
             {
                 kv.Value.bxgUnitData.digestAddMax = itemData.digestMax;
             }
@@ -416,7 +431,7 @@ public partial class BattleUnitUtils
     /// <summary>
     /// 处理卡牌伤害
     /// </summary>
-    public static void handleTurretCardDamage(int turretType)
+    public static void handleTurretCardDamage(int turretType, BaseUnit targetUnit = null)
     {
         if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
         {
@@ -425,7 +440,14 @@ public partial class BattleUnitUtils
 
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            if (targetUnit != null)
+            {
+                if (kv.Value.unitId == targetUnit.unitId)
+                {
+                    kv.Value.heroData.damageAddVal = itemData.damageAddVal;
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType)
             {
                 kv.Value.heroData.damageAddVal = itemData.damageAddVal;
             }
@@ -435,7 +457,7 @@ public partial class BattleUnitUtils
     /// <summary>
     /// 处理卡牌穿透
     /// </summary>
-    public static void handleTurretCardCt(int turretType)
+    public static void handleTurretCardCt(int turretType, BaseUnit targetUnit = null)
     {
         if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
         {
@@ -444,7 +466,14 @@ public partial class BattleUnitUtils
 
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            if (targetUnit != null)
+            {
+                if (kv.Value.unitId == targetUnit.unitId)
+                {
+                    kv.Value.heroData.ctAddCount = itemData.ctAddCount;
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType)
             {
                 kv.Value.heroData.ctAddCount = itemData.ctAddCount;
             }
@@ -454,18 +483,29 @@ public partial class BattleUnitUtils
     /// <summary>
     /// 处理炮台变身
     /// </summary>
-    public static void handleTurretCardBs1(int cardId, int turretType)
+    public static void handleTurretCardBs1(int cardId, int turretType, BaseUnit targetUnit = null)
     {
+        Action<BaseUnit> cb = unit =>
+        {
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.turretBs,
+                id = cardId,
+                serialId = unit.unitSerialId 
+            });
+        };
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            if (targetUnit != null)
             {
-                DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+                if (kv.Value.unitId == targetUnit.unitId)
                 {
-                    type = Battle2SceneType.turretBs,
-                    id = cardId,
-                    serialId = kv.Value.unitSerialId 
-                });
+                    cb(kv.Value);
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                cb(kv.Value);
             }
         }
     }
@@ -473,12 +513,19 @@ public partial class BattleUnitUtils
     /// <summary>
     /// 处理炮台变身2
     /// </summary>
-    public static void handleTurretCardBs2(int cardId, int turretType)
+    public static void handleTurretCardBs2(int cardId, int turretType, BaseUnit targetUnit = null)
     {
         var serialIdList = new SList<int>();
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            if (targetUnit != null)
+            {
+                if (kv.Value.unitId == targetUnit.unitId)
+                {
+                    serialIdList.add(kv.Value.unitSerialId);
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType)
             {
                 serialIdList.add(kv.Value.unitSerialId);
             }
@@ -503,7 +550,7 @@ public partial class BattleUnitUtils
     /// 射程增加
     /// </summary>
     /// <param name="turretType"></param>
-    public static void handleTurretRange(int turretType)
+    public static void handleTurretRange(int turretType, BaseUnit targetUnit = null)
     {
         if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
         {
@@ -512,7 +559,15 @@ public partial class BattleUnitUtils
         
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            if (targetUnit != null)
+            {
+                if (kv.Value.unitId == targetUnit.unitId)
+                {
+                    kv.Value.heroData.rangeAddVal = itemData.rangeVal;
+                    kv.Value.dynamicData.atkRange *= (1 + kv.Value.heroData.rangeAddVal);
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType)
             {
                 kv.Value.heroData.rangeAddVal = itemData.rangeVal;
                 kv.Value.dynamicData.atkRange *= (1 + kv.Value.heroData.rangeAddVal);
@@ -523,28 +578,40 @@ public partial class BattleUnitUtils
     /// <summary>
     /// 处理增加子弹数据
     /// </summary>
-    public static void handleTurretBulletNum(int turretType)
+    public static void handleTurretBulletNum(int turretType, BaseUnit targetUnit = null)
     {
         if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
         {
             return;
         }
 
+        Action<BaseUnit> cb = unit =>
+        {
+            unit.heroData.bulletNum = itemData.bulletNum;
+            if (unit.isTurretBx)
+            {
+                var rotateEmiter = unit.skillObjList[0].emiter as RotateEmiter;
+                if (rotateEmiter != null)
+                {
+                    rotateEmiter.bulletNum = GBattleEmiterConfig.getG(rotateEmiter.id).num + itemData.bulletNum;
+                    rotateEmiter.fireRate /= 2;
+                    rotateEmiter.resetData();
+                }
+            }
+        };
+        
         foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
         {
-            if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            if (targetUnit != null)
             {
-                kv.Value.heroData.bulletNum = itemData.bulletNum;
-                if (kv.Value.isTurretBx)
+                if (kv.Value.unitId == targetUnit.unitId)
                 {
-                    var rotateEmiter = kv.Value.skillObjList[0].emiter as RotateEmiter;
-                    if (rotateEmiter != null)
-                    {
-                        rotateEmiter.bulletNum = GBattleEmiterConfig.getG(rotateEmiter.id).num + itemData.bulletNum;
-                        rotateEmiter.fireRate /= 2;
-                        rotateEmiter.resetData();
-                    }
+                    cb.Invoke(kv.Value);
                 }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                cb.Invoke(kv.Value);
             }
         }
     }
