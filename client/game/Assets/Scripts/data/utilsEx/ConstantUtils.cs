@@ -98,7 +98,10 @@ public class ConstantUtils
 
     // 笔仙(思密达修士) 子弹缩放时间
     public static float bxBulletScaleTime = 0.25F;
-    
+
+    // 宝箱鬼吐动画时间
+    public static float bxgTuAniTime = 2F;
+    public static float bxgTuAniMinTime = 0.5F;
     // 特效层
     public static int effectLayerId = LayerMask.NameToLayer("Effect");
 

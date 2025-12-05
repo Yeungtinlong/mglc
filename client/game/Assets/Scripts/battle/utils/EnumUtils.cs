@@ -79,4 +79,7 @@ public class EnumBattleSkillType
     
     // 大招
     public const int dz = 3;
+    
+    // 宝箱鬼--吐
+    public const int bxgTu = 4;
 }

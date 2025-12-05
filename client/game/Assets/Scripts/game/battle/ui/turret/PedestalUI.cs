@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// 炮塔基座
 /// </summary>
-public class PedestalUI : MonoBehaviour
+public partial class PedestalUI : MonoBehaviour
 {
     // 基座Id
     [Tooltip("基座Id")]
@@ -90,22 +90,6 @@ public class PedestalUI : MonoBehaviour
         else
         {
             _ani.Play("idle");    
-        }
-    }
-
-    /// <summary>
-    /// 播放休闲状态
-    /// </summary>
-    public void playIdleRedAni()
-    {
-        checkAni();
-        if (isFlipX)
-        {
-            _ani.Play("idle_red_flipx");
-        }
-        else
-        {
-            _ani.Play("idle_red");    
         }
     }
     

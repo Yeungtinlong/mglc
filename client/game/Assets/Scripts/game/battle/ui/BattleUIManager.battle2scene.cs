@@ -372,17 +372,26 @@ public partial class BattleUIManager
     /// <param name="param"></param>
     public void handleShowSoulNum(Battle2SceneParam param)
     {
-        // 灵魂球
-        if (param.soulNum > 0)
+        if (pedestalUIManager.getTurretObj(param.serialId))
         {
-            var soulObj = getSoulObj();
-            var soulComp = soulObj.GetComponent<UguiBattleItemSoul>();
-            if (soulComp == null)
-            {
-                soulComp = soulObj.AddComponent<UguiBattleItemSoul>();
-            }
-            soulComp.show(param.pos, param.soulNum);
+            param.skillType = EnumBattleSkillType.bxgTu;
+            instance.pedestalUIManager.playUnitSkillAni(param);
         }
+
+        TimeDriver.instance.setTimeOut(() =>
+        {
+            // 灵魂球
+            if (param.soulNum > 0)
+            {
+                var soulObj = getSoulObj();
+                var soulComp = soulObj.GetComponent<UguiBattleItemSoul>();
+                if (soulComp == null)
+                {
+                    soulComp = soulObj.AddComponent<UguiBattleItemSoul>();
+                }
+                soulComp.show(param.pos, param.soulNum);
+            }
+        }, 400);
     }
 
     /// <summary>

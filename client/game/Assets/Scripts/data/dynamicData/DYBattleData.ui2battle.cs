@@ -24,6 +24,9 @@ public class UI2BattleType
 
     // 更新炮台加成
     public const int updateTurretCardAdd = 3;
+    
+    // 宝箱鬼吐动作完成
+    public const int bxgTuAniOver = 4;
 }
 
 /// <summary>
@@ -41,4 +44,7 @@ public class UI2BattleParam
 
     // 是否复活
     public bool isRelive;
+
+    // 唯一标识
+    public int unitSerialId;
 }
