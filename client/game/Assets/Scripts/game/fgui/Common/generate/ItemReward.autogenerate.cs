@@ -14,17 +14,20 @@ public class ItemReward : BaseButtonModel
         public const string none = "none";
         public const string style2 = "style2";
         public const string style1 = "style1";
-        public static SMap < string, string > uuidDict = new SMap<string, string>(3)
+        public const string style3 = "style3";
+        public static SMap < string, string > uuidDict = new SMap<string, string>(4)
         {
             { "none", "ui://qqeb7ivjkeruoy1ols" },
             { "style2", "ui://qqeb7ivjmlwwt" },
-            { "style1", "ui://qqeb7ivjoexvoy1om3" }
+            { "style1", "ui://qqeb7ivjoexvoy1om3" },
+            { "style3", "ui://qqeb7ivjsw3loy1oo0" }
         };
         public static void registFGUI()
         {
             UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.none], () => new ItemReward(KEYS.none));
             UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style2], () => new ItemReward(KEYS.style2));
             UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style1], () => new ItemReward(KEYS.style1));
+            UIObjectFactory.SetPackageItemExtension(uuidDict[KEYS.style3], () => new ItemReward(KEYS.style3));
         }
     }
     public static string URL(string subModelName = KEYS.none)
@@ -73,6 +76,13 @@ public class ItemReward : BaseButtonModel
                 pieceImg = (GImage)GetChildAt(3);
             }
             else if (subName == KEYS.style1)
+            {
+                bgLoader = (FGUILoader)GetChildAt(0);
+                iconLoader = (FGUILoader)GetChildAt(1);
+                numLb = (FGUITextField)GetChildAt(2);
+                pieceImg = (GImage)GetChildAt(3);
+            }
+            else if (subName == KEYS.style3)
             {
                 bgLoader = (FGUILoader)GetChildAt(0);
                 iconLoader = (FGUILoader)GetChildAt(1);

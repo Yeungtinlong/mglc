@@ -145,6 +145,7 @@
     <sound id="fstfoy1onx" name="1500003.mp3" path="/sound/" exported="true"/>
     <sound id="n035oy1ony" name="1500004.mp3" path="/sound/" exported="true"/>
     <sound id="vkcxoy1onz" name="1500005.mp3" path="/sound/" exported="true"/>
+    <component id="sw3loy1oo0" name="ItemReward@style3.xml" path="/" exported="true"/>
   </resources>
   <publish name="" genCode="true"/>
 </packageDescription>

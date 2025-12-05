@@ -3,16 +3,9 @@
   <displayList>
     <image id="n1_jyub" name="n1" src="jyub3" fileName="textures/bg_gxhdbg.png" xy="-69,55" size="713,324"/>
     <image id="n0_jyub" name="n0" src="jyub2" fileName="textures/bg_gxhd.png" xy="2,6"/>
-    <list id="n4_jyub" name="rewardList" xy="42,113" size="480,238" layout="flow_hz" overflow="scroll" lineGap="22" colGap="20" defaultItem="ui://qqeb7ivjkeruoy1ols" align="center" vAlign="middle" autoClearItems="true">
-      <item/>
-      <item/>
-      <item/>
-      <item/>
-      <item/>
-      <item/>
-      <item/>
+    <list id="n4_jyub" name="rewardList" xy="-10,102" size="595,238" layout="flow_hz" overflow="scroll" lineGap="15" colGap="15" defaultItem="ui://qqeb7ivjsw3loy1oo0" align="center" vAlign="middle" autoClearItems="true">
       <item/>
     </list>
-    <text id="n5_jyub" name="titleLb" xy="212,24" pivot="0.5,0.5" size="136,45" font="ui://qqeb7ivjta6eeaaa33" fontSize="33" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="恭喜获得"/>
+    <text id="n5_jyub" name="titleLb" xy="208,22" pivot="0.5,0.5" size="144,48" font="ui://qqeb7ivjta6eeaaa33" fontSize="35" color="#ffffff" align="center" strokeColor="#000000" strokeSize="2" text="恭喜获得"/>
   </displayList>
 </component>
