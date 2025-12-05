@@ -1734,9 +1734,11 @@ MonoBehaviour:
   monsterNumLb: {fileID: 285900750}
   monsterRenImg: {fileID: 547396570}
   newMonsterListView: {fileID: 648097188}
+  isNewMonsterInit: 0
   resSoulNumLb: {fileID: 545632703}
   adNumLb: {fileID: 1922339939}
   skillListView: {fileID: 1607710514}
+  isSkillInit: 0
   stationProImg: {fileID: 335188375}
   stationFlagImg: {fileID: 722201621}
   stationBossParent: {fileID: 1166014916}
@@ -1747,6 +1749,7 @@ MonoBehaviour:
   stationStartPosVec: {x: 0, y: 0}
   stationProMaxWidth: 0
   turretListView: {fileID: 1894567573}
+  isTurretInit: 0
 --- !u!1 &594625598
 GameObject:
   m_ObjectHideFlags: 0
@@ -1885,7 +1888,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 9.30011
+  orthographic size: 10.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -3991,7 +3994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b5084d013649d1899a38e7c2d53f62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab: {fileID: 7423197363349614736, guid: baaa0aaf16ce44f7e9e132f1b82cb6d2, type: 3}
+  prefab: {fileID: 3308382508204244197, guid: 4cba03a39b2f14f3bb6db954e5063d90, type: 3}
 --- !u!224 &1541972680
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5291,6 +5294,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 692fc551d3b34f2c845dd5e85882180e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  bxBulletRotateSpeed: 0
+  bxBulletShowTime: 0.1
+  emiterBulletNum: 0
   uguiUIPedestal: {fileID: 1563994267}
   uguiUIBattle: {fileID: 589053600}
   uguiUITurretInfo: {fileID: 457027663}
