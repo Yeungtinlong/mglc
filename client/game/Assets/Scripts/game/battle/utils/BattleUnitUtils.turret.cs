@@ -389,7 +389,7 @@ public partial class BattleUnitUtils
         {
             if (targetUnit != null)
             {
-                if (kv.Value.unitId == targetUnit.unitId)
+                if (kv.Value.unitId == targetUnit.unitId && kv.Value.bxgUnitData != null)
                 {
                     kv.Value.bxgUnitData.digestAddSpeed = itemData.digestAddVal;
                 }
@@ -416,7 +416,7 @@ public partial class BattleUnitUtils
         {
             if (targetUnit != null)
             {
-                if (kv.Value.unitId == targetUnit.unitId)
+                if (kv.Value.unitId == targetUnit.unitId && kv.Value.bxgUnitData != null)
                 {
                     kv.Value.bxgUnitData.digestAddMax = itemData.digestMax;
                 }
