@@ -64,6 +64,20 @@ public class TurretType
     {
         return gzcx == turretType;
     }
+
+    /// <summary>
+    /// 是否宝箱鬼
+    /// </summary>
+    /// <param name="turretType"></param>
+    /// <returns></returns>
+    public static bool isBxg(int turretType)
+    {
+        if (turretType >= 1000)
+        {
+            turretType /= 1000;
+        }
+        return bxg == turretType;
+    }
 }
 
 public class SkillIdType

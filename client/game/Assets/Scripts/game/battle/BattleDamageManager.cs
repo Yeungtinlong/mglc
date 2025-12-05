@@ -346,6 +346,7 @@ public class BattleDamageManager
             type = Battle2SceneType.showSoulNum,
             pos = eatUnit.posVec,
             soulNum = soulNum,
+            serialId = unit.unitSerialId,
         });
     }
 }

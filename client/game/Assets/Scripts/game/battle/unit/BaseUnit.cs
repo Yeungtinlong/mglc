@@ -173,7 +173,7 @@ public partial class BaseUnit : IPoolObject
         }
 
         // 复活时间
-        if (DYBattleData.shareData().reliveTime > 0)
+        if (DYBattleData.shareData().reliveTime > 0 && (monsterData == null || !monsterData.isEat))
         {
             return;
         }

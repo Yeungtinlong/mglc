@@ -16,6 +16,7 @@ public class HeroUnitData
     public int pgAtkCount;
 
     // 被动/大招释放时间
+    public float pgCastTime;
     public float bdCastTime;
     public float dzCastTime;
 
@@ -78,6 +79,21 @@ public class HeroUnitData
         return rageVal >= GConstant.RageMax;
     }
 
+    /// <summary>
+    /// 普攻是否释放中
+    /// </summary>
+    /// <returns></returns>
+    public bool isPgCasting()
+    {
+        if (pgCastTime > 0 && pgCastTime + 5 <= Time.time)
+        {
+            pgCastTime = 0;
+        }
+
+        return pgCastTime > 0;
+    }
+
+    
     /// <summary>
     /// 被动是否释放中
     /// </summary>

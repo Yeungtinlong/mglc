@@ -36,6 +36,18 @@ public class TurretBxgUnitData
     
     // 口水有毒
     public SList<UnitSkillObjData> ksydSkillObjList = new SList<UnitSkillObjData>();
+
+    // 吐动作完成事件
+    public float tuAniOverTime;
+    
+    /// <summary>
+    /// 吞噬怪物数
+    /// </summary>
+    /// <returns></returns>
+    public int getEatNum()
+    {
+        return eatItemList.size();
+    }
     
     /// <summary>
     /// 是否可吞噬
@@ -122,14 +134,13 @@ public class TurretBxgUnitData
     /// 吞噬帧更新
     /// </summary>
     /// <param name="delay"></param>
-    public void eatItemUpdate(float delay)
+    public bool eatItemUpdate(float delay)
     {
         if (digestAddSpeed > 0)
         {
             delay *= (1 + digestAddSpeed);
         }
         
-        var maxCount = getEatMax();
         var atkVal = (int)(unit.damageData.atkVal * unit.skillObjList[0].skillConfig.physics * (1 + unit.damageAddVal));
         for (int i = eatItemList.size() - 1; i >= 0; i--)
         {
@@ -139,20 +150,16 @@ public class TurretBxgUnitData
             { 
                 item.eatOverTime = eatCd;
                 item.unit.changeHp(-atkVal);
-                if (item.unit.isDie)
+                if (item.unit.isDie && !isTuAniing() && !unit.heroData.isPgCasting())
                 {
-                    var beforeCount = eatItemList.Count;
                     eatItemList.remove(i);
-                    var afterCount = eatItemList.Count;
                     BattleManager.instance.damageManager.eatOver(unit,item.unit);
-
-                    if (beforeCount >= maxCount && afterCount < maxCount)
-                    {
-                        playIdleAni();
-                    }
+                    tuAniOverTime = Time.time + ConstantUtils.bxgTuAniTime;
+                    return true;
                 }
             }
         }
+        return false;
     }
     
     /// <summary>
@@ -211,5 +218,14 @@ public class TurretBxgUnitData
     public void playIdleAni()
     {
          unit.playIdleAni();
+    }
+
+    /// <summary>
+    /// 吐动作播放中
+    /// </summary>
+    /// <returns></returns>
+    public bool isTuAniing()
+    {
+        return Time.time < tuAniOverTime;
     }
 }

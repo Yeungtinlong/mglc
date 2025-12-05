@@ -22,6 +22,10 @@ public partial class BattleManager
         {
             handleUpdateTurretCardAdd(param);
         }
+        else if (param.type == UI2BattleType.bxgTuAniOver)
+        {
+            handleBxgTuAniOver(param);
+        }
     }
     
     /// <summary>
@@ -138,5 +142,24 @@ public partial class BattleManager
             isUseBs1 = true,
             isUseBs2 = true,
         });
+    }
+
+    /// <summary>
+    /// 宝箱鬼吐动作完成
+    /// </summary>
+    /// <param name="param"></param>
+    public void handleBxgTuAniOver(UI2BattleParam param)
+    {
+        var unit = instance.heroUnitManager.getUnitBySerialId(param.unitSerialId);
+        if (unit == null)
+        {
+            return;
+        }
+
+        if (!unit.bxgUnitData.eatItemUpdate(0))
+        {
+            unit.bxgUnitData.tuAniOverTime = 0;
+            unit.playIdleAni(); 
+        }
     }
 }

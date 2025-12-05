@@ -351,7 +351,18 @@ public partial class PedestalUIManager : MonoBehaviour
             var pedestalComp = tmpObj.GetComponentInChildren<PedestalUI>();
             if (param.skillType == EnumBattleSkillType.idle)
             {
-                pedestalComp.playIdleAni();
+                if (TurretType.isBxg(pedestalComp.turretType))
+                {
+                    pedestalComp.playBxgIdleAni();
+                }
+                else
+                {
+                    pedestalComp.playIdleAni();    
+                }
+            }
+            else if (param.skillType == EnumBattleSkillType.bxgTu)
+            {
+                pedestalComp.playBxgTuAni();
             }
             else
             {
@@ -365,7 +376,7 @@ public partial class PedestalUIManager : MonoBehaviour
         if (turretObjMap.tryGetValue(param.serialId, out var tmpObj))
         {
             var pedestalComp = tmpObj.GetComponentInChildren<PedestalUI>();
-            pedestalComp.playIdleRedAni();
+            pedestalComp.playBxgIdleRedAni();
         }
     }
 

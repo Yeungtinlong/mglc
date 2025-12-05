@@ -80,6 +80,7 @@ public partial class BaseUnit
                     }
                     
                     heroData.pgAtkCount += 1;
+                    heroData.pgCastTime = 0;
                 }
 
                 pgCastOver();
@@ -379,7 +380,7 @@ public partial class BaseUnit
         if (skillObj.cooldown <= 0)
         {
             // 宝箱鬼不能释放普攻
-            if (bxgUnitData != null && (!bxgUnitData.isCanEat() || bxgUnitData.isEgtxCasting()))
+            if (bxgUnitData != null && (!bxgUnitData.isCanEat() || bxgUnitData.isEgtxCasting() || bxgUnitData.isTuAniing()))
             {
                 return;
             }
@@ -405,6 +406,7 @@ public partial class BaseUnit
                     return;
                 }
                 skillObj.emiter.targetUnitList = targetList;
+                heroData.pgCastTime = Time.time;
                 skillCast(skillObj);
             }
             else if (skillObj.emiterArr != null)
@@ -623,7 +625,7 @@ public partial class BaseUnit
             }
         }
     }
-
+    
     /// <summary>
     /// 播放休闲动作
     /// </summary>
@@ -680,5 +682,21 @@ public partial class BaseUnit
                 });
             }
         }
+    }
+
+    /// <summary>
+    /// 普攻技能
+    /// </summary>
+    /// <returns></returns>
+    public UnitSkillObj getPgSkillObj()
+    {
+        foreach (var skillObj in skillObjList)
+        {
+            if (skillObj.isPg())
+            {
+                return skillObj;
+            }
+        }
+        return null;
     }
 }
