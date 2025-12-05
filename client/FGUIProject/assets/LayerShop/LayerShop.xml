@@ -12,7 +12,7 @@
     </graph>
     <component id="n41_kcus" name="diamondComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="43,19" group="n47_k7ei"/>
     <component id="n42_kcus" name="goldComp" src="kcusk" fileName="ItemResNewAdd.xml" pkg="qqeb7ivj" xy="258,19" group="n47_k7ei"/>
-    <component id="n43_kcus" name="adComp" src="kcusl" fileName="ItemResNew@style1.xml" pkg="qqeb7ivj" xy="467,21" group="n47_k7ei"/>
+    <component id="n43_kcus" name="adComp" src="kcusl" fileName="ItemResNew@style1.xml" pkg="qqeb7ivj" xy="467,21" group="n47_k7ei" visible="false"/>
     <group id="n47_k7ei" name="gTop" xy="43,19" size="569,51" advanced="true">
       <relation target="n44_k7ei" sidePair="bottom-bottom"/>
     </group>
