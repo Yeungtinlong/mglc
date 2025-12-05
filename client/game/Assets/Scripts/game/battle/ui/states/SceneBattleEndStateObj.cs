@@ -25,9 +25,7 @@ public class SceneBattleEndStateObj : BaseUIBattleStateObj
                 dyBattleData.scene2UIAction?.Invoke(new Scene2UIParam()
                 {
                     type = Scene2UIType.showArriveWin
-                });  
-                
-                AudioUtils.playUnitySound(AudioUtils.trainhonk);
+                });
             }         
         }
         else if (dyBattleData.battleResult == 2) // 失败
