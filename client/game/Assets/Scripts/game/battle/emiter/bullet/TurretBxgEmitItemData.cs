@@ -45,6 +45,9 @@ public class TurretBxgEmitItemData : EmitItemData
 
             // 处理口水有毒技能
             handleKsydSkill();
+            
+            // 隐藏buff特效
+            targetUnit.hideBuffEffect(targetUnit.monsterData.dizzinessEffectSerialId);
         }
         else
         {

@@ -189,6 +189,7 @@ public class BattleDamageManager
                 BattleUnitUtils.destoryBulletHitEffect(defUnit.monsterData.bulletHitEffectSerialId);
                 defUnit.monsterData.bulletHitEffectSerialId = 0;
             }
+            defUnit.hideBuffEffect(defUnit.monsterData.dizzinessEffectSerialId);
         }
     }
 
@@ -215,6 +216,7 @@ public class BattleDamageManager
             {
                 type = Battle2SceneType.refreshMonsterNum,
             });
+            defUnit.hideBuffEffect(defUnit.monsterData.dizzinessEffectSerialId);
         }
     }
     
@@ -293,6 +295,8 @@ public class BattleDamageManager
             {
                 type = Battle2SceneType.refreshMonsterNum,
             });
+            
+            defUnit.hideBuffEffect(defUnit.monsterData.dizzinessEffectSerialId);
         }
     }
     

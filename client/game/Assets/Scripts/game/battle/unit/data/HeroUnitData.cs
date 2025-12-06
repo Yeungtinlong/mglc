@@ -41,6 +41,9 @@ public class HeroUnitData
     // 基座攻速加成
     public float pedestalSpeedVal;
 
+    // 定身
+    public float dsVal;
+    
     // 不能被攻击的单位
     public SMap<int, bool> noAtkUnitMap = new SMap<int, bool>();
     

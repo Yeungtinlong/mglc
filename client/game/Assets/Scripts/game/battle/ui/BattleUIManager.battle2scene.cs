@@ -143,6 +143,14 @@ public partial class BattleUIManager
         {
             handleHideBullet(param);
         }
+        else if (param.type == Battle2SceneType.showBuff) // 显示buff
+        {
+            handleShowBuff(param);
+        }
+        else if (param.type == Battle2SceneType.hideBuff) // 隐藏buff
+        {
+            handleHideBuff(param);
+        }
     }
 
     /// <summary>
@@ -286,27 +294,6 @@ public partial class BattleUIManager
                 monsterComp.beAtk();
             }
         }
-    }
-
-    /// <summary>
-    /// 怪物死亡特效
-    /// </summary>
-    /// <param name="monsterObj"></param>
-    public void playMonsterDieEffect(GameObject monsterObj)
-    {
-        var vfxConfig = GVfxTypeConfig.getG(EffectIdType.effectId1405001);
-        loadPrefab(vfxConfig.effect, prefabObj =>
-        {
-            var effectObj = BattleObjectPool.instance.getFromPool(prefabObj);
-            effectObj.transform.position = monsterObj.transform.position;
-            effectObj.transform.localScale = new Vector3(vfxConfig.scale, vfxConfig.scale, vfxConfig.scale);
-            var effectUI = effectObj.GetComponent<EffectAniUI>();
-            if (effectUI == null)
-            {
-                effectUI = effectObj.AddComponent<EffectAniUI>();
-            }
-            effectUI.playAniName("die");
-        });
     }
     
     /// <summary>

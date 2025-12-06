@@ -67,6 +67,9 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     // 特效对象
     public Dictionary<int, GameObject> effectObjDict = new ();
     
+    // buff
+    public Dictionary<int, GameObject> buffObjDict = new ();
+    
     // 状态机
     private SceneBattleStateHelper _stateHelper;
     public SceneBattleStateHelper stateHelper => _stateHelper;
@@ -179,6 +182,8 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
         destoryMonster();
         
         effectObjDict.Clear();
+        
+        buffObjDict.Clear();
         
         destory2401Bullet();
         

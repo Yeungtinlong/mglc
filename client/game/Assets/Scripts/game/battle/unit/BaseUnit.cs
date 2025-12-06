@@ -144,6 +144,9 @@ public partial class BaseUnit : IPoolObject
             return;
         }
         
+        // 眩晕
+        dizzinessUpdate(delay);
+        
         // 更新角色位置
         updatePos(delay);
         
@@ -187,7 +190,7 @@ public partial class BaseUnit : IPoolObject
                 return;
             }
             
-            if (monsterData.isWaitEnterTrain || monsterData.isAtkFrozen || monsterData.isBxgDs)
+            if (monsterData.isWaitEnterTrain || monsterData.isAtkFrozen || monsterData.isBxgDs || isDizziness())
             {
                 return;
             }

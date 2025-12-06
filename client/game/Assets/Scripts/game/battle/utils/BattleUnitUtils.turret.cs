@@ -350,6 +350,10 @@ public partial class BattleUnitUtils
                 {
                     handleTurretCardCt(cardConfig.turret, param.unit);
                 }
+                else if (cardType == CardAddType.ds)
+                {
+                    handleTurretDs(cardConfig.turret, param.unit);
+                }
                 else if (cardType == CardAddType.digestMax)
                 {
                     handleTurretDigestMax(cardConfig.turret, param.unit);
@@ -476,6 +480,34 @@ public partial class BattleUnitUtils
             else if (kv.Value.isTurret && kv.Value.unitId == turretType)
             {
                 kv.Value.heroData.ctAddCount = itemData.ctAddCount;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 定身
+    /// </summary>
+    /// <param name="turretType"></param>
+    /// <param name="targetUnit"></param>
+    public static void handleTurretDs(int turretType, BaseUnit targetUnit = null)
+    {
+        if (!DYBattleData.shareData().cardData.turretItemMap.tryGetValue(turretType, out var itemData))
+        {
+            return;
+        }
+        
+        foreach (var kv in BattleManager.instance.heroUnitManager.unitMap)
+        {
+            if (targetUnit != null)
+            {
+                if (kv.Value.unitId == targetUnit.unitId)
+                {
+                    kv.Value.heroData.dsVal = itemData.dsVal;
+                }
+            }
+            else if (kv.Value.isTurret && kv.Value.unitId == turretType)
+            {
+                kv.Value.heroData.dsVal = itemData.dsVal;
             }
         }
     }

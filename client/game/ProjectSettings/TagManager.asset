@@ -98,6 +98,9 @@ TagManager:
   - name: Effect
     uniqueID: 509715955
     locked: 0
+  - name: Buff
+    uniqueID: 1872882685
+    locked: 0
   - name: popupText
     uniqueID: 2914038797
     locked: 0

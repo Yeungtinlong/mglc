@@ -103,6 +103,10 @@ public class Battle2SceneType
 
     // 隐藏子弹对象
     public const int hideBullet = 29;
+
+    // buff
+    public const int showBuff = 30;
+    public const int hideBuff = 31;
 }
 
 /// <summary>
@@ -116,6 +120,9 @@ public class Battle2SceneParam
     // 单位Id
     public int unitId;
 
+    // 单位唯一标识
+    public int unitSerialId;
+    
     // 唯一标识
     public int serialId;
 
