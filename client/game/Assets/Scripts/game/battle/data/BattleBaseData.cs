@@ -146,6 +146,9 @@ public class CreateTurretParam
 
     // 创建完成回调
     public Action overCb;
+    
+    // 宝箱鬼金币位置
+    public Vector2 turretBxgGoldPos;
 }
 
 /// <summary>
@@ -301,6 +304,9 @@ public class Scene2BattleParam
 
     // 卡牌Id
     public int cardId;
+
+    // 宝箱鬼金币位置
+    public Vector2 turretBxgGoldPos;
 }
 
 /// <summary>

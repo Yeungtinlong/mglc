@@ -65,6 +65,9 @@ public partial class BaseUnit : IPoolObject
     // 子弹发射位置
     public Vector2[] bulletPosArr;
     
+    // 宝箱鬼金币位置
+    public Vector2 turretBxgGoldPos;
+    
     // 是否死亡
     public bool isDie
     {

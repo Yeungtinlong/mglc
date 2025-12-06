@@ -94,6 +94,7 @@ public partial class BattleManager
             bulletPosArr = param.bulletPosArr,
             pos = param.pos,
             cardId = param.cardId,
+            turretBxgGoldPos = param.turretBxgGoldPos,
         });
         param.unit = baseUnit;
     }

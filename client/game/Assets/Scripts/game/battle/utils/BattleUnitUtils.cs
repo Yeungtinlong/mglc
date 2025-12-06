@@ -54,6 +54,7 @@ public partial class BattleUnitUtils
         
         unit.firePosArr = param.firePosArr;
         unit.bulletPosArr = param.bulletPosArr;
+        unit.turretBxgGoldPos = param.turretBxgGoldPos;
         
         // 炮台基座加成
         var level = DYBattleData.shareData().level;

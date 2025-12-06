@@ -351,7 +351,7 @@ public class BattleDamageManager
         DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
         {
             type = Battle2SceneType.showSoulNum,
-            pos = unit.bulletPosArr[0],
+            pos = unit.turretBxgGoldPos,
             soulNum = soulNum,
             serialId = unit.unitSerialId,
         });

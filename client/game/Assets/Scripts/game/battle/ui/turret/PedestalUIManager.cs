@@ -103,6 +103,7 @@ public partial class PedestalUIManager : MonoBehaviour
             // 开火点
             Vector2[] posArr;
             Vector2[] bulletArr;
+            var turretBxgGoldPos = Vector2.zero;
             if (itemData.isFlipX)
             {
                 TurretFirePosFlipX[] fireTransformArr = pedestalComp.GetComponentsInChildren<TurretFirePosFlipX>();
@@ -117,6 +118,11 @@ public partial class PedestalUIManager : MonoBehaviour
                 for (int i = 0; i < bulletTransformArr.Length; i++)
                 {
                     bulletArr[i] = bulletTransformArr[i].transform.position;
+                }
+
+                if (TurretType.isBxg(turretType))
+                {
+                    turretBxgGoldPos = pedestalComp.GetComponentInChildren<TurretBxgGoldPosFlipx>().transform.position;
                 }
             }
             else
@@ -134,6 +140,10 @@ public partial class PedestalUIManager : MonoBehaviour
                 {
                     bulletArr[i] = bulletTransformArr[i].transform.position;
                 }
+                if (TurretType.isBxg(turretType))
+                {
+                    turretBxgGoldPos = pedestalComp.GetComponentInChildren<TurretBxgGoldPos>().transform.position;
+                }
             }
             
             // 通知战斗建造炮台
@@ -146,6 +156,7 @@ public partial class PedestalUIManager : MonoBehaviour
                 bulletPosArr = bulletArr,
                 pos = itemData.pos,
                 cardId = createParam.cardId,
+                turretBxgGoldPos = turretBxgGoldPos,
             };
             BattleManager.instance.scene2BattleAction?.Invoke(param);
         
