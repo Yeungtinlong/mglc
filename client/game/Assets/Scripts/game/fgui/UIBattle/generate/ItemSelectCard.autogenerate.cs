@@ -30,6 +30,7 @@ public class ItemSelectCard : BaseButtonModel
     public Controller qualityController;
     public FGUITextField titleLb;
     public FGUITextField descLb;
+    public ItemEffectObj effectComp;
     public FGUILoader iconLoader;
     public FGUILoader turretIconLoader;
     public ItemSelectCardTarget skyTargetComp;
@@ -60,10 +61,11 @@ public class ItemSelectCard : BaseButtonModel
                 qualityController = GetControllerAt(0);
                 titleLb = (FGUITextField)GetChildAt(5);
                 descLb = (FGUITextField)GetChildAt(6);
-                iconLoader = (FGUILoader)GetChildAt(11);
-                turretIconLoader = (FGUILoader)GetChildAt(16);
-                skyTargetComp = (ItemSelectCardTarget)GetChildAt(17);
-                groundTargetComp = (ItemSelectCardTarget)GetChildAt(18);
+                effectComp = (ItemEffectObj)GetChildAt(7);
+                iconLoader = (FGUILoader)GetChildAt(12);
+                turretIconLoader = (FGUILoader)GetChildAt(17);
+                skyTargetComp = (ItemSelectCardTarget)GetChildAt(18);
+                groundTargetComp = (ItemSelectCardTarget)GetChildAt(19);
             }
         }
         catch (Exception e)

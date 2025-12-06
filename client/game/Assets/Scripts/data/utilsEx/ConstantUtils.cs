@@ -221,5 +221,11 @@ public class ConstantUtils
     
     // 转场特效
     public static string effectLoading = "effect/Prefab/1404002.prefab";
+
+    // 卡牌特效
+    public static string effectCardPurple = "effect/Prefab/1403003_1.prefab";
+    public static string effectCardOrange = "effect/Prefab/1403003_2.prefab";
+    public static string effectCardRed = "effect/Prefab/1403003_3.prefab";
+
     #endregion
 }

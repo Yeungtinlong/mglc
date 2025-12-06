@@ -266,6 +266,30 @@ public partial class UIBattleNewLogic : BaseLogic
                 itemCard.skyTargetComp.visible = true;
             }
         }
+
+        itemCard.effectComp.visible = cardConfig.quality >= 2;
+        itemCard.effectComp.logic.destoryObj();
+        if (cardConfig.quality == 2)
+        {
+            itemCard.effectComp.logic.loadEffect(ConstantUtils.effectCardPurple, () =>
+            {
+                itemCard.effectComp.logic.playEffect();
+            });
+        }
+        else if (cardConfig.quality == 3)
+        {
+            itemCard.effectComp.logic.loadEffect(ConstantUtils.effectCardOrange, () =>
+            {
+                itemCard.effectComp.logic.playEffect();
+            });
+        }
+        else if (cardConfig.quality == 4)
+        {
+            itemCard.effectComp.logic.loadEffect(ConstantUtils.effectCardRed, () =>
+            {
+                itemCard.effectComp.logic.playEffect();
+            });
+        }
     }
 
     /// <summary>
