@@ -29,6 +29,8 @@ public partial class UIBattleNewLogic : BaseLogic
     public void showSelectPedestal()
     {
         model.selectPedestalComp.visible = true;
+
+        model.selectPedestalComp.cardBtn.visible = DYBattleData.shareData().cardData.selectCardIdList.Count == 1;
     }
     
     /// <summary>
