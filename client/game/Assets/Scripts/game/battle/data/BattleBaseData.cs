@@ -117,6 +117,8 @@ public class EmiterIdType
     
     // 笔仙(思密达修士)aoe伤害发射器
     public const int emiter2411 = 2411;
+    
+    public const int emiter2412 = 2412;
 }
 
 /// <summary>

@@ -155,9 +155,11 @@ public partial class BaseUnit : IPoolObject
         
         // 技能update
         skillUpdate(delay);
-        
-        // 异常状态
-        dynamicData.controlState.updateStateTime(delay);
+
+        if (isMonster)
+        {
+            monsterUpdate(delay);
+        }
     }
 
     /// <summary>
@@ -313,7 +315,7 @@ public partial class BaseUnit : IPoolObject
     /// <returns></returns>
     public bool isMonsterCanSelect()
     {
-        var flag = !isDie && isEntry;
+        var flag = !isDie && !canDestroy && isEntry;
         if (flag && monsterData != null)
         {
             flag = !monsterData.isEat;
