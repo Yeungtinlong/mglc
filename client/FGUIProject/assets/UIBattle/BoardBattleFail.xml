@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1161" designImage="ui://6xofei9fk7ei2l" designImageOffsetY="-129">
+<component size="750,1161" designImage="ui://6xofei9fk7ei2l" designImageOffsetY="-129" showSound="ui://qqeb7ivjmt7hoy1oo1">
   <controller name="shareController" pages="0,hide,1,show" selected="0">
     <remark page="0" value="隐藏"/>
     <remark page="1" value="显示"/>
