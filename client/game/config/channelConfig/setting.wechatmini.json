@@ -4,6 +4,15 @@
         {
             "versionName" : "0.0.9",
             "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1764934052492,
+            "assetVersion"      : 1,
+            "appVersion"        : 87,
+            "hotFixVersion"     : 87,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.9",
+            "storeVersion" : "0.0.0",
             "versionCreateTime" : 1764911025698,
             "assetVersion"      : 1,
             "appVersion"        : 86,
@@ -605,16 +614,16 @@
             "buildDevice"       : "CLJD"
         },
         {
-            "versionName" : "0.0.9",
+            "versionName" : "0.0.10",
             "storeVersion" : "0.0.0",
-            "versionCreateTime" : 1764934052492,
+            "versionCreateTime" : 1764991653662,
             "assetVersion"      : 1,
-            "appVersion"        : 87,
-            "hotFixVersion"     : 87,
+            "appVersion"        : 88,
+            "hotFixVersion"     : 88,
             "buildDevice"       : "DESKTOP-MA56VUA"
         }
     ],
-    "releaseTitle"          : "0.0.9",
+    "releaseTitle"          : "0.0.10",
     "releaseContent"        : "",
     "sdkMap"                : {
         "taSDK" : {
@@ -673,12 +682,12 @@
     "buildAppBundle"        : false,
     "exportProject"         : false,
     "serverAppId"           : "mglc",
-    "gameVersion"           : "0.0.9",
+    "gameVersion"           : "0.0.10",
     "tsUrl"                 : "",
     "cdnURL"                : "https://cdn01.youwanshe.cn",
-    "appVersion"            : 87,
+    "appVersion"            : 88,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 87,
+    "hotFixVersion"         : 88,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",
