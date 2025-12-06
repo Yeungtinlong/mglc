@@ -47,7 +47,7 @@ public partial class BoardTurretInfoLogic : BaseLogic
                     iconUrl = iconUrl2;
                 }
             }
-            else if (turretConfig.airground == 2)
+            else if (turretConfig.airground == 3)
             {
                 desc = "turretduikong";
                 iconUrl = iconUrl2;
