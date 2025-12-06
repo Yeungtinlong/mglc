@@ -38,38 +38,53 @@ SpriteAtlas:
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
     - de0e5500ea7b3704e97821678b649672: 21300000
+    - db995ef087693482ca4996174f4ae60c: 21300000
     - bcdd7d712ff9e5e469f6dcde705c287d: 21300000
     - 22791ca3b8cc8f84a9f23d5b5b5cef1d: 21300000
     - 68e9a6d3c30750a4a831e2186c83a0bf: 21300000
     - 8a5f6d94b1cf4824f8d73e850364d60f: 21300000
+    - 29a700261c57c43bba05d86e1b4688c6: 21300000
     - e3a2bad8426d91346b6fb5f6146ae9bc: 21300000
+    - 2e40dd99cdac141438fe6744cb399196: 21300000
     - 61ae3c6aa8af37446a9d6c03f7eb1e41: 21300000
     - 7d288afac667caa4e9dfdc776324509d: 21300000
+    - c7aee57ba1c4340ad91d59d98ee8bfc2: 21300000
+    - 07f48d7b6c4a14879858121249dd0cd6: 21300000
     - 5f639febee15abf44812822180750a84: 21300000
     - 31f9bffb812cae94f95026bcd2d7c75d: 21300000
     - 9c03713f517719a4d9af0c523d9b4996: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: de0e5500ea7b3704e97821678b649672, type: 3}
+  - {fileID: 21300000, guid: db995ef087693482ca4996174f4ae60c, type: 3}
   - {fileID: 21300000, guid: bcdd7d712ff9e5e469f6dcde705c287d, type: 3}
   - {fileID: 21300000, guid: 22791ca3b8cc8f84a9f23d5b5b5cef1d, type: 3}
   - {fileID: 21300000, guid: 68e9a6d3c30750a4a831e2186c83a0bf, type: 3}
   - {fileID: 21300000, guid: 8a5f6d94b1cf4824f8d73e850364d60f, type: 3}
+  - {fileID: 21300000, guid: 29a700261c57c43bba05d86e1b4688c6, type: 3}
   - {fileID: 21300000, guid: e3a2bad8426d91346b6fb5f6146ae9bc, type: 3}
+  - {fileID: 21300000, guid: 2e40dd99cdac141438fe6744cb399196, type: 3}
   - {fileID: 21300000, guid: 61ae3c6aa8af37446a9d6c03f7eb1e41, type: 3}
   - {fileID: 21300000, guid: 7d288afac667caa4e9dfdc776324509d, type: 3}
+  - {fileID: 21300000, guid: c7aee57ba1c4340ad91d59d98ee8bfc2, type: 3}
+  - {fileID: 21300000, guid: 07f48d7b6c4a14879858121249dd0cd6, type: 3}
   - {fileID: 21300000, guid: 5f639febee15abf44812822180750a84, type: 3}
   - {fileID: 21300000, guid: 31f9bffb812cae94f95026bcd2d7c75d, type: 3}
   - {fileID: 21300000, guid: 9c03713f517719a4d9af0c523d9b4996, type: 3}
   m_PackedSpriteNamesToIndex:
   - 4
+  - 3
   - 1
   - 5
   - 4
   - 1
+  - 4
   - 3
   - 0
   - 0
+  - 0
+  - 2
+  - 1
   - 3
   - 2
   - 2

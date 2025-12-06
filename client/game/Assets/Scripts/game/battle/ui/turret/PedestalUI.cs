@@ -67,6 +67,49 @@ public partial class PedestalUI : MonoBehaviour
     public void playUnitSkillAni()
     {
         checkAni();
+
+        if (TurretType.isKbjqr(turretType))
+        {
+            playKbjqrAtkAni();
+        }
+        else
+        {
+            playAtkAni(); 
+        }
+    }
+
+    /// <summary>
+    /// 恐怖机器人攻击动画
+    /// </summary>
+    public void playKbjqrAtkAni()
+    {
+        // 恐怖机器人有狂暴状态
+        if (DYBattleData.shareData().pedestalMap.tryGetValue(id, out var pedestalItemData) && 
+            pedestalItemData.unitSerialId > 0)
+        {
+            var unit = BattleManager.instance.heroUnitManager.getUnitBySerialId(pedestalItemData.unitSerialId);
+            if (unit != null && unit.isTurretKbjqr && unit.kbjqrUnitData != null &&
+                unit.kbjqrUnitData.kbSkillObjList != null)
+            {
+                if (isFlipX)
+                {
+                    _ani.Play("atk_down_kb_flipx");
+                }
+                else
+                {
+                    _ani.Play("atk_down_kb");
+                }
+                return;
+            }
+        }
+        playAtkAni();
+    }
+
+    /// <summary>
+    /// 播放攻击动画
+    /// </summary>
+    public void playAtkAni()
+    {
         if (isFlipX)
         {
             _ani.Play("atk_down_flipx");
@@ -74,7 +117,7 @@ public partial class PedestalUI : MonoBehaviour
         else
         {
             _ani.Play("atk_down");
-        }
+        }    
     }
     
     /// <summary>
