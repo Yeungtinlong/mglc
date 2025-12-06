@@ -308,6 +308,15 @@ public partial class BattleUIManager
             {
                 var unitComp = tmpObj.GetComponentInChildren<UnitUI>();
                 unitComp.playUnitSkillAni(param);
+
+                if (param.skillType == EnumBattleSkillType.dz)
+                {
+                    var baseUnit = BattleManager.instance.heroUnitManager.getUnitBySerialId(param.serialId);
+                    if (baseUnit != null)
+                    {
+                        heroDzLhUI.playDzLhEffect(baseUnit.unitId);
+                    }   
+                }
             }
         }
         else if (param.npcType == NPCType.turret)
