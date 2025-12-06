@@ -119,3 +119,6 @@ TagManager:
   - name: ReliveEffect
     uniqueID: 3502203041
     locked: 0
+  - name: EffectHeroLh
+    uniqueID: 3089420405
+    locked: 0

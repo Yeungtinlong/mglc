@@ -23,7 +23,8 @@ public class EffectUI : MonoBehaviour
 
     // 特效唯一标识
     public int effectSerialId;
-    
+
+    public Action overCb;
     private void Start()
     {
         init();
@@ -135,6 +136,7 @@ public class EffectUI : MonoBehaviour
                 BattleUIManager.instance.effectObjDict.Remove(effectSerialId);
                 effectSerialId = 0;
             }
+            overCb?.Invoke();
         }
     }
 
