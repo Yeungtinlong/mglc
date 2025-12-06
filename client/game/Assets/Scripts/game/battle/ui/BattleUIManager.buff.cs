@@ -25,6 +25,8 @@ public partial class BattleUIManager
             {
                 buffUI = obj.AddComponent<BuffUI>();
             }
+
+            buffUI.effectId = vfxConfig.id;
             buffUI.unitSerialId = param.unitSerialId;
             buffUI.monsterComp = null;
             buffUI.updateBuffPos();

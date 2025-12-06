@@ -85,4 +85,22 @@ public partial class BaseUnit : IPoolObject
             serialId = effectSerialId,
         });
     }
+
+    /// <summary>
+    /// 隐藏笔仙(思密达修士)灼烧buff
+    /// </summary>
+    public void hideBxFireBuff()
+    {
+        if (monsterData.bxFireBuffEffectSerialId > 0)
+        {
+            hideBuffEffect(monsterData.bxFireBuffEffectSerialId);
+            monsterData.bxFireBuffEffectSerialId = 0;
+        }
+
+        if (monsterData.bxDamageEmiter != null)
+        {
+            BattleManager.instance.damageEmiterManager.backToPool(monsterData.bxDamageEmiter);
+            monsterData.bxDamageEmiter = null;
+        }
+    }
 }

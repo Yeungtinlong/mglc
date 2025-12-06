@@ -33,6 +33,9 @@ public partial class BattleManager
     
     // 惊吓气泡
     public BattleMonsterRageTextManager  rageTextManager;
+
+    // 伤害发射器
+    public DamageEmiterManager damageEmiterManager;
     
     // 战斗处理
     public BattleHandle battleHandle;
@@ -62,6 +65,7 @@ public partial class BattleManager
         damageManager = new BattleDamageManager();
         rageTextManager = new BattleMonsterRageTextManager();
         unitPoolMgr = new BaseUnitPoolMgr();
+        damageEmiterManager = new DamageEmiterManager();
         
         // 接受UI事件
         DYBattleData.shareData().ui2BattleAction = handleUI2Battle;

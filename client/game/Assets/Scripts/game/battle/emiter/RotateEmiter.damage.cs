@@ -46,6 +46,8 @@ public partial class RotateEmiter
                     }
                 },
             });
+
+            handleBxDamage(targetUnit);
         }
     }
 }

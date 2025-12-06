@@ -11,6 +11,9 @@ public class BuffUI : MonoBehaviour
 
     [HideInInspector]
     public Animator _ani;
+
+    // 特效Id
+    public int effectId;
     
     private void Update()
     {
@@ -30,11 +33,18 @@ public class BuffUI : MonoBehaviour
                 monsterComp = monsterObj.GetComponent<Monster>();
             }
         }
-
+        
         if (monsterComp != null)
         {
-            var tmpPos = monsterComp.transform.position;
-            transform.position = new Vector2(tmpPos.x, monsterComp.hpOffsetTransform.position.y);
+            if (effectId == EffectIdType.effectId1405001)
+            {
+                var tmpPos = monsterComp.transform.position;
+                transform.position = new Vector2(tmpPos.x, monsterComp.hpOffsetTransform.position.y);
+            }
+            else if (effectId == EffectIdType.effectId1405002)
+            {
+                transform.position = monsterComp.transform.position;
+            }
         }
     }
 

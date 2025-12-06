@@ -1,3 +1,5 @@
+using ShineEngine;
+
 public class MonsterUnitData
 {
     // 怪物灵魂球 
@@ -42,4 +44,8 @@ public class MonsterUnitData
     // 眩晕时间
     public float dizzinessTime;
     public int dizzinessEffectSerialId;
+
+    // 笔仙伤害发射器
+    public DamageEmiter bxDamageEmiter;
+    public int bxFireBuffEffectSerialId;
 }
