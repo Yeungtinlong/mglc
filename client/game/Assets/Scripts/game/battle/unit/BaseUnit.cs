@@ -105,6 +105,9 @@ public partial class BaseUnit : IPoolObject
     // 是否宝箱鬼
     public bool isTurretBxg => isTurret && unitId == TurretType.bxg;
     
+    // 是否恐怖机器人
+    public bool isTurretKbjqr => isTurret && unitId == TurretType.kbjqr;
+    
     // 是否鬼新娘
     public bool isTurretGxn => isTurret && unitId == TurretType.gxn;
 
