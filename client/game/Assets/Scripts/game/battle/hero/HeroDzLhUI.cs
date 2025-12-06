@@ -40,9 +40,10 @@ public class HeroDzLhUI : MonoBehaviour
 
         if (posIndex == -1)
         {
-            Ctrl.log("英雄大招立绘播放中, 未找到合适的位置");
-            return;
+            posIndex = 1;
         }
+        
+        posStateArr[posIndex] = 1;
         
         var heroConfig = GHeroConfig.getG(heroId);
         var vfxConfig = GVfxTypeConfig.getG(heroConfig.lh);
@@ -63,7 +64,6 @@ public class HeroDzLhUI : MonoBehaviour
                 posStateArr[posIndex] = 0;
             };
             effectUI.init();
-            posStateArr[posIndex] = 1;
         });
     }
 }
