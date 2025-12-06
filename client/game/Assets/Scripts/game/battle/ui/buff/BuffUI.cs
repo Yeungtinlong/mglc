@@ -1,0 +1,57 @@
+using UnityEngine;
+
+public class BuffUI : MonoBehaviour
+{
+    // buff 所属对象
+    [HideInInspector]
+    public int unitSerialId;
+
+    [HideInInspector]
+    public Monster monsterComp;
+
+    [HideInInspector]
+    public Animator _ani;
+    
+    private void Update()
+    {
+        // 更新buff位置
+        updateBuffPos();
+    }
+
+    /// <summary>
+    /// 更新buff位置
+    /// </summary>
+    public void updateBuffPos()
+    {
+        if (monsterComp == null)
+        {
+            if (BattleUIManager.instance.monsterDict.TryGetValue(unitSerialId, out var monsterObj))
+            {
+                monsterComp = monsterObj.GetComponent<Monster>();
+            }
+        }
+
+        if (monsterComp != null)
+        {
+            var tmpPos = monsterComp.transform.position;
+            transform.position = new Vector2(tmpPos.x, monsterComp.hpOffsetTransform.position.y);
+        }
+    }
+
+    /// <summary>
+    /// 播放动画
+    /// </summary>
+    public void playAni()
+    {
+        checkAni();
+        _ani.Play("buff");
+    }
+    
+    public void checkAni()
+    {
+        if (_ani == null)
+        {
+            _ani = GetComponentInChildren<Animator>();
+        }
+    }
+}

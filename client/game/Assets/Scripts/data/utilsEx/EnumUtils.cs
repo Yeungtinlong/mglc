@@ -411,8 +411,11 @@ public class EffectIdType
     public const int effectId1403002 = 1403002;
     public const int effectId1404001 = 1404001;
     
-    // 死亡特效
+    // 眩晕buff
     public const int effectId1405001 = 1405001;
+    
+    // 灼烧
+    public const int effectId1405002 = 1405002;
 }
 
 /// <summary>

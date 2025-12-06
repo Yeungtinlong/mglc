@@ -38,4 +38,8 @@ public class MonsterUnitData
 
     // 是否被宝箱鬼定身
     public bool isBxgDs;
+
+    // 眩晕时间
+    public float dizzinessTime;
+    public int dizzinessEffectSerialId;
 }

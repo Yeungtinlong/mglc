@@ -119,6 +119,12 @@ public class TurretGxnEmitItemData : EmitItemData
 
     public override void handleArriveTarget()
     {
+        // 如果有定身效果，则加个眩晕buff
+        if (sourceUnit.heroData.dsVal > 0)
+        {
+            targetUnit.setDizzinessTime(sourceUnit.heroData.dsVal);
+        }
+        
         // 伤害
         createDamage();
         
