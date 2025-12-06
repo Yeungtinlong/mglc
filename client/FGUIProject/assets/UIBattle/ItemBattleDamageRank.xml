@@ -14,9 +14,9 @@
     </image>
     <text id="n14_keru" name="nameLb" xy="177,30" size="78,28" font="ui://qqeb7ivjta6eeaaa33" fontSize="19" color="#bddbda" align="center" text="1.聂小倩"/>
     <image id="n19_keru" name="n19" src="keru9" fileName="textures/ic_t2.png" xy="117,56"/>
-    <image id="n20_keru" name="proImg" src="keru8" fileName="textures/ic_t1.png" xy="117,56" fillMethod="hz" fillAmount=""/>
+    <image id="n20_keru" name="proImg" src="keru8" fileName="textures/ic_t1.png" xy="117,56" fillMethod="hz"/>
     <image id="n15_keru" name="n15" src="keruoy1oll" fileName="textures/ic_txd.png" pkg="qqeb7ivj" xy="108,28"/>
-    <loader id="n16_keru" name="iconLoader" xy="107,29" size="66,66" url="ui://qqeb7ivjkeruoy1olm" clearOnPublish="true"/>
+    <loader id="n16_keru" name="iconLoader" xy="107,29" size="66,66" url="ui://qqeb7ivjkeruoy1olm" fill="scaleFree" clearOnPublish="true"/>
     <image id="n17_keru" name="n17" src="keruoy1oln" fileName="textures/icon_mvp.png" pkg="qqeb7ivj" xy="257,28">
       <gearDisplay controller="rankController" pages="0"/>
       <relation target="n14_keru" sidePair="left-right"/>
