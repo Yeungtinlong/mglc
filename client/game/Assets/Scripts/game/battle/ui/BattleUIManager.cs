@@ -32,9 +32,6 @@ public partial class BattleUIManager : MonoBehaviour, IStateTargetObject
     public Image speedImg;
     public Image rangeImg;
     public Image atkImg;
-
-    [Header("英雄大招立绘")]
-    public HeroDzLhUI heroDzLhUI;
     
     [Header("预制体")]
     // 伤害瓢字预制体

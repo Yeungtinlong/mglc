@@ -1,3 +1,4 @@
+using System;
 using ShineEngine;
 using UnityEngine;
 
@@ -12,6 +13,9 @@ public class HeroDzLhUI : MonoBehaviour
     // 位置状态 0空闲 1使用中
     [HideInInspector]
     public int[] posStateArr;
+
+    // 立绘
+    public SMap<int, GameObject> lhMap = new ();
     
     /// <summary>
     /// 播放英雄大招立绘
@@ -44,13 +48,12 @@ public class HeroDzLhUI : MonoBehaviour
         }
         
         posStateArr[posIndex] = 1;
-        
+
         var heroConfig = GHeroConfig.getG(heroId);
         var vfxConfig = GVfxTypeConfig.getG(heroConfig.lh);
-        BattleUIManager.instance.loadPrefab(vfxConfig.effect, prefabObj =>
+        Action<GameObject> cb = obj =>
         {
-            var obj = BattleObjectPool.instance.getFromPool(prefabObj);
-            obj.transform.position = posObjArr[posIndex].transform.position;
+            obj.SetActive(true);
             obj.transform.localScale = Vector3.one * vfxConfig.scale;
             var effectUI = obj.GetComponent<EffectUI>();
             if (effectUI == null)
@@ -62,8 +65,36 @@ public class HeroDzLhUI : MonoBehaviour
             effectUI.overCb = () =>
             {
                 posStateArr[posIndex] = 0;
+                obj.SetActive(false);
             };
             effectUI.init();
+        };
+
+        if (lhMap.tryGetValue(heroId, out var tmpObj))
+        {
+            cb.Invoke(tmpObj);
+        }
+        else
+        {
+            BattleUIManager.instance.loadPrefab(vfxConfig.effect, prefabObj =>
+            {
+                var dzObj = Instantiate(prefabObj, posObjArr[posIndex].transform);
+                lhMap[heroId] = dzObj;
+                cb.Invoke(dzObj);
+            });    
+        }
+    }
+
+    /// <summary>
+    /// 英雄立绘销毁
+    /// </summary>
+    public void heroDzLhDestoryBattle()
+    {
+        lhMap.forEachValue(obj =>
+        {
+            Destroy(obj);
         });
+        lhMap.clear();
+        posStateArr = null;
     }
 }

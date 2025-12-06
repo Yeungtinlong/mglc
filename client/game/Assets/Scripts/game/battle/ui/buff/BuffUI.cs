@@ -36,12 +36,18 @@ public class BuffUI : MonoBehaviour
         
         if (monsterComp != null)
         {
+            // 眩晕
             if (effectId == EffectIdType.effectId1405001)
             {
                 var tmpPos = monsterComp.transform.position;
-                transform.position = new Vector2(tmpPos.x, monsterComp.hpOffsetTransform.position.y);
+                var tmpPosY = monsterComp.hpOffsetTransform.position.y;
+                if (monsterComp.isBoss)
+                {
+                    tmpPosY += 0.2F;
+                }
+                transform.position = new Vector2(tmpPos.x, tmpPosY);
             }
-            else if (effectId == EffectIdType.effectId1405002)
+            else if (effectId == EffectIdType.effectId1405002) // 灼烧 
             {
                 transform.position = monsterComp.transform.position;
             }

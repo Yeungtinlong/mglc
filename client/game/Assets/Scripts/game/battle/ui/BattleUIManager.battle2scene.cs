@@ -314,7 +314,7 @@ public partial class BattleUIManager
                     var baseUnit = BattleManager.instance.heroUnitManager.getUnitBySerialId(param.serialId);
                     if (baseUnit != null)
                     {
-                        heroDzLhUI.playDzLhEffect(baseUnit.unitId);
+                        instance.uguiUIBattle.heroDzLhUI.playDzLhEffect(baseUnit.unitId);
                     }   
                 }
             }

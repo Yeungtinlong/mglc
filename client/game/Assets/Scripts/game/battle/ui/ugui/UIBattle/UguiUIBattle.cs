@@ -22,6 +22,10 @@ public partial class UguiUIBattle : MonoBehaviour
     // 底部对象
     public GameObject bottomObj;
 
+    [Header("英雄大招立绘")] 
+    [Tooltip("英雄大招立绘")] 
+    public HeroDzLhUI heroDzLhUI;
+    
     // 自动按钮是否初始化
     [HideInInspector] 
     public bool isAutoBtnInit;
@@ -251,5 +255,6 @@ public partial class UguiUIBattle : MonoBehaviour
         skillDestroyBattle();
         turretDestroyBattle();
         stationDestroyBattle();
+        heroDzLhUI.heroDzLhDestoryBattle();
     }
 }
