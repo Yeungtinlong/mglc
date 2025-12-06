@@ -15,6 +15,7 @@ public class SceneBattleMainTrainMoveStateObj : BaseUIBattleStateObj
         BattleUIManager.instance.trainUIManager.setBattleCarriagePos();
         BattleUIManager.instance.cameraMoveUI.setCameraBattleUIPos();
         BattleUIManager.instance.trainUIManager.playWheelStart();
+        BattleUIManager.instance.trainUIManager.lightOpen();
         
         // 设置英雄缩放比例
         BattleUIManager.instance.unitUIManager.setBattleHeroScaleRate();

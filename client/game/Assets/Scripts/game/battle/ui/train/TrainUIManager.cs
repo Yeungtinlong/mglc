@@ -23,6 +23,9 @@ public partial class TrainUIManager : MonoBehaviour
         
         // 站台数据
         initStationData();
+
+        // 车灯
+        lightStart();
     }
 
     public void destoryBattle()
