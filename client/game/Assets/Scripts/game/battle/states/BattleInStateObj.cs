@@ -44,6 +44,7 @@ public class BattleInStateObj : BaseBattleStateObj
         }
         else if (BattleManager.instance.platformManager.isInPlatform() && battleData.isLastPlatform) // 到达终点
         {
+            BattleManager.instance.monsterUnitManager.fixMonsterNum(true);
             battleData.battleResult = 1;
             targetObject.stateHelper.alterState(EnumSysBattleState.endBattle);
         }

@@ -5,11 +5,16 @@ using UnityEngine;
 /// </summary>
 public partial class BattleMonsterUnitManager : BattleUnitManager
 {
+    // 修正怪物数量
+    public float nextFixMonsterTime;
+    
     public override void onUpdate(float delay)
     {
         base.onUpdate(delay);
 
         entryUpdate(delay);
+
+        fixMonsterNum();
     }
 
     /// <summary>
@@ -64,6 +69,42 @@ public partial class BattleMonsterUnitManager : BattleUnitManager
         }
     }
 
+    /// <summary>
+    /// 修正怪物数量
+    /// </summary>
+    /// <param name="isForce">是否强制修正，忽略修正时间</param>
+    public void fixMonsterNum(bool isForce = false)
+    {
+        if (nextFixMonsterTime == 0)
+        {
+            nextFixMonsterTime = Time.time + 1;
+        }
+
+        if (nextFixMonsterTime > Time.time && !isForce)
+        {
+            return;
+        }
+        
+        nextFixMonsterTime = Time.time + 1;
+        var tmpMonsterNum = 0;
+        foreach (var kv in unitMap)
+        {
+            if (kv.Value.isMonsterCanSelect())
+            {
+                tmpMonsterNum += 1;
+            }
+        }
+
+        if (tmpMonsterNum != DYBattleData.shareData().monsterNum)
+        {
+            DYBattleData.shareData().monsterNum = tmpMonsterNum;
+            DYBattleData.shareData().battle2SceneAction?.Invoke(new Battle2SceneParam()
+            {
+                type = Battle2SceneType.refreshMonsterNum,
+            });
+        }
+    }
+    
     public override void clear()
     {
         base.clear();
