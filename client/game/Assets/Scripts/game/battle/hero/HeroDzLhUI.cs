@@ -12,7 +12,7 @@ public class HeroDzLhUI : MonoBehaviour
 
     // 位置状态 0空闲 1使用中
     [HideInInspector]
-    public int[] posStateArr;
+    public HeroDzLhData[] posStateArr;
 
     // 立绘
     public SMap<int, GameObject> lhMap = new ();
@@ -25,19 +25,27 @@ public class HeroDzLhUI : MonoBehaviour
     {
         if (posStateArr == null || posStateArr.Length != posObjArr.Length)
         {
-            posStateArr = new int[posObjArr.Length];
+            posStateArr = new HeroDzLhData[posObjArr.Length];
+            for (int i = 0; i < posStateArr.Length; i++)
+            {
+                posStateArr[i] = new HeroDzLhData()
+                {
+                    state = 0,
+                    useTime = 0,
+                };
+            }
         }
 
         var posIndex = -1;
-        if (posStateArr[1] == 0)
+        if (posStateArr[1].state == 0 || posStateArr[1].useTime < Time.time)
         {
             posIndex = 1;
         }
-        else if (posStateArr[0] == 0)
+        else if (posStateArr[0].state == 0 || posStateArr[0].useTime < Time.time)
         {
             posIndex = 0;
         }
-        else if (posStateArr[2] == 0)
+        else if (posStateArr[2].state == 0 || posStateArr[2].useTime < Time.time)
         {
             posIndex = 2;
         }
@@ -47,7 +55,8 @@ public class HeroDzLhUI : MonoBehaviour
             posIndex = 1;
         }
         
-        posStateArr[posIndex] = 1;
+        posStateArr[posIndex].state = 1;
+        posStateArr[posIndex].useTime = Time.time + 2F;
 
         var heroConfig = GHeroConfig.getG(heroId);
         var vfxConfig = GVfxTypeConfig.getG(heroConfig.lh);
@@ -64,7 +73,8 @@ public class HeroDzLhUI : MonoBehaviour
             effectUI.isAutoUse = true;
             effectUI.overCb = () =>
             {
-                posStateArr[posIndex] = 0;
+                posStateArr[posIndex].state = 0;
+                posStateArr[posIndex].useTime = 0;
                 obj.SetActive(false);
             };
             effectUI.init();
@@ -72,6 +82,8 @@ public class HeroDzLhUI : MonoBehaviour
 
         if (lhMap.tryGetValue(heroId, out var tmpObj))
         {
+            tmpObj.transform.SetParent(posObjArr[posIndex].transform);
+            tmpObj.transform.localPosition = Vector3.zero;
             cb.Invoke(tmpObj);
         }
         else
@@ -79,6 +91,7 @@ public class HeroDzLhUI : MonoBehaviour
             BattleUIManager.instance.loadPrefab(vfxConfig.effect, prefabObj =>
             {
                 var dzObj = Instantiate(prefabObj, posObjArr[posIndex].transform);
+                dzObj.transform.localPosition = Vector3.zero;
                 lhMap[heroId] = dzObj;
                 cb.Invoke(dzObj);
             });    
@@ -97,4 +110,11 @@ public class HeroDzLhUI : MonoBehaviour
         lhMap.clear();
         posStateArr = null;
     }
+}
+
+public class HeroDzLhData
+{
+    public int state;
+
+    public float useTime;
 }
