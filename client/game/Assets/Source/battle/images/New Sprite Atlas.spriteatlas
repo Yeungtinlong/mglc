@@ -70,7 +70,6 @@ SpriteAtlas:
     - a388a1da8a30c4ffc9329255e66436ac: 21300000
     - 9971a21b4c3ae4e5a95ebb36bd08ccf2: 21300000
     - 3d7d88bbb24df49ef9f4f08acf1ae2cb: 21300000
-    - 633889cb025824f4da963c56cbfeb274: 21300000
     - a6bac23c90e254b418820c6e7e0546ac: 21300000
     - a63118ccef8d146be9146f36d94dd465: 21300000
     - a62c9ecccaf374c58a1ba07828ccaead: 21300000
@@ -88,7 +87,6 @@ SpriteAtlas:
     - 0e277dee4708d4c44959a3916827f6cf: 21300000
     - e183ae4f1cf7b446f81f9f7978f87e5e: 21300000
     - 4d0ebdaf5d08f47bc83695186ad50898: 21300000
-    - 8441e7cf414d349bfa5d037a1eb0affd: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 70c2d670336724c98a3743468d7c6f09, type: 3}
@@ -124,7 +122,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: a388a1da8a30c4ffc9329255e66436ac, type: 3}
   - {fileID: 21300000, guid: 9971a21b4c3ae4e5a95ebb36bd08ccf2, type: 3}
   - {fileID: 21300000, guid: 3d7d88bbb24df49ef9f4f08acf1ae2cb, type: 3}
-  - {fileID: 21300000, guid: 633889cb025824f4da963c56cbfeb274, type: 3}
   - {fileID: 21300000, guid: a6bac23c90e254b418820c6e7e0546ac, type: 3}
   - {fileID: 21300000, guid: a63118ccef8d146be9146f36d94dd465, type: 3}
   - {fileID: 21300000, guid: a62c9ecccaf374c58a1ba07828ccaead, type: 3}
@@ -142,7 +139,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 0e277dee4708d4c44959a3916827f6cf, type: 3}
   - {fileID: 21300000, guid: e183ae4f1cf7b446f81f9f7978f87e5e, type: 3}
   - {fileID: 21300000, guid: 4d0ebdaf5d08f47bc83695186ad50898, type: 3}
-  - {fileID: 21300000, guid: 8441e7cf414d349bfa5d037a1eb0affd, type: 3}
   m_PackedSpriteNamesToIndex:
   - icon_dikuang
   - icon_zidongg
@@ -177,7 +173,6 @@ SpriteAtlas:
   - icon_fx
   - bg_yinyshang
   - ic_bosst1
-  - icon_yx2
   - 100101_1
   - icon_xnew
   - ren_0_1
@@ -195,7 +190,6 @@ SpriteAtlas:
   - icon_zx1.5k
   - 120103_1
   - icon_!
-  - icon_yx1
   m_RenderDataMap: {}
   m_Tag: New Sprite Atlas
   m_IsVariant: 0
