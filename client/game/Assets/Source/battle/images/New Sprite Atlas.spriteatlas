@@ -68,6 +68,7 @@ SpriteAtlas:
     - 61b5e54a13b8d4b58898c8c6e0e61e0d: 21300000
     - 9230ca4a3797649abba6bbdea7446b72: 21300000
     - a388a1da8a30c4ffc9329255e66436ac: 21300000
+    - 9971a21b4c3ae4e5a95ebb36bd08ccf2: 21300000
     - 3d7d88bbb24df49ef9f4f08acf1ae2cb: 21300000
     - 633889cb025824f4da963c56cbfeb274: 21300000
     - a6bac23c90e254b418820c6e7e0546ac: 21300000
@@ -121,6 +122,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 61b5e54a13b8d4b58898c8c6e0e61e0d, type: 3}
   - {fileID: 21300000, guid: 9230ca4a3797649abba6bbdea7446b72, type: 3}
   - {fileID: 21300000, guid: a388a1da8a30c4ffc9329255e66436ac, type: 3}
+  - {fileID: 21300000, guid: 9971a21b4c3ae4e5a95ebb36bd08ccf2, type: 3}
   - {fileID: 21300000, guid: 3d7d88bbb24df49ef9f4f08acf1ae2cb, type: 3}
   - {fileID: 21300000, guid: 633889cb025824f4da963c56cbfeb274, type: 3}
   - {fileID: 21300000, guid: a6bac23c90e254b418820c6e7e0546ac, type: 3}
@@ -173,6 +175,7 @@ SpriteAtlas:
   - 6
   - 110102_1
   - icon_fx
+  - bg_yinyshang
   - ic_bosst1
   - icon_yx2
   - 100101_1
