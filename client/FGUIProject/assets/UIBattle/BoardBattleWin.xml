@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="750,1210" opaque="false" designImage="ui://6xofei9fkcus1">
-  <controller name="shareController" pages="0,hide,1,show" selected="1">
+<component size="750,1210" opaque="false" designImage="ui://6xofei9fkcus1" showSound="ui://qqeb7ivjl9e0oy1oo2">
+  <controller name="shareController" pages="0,hide,1,show" selected="0">
     <remark page="0" value="隐藏"/>
     <remark page="1" value="显示"/>
   </controller>
@@ -13,7 +13,7 @@
     <image id="n21_kh1l" name="n21" src="sztf7" fileName="textures/bg_fjx.png" xy="107,537"/>
     <component id="n14_kcus" name="damageRankComp" src="kcus2h" fileName="ItemBattleDamageRankContent.xml" xy="118,500"/>
     <component id="n9_kcus" name="rewardComp" src="kcus2i" fileName="ItemBattleReward.xml" xy="148,851"/>
-    <component id="n1_kcus" name="okBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="421,1067">
+    <component id="n1_kcus" name="okBtn" src="sztfs" fileName="ItemCommonBtn.xml" pkg="qqeb7ivj" xy="270,1067">
       <gearXY controller="shareController" pages="0,1" values="270,1067|421,1067"/>
       <Button title="确认" icon="ui://qqeb7ivjtyyioy1om6" sound="ui://qqeb7ivjlrrnoy1on1"/>
     </component>
