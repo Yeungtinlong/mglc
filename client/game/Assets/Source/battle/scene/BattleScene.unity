@@ -555,6 +555,7 @@ RectTransform:
   - {fileID: 1027081468}
   - {fileID: 246825}
   - {fileID: 255181006}
+  - {fileID: 648097187}
   m_Father: {fileID: 589053599}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -2049,12 +2050,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1631715577}
-  m_Father: {fileID: 869922184}
+  m_Father: {fileID: 155152108}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -182, y: -103}
-  m_SizeDelta: {x: 500, y: 140}
+  m_AnchoredPosition: {x: -299, y: 0}
+  m_SizeDelta: {x: 110, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &648097188
 MonoBehaviour:
@@ -2074,7 +2075,7 @@ MonoBehaviour:
     mPadding: 10
     mInitCreateCount: 3
     mStartPosOffset: 0
-  mArrangeType: 2
+  mArrangeType: 0
   mSupportScrollBar: 0
   mItemSnapEnable: 0
   mViewPortSnapPivot: {x: 0, y: 0}
@@ -2371,7 +2372,6 @@ RectTransform:
   - {fileID: 908674302}
   - {fileID: 1607710513}
   - {fileID: 1738455064}
-  - {fileID: 648097187}
   m_Father: {fileID: 589053599}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
@@ -2440,7 +2440,6 @@ MonoBehaviour:
   - {fileID: 236115883}
   - {fileID: 2140676297}
   - {fileID: 1367976441}
-  posStateArr: 
 --- !u!1 &908674301
 GameObject:
   m_ObjectHideFlags: 0

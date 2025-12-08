@@ -267,16 +267,9 @@ public partial class UIBattleNewLogic : BaseLogic
             }
         }
 
-        itemCard.effectComp.visible = cardConfig.quality >= 2;
+        itemCard.effectComp.visible = cardConfig.quality >= 3;
         itemCard.effectComp.logic.destoryObj();
-        if (cardConfig.quality == 2)
-        {
-            itemCard.effectComp.logic.loadEffect(ConstantUtils.effectCardPurple, () =>
-            {
-                itemCard.effectComp.logic.playEffect();
-            });
-        }
-        else if (cardConfig.quality == 3)
+        if (cardConfig.quality == 3)
         {
             itemCard.effectComp.logic.loadEffect(ConstantUtils.effectCardOrange, () =>
             {
