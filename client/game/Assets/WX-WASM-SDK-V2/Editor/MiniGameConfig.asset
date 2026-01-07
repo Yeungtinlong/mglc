@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ProjectConf:
     projectName: "\u731B\u9B3C\u5217\u8F66"
-    Appid: wx357599755aa4661c
-    CDN: https://cdn01.youwanshe.cn/mglc/wechatmini
+    Appid: wx1ad660023cb2b1ae
+    CDN: https://gitee.com/dannyyeung/mglcres/raw/master
     assetLoadType: 0
-    compressDataPackage: 0
+    compressDataPackage: 1
     VideoUrl: 
-    DST: E:/mengguilieche/mglc/client/release/wechatmini
+    DST: D:/Programming/UnityProjects/mglc/client/release/my_test
     StreamCDN: 
     bundleHashLength: 32
     bundlePathIdentifier: StreamingAssets;ancientwar/wechatmini;pixelminion/wechatmini;
@@ -53,9 +53,9 @@ MonoBehaviour:
     profilingFuncs: 0
     Webgl2: 0
     fbslim: 0
-    DeleteStreamingAssets: 1
+    DeleteStreamingAssets: 0
     ProfilingMemory: 0
-    CleanBuild: 1
+    CleanBuild: 0
     CustomNodePath: 
     autoAdaptScreen: 0
     showMonitorSuggestModal: 0

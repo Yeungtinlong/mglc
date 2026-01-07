@@ -15,11 +15,11 @@ MonoBehaviour:
   ProjectConf:
     projectName: "\u6781\u7B80\u5730\u4E0B\u57CE"
     Appid: wxf1bcf169f4508e85
-    CDN: https://skyres.youwanshe.cn/boxhero2/dn
+    CDN: http://127.0.0.1:8000/mglc/webgl
     assetLoadType: 0
     compressDataPackage: 0
     VideoUrl: 
-    DST: D:/work/ancientwar/client/release/dn
+    DST: D:/Programming/UnityProjects/mglc/client/release/webgl
     StreamCDN: 
     bundleHashLength: 32
     bundlePathIdentifier: StreamingAssets;boxhero2/dn;

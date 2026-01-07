@@ -2,6 +2,15 @@
 {
     "versionRecordInfoList" : [
         {
+            "versionName" : "0.0.12",
+            "storeVersion" : "0.0.3",
+            "versionCreateTime" : 1765282465376,
+            "assetVersion"      : 1,
+            "appVersion"        : 2,
+            "hotFixVersion"     : 2,
+            "buildDevice"       : "DESKTOP-QMVVLPQ"
+        },
+        {
             "versionName" : "0.0.3",
             "storeVersion" : "0.0.3",
             "versionCreateTime" : 1683615861484,
@@ -47,25 +56,31 @@
         "groMore"    : {
             "isUse" : false
         },
+        "wechatmini" : {
+            "isUse" : false
+        },
+        "DySDK"      : {
+            "isUse" : false
+        },
+        "taSDK"      : {
+            "isUse" : false
+        },
         "fireBase"   : {
             "isUse" : false
         },
         "ironSource" : {
             "isUse" : false
         },
-        "wechatmini" : {
+        "dnAppSDK"   : {
             "isUse" : false
         },
         "mmy"        : {
             "isUse" : false
         },
-        "DySDK"      : {
-            "isUse" : false
+        "html"       : {
+            "isUse" : true
         },
-        "dnAppSDK"   : {
-            "isUse" : false
-        },
-        "taSDK"      : {
+        "wxp8"       : {
             "isUse" : false
         }
     },
@@ -78,10 +93,10 @@
     "serverAppId"           : "mglc",
     "gameVersion"           : "0.0.12",
     "tsUrl"                 : "",
-    "cdnURL"                : "https://cdn01.youwanshe.cn",
-    "appVersion"            : 1,
+    "cdnURL"                : "https://gitee.com/dannyyeung/mglcres/raw/master",
+    "appVersion"            : 2,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 1,
+    "hotFixVersion"         : 2,
     "storeVersion"          : "0.0.3",
     "serverHttpURL"         : "https://gm.younengren.com/boxhero2",
     "channelGameUrl"        : "",

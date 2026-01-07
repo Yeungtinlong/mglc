@@ -303,7 +303,7 @@
     "serverAppId"           : "mglc",
     "gameVersion"           : "0.0.12",
     "tsUrl"                 : "",
-    "cdnURL"                : "https://cdn01.youwanshe.cn",
+    "cdnURL"                : "https://gitee.com/dannyyeung/mglcres/raw/master",
     "appVersion"            : 11,
     "assetVersion"          : 1,
     "hotFixVersion"         : 13,

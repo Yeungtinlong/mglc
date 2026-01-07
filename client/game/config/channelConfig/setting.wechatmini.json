@@ -4,6 +4,24 @@
         {
             "versionName" : "0.0.12",
             "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1765283934483,
+            "assetVersion"      : 1,
+            "appVersion"        : 93,
+            "hotFixVersion"     : 93,
+            "buildDevice"       : "DESKTOP-QMVVLPQ"
+        },
+        {
+            "versionName" : "0.0.12",
+            "storeVersion" : "0.0.0",
+            "versionCreateTime" : 1765166887301,
+            "assetVersion"      : 1,
+            "appVersion"        : 92,
+            "hotFixVersion"     : 92,
+            "buildDevice"       : "DESKTOP-MA56VUA"
+        },
+        {
+            "versionName" : "0.0.12",
+            "storeVersion" : "0.0.0",
             "versionCreateTime" : 1765164361666,
             "assetVersion"      : 1,
             "appVersion"        : 91,
@@ -652,20 +670,17 @@
         {
             "versionName" : "0.0.12",
             "storeVersion" : "0.0.0",
-            "versionCreateTime" : 1765166887301,
+            "versionCreateTime" : 1765333930092,
             "assetVersion"      : 1,
-            "appVersion"        : 92,
-            "hotFixVersion"     : 92,
-            "buildDevice"       : "DESKTOP-MA56VUA"
+            "appVersion"        : 94,
+            "hotFixVersion"     : 94,
+            "buildDevice"       : "DESKTOP-QMVVLPQ"
         }
     ],
     "releaseTitle"          : "0.0.12",
     "releaseContent"        : "",
     "sdkMap"                : {
-        "wxp8" : {
-            "isUse" : true
-        },
-        "IAP"  : {
+        "IAP" : {
             "isUse" : false
         },
         "taptap" : {
@@ -689,26 +704,32 @@
         "groMore"    : {
             "isUse" : false
         },
-        "fireBase"   : {
-            "isUse" : false
-        },
-        "ironSource" : {
-            "isUse" : false
-        },
         "wechatmini" : {
             "isUse" : true
-        },
-        "mmy"        : {
-            "isUse" : false
-        },
-        "dnAppSDK"   : {
-            "isUse" : false
         },
         "DySDK"      : {
             "isUse" : false
         },
         "taSDK"      : {
             "isUse" : false
+        },
+        "fireBase"   : {
+            "isUse" : false
+        },
+        "ironSource" : {
+            "isUse" : false
+        },
+        "dnAppSDK"   : {
+            "isUse" : false
+        },
+        "mmy"        : {
+            "isUse" : false
+        },
+        "html"       : {
+            "isUse" : false
+        },
+        "wxp8"       : {
+            "isUse" : true
         }
     },
     "buildAlias"            : "",
@@ -720,10 +741,10 @@
     "serverAppId"           : "mglc",
     "gameVersion"           : "0.0.12",
     "tsUrl"                 : "",
-    "cdnURL"                : "https://cdn01.youwanshe.cn",
-    "appVersion"            : 92,
+    "cdnURL"                : "https://gitee.com/dannyyeung/mglcres/raw/master",
+    "appVersion"            : 94,
     "assetVersion"          : 1,
-    "hotFixVersion"         : 92,
+    "hotFixVersion"         : 94,
     "storeVersion"          : "0.0.0",
     "serverHttpURL"         : "https://gm.younengren.com/ancientwar",
     "channelGameUrl"        : "",
